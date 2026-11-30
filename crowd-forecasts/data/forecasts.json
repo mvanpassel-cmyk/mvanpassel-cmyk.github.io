@@ -1,35 +1,35 @@
 {
- "generated": "2026-11-23T08:06:46.947Z",
+ "generated": "2026-11-30T08:56:01.609Z",
  "sources": {
   "polymarket": {
    "ok": true,
    "count": 80,
-   "updated": "2026-11-23T08:06:46.947Z"
+   "updated": "2026-11-30T08:56:01.609Z"
   },
   "kalshi": {
    "ok": true,
-   "count": 46,
-   "updated": "2026-11-23T08:06:46.947Z"
+   "count": 50,
+   "updated": "2026-11-30T08:56:01.609Z"
   },
   "manifold": {
    "ok": true,
    "count": 30,
-   "updated": "2026-11-23T08:06:46.947Z"
+   "updated": "2026-11-30T08:56:01.609Z"
   },
   "metaculus": {
    "ok": true,
    "count": 2,
-   "updated": "2026-11-23T08:06:46.947Z",
+   "updated": "2026-11-30T08:56:01.609Z",
    "stats": {
     "fetched": 1114,
     "skipped": {
-     "no theme match": 180,
-     "few forecasters": 103,
-     "conditional": 32,
+     "no theme match": 178,
+     "few forecasters": 102,
+     "conditional": 33,
      "group": 156,
-     "excluded topic": 104,
-     "no community prediction": 346,
-     "notebook": 189,
+     "excluded topic": 103,
+     "no community prediction": 347,
+     "notebook": 191,
      "date": 1,
      "numeric": 1
     },
@@ -38,14 +38,14 @@
      "Who will be the 2026 Time Person of the Year?",
      "Will mainland China host an operational AI data center exceeding one million H100-equivalents before 2029?",
      "Will a Chinese frontier model cross the U.S. AI frontier by at least 2 ECI points before 2029?",
-     "Will USTR publish a final overcapacity determination before September 24, 2026?",
      "Will any 2026 US-China AI agreement include semiconductor or compute export-control concessions?",
      "Will Argentina's economy grow at 3.5% or faster in 2026?",
      "Will the European Union ever comprise all countries with territory in Europe?",
      "Will QatarEnergy restore full LNG production capacity before 2027?",
      "Will Lt Gen Abdel Fattah al-Burhan and Lt Gen Mohamed Hamdan Dagalo \"Hemedti\" be publicly confirmed to have met in person at any point during 2026?",
      "Will the United States support Argentine claims of sovereignty over the Malvinas/Falkland Islands before 2030?",
-     "When will Canada become a full member state of the European Union?"
+     "When will Canada become a full member state of the European Union?",
+     "What will be the closing price of Crude Oil WTI (in USD per barrel) on December 31, 2026?"
     ],
     "sampleGroup": {
      "title": "Which countries' intelligence services will be officially identified as recipients of information from former BND chief August Hanning before July 1, 2027?",
@@ -104,7 +104,7 @@
       "my_forecasts"
      ],
      "subSample": {
-      "label": "Israel",
+      "label": "Ukraine",
       "type": "binary",
       "hasAgg": true,
       "latestKeys": null
@@ -274,12 +274,12 @@
   "predictit": {
    "ok": true,
    "count": 25,
-   "updated": "2026-11-23T08:06:46.947Z"
+   "updated": "2026-11-30T08:56:01.609Z"
   },
   "smarkets": {
    "ok": true,
-   "count": 5,
-   "updated": "2026-11-23T08:06:46.947Z",
+   "count": 7,
+   "updated": "2026-11-30T08:56:01.609Z",
    "stats": {
     "sample": [],
     "quoteSample": [
@@ -288,22 +288,22 @@
       "contract": "74354886",
       "bids": [
        {
-        "price": 2500,
-        "quantity": 800000
-       },
-       {
         "price": 2128,
         "quantity": 4699
+       },
+       {
+        "price": 1,
+        "quantity": 2147483646
        }
       ],
       "offers": [
        {
-        "price": 5208,
-        "quantity": 366885
+        "price": 5000,
+        "quantity": 360000
        },
        {
-        "price": 5236,
-        "quantity": 233861
+        "price": 5128,
+        "quantity": 223275
        }
       ]
      },
@@ -313,12 +313,12 @@
       "bids": [],
       "offers": [
        {
-        "price": 217,
-        "quantity": 4837864
+        "price": 20,
+        "quantity": 4931509
        },
        {
-        "price": 5000,
-        "quantity": 1449775
+        "price": 9999,
+        "quantity": 494949
        }
       ]
      },
@@ -375,22 +375,22 @@
       "contract": "190374418",
       "bids": [
        {
-        "price": 200,
-        "quantity": 29999
+        "price": 182,
+        "quantity": 45
        },
        {
-        "price": 182,
-        "quantity": 54944
+        "price": 167,
+        "quantity": 119760
        }
       ],
       "offers": [
        {
-        "price": 208,
-        "quantity": 1
+        "price": 333,
+        "quantity": 15015
        },
        {
-        "price": 217,
-        "quantity": 437788
+        "price": 400,
+        "quantity": 250000
        }
       ]
      },
@@ -400,7 +400,7 @@
       "bids": [
        {
         "price": 9804,
-        "quantity": 40797
+        "quantity": 50996
        },
        {
         "price": 9709,
@@ -415,90 +415,39 @@
       ]
      }
     ],
-    "dropped": 8
+    "dropped": 5
    }
   }
  },
  "items": [
   {
-   "id": "pm-848341",
-   "source": "polymarket",
-   "title": "Taipei Mayor Election Winner",
-   "url": "https://polymarket.com/event/taipei-mayor-election-winner-20260813125857100",
-   "volume": 7399199,
-   "volumeUnit": "usd",
-   "end": "2026-11-29T04:59:00.000Z",
-   "themes": [
-    "elections",
-    "conflict"
-   ],
-   "kind": "multi",
-   "prob": 0.705,
-   "lead": "Chiang Wan-an",
-   "options": [
-    {
-     "label": "Chiang Wan-an",
-     "p": 0.705,
-     "end": "2026-11-29T04:59:00.000Z"
-    },
-    {
-     "label": "Puma Shen",
-     "p": 0.293,
-     "end": "2026-11-29T04:59:00.000Z"
-    },
-    {
-     "label": "Kuo Hsi",
-     "p": 0.001,
-     "end": "2026-11-29T04:59:00.000Z"
-    }
-   ],
-   "resolves": "2026-11-29T04:59:00.000Z",
-   "d1": 0.08,
-   "d7": 0.08,
-   "spark": [
-    0.695,
-    0.675,
-    0.675,
-    0.655,
-    0.655,
-    0.655,
-    0.625,
-    0.705
-   ]
-  },
-  {
    "id": "pm-637442",
    "source": "polymarket",
    "title": "Next Prime Minister of Spain?",
    "url": "https://polymarket.com/event/next-prime-minister-of-spain-20260625005215443",
-   "volume": 4398169,
+   "volume": 11379277,
    "volumeUnit": "usd",
    "end": "2026-11-30T04:59:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.905,
+   "prob": 0.982,
    "lead": "Alberto Núñez Feijóo",
    "options": [
     {
      "label": "Alberto Núñez Feijóo",
-     "p": 0.905,
+     "p": 0.982,
      "end": "2026-11-30T04:59:00.000Z"
     },
     {
      "label": "Pedro Sánchez",
-     "p": 0.086,
+     "p": 0.004,
      "end": "2026-11-30T04:59:00.000Z"
     },
     {
      "label": "Santiago Abascal",
-     "p": 0.007,
-     "end": "2026-11-30T04:59:00.000Z"
-    },
-    {
-     "label": "Carlos Cuerpo",
-     "p": 0.004,
+     "p": 0.001,
      "end": "2026-11-30T04:59:00.000Z"
     },
     {
@@ -510,13 +459,19 @@
      "label": "Yolanda Díaz",
      "p": 0.001,
      "end": "2026-11-30T04:59:00.000Z"
+    },
+    {
+     "label": "Ernest Urtasun",
+     "p": 0.001,
+     "end": "2026-11-30T04:59:00.000Z"
     }
    ],
    "resolves": "2026-11-30T04:59:00.000Z",
-   "d1": null,
-   "d7": null,
+   "d1": 0.077,
+   "d7": 0.077,
    "spark": [
-    0.905
+    0.905,
+    0.982
    ]
   },
   {
@@ -524,7 +479,7 @@
    "source": "polymarket",
    "title": "Israel x Iran ceasefire continues through...?",
    "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
-   "volume": 61586995,
+   "volume": 63923406,
    "volumeUnit": "usd",
    "end": "2026-12-31T20:29:00.000Z",
    "themes": [
@@ -532,38 +487,28 @@
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.935,
+   "prob": 0.993,
    "lead": "November 30",
    "options": [
     {
-     "label": "November 20",
-     "p": 0.999,
-     "end": "2026-11-21T04:59:00.000Z"
-    },
-    {
-     "label": "November 22",
-     "p": 0.998,
-     "end": "2026-11-23T04:59:00.000Z"
-    },
-    {
      "label": "November 30",
-     "p": 0.935,
+     "p": 0.993,
      "end": "2026-11-30T20:29:00.000Z"
     },
     {
      "label": "December 15",
-     "p": 0.775,
+     "p": 0.895,
      "end": "2026-12-16T04:59:00.000Z"
     },
     {
      "label": "December 31",
-     "p": 0.695,
+     "p": 0.775,
      "end": "2026-12-31T20:29:00.000Z"
     }
    ],
    "resolves": "2026-11-30T20:29:00.000Z",
-   "d1": -0.045,
-   "d7": -0.045,
+   "d1": 0.058,
+   "d7": 0.058,
    "spark": [
     0.945,
     0.983,
@@ -587,7 +532,8 @@
     0.997,
     0.977,
     0.98,
-    0.935
+    0.935,
+    0.993
    ]
   },
   {
@@ -595,31 +541,46 @@
    "source": "polymarket",
    "title": "Next US-Iran senior diplomatic meeting by...?",
    "url": "https://polymarket.com/event/next-us-iran-senior-diplomatic-meeting-byptptpt",
-   "volume": 2330639,
+   "volume": 2406981,
    "volumeUnit": "usd",
-   "end": "2026-12-31T23:59:00.000Z",
+   "end": "2027-03-31T23:59:00.000Z",
    "themes": [
     "trade",
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.03,
+   "prob": 0.004,
    "lead": "November 30, 2026",
    "options": [
     {
      "label": "November 30, 2026",
-     "p": 0.03,
+     "p": 0.004,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
      "label": "December 31, 2026",
-     "p": 0.155,
+     "p": 0.125,
      "end": "2026-12-31T23:59:00.000Z"
+    },
+    {
+     "label": "January 31, 2027",
+     "p": 0.205,
+     "end": "2027-02-01T04:59:00.000Z"
+    },
+    {
+     "label": "February 28, 2027",
+     "p": 0.345,
+     "end": "2027-03-01T04:59:00.000Z"
+    },
+    {
+     "label": "March 31, 2027",
+     "p": 0.575,
+     "end": "2027-04-01T03:59:00.000Z"
     }
    ],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": -0.025,
-   "d7": -0.025,
+   "d1": -0.026,
+   "d7": -0.026,
    "spark": [
     0.055,
     0.055,
@@ -643,7 +604,8 @@
     0.155,
     0.095,
     0.055,
-    0.03
+    0.03,
+    0.004
    ]
   },
   {
@@ -651,50 +613,50 @@
    "source": "polymarket",
    "title": "US announces end of Iranian blockade by...?",
    "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080",
-   "volume": 54765590,
+   "volume": 55818300,
    "volumeUnit": "usd",
    "end": "2027-04-01T03:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.037,
+   "prob": 0.005,
    "lead": "November 30",
    "options": [
     {
      "label": "November 30",
-     "p": 0.037,
+     "p": 0.005,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
      "label": "December 15",
-     "p": 0.095,
+     "p": 0.055,
      "end": "2026-12-16T04:59:00.000Z"
     },
     {
      "label": "December 31",
-     "p": 0.162,
+     "p": 0.127,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "January 31",
-     "p": 0.255,
+     "p": 0.225,
      "end": "2027-02-01T04:59:00.000Z"
     },
     {
      "label": "February 28",
-     "p": 0.355,
+     "p": 0.315,
      "end": "2027-03-01T04:59:00.000Z"
     },
     {
      "label": "March 31",
-     "p": 0.505,
+     "p": 0.435,
      "end": "2027-04-01T03:59:00.000Z"
     }
    ],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": -0.028,
-   "d7": -0.028,
+   "d1": -0.032,
+   "d7": -0.032,
    "spark": [
     0.065,
     0.065,
@@ -718,7 +680,8 @@
     0.03,
     0.017,
     0.065,
-    0.037
+    0.037,
+    0.005
    ]
   },
   {
@@ -726,7 +689,7 @@
    "source": "polymarket",
    "title": "US imports Russian diesel by...?",
    "url": "https://polymarket.com/event/us-imports-russian-diesel-by-october-31",
-   "volume": 1867767,
+   "volume": 1984129,
    "volumeUnit": "usd",
    "end": "2027-04-01T03:59:00.000Z",
    "themes": [
@@ -734,33 +697,33 @@
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.018,
+   "prob": 0.009,
    "lead": "November 30",
    "options": [
     {
      "label": "November 30",
-     "p": 0.018,
+     "p": 0.009,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
      "label": "December 31",
-     "p": 0.085,
+     "p": 0.075,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "January 31",
-     "p": 0.115,
+     "p": 0.105,
      "end": "2027-02-01T04:59:00.000Z"
     },
     {
      "label": "March 31",
-     "p": 0.205,
+     "p": 0.185,
      "end": "2027-04-01T03:59:00.000Z"
     }
    ],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": -0.051,
-   "d7": -0.051,
+   "d1": -0.009,
+   "d7": -0.009,
    "spark": [
     0.029,
     0.04,
@@ -784,7 +747,8 @@
     0.014,
     0.024,
     0.069,
-    0.018
+    0.018,
+    0.009
    ]
   },
   {
@@ -792,35 +756,40 @@
    "source": "polymarket",
    "title": "Iran leadership change by...?",
    "url": "https://polymarket.com/event/iran-leadership-change-by",
-   "volume": 30496298,
+   "volume": 31002538,
    "volumeUnit": "usd",
-   "end": "2027-07-01T03:59:00.000Z",
+   "end": "2028-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.011,
-   "lead": "November 30",
+   "prob": 0.003,
+   "lead": "November 30, 2026",
    "options": [
     {
-     "label": "November 30",
-     "p": 0.011,
+     "label": "November 30, 2026",
+     "p": 0.003,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
-     "label": "December 31",
-     "p": 0.065,
+     "label": "December 31, 2026",
+     "p": 0.045,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
+     "label": "March 31, 2027",
+     "p": 0.115,
+     "end": "2027-04-01T03:59:00.000Z"
+    },
+    {
      "label": "June 30, 2027",
-     "p": 0.235,
+     "p": 0.165,
      "end": "2027-07-01T03:59:00.000Z"
     }
    ],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": -0.01,
-   "d7": -0.01,
+   "d1": -0.008,
+   "d7": -0.008,
    "spark": [
     0.021,
     0.019,
@@ -844,7 +813,8 @@
     0.024,
     0.023,
     0.021,
-    0.011
+    0.011,
+    0.003
    ]
   },
   {
@@ -852,7 +822,7 @@
    "source": "polymarket",
    "title": "Plague declared public health emergency by...?",
    "url": "https://polymarket.com/event/russia-pneumonic-plague-declared-public-health-emergency-byptptpt",
-   "volume": 33215,
+   "volume": 33672,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -860,17 +830,17 @@
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.003,
+   "prob": 0.002,
    "lead": "November 30",
    "options": [
     {
      "label": "November 30",
-     "p": 0.003,
+     "p": 0.002,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
      "label": "December 31",
-     "p": 0.45,
+     "p": 0.021,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
@@ -884,7 +854,8 @@
     0.004,
     0.004,
     0.004,
-    0.003
+    0.003,
+    0.002
    ]
   },
   {
@@ -892,7 +863,7 @@
    "source": "polymarket",
    "title": "US reissues Iran oil sales sanction relief by...?",
    "url": "https://polymarket.com/event/us-reissues-iran-oil-sales-sanction-relief-byptptpt-20260708142359046",
-   "volume": 582551,
+   "volume": 584533,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -900,23 +871,23 @@
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.043,
+   "prob": 0.017,
    "lead": "November 30",
    "options": [
     {
      "label": "November 30",
-     "p": 0.043,
+     "p": 0.017,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
      "label": "December 31",
-     "p": 0.155,
+     "p": 0.075,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": 0.021,
-   "d7": 0.021,
+   "d1": -0.026,
+   "d7": -0.026,
    "spark": [
     0.09,
     0.08,
@@ -940,7 +911,8 @@
     0.115,
     0.085,
     0.022,
-    0.043
+    0.043,
+    0.017
    ]
   },
   {
@@ -948,30 +920,30 @@
    "source": "polymarket",
    "title": "US-Iran Final Nuclear Deal by…?",
    "url": "https://polymarket.com/event/us-iran-final-nuclear-deal-by-20260621201254412",
-   "volume": 22537559,
+   "volume": 22845249,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.01,
+   "prob": 0.002,
    "lead": "November 30",
    "options": [
     {
      "label": "November 30",
-     "p": 0.01,
+     "p": 0.002,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
      "label": "December 31",
-     "p": 0.044,
+     "p": 0.021,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": -0.001,
-   "d7": -0.001,
+   "d1": -0.008,
+   "d7": -0.008,
    "spark": [
     0.017,
     0.018,
@@ -995,7 +967,8 @@
     0.039,
     0.011,
     0.011,
-    0.01
+    0.01,
+    0.002
    ]
   },
   {
@@ -1003,19 +976,19 @@
    "source": "polymarket",
    "title": "Measles cases in U.S. by November 30?",
    "url": "https://polymarket.com/event/measles-cases-in-uptspt-by-november-30",
-   "volume": 10639,
+   "volume": 13965,
    "volumeUnit": "usd",
    "end": "2026-12-01T04:59:00.000Z",
    "themes": [
     "health"
    ],
    "kind": "binary",
-   "prob": 0.915,
+   "prob": 0.026,
    "lead": null,
    "options": [],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": -0.058,
-   "d7": -0.058,
+   "d1": -0.889,
+   "d7": -0.889,
    "spark": [
     0.968,
     0.968,
@@ -1023,7 +996,8 @@
     0.957,
     0.968,
     0.973,
-    0.915
+    0.915,
+    0.026
    ]
   },
   {
@@ -1031,7 +1005,7 @@
    "source": "polymarket",
    "title": "NATO x Russia military clash by...?",
    "url": "https://polymarket.com/event/nato-x-russia-military-clash-in-2025",
-   "volume": 13736061,
+   "volume": 13972575,
    "volumeUnit": "usd",
    "end": "2027-01-03T04:59:00.000Z",
    "themes": [
@@ -1039,23 +1013,23 @@
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.031,
+   "prob": 0.009,
    "lead": "November 30",
    "options": [
     {
      "label": "November 30",
-     "p": 0.031,
+     "p": 0.009,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
      "label": "December 31",
-     "p": 0.12,
+     "p": 0.125,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": 0.004,
-   "d7": 0.004,
+   "d1": -0.022,
+   "d7": -0.022,
    "spark": [
     0.215,
     0.022,
@@ -1079,42 +1053,8 @@
     0.021,
     0.005,
     0.027,
-    0.031
-   ]
-  },
-  {
-   "id": "pm-872544",
-   "source": "polymarket",
-   "title": "US-Canada diplomatic agreement to lower tariffs by...?",
-   "url": "https://polymarket.com/event/us-canada-diplomatic-agreement-to-lower-tariffs-by-august-31",
-   "volume": 328643,
-   "volumeUnit": "usd",
-   "end": "2027-01-01T04:59:00.000Z",
-   "themes": [
-    "trade",
-    "conflict"
-   ],
-   "kind": "ladder",
-   "prob": 0.033,
-   "lead": "November 30",
-   "options": [
-    {
-     "label": "November 30",
-     "p": 0.033,
-     "end": "2026-12-01T04:59:00.000Z"
-    },
-    {
-     "label": "December 31",
-     "p": 0.26,
-     "end": "2027-01-01T04:59:00.000Z"
-    }
-   ],
-   "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": -0.207,
-   "d7": -0.207,
-   "spark": [
-    0.24,
-    0.033
+    0.031,
+    0.009
    ]
   },
   {
@@ -1122,30 +1062,30 @@
    "source": "polymarket",
    "title": "Bab el-Mandeb Strait effectively closed by...?",
    "url": "https://polymarket.com/event/bab-el-mandeb-strait-effectively-closed-by",
-   "volume": 18250385,
+   "volume": 18392946,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.011,
+   "prob": 0.002,
    "lead": "November 30",
    "options": [
     {
      "label": "November 30",
-     "p": 0.011,
+     "p": 0.002,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
      "label": "December 31",
-     "p": 0.055,
+     "p": 0.036,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": -0.008,
-   "d7": -0.008,
+   "d1": -0.009,
+   "d7": -0.009,
    "spark": [
     0.022,
     0.026,
@@ -1169,7 +1109,8 @@
     0.032,
     0.029,
     0.019,
-    0.011
+    0.011,
+    0.002
    ]
   },
   {
@@ -1177,30 +1118,35 @@
    "source": "polymarket",
    "title": "Iran full airspace closure by...?",
    "url": "https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028",
-   "volume": 12071530,
+   "volume": 12303079,
    "volumeUnit": "usd",
-   "end": "2027-01-01T04:59:00.000Z",
+   "end": "2027-07-01T03:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.045,
-   "lead": "November 30",
+   "prob": 0.004,
+   "lead": "November 30, 2026",
    "options": [
     {
-     "label": "November 30",
-     "p": 0.045,
+     "label": "November 30, 2026",
+     "p": 0.004,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
-     "label": "December 31",
-     "p": 0.155,
+     "label": "December 15, 2026",
+     "p": 0.065,
+     "end": "2026-12-16T04:59:00.000Z"
+    },
+    {
+     "label": "December 31, 2026",
+     "p": 0.135,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": -0.04,
-   "d7": -0.04,
+   "d1": -0.041,
+   "d7": -0.041,
    "spark": [
     0.095,
     0.09,
@@ -1224,7 +1170,8 @@
     0.085,
     0.15,
     0.085,
-    0.045
+    0.045,
+    0.004
    ]
   },
   {
@@ -1232,19 +1179,19 @@
    "source": "polymarket",
    "title": "Russia x Ukraine ceasefire agreement by...?",
    "url": "https://polymarket.com/event/russia-x-ukraine-ceasefire-agreement-by",
-   "volume": 11448048,
+   "volume": 11836782,
    "volumeUnit": "usd",
    "end": "2027-07-01T03:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.021,
+   "prob": 0.003,
    "lead": "November 30",
    "options": [
     {
      "label": "November 30",
-     "p": 0.021,
+     "p": 0.003,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
@@ -1254,37 +1201,37 @@
     },
     {
      "label": "January 31, 2027",
-     "p": 0.195,
+     "p": 0.165,
      "end": "2027-02-01T04:59:00.000Z"
     },
     {
      "label": "February 28, 2027",
-     "p": 0.245,
+     "p": 0.195,
      "end": "2027-03-01T04:59:00.000Z"
     },
     {
      "label": "March 31, 2027",
-     "p": 0.295,
+     "p": 0.255,
      "end": "2027-04-01T03:59:00.000Z"
     },
     {
      "label": "April 30, 2027",
-     "p": 0.415,
+     "p": 0.32,
      "end": "2027-05-01T03:59:00.000Z"
     },
     {
      "label": "May 31, 2027",
-     "p": 0.525,
+     "p": 0.535,
      "end": "2027-06-01T03:59:00.000Z"
     },
     {
      "label": "June 30, 2027",
-     "p": 0.555,
+     "p": 0.565,
      "end": "2027-07-01T03:59:00.000Z"
     },
     {
      "label": "July 31, 2027",
-     "p": 0.595,
+     "p": 0.585,
      "end": "2027-08-01T03:59:00.000Z"
     },
     {
@@ -1294,28 +1241,28 @@
     },
     {
      "label": "September 30, 2027",
-     "p": 0.645,
+     "p": 0.635,
      "end": "2027-10-01T03:59:00.000Z"
     },
     {
      "label": "October 31, 2027",
-     "p": 0.675,
+     "p": 0.655,
      "end": "2027-11-01T03:59:00.000Z"
     },
     {
      "label": "November 30, 2027",
-     "p": 0.675,
+     "p": 0.67,
      "end": "2027-12-01T04:59:00.000Z"
     },
     {
      "label": "December 31, 2027",
-     "p": 0.695,
+     "p": 0.69,
      "end": "2028-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2026-12-01T04:59:00.000Z",
-   "d1": -0.016,
-   "d7": -0.016,
+   "d1": -0.018,
+   "d7": -0.018,
    "spark": [
     0.03,
     0.025,
@@ -1339,7 +1286,8 @@
     0.05,
     0.043,
     0.037,
-    0.021
+    0.021,
+    0.003
    ]
   },
   {
@@ -1347,7 +1295,7 @@
    "source": "polymarket",
    "title": "Russia-Ukraine-EU Trilateral Diplomatic Meeting by...?",
    "url": "https://polymarket.com/event/russia-ukraine-eu-trilateral-diplomatic-meeting-byptptpt",
-   "volume": 20451,
+   "volume": 29521,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -1355,17 +1303,57 @@
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.038,
+   "prob": 0.004,
    "lead": "November 30, 2026",
    "options": [
     {
      "label": "November 30, 2026",
-     "p": 0.038,
+     "p": 0.004,
      "end": "2026-12-01T04:59:00.000Z"
     },
     {
      "label": "December 31, 2026",
-     "p": 0.245,
+     "p": 0.15,
+     "end": "2027-01-01T04:59:00.000Z"
+    }
+   ],
+   "resolves": "2026-12-01T04:59:00.000Z",
+   "d1": -0.034,
+   "d7": -0.034,
+   "spark": [
+    0.038,
+    0.004
+   ]
+  },
+  {
+   "id": "pm-1373238",
+   "source": "polymarket",
+   "title": "Next Russia-Ukraine senior diplomatic meeting by...?",
+   "url": "https://polymarket.com/event/next-russia-ukraine-senior-diplomatic-meeting-byptptpt",
+   "volume": 27147,
+   "volumeUnit": "usd",
+   "end": "2027-01-01T04:59:00.000Z",
+   "themes": [
+    "trade",
+    "conflict"
+   ],
+   "kind": "ladder",
+   "prob": 0.006,
+   "lead": "November 30, 2026",
+   "options": [
+    {
+     "label": "November 30, 2026",
+     "p": 0.006,
+     "end": "2026-12-01T04:59:00.000Z"
+    },
+    {
+     "label": "December 15, 2026",
+     "p": 0.515,
+     "end": "2026-12-16T04:59:00.000Z"
+    },
+    {
+     "label": "December 31, 2026",
+     "p": 0.715,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
@@ -1373,7 +1361,7 @@
    "d1": null,
    "d7": null,
    "spark": [
-    0.038
+    0.006
    ]
   },
   {
@@ -1388,18 +1376,19 @@
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.39,
+   "prob": 0.22,
    "lead": null,
    "options": [],
    "resolves": "2026-12-12T23:59:00.000Z",
-   "d1": 0.37,
-   "d7": 0.37,
+   "d1": -0.17,
+   "d7": -0.17,
    "spark": [
     0.5,
     0.15,
     0.02,
     0.02,
-    0.39
+    0.39,
+    0.22
    ]
   },
   {
@@ -1407,7 +1396,7 @@
    "source": "polymarket",
    "title": "Where will the next US-Iran senior diplomatic meeting take place...?",
    "url": "https://polymarket.com/event/where-will-the-next-us-iran-senior-diplomatic-meeting-take-placeptptpt",
-   "volume": 473521,
+   "volume": 567661,
    "volumeUnit": "usd",
    "end": "2026-12-31T04:59:00.000Z",
    "themes": [
@@ -1415,27 +1404,22 @@
     "conflict"
    ],
    "kind": "multi",
-   "prob": 0.825,
+   "prob": 0.885,
    "lead": "No Meeting by December 31",
    "options": [
     {
      "label": "No Meeting by December 31",
-     "p": 0.825,
+     "p": 0.885,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "Qatar",
-     "p": 0.112,
+     "p": 0.051,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
-     "label": "Oman",
-     "p": 0.015,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Switzerland",
-     "p": 0.015,
+     "label": "USA",
+     "p": 0.013,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
@@ -1444,19 +1428,25 @@
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
-     "label": "Other - Europe",
-     "p": 0.011,
+     "label": "Switzerland",
+     "p": 0.009,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Pakistan",
+     "p": 0.009,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2026-12-31T04:59:00.000Z",
-   "d1": 0.085,
-   "d7": 0.085,
+   "d1": 0.06,
+   "d7": 0.06,
    "spark": [
     0.62,
     0.68,
     0.74,
-    0.825
+    0.825,
+    0.885
    ]
   },
   {
@@ -1464,24 +1454,24 @@
    "source": "polymarket",
    "title": "Iran leader end of 2026?",
    "url": "https://polymarket.com/event/iran-leader-end-of-2026",
-   "volume": 41169496,
+   "volume": 41286589,
    "volumeUnit": "usd",
    "end": "2026-12-31T17:00:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "multi",
-   "prob": 0.93,
+   "prob": 0.954,
    "lead": "Mojtaba Khamenei",
    "options": [
     {
      "label": "Mojtaba Khamenei",
-     "p": 0.93,
+     "p": 0.954,
      "end": "2026-12-31T17:00:00.000Z"
     },
     {
      "label": "No Head of State",
-     "p": 0.021,
+     "p": 0.018,
      "end": "2026-12-31T17:00:00.000Z"
     },
     {
@@ -1491,23 +1481,23 @@
     },
     {
      "label": "Reza Pahlavi",
-     "p": 0.011,
+     "p": 0.007,
      "end": "2026-12-31T17:00:00.000Z"
     },
     {
      "label": "Masoud Pezeshkian",
-     "p": 0.004,
+     "p": 0.003,
      "end": "2026-12-31T17:00:00.000Z"
     },
     {
-     "label": "Sadegh Larijani",
+     "label": "Hassan Khomeini",
      "p": 0.002,
      "end": "2026-12-31T17:00:00.000Z"
     }
    ],
    "resolves": "2026-12-31T17:00:00.000Z",
-   "d1": -0.01,
-   "d7": -0.01,
+   "d1": 0.024,
+   "d7": 0.024,
    "spark": [
     0.861,
     0.85,
@@ -1531,7 +1521,8 @@
     0.94,
     0.935,
     0.94,
-    0.93
+    0.93,
+    0.954
    ]
   },
   {
@@ -1553,6 +1544,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.99,
     0.99,
     0.99,
     0.99,
@@ -1603,6 +1595,7 @@
     0.082,
     0.082,
     0.082,
+    0.082,
     0.082
    ]
   },
@@ -1611,19 +1604,19 @@
    "source": "polymarket",
    "title": "UAE x Qatar sever diplomatic relations in 2026?",
    "url": "https://polymarket.com/event/uae-x-qatar-sever-diplomatic-relations-in-2026",
-   "volume": 371630,
+   "volume": 372449,
    "volumeUnit": "usd",
    "end": "2026-12-31T19:59:00.000Z",
    "themes": [
     "trade"
    ],
    "kind": "binary",
-   "prob": 0.035,
+   "prob": 0.015,
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T19:59:00.000Z",
-   "d1": 0.012,
-   "d7": 0.012,
+   "d1": -0.02,
+   "d7": -0.02,
    "spark": [
     0.056,
     0.056,
@@ -1647,7 +1640,8 @@
     0.027,
     0.024,
     0.023,
-    0.035
+    0.035,
+    0.015
    ]
   },
   {
@@ -1655,19 +1649,19 @@
    "source": "polymarket",
    "title": "Will another country leave OPEC in 2026?",
    "url": "https://polymarket.com/event/will-another-country-leave-opec-in-2026",
-   "volume": 217788,
+   "volume": 218892,
    "volumeUnit": "usd",
    "end": "2026-12-31T19:59:00.000Z",
    "themes": [
     "trade"
    ],
    "kind": "binary",
-   "prob": 0.015,
+   "prob": 0.052,
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T19:59:00.000Z",
-   "d1": -0.03,
-   "d7": -0.03,
+   "d1": 0.037,
+   "d7": 0.037,
    "spark": [
     0.06,
     0.06,
@@ -1691,7 +1685,8 @@
     0.04,
     0.045,
     0.045,
-    0.015
+    0.015,
+    0.052
    ]
   },
   {
@@ -1699,7 +1694,7 @@
    "source": "polymarket",
    "title": "UAE x Saudi Arabia sever diplomatic relations in 2026?",
    "url": "https://polymarket.com/event/uae-x-saudi-arabia-sever-diplomatic-relations-in-2026",
-   "volume": 129828,
+   "volume": 131146,
    "volumeUnit": "usd",
    "end": "2026-12-31T19:59:00.000Z",
    "themes": [
@@ -1707,12 +1702,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.012,
+   "prob": 0.017,
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T19:59:00.000Z",
-   "d1": -0.006,
-   "d7": -0.006,
+   "d1": 0.005,
+   "d7": 0.005,
    "spark": [
     0.05,
     0.05,
@@ -1736,7 +1731,8 @@
     0.034,
     0.034,
     0.018,
-    0.012
+    0.012,
+    0.017
    ]
   },
   {
@@ -1781,6 +1777,7 @@
     0.035,
     0.035,
     0.035,
+    0.035,
     0.035
    ]
   },
@@ -1789,7 +1786,7 @@
    "source": "manifold",
    "title": "Will Iran's regime fall in 2026?",
    "url": "https://manifold.markets/Plant/will-irans-regime-fall-in-2026",
-   "volume": 1996,
+   "volume": 1997,
    "volumeUnit": "traders",
    "end": null,
    "themes": [
@@ -1820,6 +1817,7 @@
     0.027,
     0.027,
     0.027,
+    0.025,
     0.025,
     0.025,
     0.025,
@@ -1870,6 +1868,7 @@
     0.27,
     0.27,
     0.27,
+    0.27,
     0.27
    ]
   },
@@ -1878,19 +1877,19 @@
    "source": "manifold",
    "title": "Will Ukraine win the Russo-Ukrainian War?",
    "url": "https://manifold.markets/chrisjbillington/will-ukraine-win-the-russoukrainian",
-   "volume": 664,
+   "volume": 669,
    "volumeUnit": "traders",
    "end": null,
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.31,
+   "prob": 0.304,
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": 0.01,
-   "d7": 0.01,
+   "d1": -0.006,
+   "d7": -0.006,
    "spark": [
     0.31,
     0.31,
@@ -1914,7 +1913,8 @@
     0.31,
     0.31,
     0.3,
-    0.31
+    0.31,
+    0.304
    ]
   },
   {
@@ -1942,6 +1942,7 @@
     0.034,
     0.034,
     0.034,
+    0.034,
     0.034
    ]
   },
@@ -1950,19 +1951,19 @@
    "source": "manifold",
    "title": "Will Venezuelans be better off at the end of 2026?",
    "url": "https://manifold.markets/Gabrielle/will-venezuelans-be-better-off-at-t",
-   "volume": 442,
+   "volume": 443,
    "volumeUnit": "traders",
    "end": null,
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.117,
+   "prob": 0.106,
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": -0.011,
+   "d7": -0.011,
    "spark": [
     0.119,
     0.119,
@@ -1986,7 +1987,8 @@
     0.132,
     0.118,
     0.117,
-    0.117
+    0.117,
+    0.106
    ]
   },
   {
@@ -2005,9 +2007,10 @@
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": null,
-   "d7": null,
+   "d1": 0,
+   "d7": 0,
    "spark": [
+    0.162,
     0.162
    ]
   },
@@ -2052,6 +2055,7 @@
     0.086,
     0.086,
     0.08,
+    0.08,
     0.08
    ]
   },
@@ -2068,14 +2072,15 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0,
+   "prob": 0.02,
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": null,
-   "d7": null,
+   "d1": 0.02,
+   "d7": 0.02,
    "spark": [
-    0
+    0,
+    0.02
    ]
   },
   {
@@ -2090,12 +2095,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.1,
+   "prob": 0.04,
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": 0.07,
-   "d7": 0.07,
+   "d1": -0.06,
+   "d7": -0.06,
    "spark": [
     0.3,
     0.3,
@@ -2119,7 +2124,8 @@
     0.03,
     0.03,
     0.03,
-    0.1
+    0.1,
+    0.04
    ]
   },
   {
@@ -2138,8 +2144,8 @@
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": -0.01,
-   "d7": -0.01,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.19,
     0.19,
@@ -2163,6 +2169,7 @@
     0.06,
     0.02,
     0.02,
+    0.01,
     0.01
    ]
   },
@@ -2178,12 +2185,12 @@
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.02,
+   "prob": 0.01,
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": -0.03,
-   "d7": -0.03,
+   "d1": -0.01,
+   "d7": -0.01,
    "spark": [
     0.08,
     0.08,
@@ -2207,7 +2214,8 @@
     0.04,
     0.04,
     0.05,
-    0.02
+    0.02,
+    0.01
    ]
   },
   {
@@ -2251,6 +2259,7 @@
     0.14,
     0.14,
     0.02,
+    0.02,
     0.02
    ]
   },
@@ -2270,8 +2279,8 @@
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": -0.01,
-   "d7": -0.01,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.03,
     0.03,
@@ -2295,6 +2304,7 @@
     0.02,
     0.02,
     0.02,
+    0.01,
     0.01
    ]
   },
@@ -2339,6 +2349,7 @@
     0.01,
     0.01,
     0.01,
+    0.01,
     0.01
    ]
   },
@@ -2358,8 +2369,8 @@
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": -0.02,
-   "d7": -0.02,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.04,
     0.04,
@@ -2383,6 +2394,7 @@
     0.13,
     0.13,
     0.03,
+    0.01,
     0.01
    ]
   },
@@ -2403,8 +2415,8 @@
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": -0.02,
-   "d7": -0.02,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.03,
     0.03,
@@ -2428,6 +2440,7 @@
     0.03,
     0.03,
     0.03,
+    0.01,
     0.01
    ]
   },
@@ -2447,8 +2460,8 @@
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": -0.01,
-   "d7": -0.01,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.24,
     0.24,
@@ -2472,6 +2485,7 @@
     0.02,
     0.02,
     0.02,
+    0.01,
     0.01
    ]
   },
@@ -2516,6 +2530,7 @@
     0.02,
     0.02,
     0.01,
+    0.01,
     0.01
    ]
   },
@@ -2531,12 +2546,12 @@
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.4,
+   "prob": 0.04,
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
-   "d1": 0.28,
-   "d7": 0.28,
+   "d1": -0.36,
+   "d7": -0.36,
    "spark": [
     0.97,
     0.97,
@@ -2560,7 +2575,8 @@
     0.12,
     0.12,
     0.12,
-    0.4
+    0.4,
+    0.04
    ]
   },
   {
@@ -2603,6 +2619,7 @@
     0.02,
     0.02,
     0.02,
+    0.01,
     0.01,
     0.01
    ]
@@ -2648,6 +2665,7 @@
     0.02,
     0.01,
     0.01,
+    0.01,
     0.01
    ]
   },
@@ -2663,7 +2681,7 @@
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.03,
+   "prob": 0.02,
    "lead": null,
    "options": [],
    "resolves": "2026-12-31T23:59:00.000Z",
@@ -2681,7 +2699,8 @@
     0.05,
     0.05,
     0.04,
-    0.03
+    0.03,
+    0.02
    ]
   },
   {
@@ -2689,7 +2708,7 @@
    "source": "polymarket",
    "title": "Hantavirus pandemic in 2026?",
    "url": "https://polymarket.com/event/hantavirus-pandemic-in-2026",
-   "volume": 19091307,
+   "volume": 19100384,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -2700,8 +2719,8 @@
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0.002,
-   "d7": 0.002,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.024,
     0.024,
@@ -2725,6 +2744,7 @@
     0.011,
     0.011,
     0.011,
+    0.013,
     0.013
    ]
   },
@@ -2733,7 +2753,7 @@
    "source": "polymarket",
    "title": "Ukraine signs peace deal with Russia by...?",
    "url": "https://polymarket.com/event/ukraine-signs-peace-deal-with-russia-before-2027",
-   "volume": 3192520,
+   "volume": 3233279,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -2751,18 +2771,18 @@
     },
     {
      "label": "June 30, 2027",
-     "p": 0.13,
+     "p": 0.195,
      "end": "2027-07-01T03:59:00.000Z"
     },
     {
      "label": "December 31, 2027",
-     "p": 0.35,
+     "p": 0.365,
      "end": "2028-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.002,
-   "d7": -0.002,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.105,
     0.105,
@@ -2786,6 +2806,7 @@
     0.065,
     0.075,
     0.045,
+    0.043,
     0.043
    ]
   },
@@ -2794,19 +2815,19 @@
    "source": "polymarket",
    "title": "Venezuela leader end of 2026?",
    "url": "https://polymarket.com/event/venezuela-leader-end-of-2026",
-   "volume": 101009529,
+   "volume": 101771219,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "multi",
-   "prob": 0.907,
+   "prob": 0.906,
    "lead": "Nicolás Maduro",
    "options": [
     {
      "label": "Nicolás Maduro",
-     "p": 0.907,
+     "p": 0.906,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
@@ -2820,11 +2841,6 @@
      "end": "2026-12-31T00:00:00.000Z"
     },
     {
-     "label": "María Corina Machado",
-     "p": 0.002,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
      "label": "Marco Rubio",
      "p": 0.002,
      "end": "2026-12-31T00:00:00.000Z"
@@ -2833,11 +2849,16 @@
      "label": "Pete Hegseth",
      "p": 0.002,
      "end": "2026-12-31T00:00:00.000Z"
+    },
+    {
+     "label": "Edmundo González",
+     "p": 0.001,
+     "end": "2026-12-31T00:00:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0.018,
-   "d7": 0.018,
+   "d1": -0.001,
+   "d7": -0.001,
    "spark": [
     0.76,
     0.76,
@@ -2861,7 +2882,8 @@
     0.925,
     0.919,
     0.889,
-    0.907
+    0.907,
+    0.906
    ]
   },
   {
@@ -2869,50 +2891,50 @@
    "source": "polymarket",
    "title": "Measles cases in U.S. in 2026?",
    "url": "https://polymarket.com/event/measles-cases-in-us-in-2026",
-   "volume": 8446140,
+   "volume": 8475589,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "health"
    ],
    "kind": "multi",
-   "prob": 0.997,
-   "lead": "↑6k",
+   "prob": 0.979,
+   "lead": "↑6.5k",
    "options": [
     {
-     "label": "↑6k",
-     "p": 0.997,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
      "label": "↑6.5k",
-     "p": 0.985,
+     "p": 0.979,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "↑7k",
-     "p": 0.91,
+     "p": 0.959,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "↑7.5k",
-     "p": 0.56,
+     "p": 0.795,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
-     "label": "↑10k",
-     "p": 0.046,
+     "label": "↑8k",
+     "p": 0.37,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
-     "label": "↑12.5k",
-     "p": 0.027,
+     "label": "↑8.5k",
+     "p": 0.195,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "↑9k",
+     "p": 0.115,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.002,
-   "d7": -0.002,
+   "d1": -0.018,
+   "d7": -0.018,
    "spark": [
     1,
     0.986,
@@ -2936,7 +2958,8 @@
     0.991,
     0.991,
     0.999,
-    0.997
+    0.997,
+    0.979
    ]
   },
   {
@@ -2944,7 +2967,7 @@
    "source": "polymarket",
    "title": "Ukraine recognizes Russian sovereignty over its territory by...?",
    "url": "https://polymarket.com/event/ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025",
-   "volume": 2669097,
+   "volume": 2669136,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -2963,7 +2986,7 @@
     },
     {
      "label": "June 30, 2027",
-     "p": 0.105,
+     "p": 0.11,
      "end": "2027-07-01T03:59:00.000Z"
     },
     {
@@ -2973,8 +2996,8 @@
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.022,
-   "d7": -0.022,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.041,
     0.018,
@@ -2998,6 +3021,7 @@
     0.052,
     0.044,
     0.04,
+    0.018,
     0.018
    ]
   },
@@ -3006,19 +3030,19 @@
    "source": "polymarket",
    "title": "Will the U.S. invade Iran before 2027?",
    "url": "https://polymarket.com/event/will-the-us-invade-iran-before-2027",
-   "volume": 81357924,
+   "volume": 81991638,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.055,
+   "prob": 0.033,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.01,
-   "d7": -0.01,
+   "d1": -0.022,
+   "d7": -0.022,
    "spark": [
     0.165,
     0.185,
@@ -3042,7 +3066,8 @@
     0.075,
     0.075,
     0.065,
-    0.055
+    0.055,
+    0.033
    ]
   },
   {
@@ -3050,19 +3075,19 @@
    "source": "polymarket",
    "title": "New pandemic in 2026?",
    "url": "https://polymarket.com/event/new-pandemic-in-2026",
-   "volume": 1327795,
+   "volume": 1334414,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "health"
    ],
    "kind": "binary",
-   "prob": 0.019,
+   "prob": 0.015,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0.004,
-   "d7": 0.004,
+   "d1": -0.004,
+   "d7": -0.004,
    "spark": [
     0.042,
     0.035,
@@ -3086,7 +3111,8 @@
     0.017,
     0.015,
     0.015,
-    0.019
+    0.019,
+    0.015
    ]
   },
   {
@@ -3094,19 +3120,19 @@
    "source": "polymarket",
    "title": "Kharg Island no longer under Iranian control by...?",
    "url": "https://polymarket.com/event/kharg-island-no-longer-under-iranian-control-by-march-31",
-   "volume": 77740288,
+   "volume": 77855908,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.029,
+   "prob": 0.022,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.005,
-   "d7": -0.005,
+   "d1": -0.007,
+   "d7": -0.007,
    "spark": [
     0.011,
     0.008,
@@ -3130,7 +3156,8 @@
     0.034,
     0.034,
     0.034,
-    0.029
+    0.029,
+    0.022
    ]
   },
   {
@@ -3138,19 +3165,19 @@
    "source": "polymarket",
    "title": "Ebola pandemic in 2026?",
    "url": "https://polymarket.com/event/ebola-pandemic-in-2026",
-   "volume": 820866,
+   "volume": 825332,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "health"
    ],
    "kind": "binary",
-   "prob": 0.012,
+   "prob": 0.013,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": 0.001,
+   "d7": 0.001,
    "spark": [
     0.025,
     0.024,
@@ -3174,7 +3201,8 @@
     0.013,
     0.013,
     0.012,
-    0.012
+    0.012,
+    0.013
    ]
   },
   {
@@ -3182,7 +3210,7 @@
    "source": "polymarket",
    "title": "Mohammed bin Salman out as leader of Saudi Arabia by...?",
    "url": "https://polymarket.com/event/mohammed-bin-salman-out-as-leader-of-saudi-arabia-by",
-   "volume": 2116285,
+   "volume": 2123313,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -3191,12 +3219,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.024,
+   "prob": 0.021,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.005,
-   "d7": -0.005,
+   "d1": -0.003,
+   "d7": -0.003,
    "spark": [
     0.067,
     0.07,
@@ -3220,7 +3248,8 @@
     0.03,
     0.029,
     0.029,
-    0.024
+    0.024,
+    0.021
    ]
   },
   {
@@ -3228,19 +3257,19 @@
    "source": "polymarket",
    "title": "Plague pandemic in 2026?",
    "url": "https://polymarket.com/event/plague-pandemic-in-2026",
-   "volume": 536569,
+   "volume": 545709,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "health"
    ],
    "kind": "binary",
-   "prob": 0.011,
+   "prob": 0.012,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.002,
-   "d7": -0.002,
+   "d1": 0.001,
+   "d7": 0.001,
    "spark": [
     0.018,
     0.018,
@@ -3264,7 +3293,8 @@
     0.015,
     0.012,
     0.013,
-    0.011
+    0.011,
+    0.012
    ]
   },
   {
@@ -3272,7 +3302,7 @@
    "source": "polymarket",
    "title": "Netanyahu out by...?",
    "url": "https://polymarket.com/event/netanyahu-out-before-2027",
-   "volume": 125603385,
+   "volume": 125942767,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -3280,28 +3310,28 @@
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.405,
+   "prob": 0.815,
    "lead": "December 31",
    "options": [
     {
      "label": "December 31",
-     "p": 0.405,
+     "p": 0.815,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "March 31, 2027",
-     "p": 0.535,
+     "p": 0.895,
      "end": "2027-04-01T03:59:00.000Z"
     },
     {
      "label": "June 30, 2027",
-     "p": 0.615,
+     "p": 0.929,
      "end": "2027-07-01T03:59:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.1,
-   "d7": -0.1,
+   "d1": 0.41,
+   "d7": 0.41,
    "spark": [
     0.405,
     0.415,
@@ -3325,7 +3355,8 @@
     0.54,
     0.465,
     0.505,
-    0.405
+    0.405,
+    0.815
    ]
   },
   {
@@ -3333,19 +3364,19 @@
    "source": "polymarket",
    "title": "Will China invade Taiwan by end of 2026?",
    "url": "https://polymarket.com/event/will-china-invade-taiwan-before-2027",
-   "volume": 47450029,
+   "volume": 47663596,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.015,
+   "prob": 0.012,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": -0.003,
+   "d7": -0.003,
    "spark": [
     0.021,
     0.022,
@@ -3369,7 +3400,8 @@
     0.013,
     0.015,
     0.015,
-    0.015
+    0.015,
+    0.012
    ]
   },
   {
@@ -3377,19 +3409,19 @@
    "source": "polymarket",
    "title": "New COVID variant of concern before 2027?",
    "url": "https://polymarket.com/event/new-covid-variant-of-concern-before-2027",
-   "volume": 247981,
+   "volume": 248417,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "health"
    ],
    "kind": "binary",
-   "prob": 0.05,
+   "prob": 0.025,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.055,
-   "d7": -0.055,
+   "d1": -0.025,
+   "d7": -0.025,
    "spark": [
     0.14,
     0.14,
@@ -3412,7 +3444,8 @@
     0.1,
     0.085,
     0.105,
-    0.05
+    0.05,
+    0.025
    ]
   },
   {
@@ -3420,7 +3453,7 @@
    "source": "polymarket",
    "title": "Which countries will recognize Israel by December 31?",
    "url": "https://polymarket.com/event/which-countries-will-recognize-israel-by-december-31",
-   "volume": 1024525,
+   "volume": 1029281,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -3428,43 +3461,43 @@
     "conflict"
    ],
    "kind": "multi",
-   "prob": 0.055,
+   "prob": 0.07,
    "lead": "Venezuela",
    "options": [
     {
      "label": "Venezuela",
-     "p": 0.055,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Kuwait",
-     "p": 0.029,
+     "p": 0.07,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "Pakistan",
-     "p": 0.021,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Indonesia",
-     "p": 0.021,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Malaysia",
-     "p": 0.021,
+     "p": 0.026,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "Lebanon",
-     "p": 0.018,
+     "p": 0.025,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Indonesia",
+     "p": 0.024,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Kuwait",
+     "p": 0.024,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Qatar",
+     "p": 0.019,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": 0.015,
+   "d7": 0.015,
    "spark": [
     0.085,
     0.085,
@@ -3488,7 +3521,8 @@
     0.055,
     0.055,
     0.055,
-    0.055
+    0.055,
+    0.07
    ]
   },
   {
@@ -3496,7 +3530,7 @@
    "source": "polymarket",
    "title": "Russia pneumonic plague spreads abroad?",
    "url": "https://polymarket.com/event/russia-pneumonic-plague-spreads-abroad",
-   "volume": 138659,
+   "volume": 139529,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -3504,12 +3538,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.018,
+   "prob": 0.016,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": -0.002,
+   "d7": -0.002,
    "spark": [
     0.021,
     0.02,
@@ -3517,7 +3551,8 @@
     0.018,
     0.022,
     0.018,
-    0.018
+    0.018,
+    0.016
    ]
   },
   {
@@ -3525,7 +3560,7 @@
    "source": "polymarket",
    "title": "Which countries will recognize Palestine before 2027?",
    "url": "https://polymarket.com/event/which-countries-will-recognize-palestine-before-2027",
-   "volume": 768160,
+   "volume": 768398,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -3533,22 +3568,17 @@
     "conflict"
    ],
    "kind": "multi",
-   "prob": 0.055,
+   "prob": 0.05,
    "lead": "Belgium",
    "options": [
     {
      "label": "Belgium",
-     "p": 0.055,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Italy",
      "p": 0.05,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "New Zealand",
-     "p": 0.05,
+     "p": 0.048,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
@@ -3557,7 +3587,7 @@
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
-     "label": "United States",
+     "label": "Italy",
      "p": 0.045,
      "end": "2027-01-01T04:59:00.000Z"
     },
@@ -3565,11 +3595,16 @@
      "label": "Germany",
      "p": 0.038,
      "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "United States",
+     "p": 0.035,
+     "end": "2027-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.01,
-   "d7": -0.01,
+   "d1": -0.005,
+   "d7": -0.005,
    "spark": [
     0.14,
     0.13,
@@ -3593,7 +3628,8 @@
     0.09,
     0.07,
     0.065,
-    0.055
+    0.055,
+    0.05
    ]
   },
   {
@@ -3601,19 +3637,19 @@
    "source": "polymarket",
    "title": "Will Jesus Christ return before 2027?",
    "url": "https://polymarket.com/event/will-jesus-christ-return-before-2027",
-   "volume": 69787772,
+   "volume": 70108400,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.009,
+   "prob": 0.006,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": -0.003,
+   "d7": -0.003,
    "spark": [
     0.013,
     0.013,
@@ -3637,7 +3673,8 @@
     0.006,
     0.013,
     0.009,
-    0.009
+    0.009,
+    0.006
    ]
   },
   {
@@ -3645,19 +3682,19 @@
    "source": "polymarket",
    "title": "Will Trump acquire Greenland before 2027?",
    "url": "https://polymarket.com/event/will-trump-acquire-greenland-before-2027",
-   "volume": 36110702,
+   "volume": 36156607,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.013,
+   "prob": 0.011,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": -0.002,
+   "d7": -0.002,
    "spark": [
     0.024,
     0.025,
@@ -3681,7 +3718,8 @@
     0.014,
     0.014,
     0.013,
-    0.013
+    0.013,
+    0.011
    ]
   },
   {
@@ -3689,7 +3727,7 @@
    "source": "polymarket",
    "title": "US recognizes Reza Pahlavi as leader of Iran in 2026?",
    "url": "https://polymarket.com/event/us-recognizes-reza-pahlavi-as-leader-of-iran-in2026",
-   "volume": 687774,
+   "volume": 689455,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -3698,12 +3736,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.016,
+   "prob": 0.012,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0.001,
-   "d7": 0.001,
+   "d1": -0.004,
+   "d7": -0.004,
    "spark": [
     0.036,
     0.036,
@@ -3727,7 +3765,8 @@
     0.015,
     0.015,
     0.015,
-    0.016
+    0.016,
+    0.012
    ]
   },
   {
@@ -3735,7 +3774,7 @@
    "source": "polymarket",
    "title": "Putin out as President of Russia by...?",
    "url": "https://polymarket.com/event/putin-out-before-2027",
-   "volume": 33019265,
+   "volume": 33388012,
    "volumeUnit": "usd",
    "end": "2027-07-01T03:59:00.000Z",
    "themes": [
@@ -3763,8 +3802,8 @@
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.002,
-   "d7": -0.002,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.018,
     0.021,
@@ -3788,6 +3827,7 @@
     0.017,
     0.017,
     0.015,
+    0.013,
     0.013
    ]
   },
@@ -3796,19 +3836,19 @@
    "source": "polymarket",
    "title": "Will the Iranian regime fall before 2027?",
    "url": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2026",
-   "volume": 30349003,
+   "volume": 30773519,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.025,
+   "prob": 0.018,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.001,
-   "d7": -0.001,
+   "d1": -0.007,
+   "d7": -0.007,
    "spark": [
     0.055,
     0.055,
@@ -3832,7 +3872,8 @@
     0.028,
     0.025,
     0.026,
-    0.025
+    0.025,
+    0.018
    ]
   },
   {
@@ -3840,19 +3881,19 @@
    "source": "polymarket",
    "title": "New Coronavirus Pandemic in 2026?",
    "url": "https://polymarket.com/event/new-coronavirus-pandemic-in-2026",
-   "volume": 33049,
+   "volume": 33086,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "health"
    ],
    "kind": "binary",
-   "prob": 0.022,
+   "prob": 0.026,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0.007,
-   "d7": 0.007,
+   "d1": 0.004,
+   "d7": 0.004,
    "spark": [
     0.016,
     0.013,
@@ -3860,51 +3901,8 @@
     0.015,
     0.02,
     0.015,
-    0.022
-   ]
-  },
-  {
-   "id": "pm-1061182",
-   "source": "polymarket",
-   "title": "US Announces Diesel Export ban by...?",
-   "url": "https://polymarket.com/event/us-announces-diesel-export-ban-byptptpt",
-   "volume": 529539,
-   "volumeUnit": "usd",
-   "end": "2026-11-01T03:59:00.000Z",
-   "themes": [
-    "trade"
-   ],
-   "kind": "binary",
-   "prob": 0.025,
-   "lead": null,
-   "options": [],
-   "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
-   "spark": [
-    0.021,
-    0.021,
-    0.02,
-    0.018,
-    0.016,
-    0.01,
-    0.003,
-    0.004,
-    0.003,
-    0.18,
-    0.145,
-    0.14,
-    0.09,
-    0.065,
-    0.06,
-    0.055,
-    0.055,
-    0.055,
-    0.055,
-    0.055,
-    0.025,
-    0.025,
-    0.025
+    0.022,
+    0.026
    ]
   },
   {
@@ -3912,30 +3910,30 @@
    "source": "polymarket",
    "title": "New \"Stranger Things\" episode released by...? ",
    "url": "https://polymarket.com/event/new-stranger-things-episode-released-by-wednesday",
-   "volume": 31130881,
+   "volume": 31154468,
    "volumeUnit": "usd",
    "end": "2027-04-01T03:59:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "ladder",
-   "prob": 0.017,
+   "prob": 0.011,
    "lead": "December 31, 2026",
    "options": [
     {
      "label": "December 31, 2026",
-     "p": 0.017,
+     "p": 0.011,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "March 31, 2027",
-     "p": 0.054,
+     "p": 0.047,
      "end": "2027-04-01T03:59:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.001,
-   "d7": -0.001,
+   "d1": -0.006,
+   "d7": -0.006,
    "spark": [
     0.023,
     0.023,
@@ -3959,7 +3957,8 @@
     0.018,
     0.018,
     0.018,
-    0.017
+    0.017,
+    0.011
    ]
   },
   {
@@ -3967,7 +3966,7 @@
    "source": "polymarket",
    "title": "US obtains Iranian enriched uranium by...?",
    "url": "https://polymarket.com/event/us-obtains-iranian-enriched-uranium-by",
-   "volume": 29850380,
+   "volume": 29858785,
    "volumeUnit": "usd",
    "end": "2028-01-01T04:59:00.000Z",
    "themes": [
@@ -3984,18 +3983,18 @@
     },
     {
      "label": "March 31, 2027",
-     "p": 0.1,
+     "p": 0.075,
      "end": "2027-04-01T03:59:00.000Z"
     },
     {
      "label": "December 31, 2027",
-     "p": 0.22,
+     "p": 0.15,
      "end": "2028-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.003,
-   "d7": -0.003,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.034,
     0.034,
@@ -4019,6 +4018,7 @@
     0.028,
     0.022,
     0.025,
+    0.022,
     0.022
    ]
   },
@@ -4027,19 +4027,19 @@
    "source": "polymarket",
    "title": "Plague case in US by December 31?",
    "url": "https://polymarket.com/event/plague-case-in-us-by-december-31",
-   "volume": 18769,
+   "volume": 18839,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "health"
    ],
    "kind": "binary",
-   "prob": 0.023,
+   "prob": 0.02,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.002,
-   "d7": -0.002,
+   "d1": -0.003,
+   "d7": -0.003,
    "spark": [
     0.075,
     0.075,
@@ -4063,7 +4063,53 @@
     0.015,
     0.017,
     0.025,
-    0.023
+    0.023,
+    0.02
+   ]
+  },
+  {
+   "id": "pm-1061182",
+   "source": "polymarket",
+   "title": "US Announces Diesel Export ban by...?",
+   "url": "https://polymarket.com/event/us-announces-diesel-export-ban-byptptpt",
+   "volume": 529609,
+   "volumeUnit": "usd",
+   "end": "2026-11-01T03:59:00.000Z",
+   "themes": [
+    "trade"
+   ],
+   "kind": "binary",
+   "prob": 0.021,
+   "lead": null,
+   "options": [],
+   "resolves": "2027-01-01T04:59:00.000Z",
+   "d1": -0.004,
+   "d7": -0.004,
+   "spark": [
+    0.021,
+    0.021,
+    0.02,
+    0.018,
+    0.016,
+    0.01,
+    0.003,
+    0.004,
+    0.003,
+    0.18,
+    0.145,
+    0.14,
+    0.09,
+    0.065,
+    0.06,
+    0.055,
+    0.055,
+    0.055,
+    0.055,
+    0.055,
+    0.025,
+    0.025,
+    0.025,
+    0.021
    ]
   },
   {
@@ -4071,19 +4117,19 @@
    "source": "polymarket",
    "title": "Xi Jinping out before 2027?",
    "url": "https://polymarket.com/event/xi-jinping-out-before-2027",
-   "volume": 17440624,
+   "volume": 17756108,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.015,
+   "prob": 0.018,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.002,
-   "d7": -0.002,
+   "d1": 0.003,
+   "d7": 0.003,
    "spark": [
     0.026,
     0.026,
@@ -4107,7 +4153,8 @@
     0.015,
     0.017,
     0.017,
-    0.015
+    0.015,
+    0.018
    ]
   },
   {
@@ -4115,19 +4162,19 @@
    "source": "polymarket",
    "title": "Screwworm National Emergency declared by...?",
    "url": "https://polymarket.com/event/screwworm-national-emergency-declared-byptptpt-20260609150610739",
-   "volume": 17784,
+   "volume": 17785,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "health"
    ],
    "kind": "binary",
-   "prob": 0.235,
+   "prob": 0.15,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.015,
-   "d7": -0.015,
+   "d1": -0.085,
+   "d7": -0.085,
    "spark": [
     0.045,
     0.045,
@@ -4135,7 +4182,8 @@
     0.045,
     0.265,
     0.25,
-    0.235
+    0.235,
+    0.15
    ]
   },
   {
@@ -4143,7 +4191,7 @@
    "source": "polymarket",
    "title": "US x Cuba economic deal by...?",
    "url": "https://polymarket.com/event/us-x-cuba-economic-deal-by",
-   "volume": 447487,
+   "volume": 447941,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -4151,12 +4199,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.055,
+   "prob": 0.045,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": -0.01,
+   "d7": -0.01,
    "spark": [
     0.115,
     0.115,
@@ -4180,7 +4228,8 @@
     0.055,
     0.055,
     0.055,
-    0.055
+    0.055,
+    0.045
    ]
   },
   {
@@ -4188,19 +4237,19 @@
    "source": "polymarket",
    "title": "Trump out as President before 2027?",
    "url": "https://polymarket.com/event/trump-out-as-president-before-2027",
-   "volume": 15280598,
+   "volume": 15869221,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.022,
+   "prob": 0.015,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.004,
-   "d7": -0.004,
+   "d1": -0.007,
+   "d7": -0.007,
    "spark": [
     0.041,
     0.043,
@@ -4224,7 +4273,8 @@
     0.024,
     0.028,
     0.026,
-    0.022
+    0.022,
+    0.015
    ]
   },
   {
@@ -4232,19 +4282,19 @@
    "source": "polymarket",
    "title": "Will Reza Pahlavi enter Iran by...?",
    "url": "https://polymarket.com/event/will-reza-pahlavi-enter-iran-by-june-30",
-   "volume": 22445991,
+   "volume": 22469062,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.015,
+   "prob": 0.012,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.002,
-   "d7": -0.002,
+   "d1": -0.003,
+   "d7": -0.003,
    "spark": [
     0.035,
     0.044,
@@ -4268,7 +4318,8 @@
     0.012,
     0.013,
     0.017,
-    0.015
+    0.015,
+    0.012
    ]
   },
   {
@@ -4276,7 +4327,7 @@
    "source": "polymarket",
    "title": "Which countries will Trump make new trade deals with before 2027?",
    "url": "https://polymarket.com/event/which-countries-will-trump-make-new-trade-deals-with-before-2027-921",
-   "volume": 418979,
+   "volume": 420658,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -4284,43 +4335,43 @@
     "conflict"
    ],
    "kind": "multi",
-   "prob": 0.109,
+   "prob": 0.078,
    "lead": "Japan",
    "options": [
     {
      "label": "Japan",
-     "p": 0.109,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Mexico",
-     "p": 0.085,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "South Africa",
-     "p": 0.08,
+     "p": 0.078,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "United Kingdom",
-     "p": 0.076,
+     "p": 0.064,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
-     "label": "Pakistan",
-     "p": 0.075,
+     "label": "Mexico",
+     "p": 0.055,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
-     "label": "Canada",
-     "p": 0.07,
+     "label": "Brazil",
+     "p": 0.052,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Russia",
+     "p": 0.051,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Australia",
+     "p": 0.05,
      "end": "2027-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0.021,
-   "d7": 0.021,
+   "d1": -0.031,
+   "d7": -0.031,
    "spark": [
     0.13,
     0.125,
@@ -4344,52 +4395,8 @@
     0.132,
     0.085,
     0.088,
-    0.109
-   ]
-  },
-  {
-   "id": "pm-42365",
-   "source": "polymarket",
-   "title": "Will the U.S. invade Venezuela by...?",
-   "url": "https://polymarket.com/event/will-the-us-invade-venezuela-in-2025",
-   "volume": 14257168,
-   "volumeUnit": "usd",
-   "end": "2027-01-01T04:59:00.000Z",
-   "themes": [
-    "elections",
-    "conflict"
-   ],
-   "kind": "binary",
-   "prob": 0.013,
-   "lead": null,
-   "options": [],
-   "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
-   "spark": [
-    0.033,
-    0.033,
-    0.033,
-    0.036,
-    0.039,
-    0.033,
-    0.034,
-    0.033,
-    0.038,
-    0.038,
-    0.033,
-    0.031,
-    0.028,
-    0.024,
-    0.024,
-    0.024,
-    0.024,
-    0.014,
-    0.015,
-    0.015,
-    0.015,
-    0.013,
-    0.013
+    0.109,
+    0.078
    ]
   },
   {
@@ -4397,19 +4404,19 @@
    "source": "polymarket",
    "title": "Iran agrees to surrender enriched uranium stockpile by...?",
    "url": "https://polymarket.com/event/iran-agrees-to-surrender-enriched-uranium-stockpile-by",
-   "volume": 18605431,
+   "volume": 18610056,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.022,
+   "prob": 0.023,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.009,
-   "d7": -0.009,
+   "d1": 0.001,
+   "d7": 0.001,
    "spark": [
     0.007,
     0.007,
@@ -4433,7 +4440,54 @@
     0.035,
     0.035,
     0.031,
-    0.022
+    0.022,
+    0.023
+   ]
+  },
+  {
+   "id": "pm-42365",
+   "source": "polymarket",
+   "title": "Will the U.S. invade Venezuela by...?",
+   "url": "https://polymarket.com/event/will-the-us-invade-venezuela-in-2025",
+   "volume": 14259466,
+   "volumeUnit": "usd",
+   "end": "2027-01-01T04:59:00.000Z",
+   "themes": [
+    "elections",
+    "conflict"
+   ],
+   "kind": "binary",
+   "prob": 0.013,
+   "lead": null,
+   "options": [],
+   "resolves": "2027-01-01T04:59:00.000Z",
+   "d1": 0,
+   "d7": 0,
+   "spark": [
+    0.033,
+    0.033,
+    0.033,
+    0.036,
+    0.039,
+    0.033,
+    0.034,
+    0.033,
+    0.038,
+    0.038,
+    0.033,
+    0.031,
+    0.028,
+    0.024,
+    0.024,
+    0.024,
+    0.024,
+    0.014,
+    0.015,
+    0.015,
+    0.015,
+    0.013,
+    0.013,
+    0.013
    ]
   },
   {
@@ -4441,19 +4495,19 @@
    "source": "polymarket",
    "title": "Strait of Hormuz traffic returns to normal by December 31?",
    "url": "https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-december-31",
-   "volume": 18312891,
+   "volume": 18575775,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.03,
+   "prob": 0.021,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.015,
-   "d7": -0.015,
+   "d1": -0.009,
+   "d7": -0.009,
    "spark": [
     0.115,
     0.115,
@@ -4477,52 +4531,8 @@
     0.085,
     0.065,
     0.045,
-    0.03
-   ]
-  },
-  {
-   "id": "pm-160366",
-   "source": "polymarket",
-   "title": "Will the US officially declare war on Iran by...?",
-   "url": "https://polymarket.com/event/will-the-us-officially-declare-war-on-iran-by",
-   "volume": 7915463,
-   "volumeUnit": "usd",
-   "end": "2027-01-01T04:59:00.000Z",
-   "themes": [
-    "elections",
-    "conflict"
-   ],
-   "kind": "binary",
-   "prob": 0.018,
-   "lead": null,
-   "options": [],
-   "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0.003,
-   "d7": 0.003,
-   "spark": [
-    0.025,
-    0.022,
-    0.022,
-    0.025,
-    0.029,
-    0.029,
     0.03,
-    0.045,
-    0.044,
-    0.036,
-    0.038,
-    0.038,
-    0.023,
-    0.021,
-    0.021,
-    0.022,
-    0.018,
-    0.019,
-    0.017,
-    0.016,
-    0.015,
-    0.015,
-    0.018
+    0.021
    ]
   },
   {
@@ -4530,7 +4540,7 @@
    "source": "polymarket",
    "title": "US recognizes Russian sovereignty over Ukraine by...?",
    "url": "https://polymarket.com/event/us-recognizes-russian-sovereignty-over-ukraine-before-2027",
-   "volume": 196379,
+   "volume": 196556,
    "volumeUnit": "usd",
    "end": "2028-01-01T04:59:00.000Z",
    "themes": [
@@ -4538,28 +4548,28 @@
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.035,
+   "prob": 0.044,
    "lead": "December 31, 2026",
    "options": [
     {
      "label": "December 31, 2026",
-     "p": 0.035,
+     "p": 0.044,
      "end": "2027-01-01T04:59:00.000Z"
     },
     {
      "label": "June 30, 2027",
-     "p": 0.12,
+     "p": 0.115,
      "end": "2027-07-01T03:59:00.000Z"
     },
     {
      "label": "December 31, 2027",
-     "p": 0.21,
+     "p": 0.23,
      "end": "2028-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": 0.009,
+   "d7": 0.009,
    "spark": [
     0.071,
     0.053,
@@ -4583,7 +4593,54 @@
     0.035,
     0.035,
     0.035,
-    0.035
+    0.035,
+    0.044
+   ]
+  },
+  {
+   "id": "pm-160366",
+   "source": "polymarket",
+   "title": "Will the US officially declare war on Iran by...?",
+   "url": "https://polymarket.com/event/will-the-us-officially-declare-war-on-iran-by",
+   "volume": 7959399,
+   "volumeUnit": "usd",
+   "end": "2027-01-01T04:59:00.000Z",
+   "themes": [
+    "elections",
+    "conflict"
+   ],
+   "kind": "binary",
+   "prob": 0.014,
+   "lead": null,
+   "options": [],
+   "resolves": "2027-01-01T04:59:00.000Z",
+   "d1": -0.004,
+   "d7": -0.004,
+   "spark": [
+    0.025,
+    0.022,
+    0.022,
+    0.025,
+    0.029,
+    0.029,
+    0.03,
+    0.045,
+    0.044,
+    0.036,
+    0.038,
+    0.038,
+    0.023,
+    0.021,
+    0.021,
+    0.022,
+    0.018,
+    0.019,
+    0.017,
+    0.016,
+    0.015,
+    0.015,
+    0.018,
+    0.014
    ]
   },
   {
@@ -4591,19 +4648,19 @@
    "source": "polymarket",
    "title": "Will Reza Pahlavi lead Iran in 2026?",
    "url": "https://polymarket.com/event/will-reza-pahlavi-lead-iran-in-2026",
-   "volume": 11897018,
+   "volume": 11914777,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.013,
+   "prob": 0.006,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.002,
-   "d7": -0.002,
+   "d1": -0.007,
+   "d7": -0.007,
    "spark": [
     0.025,
     0.024,
@@ -4627,56 +4684,8 @@
     0.011,
     0.013,
     0.015,
-    0.013
-   ]
-  },
-  {
-   "id": "pm-212877",
-   "source": "polymarket",
-   "title": "Will Samuel Alito announce his retirement by...?",
-   "url": "https://polymarket.com/event/will-samuel-alito-announce-his-retirement-by",
-   "volume": 5003784,
-   "volumeUnit": "usd",
-   "end": "2027-07-01T03:59:00.000Z",
-   "themes": [
-    "elections"
-   ],
-   "kind": "ladder",
-   "prob": 0.015,
-   "lead": "December 31",
-   "options": [
-    {
-     "label": "December 31",
-     "p": 0.015,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "June 30, 2027",
-     "p": 0.115,
-     "end": "2027-07-01T03:59:00.000Z"
-    }
-   ],
-   "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.014,
-   "d7": -0.014,
-   "spark": [
-    0.185,
-    0.195,
-    0.215,
-    0.245,
-    0.225,
-    0.145,
-    0.23,
-    0.045,
-    0.051,
-    0.051,
-    0.041,
-    0.037,
-    0.039,
-    0.04,
-    0.038,
-    0.029,
-    0.015
+    0.013,
+    0.006
    ]
   },
   {
@@ -4684,7 +4693,7 @@
    "source": "polymarket",
    "title": "Will Putin meet with Zelenskyy by December 31, 2026?",
    "url": "https://polymarket.com/event/will-putin-meet-with-zelenskyy-by-december-31-2026",
-   "volume": 91946,
+   "volume": 121531,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -4692,12 +4701,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.028,
+   "prob": 0.033,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.013,
-   "d7": -0.013,
+   "d1": 0.005,
+   "d7": 0.005,
    "spark": [
     0.08,
     0.08,
@@ -4721,51 +4730,8 @@
     0.025,
     0.028,
     0.041,
-    0.028
-   ]
-  },
-  {
-   "id": "pm-148292",
-   "source": "polymarket",
-   "title": "Will the US acquire part of Greenland in 2026?",
-   "url": "https://polymarket.com/event/will-the-us-acquire-any-part-of-greenland-in-2026",
-   "volume": 11086231,
-   "volumeUnit": "usd",
-   "end": "2027-01-01T04:59:00.000Z",
-   "themes": [
-    "conflict"
-   ],
-   "kind": "binary",
-   "prob": 0.009,
-   "lead": null,
-   "options": [],
-   "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.007,
-   "d7": -0.007,
-   "spark": [
     0.028,
-    0.028,
-    0.031,
-    0.033,
-    0.033,
-    0.031,
-    0.029,
-    0.029,
-    0.029,
-    0.029,
-    0.021,
-    0.025,
-    0.017,
-    0.018,
-    0.018,
-    0.016,
-    0.015,
-    0.015,
-    0.017,
-    0.015,
-    0.017,
-    0.016,
-    0.009
+    0.033
    ]
   },
   {
@@ -4773,7 +4739,7 @@
    "source": "polymarket",
    "title": "Will Russia rejoin the G7 before 2027?",
    "url": "https://polymarket.com/event/will-russia-rejoin-the-g7-before-2027",
-   "volume": 54920,
+   "volume": 55347,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -4781,12 +4747,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.025,
+   "prob": 0.018,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0.002,
-   "d7": 0.002,
+   "d1": -0.007,
+   "d7": -0.007,
    "spark": [
     0.026,
     0.025,
@@ -4810,7 +4776,157 @@
     0.023,
     0.023,
     0.023,
-    0.025
+    0.025,
+    0.018
+   ]
+  },
+  {
+   "id": "pm-212877",
+   "source": "polymarket",
+   "title": "Will Samuel Alito announce his retirement by...?",
+   "url": "https://polymarket.com/event/will-samuel-alito-announce-his-retirement-by",
+   "volume": 5032475,
+   "volumeUnit": "usd",
+   "end": "2027-07-01T03:59:00.000Z",
+   "themes": [
+    "elections"
+   ],
+   "kind": "ladder",
+   "prob": 0.009,
+   "lead": "December 31",
+   "options": [
+    {
+     "label": "December 31",
+     "p": 0.009,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "June 30, 2027",
+     "p": 0.095,
+     "end": "2027-07-01T03:59:00.000Z"
+    }
+   ],
+   "resolves": "2027-01-01T04:59:00.000Z",
+   "d1": -0.006,
+   "d7": -0.006,
+   "spark": [
+    0.185,
+    0.195,
+    0.215,
+    0.245,
+    0.225,
+    0.145,
+    0.23,
+    0.045,
+    0.051,
+    0.051,
+    0.041,
+    0.037,
+    0.039,
+    0.04,
+    0.038,
+    0.029,
+    0.015,
+    0.009
+   ]
+  },
+  {
+   "id": "pm-148292",
+   "source": "polymarket",
+   "title": "Will the US acquire part of Greenland in 2026?",
+   "url": "https://polymarket.com/event/will-the-us-acquire-any-part-of-greenland-in-2026",
+   "volume": 11109732,
+   "volumeUnit": "usd",
+   "end": "2027-01-01T04:59:00.000Z",
+   "themes": [
+    "conflict"
+   ],
+   "kind": "binary",
+   "prob": 0.014,
+   "lead": null,
+   "options": [],
+   "resolves": "2027-01-01T04:59:00.000Z",
+   "d1": 0.005,
+   "d7": 0.005,
+   "spark": [
+    0.028,
+    0.028,
+    0.031,
+    0.033,
+    0.033,
+    0.031,
+    0.029,
+    0.029,
+    0.029,
+    0.029,
+    0.021,
+    0.025,
+    0.017,
+    0.018,
+    0.018,
+    0.016,
+    0.015,
+    0.015,
+    0.017,
+    0.015,
+    0.017,
+    0.016,
+    0.009,
+    0.014
+   ]
+  },
+  {
+   "id": "pm-653446",
+   "source": "polymarket",
+   "title": "Next leader out of power before 2027?",
+   "url": "https://polymarket.com/event/next-leader-out-of-power-before-2027-no-starmer-or-petro-20260630194619406",
+   "volume": 4160488,
+   "volumeUnit": "usd",
+   "end": "2027-01-01T04:59:00.000Z",
+   "themes": [
+    "elections"
+   ],
+   "kind": "multi",
+   "prob": 0.755,
+   "lead": "Netanyahu - Israel PM",
+   "options": [
+    {
+     "label": "Netanyahu - Israel PM",
+     "p": 0.755,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "None before 2027",
+     "p": 0.19,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Sánchez - Spanish PM",
+     "p": 0.029,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Abbas - President of Palestine",
+     "p": 0.009,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Zelenskyy - Ukraine President",
+     "p": 0.003,
+     "end": "2027-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Lecornu - France PM",
+     "p": 0.003,
+     "end": "2027-01-01T04:59:00.000Z"
+    }
+   ],
+   "resolves": "2027-01-01T04:59:00.000Z",
+   "d1": 0.12,
+   "d7": 0.12,
+   "spark": [
+    0.635,
+    0.755
    ]
   },
   {
@@ -4818,7 +4934,7 @@
    "source": "polymarket",
    "title": "Israel withdraws from Lebanon by...?",
    "url": "https://polymarket.com/event/israel-withdraws-from-lebanon-by",
-   "volume": 8709963,
+   "volume": 8711269,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -4840,18 +4956,18 @@
     },
     {
      "label": "June 30, 2027",
-     "p": 0.14,
+     "p": 0.13,
      "end": "2027-07-01T03:59:00.000Z"
     },
     {
      "label": "December 31, 2027",
-     "p": 0.165,
+     "p": 0.145,
      "end": "2028-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0.001,
-   "d7": 0.001,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.028,
     0.032,
@@ -4875,6 +4991,7 @@
     0.018,
     0.015,
     0.015,
+    0.016,
     0.016
    ]
   },
@@ -4883,7 +5000,7 @@
    "source": "polymarket",
    "title": "Zelenskyy out as Ukraine president by end of 2026?",
    "url": "https://polymarket.com/event/zelenskyy-out-as-ukraine-president-before-2027",
-   "volume": 4003547,
+   "volume": 4134369,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
@@ -4891,12 +5008,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.025,
+   "prob": 0.011,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": 0.004,
-   "d7": 0.004,
+   "d1": -0.014,
+   "d7": -0.014,
    "spark": [
     0.032,
     0.033,
@@ -4904,7 +5021,8 @@
     0.028,
     0.033,
     0.021,
-    0.025
+    0.025,
+    0.011
    ]
   },
   {
@@ -4912,19 +5030,19 @@
    "source": "polymarket",
    "title": "US military action against Cuba by...?",
    "url": "https://polymarket.com/event/us-strike-on-cuba-by",
-   "volume": 7784205,
+   "volume": 7811617,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.065,
+   "prob": 0.053,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.05,
-   "d7": -0.05,
+   "d1": -0.012,
+   "d7": -0.012,
    "spark": [
     0.085,
     0.095,
@@ -4948,60 +5066,31 @@
     0.075,
     0.115,
     0.115,
-    0.065
+    0.065,
+    0.053
    ]
   },
   {
-   "id": "pm-653446",
+   "id": "pm-447964",
    "source": "polymarket",
-   "title": "Next leader out of power before 2027?",
-   "url": "https://polymarket.com/event/next-leader-out-of-power-before-2027-no-starmer-or-petro-20260630194619406",
-   "volume": 3553902,
+   "title": "Will GameStop acquire eBay?",
+   "url": "https://polymarket.com/event/will-gamestop-acquire-ebay",
+   "volume": 3547664,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "elections"
    ],
-   "kind": "multi",
-   "prob": 0.635,
-   "lead": "None before 2027",
-   "options": [
-    {
-     "label": "None before 2027",
-     "p": 0.635,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Netanyahu - Israel PM",
-     "p": 0.28,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Sánchez - Spanish PM",
-     "p": 0.018,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Lecornu - France PM",
-     "p": 0.016,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Abbas - President of Palestine",
-     "p": 0.011,
-     "end": "2027-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Merz - German Chancellor",
-     "p": 0.004,
-     "end": "2027-01-01T04:59:00.000Z"
-    }
-   ],
+   "kind": "binary",
+   "prob": 0.022,
+   "lead": null,
+   "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": null,
-   "d7": null,
+   "d1": 0.005,
+   "d7": 0.005,
    "spark": [
-    0.635
+    0.017,
+    0.022
    ]
   },
   {
@@ -5009,19 +5098,19 @@
    "source": "polymarket",
    "title": "Mojtaba Khamenei public appearance by...?",
    "url": "https://polymarket.com/event/mojtaba-khamenei-public-appearance-by",
-   "volume": 7658754,
+   "volume": 7684828,
    "volumeUnit": "usd",
    "end": "2027-01-01T04:59:00.000Z",
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.055,
+   "prob": 0.05,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T04:59:00.000Z",
-   "d1": -0.01,
-   "d7": -0.01,
+   "d1": -0.005,
+   "d7": -0.005,
    "spark": [
     0.025,
     0.019,
@@ -5045,7 +5134,8 @@
     0.085,
     0.105,
     0.065,
-    0.055
+    0.055,
+    0.05
    ]
   },
   {
@@ -5073,6 +5163,7 @@
     0.8,
     0.8,
     0.8,
+    0.8,
     0.8
    ]
   },
@@ -5092,8 +5183,8 @@
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T07:59:00.000Z",
-   "d1": -0.007,
-   "d7": -0.007,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.152,
     0.151,
@@ -5117,6 +5208,7 @@
     0.074,
     0.062,
     0.057,
+    0.05,
     0.05
    ]
   },
@@ -5132,12 +5224,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.047,
+   "prob": 0.025,
    "lead": null,
    "options": [],
    "resolves": "2027-01-01T08:00:00.000Z",
-   "d1": -0.002,
-   "d7": -0.002,
+   "d1": -0.022,
+   "d7": -0.022,
    "spark": [
     0.07,
     0.07,
@@ -5161,7 +5253,8 @@
     0.07,
     0.07,
     0.049,
-    0.047
+    0.047,
+    0.025
    ]
   },
   {
@@ -5169,7 +5262,7 @@
    "source": "kalshi",
    "title": "When will Ukraine hold a presidential election? (Ukraine Presidential Election)",
    "url": "https://kalshi.com/markets/kxelectukraine",
-   "volume": 27796,
+   "volume": 27826,
    "volumeUnit": "contracts",
    "end": null,
    "themes": [
@@ -5177,12 +5270,12 @@
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.03,
+   "prob": 0.05,
    "lead": "Before 2027",
    "options": [
     {
      "label": "Before 2027",
-     "p": 0.03,
+     "p": 0.05,
      "end": "2027-01-01T15:00:00.000Z"
     },
     {
@@ -5197,23 +5290,24 @@
     },
     {
      "label": "Before 2030",
-     "p": 0.72,
+     "p": 0.66,
      "end": "2030-01-01T15:00:00.000Z"
     }
    ],
    "resolves": "2027-01-01T15:00:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": 0.02,
+   "d7": 0.02,
    "spark": [
     0.05,
     0.03,
-    0.03
+    0.03,
+    0.05
    ]
   },
   {
    "id": "ks-KXMAMDANIOUT-26AUG",
    "source": "kalshi",
-   "title": "Will Zohran Mamdani announce his departure as Mayor of New York City? (Before Jan 2030)",
+   "title": "Zohran Mamdani out as Mayor of New York City? (Before Jan 2030)",
    "url": "https://kalshi.com/markets/kxmamdaniout",
    "volume": 19217,
    "volumeUnit": "contracts",
@@ -5253,6 +5347,7 @@
     0.03,
     0.03,
     0.03,
+    0.01,
     0.01,
     0.01
    ]
@@ -5294,13 +5389,14 @@
     }
    ],
    "resolves": "2027-01-01T15:00:00.000Z",
-   "d1": 0.02,
-   "d7": 0.02,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.09,
     0.05,
     0.06,
     0.03,
+    0.05,
     0.05
    ]
   },
@@ -5309,7 +5405,7 @@
    "source": "manifold",
    "title": "Will Benjamin Netanyahu cease to be Prime Minister of Israel before the Israel–Hamas war ends?",
    "url": "https://manifold.markets/chrisjbillington/will-benjamin-netanyahu-cease-to-be",
-   "volume": 295,
+   "volume": 297,
    "volumeUnit": "traders",
    "end": null,
    "themes": [
@@ -5317,12 +5413,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.764,
+   "prob": 0.874,
    "lead": null,
    "options": [],
    "resolves": "2027-01-07T12:59:00.000Z",
-   "d1": 0.018,
-   "d7": 0.018,
+   "d1": 0.11,
+   "d7": 0.11,
    "spark": [
     0.59,
     0.59,
@@ -5346,7 +5442,8 @@
     0.721,
     0.734,
     0.746,
-    0.764
+    0.764,
+    0.874
    ]
   },
   {
@@ -5354,7 +5451,7 @@
    "source": "kalshi",
    "title": "Will the US issue a Level 4 travel advisory for Taiwan? (Taiwan Travel Advisory)",
    "url": "https://kalshi.com/markets/kxtaiwanlvl4",
-   "volume": 323482,
+   "volume": 334779,
    "volumeUnit": "contracts",
    "end": null,
    "themes": [
@@ -5371,7 +5468,7 @@
     },
     {
      "label": "Before Jan 1, 2028",
-     "p": 0.18,
+     "p": 0.17,
      "end": "2028-01-08T15:00:00.000Z"
     },
     {
@@ -5386,11 +5483,12 @@
     }
    ],
    "resolves": "2027-01-08T15:00:00.000Z",
-   "d1": 0.004,
-   "d7": 0.004,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.069,
     0.011,
+    0.015,
     0.015
    ]
   },
@@ -5423,6 +5521,7 @@
     0.051,
     0.051,
     0.051,
+    0.051,
     0.051
    ]
   },
@@ -5431,7 +5530,7 @@
    "source": "metaculus",
    "title": "Will any of Belgium, France, Italy, Luxembourg, Netherlands, and/or Germany leave the EU before 2027?",
    "url": "https://www.metaculus.com/questions/43327/major-state-exits-eu-before-2027",
-   "volume": 718,
+   "volume": 816,
    "volumeUnit": "forecasters",
    "end": "2027-01-31T23:59:00.000Z",
    "themes": [
@@ -5467,6 +5566,7 @@
     0.01,
     0.01,
     0.01,
+    0.01,
     0.01
    ]
   },
@@ -5475,40 +5575,40 @@
    "source": "polymarket",
    "title": "How many West Nile neuroinvasive disease cases will be reported among New York City residents in 2026?",
    "url": "https://polymarket.com/event/west-nile-neuroinvasive-cases-nyc-2026-20260820104404",
-   "volume": 128888,
+   "volume": 129363,
    "volumeUnit": "usd",
    "end": "2027-04-01T03:59:00.000Z",
    "themes": [
     "health"
    ],
    "kind": "multi",
-   "prob": 0.921,
+   "prob": 0.919,
    "lead": "35 to 49",
    "options": [
     {
      "label": "35 to 49",
-     "p": 0.921,
+     "p": 0.919,
      "end": "2027-04-01T03:59:00.000Z"
     },
     {
      "label": "50 or more",
-     "p": 0.026,
+     "p": 0.021,
      "end": "2027-04-01T03:59:00.000Z"
     },
     {
      "label": "20 to 34",
-     "p": 0.025,
+     "p": 0.016,
      "end": "2027-04-01T03:59:00.000Z"
     },
     {
      "label": "Fewer than 20",
-     "p": 0.013,
+     "p": 0.015,
      "end": "2027-03-31T23:59:00.000Z"
     }
    ],
    "resolves": "2027-04-01T03:59:00.000Z",
-   "d1": 0.014,
-   "d7": 0.014,
+   "d1": -0.002,
+   "d7": -0.002,
    "spark": [
     0.728,
     0.373,
@@ -5516,7 +5616,8 @@
     0.895,
     0.897,
     0.907,
-    0.921
+    0.921,
+    0.919
    ]
   },
   {
@@ -5524,7 +5625,7 @@
    "source": "polymarket",
    "title": "Will Putin meet with Zelenskyy by...?",
    "url": "https://polymarket.com/event/will-putin-meet-with-zelenskyy-by",
-   "volume": 28840,
+   "volume": 34918,
    "volumeUnit": "usd",
    "end": "2028-01-01T04:59:00.000Z",
    "themes": [
@@ -5532,12 +5633,12 @@
     "conflict"
    ],
    "kind": "ladder",
-   "prob": 0.085,
+   "prob": 0.105,
    "lead": "March 31, 2027",
    "options": [
     {
      "label": "March 31, 2027",
-     "p": 0.085,
+     "p": 0.105,
      "end": "2027-04-01T03:59:00.000Z"
     },
     {
@@ -5547,13 +5648,13 @@
     },
     {
      "label": "December 31, 2027",
-     "p": 0.195,
+     "p": 0.2,
      "end": "2028-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2027-04-01T03:59:00.000Z",
-   "d1": -0.01,
-   "d7": -0.01,
+   "d1": 0.02,
+   "d7": 0.02,
    "spark": [
     0.16,
     0.165,
@@ -5577,7 +5678,8 @@
     0.095,
     0.095,
     0.095,
-    0.085
+    0.085,
+    0.105
    ]
   },
   {
@@ -5622,6 +5724,7 @@
     0.26,
     0.258,
     0.258,
+    0.258,
     0.258
    ]
   },
@@ -5630,24 +5733,24 @@
    "source": "polymarket",
    "title": "Next French Presidential Election",
    "url": "https://polymarket.com/event/next-french-presidential-election",
-   "volume": 181734399,
+   "volume": 188265982,
    "volumeUnit": "usd",
    "end": "2027-04-19T03:59:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.473,
+   "prob": 0.454,
    "lead": "Marine Le Pen",
    "options": [
     {
      "label": "Marine Le Pen",
-     "p": 0.473,
+     "p": 0.454,
      "end": "2027-04-19T03:59:00.000Z"
     },
     {
      "label": "David Lisnard",
-     "p": 0.194,
+     "p": 0.212,
      "end": "2027-04-19T03:59:00.000Z"
     },
     {
@@ -5657,23 +5760,23 @@
     },
     {
      "label": "François Hollande",
-     "p": 0.046,
-     "end": "2027-04-19T03:59:00.000Z"
-    },
-    {
-     "label": "Édouard Philippe",
-     "p": 0.045,
+     "p": 0.061,
      "end": "2027-04-19T03:59:00.000Z"
     },
     {
      "label": "Christine Lagarde",
-     "p": 0.04,
+     "p": 0.038,
+     "end": "2027-04-19T03:59:00.000Z"
+    },
+    {
+     "label": "Édouard Philippe",
+     "p": 0.037,
      "end": "2027-04-19T03:59:00.000Z"
     }
    ],
    "resolves": "2027-04-19T03:59:00.000Z",
-   "d1": 0.008,
-   "d7": 0.008,
+   "d1": -0.019,
+   "d7": -0.019,
    "spark": [
     0.462,
     0.463,
@@ -5697,7 +5800,8 @@
     0.465,
     0.461,
     0.465,
-    0.473
+    0.473,
+    0.454
    ]
   },
   {
@@ -5712,14 +5816,15 @@
     "elections"
    ],
    "kind": "binary",
-   "prob": 0,
+   "prob": 0.6,
    "lead": null,
    "options": [],
    "resolves": "2027-05-31T23:59:00.000Z",
-   "d1": null,
-   "d7": null,
+   "d1": 0.6,
+   "d7": 0.6,
    "spark": [
-    0
+    0,
+    0.6
    ]
   },
   {
@@ -5738,8 +5843,8 @@
    "lead": null,
    "options": [],
    "resolves": "2027-06-30T23:59:00.000Z",
-   "d1": -0.16,
-   "d7": -0.16,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.6,
     0.6,
@@ -5763,6 +5868,7 @@
     0.1,
     0.1,
     0.31,
+    0.15,
     0.15
    ]
   },
@@ -5771,50 +5877,50 @@
    "source": "polymarket",
    "title": "Next Prime Minister of Sweden",
    "url": "https://polymarket.com/event/next-prime-minister-of-sweden",
-   "volume": 12991599,
+   "volume": 14554981,
    "volumeUnit": "usd",
    "end": "2027-07-01T03:59:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.509,
+   "prob": 0.985,
    "lead": "Ulf Kristersson",
    "options": [
     {
      "label": "Ulf Kristersson",
-     "p": 0.509,
+     "p": 0.985,
      "end": "2027-07-01T03:59:00.000Z"
     },
     {
      "label": "Magdalena Andersson",
-     "p": 0.475,
+     "p": 0.006,
      "end": "2027-07-01T03:59:00.000Z"
     },
     {
      "label": "Ebba Busch",
-     "p": 0.004,
+     "p": 0.003,
      "end": "2027-07-01T03:59:00.000Z"
     },
     {
      "label": "Jimmie Åkesson",
-     "p": 0.002,
-     "end": "2027-07-01T03:59:00.000Z"
-    },
-    {
-     "label": "Elisabeth Thand Ringqvist",
-     "p": 0.002,
+     "p": 0.001,
      "end": "2027-07-01T03:59:00.000Z"
     },
     {
      "label": "Anna-Karin Hatt",
      "p": 0.001,
      "end": "2027-07-01T03:59:00.000Z"
+    },
+    {
+     "label": "Nooshi Dadgostar",
+     "p": 0.001,
+     "end": "2027-07-01T03:59:00.000Z"
     }
    ],
    "resolves": "2027-07-01T03:59:00.000Z",
-   "d1": -0.151,
-   "d7": -0.151,
+   "d1": 0.476,
+   "d7": 0.476,
    "spark": [
     0.765,
     0.765,
@@ -5838,7 +5944,8 @@
     0.51,
     0.505,
     0.66,
-    0.509
+    0.509,
+    0.985
    ]
   },
   {
@@ -5846,39 +5953,40 @@
    "source": "kalshi",
    "title": "Will the Senate pass legislation using a talking filibuster? (Before Jan 1, 2030)",
    "url": "https://kalshi.com/markets/kxtalkingfbuster",
-   "volume": 506,
+   "volume": 1013,
    "volumeUnit": "contracts",
    "end": null,
    "themes": [
     "elections"
    ],
    "kind": "ladder",
-   "prob": 0.17,
+   "prob": 0.1,
    "lead": "Before Jul 1, 2027",
    "options": [
     {
      "label": "Before Jul 1, 2027",
-     "p": 0.17,
+     "p": 0.1,
      "end": "2027-07-07T14:00:00.000Z"
     },
     {
      "label": "Before Jan 1, 2028",
-     "p": 0.23,
+     "p": 0.2,
      "end": "2028-01-07T15:00:00.000Z"
     },
     {
      "label": "Before Jan 1, 2029",
-     "p": 0.24,
+     "p": 0.19,
      "end": "2029-01-07T15:00:00.000Z"
     }
    ],
    "resolves": "2027-07-07T14:00:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": -0.07,
+   "d7": -0.07,
    "spark": [
     0.17,
     0.17,
-    0.17
+    0.17,
+    0.1
    ]
   },
   {
@@ -5906,6 +6014,7 @@
     0.359,
     0.359,
     0.342,
+    0.342,
     0.342
    ]
   },
@@ -5921,12 +6030,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.11,
+   "prob": 0.111,
    "lead": null,
    "options": [],
    "resolves": "2027-12-31T22:59:00.000Z",
-   "d1": 0.015,
-   "d7": 0.015,
+   "d1": 0.001,
+   "d7": 0.001,
    "spark": [
     0.087,
     0.087,
@@ -5950,7 +6059,8 @@
     0.094,
     0.094,
     0.095,
-    0.11
+    0.11,
+    0.111
    ]
   },
   {
@@ -5994,6 +6104,7 @@
     0.224,
     0.224,
     0.224,
+    0.224,
     0.224
    ]
   },
@@ -6002,7 +6113,7 @@
    "source": "polymarket",
    "title": "Where will the next Russia-Ukraine senior diplomatic meeting take place?",
    "url": "https://polymarket.com/event/where-will-the-next-russia-ukraine-senior-diplomatic-meeting-take-place",
-   "volume": 22366,
+   "volume": 32647,
    "volumeUnit": "usd",
    "end": "2028-01-01T04:59:00.000Z",
    "themes": [
@@ -6010,27 +6121,27 @@
     "conflict"
    ],
    "kind": "multi",
-   "prob": 0.535,
+   "prob": 0.585,
    "lead": "UAE",
    "options": [
     {
      "label": "UAE",
-     "p": 0.535,
-     "end": "2028-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Switzerland",
-     "p": 0.145,
-     "end": "2028-01-01T04:59:00.000Z"
-    },
-    {
-     "label": "Turkey",
-     "p": 0.14,
+     "p": 0.585,
      "end": "2028-01-01T04:59:00.000Z"
     },
     {
      "label": "No Meeting by December 31, 2027",
-     "p": 0.071,
+     "p": 0.109,
+     "end": "2028-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "USA",
+     "p": 0.092,
+     "end": "2028-01-01T04:59:00.000Z"
+    },
+    {
+     "label": "Switzerland",
+     "p": 0.081,
      "end": "2028-01-01T04:59:00.000Z"
     },
     {
@@ -6039,17 +6150,18 @@
      "end": "2028-01-01T04:59:00.000Z"
     },
     {
-     "label": "Belarus",
-     "p": 0.047,
+     "label": "Turkey",
+     "p": 0.045,
      "end": "2028-01-01T04:59:00.000Z"
     }
    ],
    "resolves": "2028-01-01T04:59:00.000Z",
-   "d1": 0.035,
-   "d7": 0.035,
+   "d1": 0.05,
+   "d7": 0.05,
    "spark": [
     0.5,
-    0.535
+    0.535,
+    0.585
    ]
   },
   {
@@ -6057,19 +6169,19 @@
    "source": "manifold",
    "title": "Will the International Court of Justice (ICJ) determine that Israel committed genocide in Gaza?",
    "url": "https://manifold.markets/Shump/will-the-icj-determine-that-israel",
-   "volume": 368,
+   "volume": 369,
    "volumeUnit": "traders",
    "end": null,
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.3,
+   "prob": 0.29,
    "lead": null,
    "options": [],
    "resolves": "2028-01-01T04:59:00.000Z",
-   "d1": 0.14,
-   "d7": 0.14,
+   "d1": -0.01,
+   "d7": -0.01,
    "spark": [
     0.21,
     0.21,
@@ -6093,13 +6205,14 @@
     0.16,
     0.16,
     0.16,
-    0.3
+    0.3,
+    0.29
    ]
   },
   {
    "id": "ks-KXSHEINBAUMOUT-26OCT",
    "source": "kalshi",
-   "title": "Claudia Sheinbaum announces departure as President of Mexico? (Before Jan 2030)",
+   "title": "Claudia Sheinbaum out as President of Mexico? (Before Jan 2030)",
    "url": "https://kalshi.com/markets/kxsheinbaumout",
    "volume": 110,
    "volumeUnit": "contracts",
@@ -6140,7 +6253,30 @@
     0.08,
     0.08,
     0.08,
+    0.08,
     0.08
+   ]
+  },
+  {
+   "id": "ks-KXEUMNE-30",
+   "source": "kalshi",
+   "title": "Will Montenegro join the EU? (EU Accession)",
+   "url": "https://kalshi.com/markets/kxeumne",
+   "volume": 93,
+   "volumeUnit": "contracts",
+   "end": null,
+   "themes": [
+    "trade"
+   ],
+   "kind": "binary",
+   "prob": 0.11,
+   "lead": null,
+   "options": [],
+   "resolves": "2028-01-02T15:00:00.000Z",
+   "d1": null,
+   "d7": null,
+   "spark": [
+    0.11
    ]
   },
   {
@@ -6148,39 +6284,97 @@
    "source": "kalshi",
    "title": "Will the US government take control of any AI company or project before 2030? (Before 2030)",
    "url": "https://kalshi.com/markets/kxustakeover",
-   "volume": 11032,
+   "volume": 12496,
    "volumeUnit": "contracts",
    "end": null,
    "themes": [
     "elections"
    ],
    "kind": "ladder",
-   "prob": 0.27,
+   "prob": 0.37,
    "lead": "Before 2028",
    "options": [
     {
      "label": "Before 2028",
-     "p": 0.27,
+     "p": 0.37,
      "end": "2028-01-08T15:00:00.000Z"
     },
     {
      "label": "Before 2029",
-     "p": 0.29,
+     "p": 0.45,
      "end": "2029-01-08T15:00:00.000Z"
     },
     {
      "label": "Before 2030",
-     "p": 0.35,
+     "p": 0.48,
      "end": "2030-01-01T15:00:00.000Z"
     }
    ],
    "resolves": "2028-01-08T15:00:00.000Z",
-   "d1": 0.03,
-   "d7": 0.03,
+   "d1": 0.1,
+   "d7": 0.1,
    "spark": [
     0.24,
     0.24,
-    0.27
+    0.27,
+    0.37
+   ]
+  },
+  {
+   "id": "sm-44848895",
+   "source": "smarkets",
+   "title": "Next Federal Election",
+   "url": "https://smarkets.com/event/44848895/politics/2028/05/05/09-00/australia/2028/05/05/09-00/next-federal-election/2028/05/05/09-00/next-federal-election",
+   "volume": 0,
+   "volumeUnit": "",
+   "end": "2028-05-05T09:00:00.000Z",
+   "themes": [
+    "elections"
+   ],
+   "kind": "multi",
+   "prob": 0.506,
+   "lead": "Coalition",
+   "options": [
+    {
+     "label": "Coalition",
+     "p": 0.506,
+     "end": null
+    },
+    {
+     "label": "Labor",
+     "p": 0.409,
+     "end": null
+    },
+    {
+     "label": "Any Other Result",
+     "p": 0.091,
+     "end": null
+    }
+   ],
+   "resolves": "2028-05-05T09:00:00.000Z",
+   "d1": 0.052,
+   "d7": 0.052,
+   "spark": [
+    0.531,
+    0.531,
+    0.531,
+    0.528,
+    0.528,
+    0.522,
+    0.513,
+    0.512,
+    0.507,
+    0.506,
+    0.499,
+    0.492,
+    0.487,
+    0.487,
+    0.484,
+    0.44,
+    0.464,
+    0.462,
+    0.454,
+    0.506
    ]
   },
   {
@@ -6199,8 +6393,8 @@
    "lead": null,
    "options": [],
    "resolves": "2028-06-29T00:59:00.000Z",
-   "d1": 0.101,
-   "d7": 0.101,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.241,
     0.241,
@@ -6224,7 +6418,71 @@
     0.16,
     0.16,
     0.16,
+    0.261,
     0.261
+   ]
+  },
+  {
+   "id": "pm-655483",
+   "source": "polymarket",
+   "title": "Next Prime Minister of Serbia?",
+   "url": "https://polymarket.com/event/next-prime-minister-of-serbia-20260629223938642",
+   "volume": 5296459,
+   "volumeUnit": "usd",
+   "end": "2028-07-01T03:59:00.000Z",
+   "themes": [
+    "elections"
+   ],
+   "kind": "multi",
+   "prob": 0.443,
+   "lead": "Dejan Šoškić",
+   "options": [
+    {
+     "label": "Dejan Šoškić",
+     "p": 0.443,
+     "end": "2028-07-01T03:59:00.000Z"
+    },
+    {
+     "label": "Miloš Pavlović (former dean of FDU)",
+     "p": 0.101,
+     "end": "2028-07-01T03:59:00.000Z"
+    },
+    {
+     "label": "Jugoslav Gašić",
+     "p": 0.088,
+     "end": "2028-07-01T03:59:00.000Z"
+    },
+    {
+     "label": "Ilija Srdanović",
+     "p": 0.055,
+     "end": "2028-07-01T03:59:00.000Z"
+    },
+    {
+     "label": "Branko Milutinović",
+     "p": 0.048,
+     "end": "2028-07-01T03:59:00.000Z"
+    },
+    {
+     "label": "Ivanka Popović",
+     "p": 0.032,
+     "end": "2028-07-01T03:59:00.000Z"
+    }
+   ],
+   "resolves": "2028-07-01T03:59:00.000Z",
+   "d1": 0.099,
+   "d7": 0.099,
+   "spark": [
+    0.5,
+    0.579,
+    0.454,
+    0.461,
+    0.425,
+    0.374,
+    0.385,
+    0.501,
+    0.394,
+    0.344,
+    0.443
    ]
   },
   {
@@ -6239,12 +6497,12 @@
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.339,
+   "prob": 0.338,
    "lead": null,
    "options": [],
    "resolves": "2028-07-02T04:59:00.000Z",
-   "d1": -0.034,
-   "d7": -0.034,
+   "d1": -0.001,
+   "d7": -0.001,
    "spark": [
     0.459,
     0.45,
@@ -6268,7 +6526,8 @@
     0.368,
     0.359,
     0.373,
-    0.339
+    0.339,
+    0.338
    ]
   },
   {
@@ -6283,43 +6542,43 @@
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.251,
+   "prob": 0.247,
    "lead": "Jon Ossoff",
    "options": [
     {
      "label": "Jon Ossoff",
-     "p": 0.251,
+     "p": 0.247,
      "end": null
     },
     {
      "label": "Alexandria Ocasio-Cortez",
-     "p": 0.135,
+     "p": 0.15,
      "end": null
     },
     {
      "label": "Gavin Newsom",
-     "p": 0.121,
+     "p": 0.119,
      "end": null
     },
     {
      "label": "Josh Shapiro",
-     "p": 0.06,
+     "p": 0.062,
      "end": null
     },
     {
      "label": "Pete Buttigieg",
-     "p": 0.053,
+     "p": 0.05,
      "end": null
     },
     {
      "label": "Andy Beshear",
-     "p": 0.042,
+     "p": 0.041,
      "end": null
     }
    ],
    "resolves": "2028-09-01T00:00:01.000Z",
-   "d1": -0.014,
-   "d7": -0.014,
+   "d1": -0.004,
+   "d7": -0.004,
    "spark": [
     0.188,
     0.184,
@@ -6343,7 +6602,8 @@
     0.286,
     0.284,
     0.265,
-    0.251
+    0.251,
+    0.247
    ]
   },
   {
@@ -6358,17 +6618,17 @@
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.242,
+   "prob": 0.234,
    "lead": "Marco Rubio",
    "options": [
     {
      "label": "Marco Rubio",
-     "p": 0.242,
+     "p": 0.234,
      "end": null
     },
     {
      "label": "Ron DeSantis",
-     "p": 0.141,
+     "p": 0.149,
      "end": null
     },
     {
@@ -6378,7 +6638,7 @@
     },
     {
      "label": "Thomas Massie",
-     "p": 0.033,
+     "p": 0.035,
      "end": null
     },
     {
@@ -6387,14 +6647,14 @@
      "end": null
     },
     {
-     "label": "Glenn Youngkin",
-     "p": 0.03,
+     "label": "Brian Kemp",
+     "p": 0.026,
      "end": null
     }
    ],
    "resolves": "2028-09-01T00:00:01.000Z",
-   "d1": 0.018,
-   "d7": 0.018,
+   "d1": -0.008,
+   "d7": -0.008,
    "spark": [
     0.448,
     0.45,
@@ -6410,7 +6670,8 @@
     0.284,
     0.299,
     0.224,
-    0.242
+    0.242,
+    0.234
    ]
   },
   {
@@ -6418,19 +6679,19 @@
    "source": "manifold",
    "title": "Will AOC run for president in 2028?",
    "url": "https://manifold.markets/Gabrielle/will-aoc-run-for-president-in-2028",
-   "volume": 167,
+   "volume": 168,
    "volumeUnit": "traders",
    "end": null,
    "themes": [
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.585,
+   "prob": 0.561,
    "lead": null,
    "options": [],
    "resolves": "2028-11-01T03:59:00.000Z",
-   "d1": 0.148,
-   "d7": 0.148,
+   "d1": -0.024,
+   "d7": -0.024,
    "spark": [
     0.475,
     0.475,
@@ -6454,7 +6715,8 @@
     0.488,
     0.536,
     0.437,
-    0.585
+    0.585,
+    0.561
    ]
   },
   {
@@ -6473,8 +6735,8 @@
    "lead": null,
    "options": [],
    "resolves": "2028-11-07T07:59:00.000Z",
-   "d1": 0.012,
-   "d7": 0.012,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.851,
     0.851,
@@ -6498,6 +6760,7 @@
     0.852,
     0.852,
     0.852,
+    0.864,
     0.864
    ]
   },
@@ -6513,17 +6776,22 @@
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.159,
+   "prob": 0.161,
    "lead": "Jon Ossoff",
    "options": [
     {
      "label": "Jon Ossoff",
-     "p": 0.159,
+     "p": 0.161,
      "end": null
     },
     {
      "label": "JD Vance",
-     "p": 0.121,
+     "p": 0.12,
+     "end": null
+    },
+    {
+     "label": "Alexandria Ocasio-Cortez",
+     "p": 0.09,
      "end": null
     },
     {
@@ -6533,23 +6801,18 @@
     },
     {
      "label": "Marco Rubio",
-     "p": 0.085,
-     "end": null
-    },
-    {
-     "label": "Alexandria Ocasio-Cortez",
-     "p": 0.079,
+     "p": 0.084,
      "end": null
     },
     {
      "label": "Ron DeSantis",
-     "p": 0.045,
+     "p": 0.038,
      "end": null
     }
    ],
    "resolves": "2028-11-07T12:00:00.000Z",
-   "d1": -0.011,
-   "d7": -0.011,
+   "d1": 0.002,
+   "d7": 0.002,
    "spark": [
     0.18,
     0.185,
@@ -6573,7 +6836,8 @@
     0.187,
     0.182,
     0.17,
-    0.159
+    0.159,
+    0.161
    ]
   },
   {
@@ -6581,24 +6845,24 @@
    "source": "metaculus",
    "title": "Which party's nominee will win the 2028 US presidential election?",
    "url": "https://www.metaculus.com/questions/46223/which-party-will-win-the-2028-us-presidential-election",
-   "volume": 308,
+   "volume": 393,
    "volumeUnit": "forecasters",
    "end": "2028-11-08T04:00:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.578,
+   "prob": 0.571,
    "lead": "Democratic Party",
    "options": [
     {
      "label": "Democratic Party",
-     "p": 0.578,
+     "p": 0.571,
      "end": "2028-11-08T04:00:00.000Z"
     },
     {
      "label": "Republican Party",
-     "p": 0.402,
+     "p": 0.408,
      "end": "2028-11-08T04:00:00.000Z"
     },
     {
@@ -6608,8 +6872,8 @@
     }
    ],
    "resolves": "2028-11-08T04:00:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": -0.007,
+   "d7": -0.007,
    "spark": [
     0.558,
     0.558,
@@ -6633,7 +6897,8 @@
     0.568,
     0.573,
     0.578,
-    0.578
+    0.578,
+    0.571
    ]
   },
   {
@@ -6641,34 +6906,34 @@
    "source": "polymarket",
    "title": "Democratic Presidential Nominee 2028",
    "url": "https://polymarket.com/event/democratic-presidential-nominee-2028",
-   "volume": 1330960769,
+   "volume": 1334720660,
    "volumeUnit": "usd",
    "end": "2028-11-08T04:59:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.21,
+   "prob": 0.244,
    "lead": "Jon Ossoff",
    "options": [
     {
      "label": "Jon Ossoff",
-     "p": 0.21,
+     "p": 0.244,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
      "label": "Alexandria Ocasio-Cortez",
-     "p": 0.141,
+     "p": 0.171,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
      "label": "Gavin Newsom",
-     "p": 0.099,
+     "p": 0.115,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
      "label": "Josh Shapiro",
-     "p": 0.063,
+     "p": 0.061,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
@@ -6678,13 +6943,13 @@
     },
     {
      "label": "Kamala Harris",
-     "p": 0.046,
+     "p": 0.043,
      "end": "2028-11-08T04:59:00.000Z"
     }
    ],
    "resolves": "2028-11-08T04:59:00.000Z",
-   "d1": -0.053,
-   "d7": -0.053,
+   "d1": 0.034,
+   "d7": 0.034,
    "spark": [
     0.175,
     0.168,
@@ -6708,7 +6973,8 @@
     0.267,
     0.264,
     0.263,
-    0.21
+    0.21,
+    0.244
    ]
   },
   {
@@ -6716,39 +6982,39 @@
    "source": "polymarket",
    "title": "Presidential Election Winner 2028",
    "url": "https://polymarket.com/event/presidential-election-winner-2028",
-   "volume": 746118763,
+   "volume": 748079193,
    "volumeUnit": "usd",
    "end": "2028-11-08T04:59:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.168,
+   "prob": 0.162,
    "lead": "Jon Ossoff",
    "options": [
     {
      "label": "Jon Ossoff",
-     "p": 0.168,
-     "end": "2028-11-08T04:59:00.000Z"
-    },
-    {
-     "label": "JD Vance",
-     "p": 0.131,
+     "p": 0.162,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
      "label": "Alexandria Ocasio-Cortez",
+     "p": 0.114,
+     "end": "2028-11-08T04:59:00.000Z"
+    },
+    {
+     "label": "JD Vance",
      "p": 0.092,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
      "label": "Marco Rubio",
-     "p": 0.082,
+     "p": 0.083,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
      "label": "Gavin Newsom",
-     "p": 0.064,
+     "p": 0.068,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
@@ -6758,8 +7024,8 @@
     }
    ],
    "resolves": "2028-11-08T04:59:00.000Z",
-   "d1": -0.02,
-   "d7": -0.02,
+   "d1": -0.006,
+   "d7": -0.006,
    "spark": [
     0.201,
     0.205,
@@ -6783,7 +7049,8 @@
     0.173,
     0.173,
     0.188,
-    0.168
+    0.168,
+    0.162
    ]
   },
   {
@@ -6791,39 +7058,39 @@
    "source": "polymarket",
    "title": "Republican Presidential Nominee 2028",
    "url": "https://polymarket.com/event/republican-presidential-nominee-2028",
-   "volume": 744404634,
+   "volume": 746025360,
    "volumeUnit": "usd",
    "end": "2028-11-08T04:59:00.000Z",
    "themes": [
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.286,
+   "prob": 0.324,
    "lead": "J.D. Vance",
    "options": [
     {
      "label": "J.D. Vance",
-     "p": 0.286,
+     "p": 0.324,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
      "label": "Marco Rubio",
-     "p": 0.191,
+     "p": 0.221,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
      "label": "Ron DeSantis",
-     "p": 0.155,
+     "p": 0.163,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
      "label": "Tucker Carlson",
-     "p": 0.045,
+     "p": 0.041,
      "end": "2028-11-08T04:59:00.000Z"
     },
     {
      "label": "John McEntee",
-     "p": 0.034,
+     "p": 0.029,
      "end": "2028-11-07T00:00:00.000Z"
     },
     {
@@ -6833,8 +7100,8 @@
     }
    ],
    "resolves": "2028-11-08T04:59:00.000Z",
-   "d1": -0.085,
-   "d7": -0.085,
+   "d1": 0.038,
+   "d7": 0.038,
    "spark": [
     0.442,
     0.442,
@@ -6858,7 +7125,8 @@
     0.307,
     0.337,
     0.371,
-    0.286
+    0.286,
+    0.324
    ]
   },
   {
@@ -6866,19 +7134,19 @@
    "source": "manifold",
    "title": "Will JD Vance win the 2028 US Presidential Election?",
    "url": "https://manifold.markets/LarsDoucet/will-jd-vance-win-the-2028-us-presi",
-   "volume": 402,
+   "volume": 404,
    "volumeUnit": "traders",
    "end": null,
    "themes": [
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.133,
+   "prob": 0.124,
    "lead": null,
    "options": [],
    "resolves": "2028-11-08T05:59:00.000Z",
-   "d1": -0.001,
-   "d7": -0.001,
+   "d1": -0.009,
+   "d7": -0.009,
    "spark": [
     0.211,
     0.211,
@@ -6902,7 +7170,8 @@
     0.157,
     0.134,
     0.134,
-    0.133
+    0.133,
+    0.124
    ]
   },
   {
@@ -6941,6 +7210,7 @@
     0.155,
     0.155,
     0.155,
+    0.149,
     0.149,
     0.149,
     0.149,
@@ -6991,6 +7261,7 @@
     0.141,
     0.141,
     0.141,
+    0.141,
     0.141
    ]
   },
@@ -6999,19 +7270,19 @@
    "source": "manifold",
    "title": "Will Trump visit Russia during his term?",
    "url": "https://manifold.markets/strutheo/will-trump-visit-russia-during-his",
-   "volume": 535,
+   "volume": 536,
    "volumeUnit": "traders",
    "end": null,
    "themes": [
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.357,
+   "prob": 0.399,
    "lead": null,
    "options": [],
    "resolves": "2029-01-01T04:59:00.000Z",
-   "d1": 0.035,
-   "d7": 0.035,
+   "d1": 0.042,
+   "d7": 0.042,
    "spark": [
     0.299,
     0.296,
@@ -7035,13 +7306,14 @@
     0.322,
     0.322,
     0.322,
-    0.357
+    0.357,
+    0.399
    ]
   },
   {
    "id": "ks-KXCARNEYOUT-26OCT",
    "source": "kalshi",
-   "title": "Mark Carney announces departure as Prime Minister of Canada? (Before Jul 2029)",
+   "title": "Mark Carney out as Prime Minister of Canada? (Before Jul 2029)",
    "url": "https://kalshi.com/markets/kxcarneyout",
    "volume": 509,
    "volumeUnit": "contracts",
@@ -7082,6 +7354,7 @@
     0.23,
     0.23,
     0.23,
+    0.23,
     0.23
    ]
   },
@@ -7090,19 +7363,19 @@
    "source": "manifold",
    "title": "Will President Trump be declared incapacitated under the 25th Amendment Section 4 during the 2025-2029 term?",
    "url": "https://manifold.markets/jack/will-the-next-president-be-declared",
-   "volume": 213,
+   "volume": 214,
    "volumeUnit": "traders",
    "end": null,
    "themes": [
     "elections"
    ],
    "kind": "binary",
-   "prob": 0.085,
+   "prob": 0.089,
    "lead": null,
    "options": [],
    "resolves": "2029-01-21T04:59:00.000Z",
-   "d1": 0,
-   "d7": 0,
+   "d1": 0.004,
+   "d7": 0.004,
    "spark": [
     0.05,
     0.05,
@@ -7126,7 +7399,8 @@
     0.085,
     0.085,
     0.085,
-    0.085
+    0.085,
+    0.089
    ]
   },
   {
@@ -7170,6 +7444,7 @@
     0.088,
     0.088,
     0.08,
+    0.08,
     0.08
    ]
   },
@@ -7189,8 +7464,8 @@
    "lead": null,
    "options": [],
    "resolves": "2029-05-07T14:00:00.000Z",
-   "d1": -0.01,
-   "d7": -0.01,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.89,
     0.89,
@@ -7201,7 +7476,41 @@
     0.88,
     0.88,
     0.88,
+    0.87,
     0.87
+   ]
+  },
+  {
+   "id": "ks-KXSTATELEGTX-28NOV07TXS023",
+   "source": "kalshi",
+   "title": "Texas Senate District 23 winner? (2028)",
+   "url": "https://kalshi.com/markets/kxstatelegtx",
+   "volume": 554,
+   "volumeUnit": "contracts",
+   "end": null,
+   "themes": [
+    "elections"
+   ],
+   "kind": "binary",
+   "prob": 0.1,
+   "lead": null,
+   "options": [],
+   "resolves": "2029-05-07T14:00:00.000Z",
+   "d1": 0.06,
+   "d7": 0.06,
+   "spark": [
+    0.95,
+    0.95,
+    0.95,
+    0.95,
+    0.95,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.1
    ]
   },
   {
@@ -7231,42 +7540,11 @@
     }
    ],
    "resolves": "2029-05-07T14:00:00.000Z",
-   "d1": null,
-   "d7": null,
-   "spark": [
-    0.93
-   ]
-  },
-  {
-   "id": "ks-KXSTATELEGTX-28NOV07TXS023",
-   "source": "kalshi",
-   "title": "Texas Senate District 23 winner? (2028)",
-   "url": "https://kalshi.com/markets/kxstatelegtx",
-   "volume": 454,
-   "volumeUnit": "contracts",
-   "end": null,
-   "themes": [
-    "elections"
-   ],
-   "kind": "binary",
-   "prob": 0.04,
-   "lead": null,
-   "options": [],
-   "resolves": "2029-05-07T14:00:00.000Z",
    "d1": 0,
    "d7": 0,
    "spark": [
-    0.95,
-    0.95,
-    0.95,
-    0.95,
-    0.95,
-    0.04,
-    0.04,
-    0.04,
-    0.04,
-    0.04,
-    0.04
+    0.93,
+    0.93
    ]
   },
   {
@@ -7304,6 +7582,7 @@
     0.7,
     0.7,
     0.7,
+    0.7,
     0.7
    ]
   },
@@ -7326,6 +7605,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.84,
     0.84,
     0.84,
     0.84,
@@ -7382,6 +7662,7 @@
     0.99,
     0.99,
     0.99,
+    0.99,
     0.99
    ]
   },
@@ -7404,6 +7685,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.94,
     0.94,
     0.94,
     0.94,
@@ -7441,7 +7723,30 @@
     0.06,
     0.06,
     0.06,
+    0.06,
     0.06
+   ]
+  },
+  {
+   "id": "ks-KXSTATELEGOR-28NOV07ORS009",
+   "source": "kalshi",
+   "title": "Oregon Senate District 9 winner? (2028)",
+   "url": "https://kalshi.com/markets/kxstatelegor",
+   "volume": 63,
+   "volumeUnit": "contracts",
+   "end": null,
+   "themes": [
+    "elections"
+   ],
+   "kind": "binary",
+   "prob": 0.02,
+   "lead": null,
+   "options": [],
+   "resolves": "2029-05-07T14:00:00.000Z",
+   "d1": null,
+   "d7": null,
+   "spark": [
+    0.02
    ]
   },
   {
@@ -7485,6 +7790,7 @@
     0.81,
     0.81,
     0.81,
+    0.81,
     0.81
    ]
   },
@@ -7507,6 +7813,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.76,
     0.76,
     0.76,
     0.76,
@@ -7549,6 +7856,7 @@
     0.57,
     0.57,
     0.57,
+    0.57,
     0.57
    ]
   },
@@ -7571,6 +7879,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.63,
     0.63,
     0.63,
     0.63,
@@ -7613,6 +7922,7 @@
     0.86,
     0.86,
     0.86,
+    0.86,
     0.86
    ]
   },
@@ -7635,6 +7945,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.86,
     0.86,
     0.86,
     0.86,
@@ -7677,6 +7988,7 @@
     0.82,
     0.82,
     0.82,
+    0.82,
     0.82
    ]
   },
@@ -7699,6 +8011,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.7,
     0.7,
     0.7,
     0.7,
@@ -7741,6 +8054,7 @@
     0.84,
     0.84,
     0.84,
+    0.84,
     0.84
    ]
   },
@@ -7763,6 +8077,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.7,
     0.7,
     0.7,
     0.7,
@@ -7806,6 +8121,7 @@
     0.28,
     0.28,
     0.28,
+    0.28,
     0.28
    ]
   },
@@ -7833,6 +8149,7 @@
     0.09,
     0.09,
     0.09,
+    0.02,
     0.02,
     0.02,
     0.02,
@@ -7868,6 +8185,7 @@
     0.02,
     0.02,
     0.02,
+    0.02,
     0.02
    ]
   },
@@ -7890,6 +8208,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.94,
     0.94,
     0.94,
     0.94,
@@ -7933,6 +8252,7 @@
     0.42,
     0.42,
     0.42,
+    0.42,
     0.42
    ]
   },
@@ -7955,6 +8275,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.49,
     0.49,
     0.49,
     0.49,
@@ -7998,6 +8319,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.93,
     0.93,
     0.93,
     0.93,
@@ -8055,6 +8377,7 @@
     0.99,
     0.99,
     0.99,
+    0.99,
     0.99
    ]
   },
@@ -8087,6 +8410,7 @@
     0.87,
     0.87,
     0.87,
+    0.87,
     0.87
    ]
   },
@@ -8109,6 +8433,7 @@
    "d1": 0,
    "d7": 0,
    "spark": [
+    0.99,
     0.99,
     0.99,
     0.99,
@@ -8157,6 +8482,7 @@
     0.99,
     0.99,
     0.99,
+    0.99,
     0.99
    ]
   },
@@ -8192,76 +8518,8 @@
     0.01,
     0.01,
     0.01,
+    0.01,
     0.01
-   ]
-  },
-  {
-   "id": "ks-KXSTATELEGSD-28NOV07SDS010",
-   "source": "kalshi",
-   "title": "South Dakota Senate District 10 winner? (2028)",
-   "url": "https://kalshi.com/markets/kxstatelegsd",
-   "volume": 1,
-   "volumeUnit": "contracts",
-   "end": null,
-   "themes": [
-    "elections"
-   ],
-   "kind": "binary",
-   "prob": 0.99,
-   "lead": null,
-   "options": [],
-   "resolves": "2029-05-07T14:00:00.000Z",
-   "d1": 0,
-   "d7": 0,
-   "spark": [
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99
-   ]
-  },
-  {
-   "id": "ks-KXSTATELEGNY-28NOV07NYS044",
-   "source": "kalshi",
-   "title": "New York Senate District 44 winner? (2028)",
-   "url": "https://kalshi.com/markets/kxstatelegny",
-   "volume": 1,
-   "volumeUnit": "contracts",
-   "end": null,
-   "themes": [
-    "elections"
-   ],
-   "kind": "binary",
-   "prob": 0.99,
-   "lead": null,
-   "options": [],
-   "resolves": "2029-05-07T14:00:00.000Z",
-   "d1": 0,
-   "d7": 0,
-   "spark": [
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99,
-    0.99
    ]
   },
   {
@@ -8280,8 +8538,8 @@
    "lead": null,
    "options": [],
    "resolves": "2029-06-04T14:00:00.000Z",
-   "d1": 0.06,
-   "d7": 0.06,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.54,
     0.54,
@@ -8297,7 +8555,83 @@
     0.58,
     0.52,
     0.59,
+    0.65,
     0.65
+   ]
+  },
+  {
+   "id": "sm-44148041",
+   "source": "smarkets",
+   "title": "Next Prime Minister",
+   "url": "https://smarkets.com/event/44148041/politics/uk/next-pm/2029/08/15/11-20/next-prime-minister",
+   "volume": 0,
+   "volumeUnit": "",
+   "end": "2029-08-15T11:20:15.000Z",
+   "themes": [
+    "elections"
+   ],
+   "kind": "multi",
+   "prob": 0.253,
+   "lead": "Kemi Badenoch",
+   "options": [
+    {
+     "label": "Kemi Badenoch",
+     "p": 0.253,
+     "end": null
+    },
+    {
+     "label": "Nigel Farage",
+     "p": 0.138,
+     "end": null
+    },
+    {
+     "label": "Rupert Lowe",
+     "p": 0.052,
+     "end": null
+    },
+    {
+     "label": "Shabana Mahmood",
+     "p": 0.034,
+     "end": null
+    },
+    {
+     "label": "Ed Miliband",
+     "p": 0.033,
+     "end": null
+    },
+    {
+     "label": "Angela Rayner",
+     "p": 0.032,
+     "end": null
+    }
+   ],
+   "resolves": "2029-08-15T11:20:15.000Z",
+   "d1": -0.007,
+   "d7": -0.007,
+   "spark": [
+    0.234,
+    0.234,
+    0.234,
+    0.244,
+    0.244,
+    0.244,
+    0.252,
+    0.257,
+    0.257,
+    0.252,
+    0.257,
+    0.257,
+    0.257,
+    0.257,
+    0.257,
+    0.253,
+    0.253,
+    0.253,
+    0.257,
+    0.257,
+    0.258,
+    0.26,
+    0.253
    ]
   },
   {
@@ -8312,33 +8646,33 @@
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.37,
+   "prob": 0.372,
    "lead": "Labour",
    "options": [
     {
      "label": "Labour",
-     "p": 0.37,
+     "p": 0.372,
      "end": null
     },
     {
      "label": "Conservative",
-     "p": 0.271,
+     "p": 0.267,
      "end": null
     },
     {
      "label": "Reform UK",
-     "p": 0.254,
+     "p": 0.261,
      "end": null
     },
     {
      "label": "Restore Britain",
-     "p": 0.045,
+     "p": 0.046,
      "end": null
     }
    ],
    "resolves": "2029-08-15T21:00:00.000Z",
-   "d1": 0.004,
-   "d7": 0.004,
+   "d1": 0.002,
+   "d7": 0.002,
    "spark": [
     0.35,
     0.346,
@@ -8362,7 +8696,8 @@
     0.364,
     0.365,
     0.366,
-    0.37
+    0.37,
+    0.372
    ]
   },
   {
@@ -8387,12 +8722,12 @@
     },
     {
      "label": "Labour Majority",
-     "p": 0.216,
+     "p": 0.22,
      "end": null
     },
     {
      "label": "Conservative Majority",
-     "p": 0.106,
+     "p": 0.105,
      "end": null
     },
     {
@@ -8402,8 +8737,8 @@
     }
    ],
    "resolves": "2029-08-15T21:00:00.000Z",
-   "d1": 0.002,
-   "d7": 0.002,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.593,
     0.599,
@@ -8427,6 +8762,7 @@
     0.592,
     0.592,
     0.593,
+    0.595,
     0.595
    ]
   },
@@ -8446,8 +8782,8 @@
    "lead": null,
    "options": [],
    "resolves": "2029-08-15T22:59:00.000Z",
-   "d1": 0.006,
-   "d7": 0.006,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.27,
     0.27,
@@ -8471,6 +8807,7 @@
     0.234,
     0.234,
     0.234,
+    0.24,
     0.24
    ]
   },
@@ -8479,29 +8816,29 @@
    "source": "kalshi",
    "title": "Who will become Chancellor of Germany following the next federal election? (Before Aug 26, 2029)",
    "url": "https://kalshi.com/markets/kxnextgerchanc",
-   "volume": 5019,
+   "volume": 5300,
    "volumeUnit": "contracts",
    "end": null,
    "themes": [
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.54,
-   "lead": "Hendrik Wüst",
+   "prob": 0.32,
+   "lead": "Alice Weidel",
    "options": [
     {
-     "label": "Hendrik Wüst",
-     "p": 0.54,
-     "end": "2029-08-26T14:00:00.000Z"
-    },
-    {
      "label": "Alice Weidel",
-     "p": 0.31,
+     "p": 0.32,
      "end": "2029-08-26T14:00:00.000Z"
     },
     {
      "label": "Friedrich Merz",
-     "p": 0.23,
+     "p": 0.21,
+     "end": "2029-08-26T14:00:00.000Z"
+    },
+    {
+     "label": "Hendrik Wüst",
+     "p": 0.18,
      "end": "2029-08-26T14:00:00.000Z"
     },
     {
@@ -8516,8 +8853,8 @@
     }
    ],
    "resolves": "2029-08-26T14:00:00.000Z",
-   "d1": 0.31,
-   "d7": 0.31,
+   "d1": -0.22,
+   "d7": -0.22,
    "spark": [
     0.4,
     0.4,
@@ -8533,7 +8870,8 @@
     0.34,
     0.28,
     0.23,
-    0.54
+    0.54,
+    0.32
    ]
   },
   {
@@ -8541,50 +8879,50 @@
    "source": "kalshi",
    "title": "Which party will win the next UK general election? (In the next U.K. election)",
    "url": "https://kalshi.com/markets/kxukparty",
-   "volume": 273815,
+   "volume": 275051,
    "volumeUnit": "contracts",
    "end": null,
    "themes": [
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.41,
+   "prob": 0.42,
    "lead": "Labour party",
    "options": [
     {
      "label": "Labour party",
-     "p": 0.41,
+     "p": 0.42,
      "end": "2029-08-31T14:00:00.000Z"
     },
     {
      "label": "Reform party",
-     "p": 0.31,
+     "p": 0.29,
      "end": "2029-08-31T14:00:00.000Z"
     },
     {
      "label": "Conservative party",
-     "p": 0.23,
+     "p": 0.26,
+     "end": "2029-08-31T14:00:00.000Z"
+    },
+    {
+     "label": "Green party",
+     "p": 0.019,
      "end": "2029-08-31T14:00:00.000Z"
     },
     {
      "label": "Restore Britain party",
-     "p": 0.018,
+     "p": 0.017,
      "end": "2029-08-31T14:00:00.000Z"
     },
     {
      "label": "Liberal Democratic party",
      "p": 0.015,
      "end": "2029-08-31T14:00:00.000Z"
-    },
-    {
-     "label": "Your Party",
-     "p": 0.008,
-     "end": "2029-08-31T14:00:00.000Z"
     }
    ],
    "resolves": "2029-08-31T14:00:00.000Z",
-   "d1": 0.06,
-   "d7": 0.06,
+   "d1": 0.01,
+   "d7": 0.01,
    "spark": [
     0.38,
     0.33,
@@ -8601,7 +8939,8 @@
     0.35,
     0.35,
     0.35,
-    0.41
+    0.41,
+    0.42
    ]
   },
   {
@@ -8609,7 +8948,7 @@
    "source": "kalshi",
    "title": "Prime Minister of Australia after the next election?  (Before Sep 23, 2029)",
    "url": "https://kalshi.com/markets/kxaustpm",
-   "volume": 848,
+   "volume": 969,
    "volumeUnit": "contracts",
    "end": null,
    "themes": [
@@ -8625,13 +8964,13 @@
      "end": "2029-09-23T14:00:00.000Z"
     },
     {
-     "label": "Pauline Hanson",
-     "p": 0.19,
+     "label": "Angus Taylor",
+     "p": 0.2,
      "end": "2029-09-23T14:00:00.000Z"
     },
     {
-     "label": "Angus Taylor",
-     "p": 0.16,
+     "label": "Pauline Hanson",
+     "p": 0.19,
      "end": "2029-09-23T14:00:00.000Z"
     },
     {
@@ -8651,8 +8990,8 @@
     }
    ],
    "resolves": "2029-09-23T14:00:00.000Z",
-   "d1": -0.27,
-   "d7": -0.27,
+   "d1": 0,
+   "d7": 0,
    "spark": [
     0.66,
     0.66,
@@ -8668,6 +9007,7 @@
     0.66,
     0.66,
     0.66,
+    0.39,
     0.39
    ]
   },
@@ -8676,7 +9016,7 @@
    "source": "kalshi",
    "title": "Will Alberta vote to secede from Canada? (Before the next general election)",
    "url": "https://kalshi.com/markets/kxalbertarefyes",
-   "volume": 126247,
+   "volume": 126633,
    "volumeUnit": "contracts",
    "end": null,
    "themes": [
@@ -8684,12 +9024,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.078,
+   "prob": 0.066,
    "lead": null,
    "options": [],
    "resolves": "2029-10-15T14:00:00.000Z",
-   "d1": -0.001,
-   "d7": -0.001,
+   "d1": -0.012,
+   "d7": -0.012,
    "spark": [
     0.085,
     0.083,
@@ -8705,7 +9045,8 @@
     0.08,
     0.08,
     0.079,
-    0.078
+    0.078,
+    0.066
    ]
   },
   {
@@ -8713,24 +9054,24 @@
    "source": "kalshi",
    "title": "New York City mayoral election winner? (In 2029)",
    "url": "https://kalshi.com/markets/kxnycmayorperson",
-   "volume": 22524,
+   "volume": 23790,
    "volumeUnit": "contracts",
    "end": null,
    "themes": [
     "elections"
    ],
    "kind": "multi",
-   "prob": 0.79,
+   "prob": 0.78,
    "lead": "Zohran Mamdani",
    "options": [
     {
      "label": "Zohran Mamdani",
-     "p": 0.79,
+     "p": 0.78,
      "end": "2029-11-06T15:00:00.000Z"
     },
     {
      "label": "Jessica Tisch",
-     "p": 0.08,
+     "p": 0.05,
      "end": "2029-11-06T15:00:00.000Z"
     },
     {
@@ -8764,7 +9105,134 @@
     0.78,
     0.78,
     0.8,
-    0.79
+    0.79,
+    0.78
+   ]
+  },
+  {
+   "id": "ks-KXPRESWINNERGEN-28",
+   "source": "kalshi",
+   "title": "Which generation will the 2028 presidential winner be from? (In 2028)",
+   "url": "https://kalshi.com/markets/kxpreswinnergen",
+   "volume": 6330,
+   "volumeUnit": "contracts",
+   "end": null,
+   "themes": [
+    "elections"
+   ],
+   "kind": "multi",
+   "prob": 0.47,
+   "lead": "Millennial",
+   "options": [
+    {
+     "label": "Millennial",
+     "p": 0.47,
+     "end": "2029-11-07T15:00:00.000Z"
+    },
+    {
+     "label": "Baby Boomer",
+     "p": 0.11,
+     "end": "2029-11-07T15:00:00.000Z"
+    }
+   ],
+   "resolves": "2029-11-07T15:00:00.000Z",
+   "d1": null,
+   "d7": null,
+   "spark": [
+    0.47
+   ]
+  },
+  {
+   "id": "ks-KXPRESWINNERRACE-28",
+   "source": "kalshi",
+   "title": "What race or ethnicity will the 2028 presidential winner identify as? (In 2028)",
+   "url": "https://kalshi.com/markets/kxpreswinnerrace",
+   "volume": 5494,
+   "volumeUnit": "contracts",
+   "end": null,
+   "themes": [
+    "elections"
+   ],
+   "kind": "multi",
+   "prob": 0.71,
+   "lead": "White",
+   "options": [
+    {
+     "label": "White",
+     "p": 0.71,
+     "end": "2029-11-07T15:00:00.000Z"
+    },
+    {
+     "label": "Hispanic or Latino",
+     "p": 0.21,
+     "end": "2029-11-07T15:00:00.000Z"
+    },
+    {
+     "label": "Black or African American",
+     "p": 0.097,
+     "end": "2029-11-07T15:00:00.000Z"
+    }
+   ],
+   "resolves": "2029-11-07T15:00:00.000Z",
+   "d1": null,
+   "d7": null,
+   "spark": [
+    0.71
+   ]
+  },
+  {
+   "id": "ks-KXPRESWINNERREGION-28",
+   "source": "kalshi",
+   "title": "What region will the 2028 presidential winner be from? (In 2028)",
+   "url": "https://kalshi.com/markets/kxpreswinnerregion",
+   "volume": 64,
+   "volumeUnit": "contracts",
+   "end": null,
+   "themes": [
+    "elections"
+   ],
+   "kind": "multi",
+   "prob": 0.45,
+   "lead": "South",
+   "options": [
+    {
+     "label": "South",
+     "p": 0.45,
+     "end": "2029-11-07T15:00:00.000Z"
+    },
+    {
+     "label": "Midwest",
+     "p": 0.22,
+     "end": "2029-11-07T15:00:00.000Z"
+    }
+   ],
+   "resolves": "2029-11-07T15:00:00.000Z",
+   "d1": null,
+   "d7": null,
+   "spark": [
+    0.45
+   ]
+  },
+  {
+   "id": "ks-KXPRESWINNERWOMAN-28",
+   "source": "kalshi",
+   "title": "Will a woman win the 2028 presidential election? (In 2028)",
+   "url": "https://kalshi.com/markets/kxpreswinnerwoman",
+   "volume": 5,
+   "volumeUnit": "contracts",
+   "end": null,
+   "themes": [
+    "elections"
+   ],
+   "kind": "binary",
+   "prob": 0.18,
+   "lead": null,
+   "options": [],
+   "resolves": "2029-11-07T15:00:00.000Z",
+   "d1": null,
+   "d7": null,
+   "spark": [
+    0.18
    ]
   },
   {
@@ -8779,12 +9247,12 @@
     "trade"
    ],
    "kind": "binary",
-   "prob": 0.02,
+   "prob": 0.01,
    "lead": null,
    "options": [],
    "resolves": null,
-   "d1": -0.03,
-   "d7": -0.03,
+   "d1": -0.01,
+   "d7": -0.01,
    "spark": [
     0.07,
     0.07,
@@ -8808,7 +9276,8 @@
     0.06,
     0.06,
     0.05,
-    0.02
+    0.02,
+    0.01
    ]
   },
   {
@@ -8868,6 +9337,7 @@
     0.02,
     0.02,
     0.02,
+    0.02,
     0.02
    ]
   },
@@ -8883,12 +9353,12 @@
     "conflict"
    ],
    "kind": "binary",
-   "prob": 0.04,
+   "prob": 0.01,
    "lead": null,
    "options": [],
    "resolves": null,
-   "d1": 0.01,
-   "d7": 0.01,
+   "d1": -0.03,
+   "d7": -0.03,
    "spark": [
     0.14,
     0.14,
@@ -8912,7 +9382,8 @@
     0.03,
     0.02,
     0.03,
-    0.04
+    0.04,
+    0.01
    ]
   },
   {
@@ -8948,6 +9419,7 @@
     0.02,
     0.02,
     0.02,
+    0.01,
     0.01,
     0.01,
     0.01,
@@ -9000,6 +9472,7 @@
     0.01,
     0.01,
     0.01,
+    0.01,
     0.01
    ]
   },
@@ -9035,6 +9508,7 @@
     0.02,
     0.01,
     0.02,
+    0.01,
     0.01,
     0.01,
     0.01,
