@@ -636,7 +636,9 @@ def main():
     mode = (os.environ.get("MODE") or "auto").strip().lower()
     sug_url = os.environ.get("SUGGEST_URL", "").strip()
     sug_topic = os.environ.get("SUGGEST_TOPIC", "").strip()
-    scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    # The toolbox clock starts the weekly run on time; it counts as scheduled, so a
+    # conversation you started by hand earlier in the week is not repeated.
+    scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("CLOCK") == "1"
 
     if not os.environ.get("ANTHROPIC_API_KEY"):
         save(status_path, {"ok": False, "checked": now.isoformat(timespec="seconds"),

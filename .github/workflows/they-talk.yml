@@ -20,6 +20,10 @@ on:
         description: "Or a topic / question without an article (optional)"
         type: string
         default: ""
+      clock:
+        description: "Set by the toolbox clock; leave empty when starting by hand"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -29,7 +33,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  guard:
+    # Toolbox clock (.cloudflare/toolbox-clock): a Cloudflare Worker starts this
+    # workflow on time. GitHub's own schedule below runs hours late, so it stays
+    # only as a backup and steps aside when the clock already ran it.
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          WF_REF: ${{ github.workflow_ref }}
+          MAX_HOURS: "144"
+        run: |
+          run=true
+          if [ "$EVENT" = "schedule" ]; then
+            wf=$(basename "${WF_REF%@*}")
+            last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?event=workflow_dispatch&status=success&per_page=1" --jq '.workflow_runs[0].created_at // empty' || true)
+            if [ -n "$last" ]; then
+              age=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 3600 ))
+              echo "Last clock run: $last ($age h ago)"
+              if [ "$age" -lt "$MAX_HOURS" ]; then run=false; echo "Already ran on time; backup skips."; fi
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   talk:
+    needs: guard
+    if: needs.guard.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -50,6 +86,7 @@ jobs:
           MODE: ${{ github.event.inputs.mode }}
           SUGGEST_URL: ${{ github.event.inputs.url }}
           SUGGEST_TOPIC: ${{ github.event.inputs.topic }}
+          CLOCK: ${{ github.event.inputs.clock }}
         run: python they-talk/pipeline/talk.py
 
       - name: Commit (also the status note when the run failed)
