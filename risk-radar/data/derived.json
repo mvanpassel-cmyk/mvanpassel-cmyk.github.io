@@ -3,14 +3,15 @@
  "windowDays": 1095,
  "risks": {
   "geo-geoeconomic-confrontation": {
-   "independent": 2,
-   "mentions": 2,
+   "independent": 3,
+   "mentions": 3,
    "methods": [
+    "expert risk assessment",
     "modelling and scenario analysis",
     "perception survey"
    ],
    "quantified": false,
-   "convergence": 0.4
+   "convergence": 0.8
   },
   "geo-interstate-war": {
    "independent": 2,
@@ -73,31 +74,34 @@
    "convergence": 1.0
   },
   "fin-ai-asset-correction": {
-   "independent": 1,
-   "mentions": 1,
+   "independent": 2,
+   "mentions": 2,
    "methods": [
+    "expert risk assessment",
     "modelling and market analysis"
    ],
    "quantified": true,
-   "convergence": 0.0
+   "convergence": 0.4
   },
   "fin-sovereign-yields": {
-   "independent": 1,
-   "mentions": 1,
+   "independent": 2,
+   "mentions": 2,
    "methods": [
+    "expert risk assessment",
     "modelling and market analysis"
    ],
    "quantified": false,
-   "convergence": 0.0
+   "convergence": 0.4
   },
   "fin-nonbank-private-credit": {
-   "independent": 1,
-   "mentions": 1,
+   "independent": 2,
+   "mentions": 2,
    "methods": [
+    "expert risk assessment",
     "modelling and market analysis"
    ],
    "quantified": false,
-   "convergence": 0.0
+   "convergence": 0.4
   },
   "eco-energy-growth-shock": {
    "independent": 1,
@@ -109,23 +113,25 @@
    "convergence": 0.0
   },
   "cli-extreme-weather": {
-   "independent": 3,
-   "mentions": 3,
+   "independent": 4,
+   "mentions": 4,
    "methods": [
     "expert assessment",
+    "observation",
     "perception survey"
    ],
    "quantified": false,
-   "convergence": 0.6
+   "convergence": 1.0
   },
   "cli-1p5-overshoot": {
-   "independent": 2,
-   "mentions": 2,
+   "independent": 3,
+   "mentions": 4,
    "methods": [
-    "modelling"
+    "modelling",
+    "observation"
    ],
    "quantified": true,
-   "convergence": 0.2
+   "convergence": 0.6
   },
   "cli-heat-health-europe": {
    "independent": 1,
@@ -173,22 +179,23 @@
    "convergence": 0.0
   },
   "hlt-avian-influenza-h5": {
-   "independent": 1,
-   "mentions": 1,
+   "independent": 2,
+   "mentions": 2,
    "methods": [
-    "expert risk assessment"
+    "expert risk assessment",
+    "observation"
    ],
    "quantified": false,
-   "convergence": 0.0
+   "convergence": 0.4
   },
   "hlt-ebola-drc": {
    "independent": 2,
-   "mentions": 2,
+   "mentions": 3,
    "methods": [
     "early-warning analysis",
     "observation"
    ],
-   "quantified": false,
+   "quantified": true,
    "convergence": 0.4
   },
   "hlt-vector-borne-europe": {

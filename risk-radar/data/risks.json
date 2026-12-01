@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-25",
+ "generated": "2026-12-01",
  "note": "Curated canonical risks. Every assessment links to its source; 'verification' says whether the finding was checked on the institution's own page or via a secondary report ('via'). 'coding' holds Risk Radar's own ordinal judgements (1 low, 2 medium, 3 high) for the experimental ranking only; they are not source-reported.",
  "risks": [
   {
@@ -74,6 +74,24 @@
      "quant": [],
      "confidence": null,
      "quote": null
+    },
+    {
+     "source": "ecb-fsr",
+     "title": "Financial Stability Review, November 2026",
+     "date": "2026-11-18",
+     "url": "https://www.banque-france.fr/en/press-release/risks-ai-valuations-fiscal-imbalances-and-geoeconomic-tensions-weigh-financial-stability-outlook",
+     "verification": "official press release",
+     "method": "expert risk assessment",
+     "geo": "europe",
+     "independence": "ecb",
+     "horizon": "next 6–12 months",
+     "rating": {
+      "native": "named risk: persistent geoeconomic and trade policy uncertainty and energy supply disruptions could test euro area resilience",
+      "scale": "qualitative"
+     },
+     "quote": null,
+     "quant": [],
+     "confidence": null
     }
    ],
    "status": "established",
@@ -669,6 +687,24 @@
      ],
      "quote": "correction in AI-related asset prices",
      "confidence": null
+    },
+    {
+     "source": "ecb-fsr",
+     "title": "Financial Stability Review, November 2026",
+     "date": "2026-11-18",
+     "url": "https://www.banque-france.fr/en/press-release/risks-ai-valuations-fiscal-imbalances-and-geoeconomic-tensions-weigh-financial-stability-outlook",
+     "verification": "official press release",
+     "method": "expert risk assessment",
+     "geo": "europe",
+     "independence": "ecb",
+     "horizon": "next 6–12 months",
+     "rating": {
+      "native": "named key risk: AI-linked equity valuations; debt-funded AI infrastructure could spread losses from equities to bonds",
+      "scale": "qualitative"
+     },
+     "quote": "Current valuations rely on ambitious earnings expectations which could yet be challenged",
+     "quant": [],
+     "confidence": null
     }
    ],
    "added": "2026-10-25"
@@ -725,6 +761,24 @@
      "quote": "sharp rise in sovereign bond yields",
      "quant": [],
      "confidence": null
+    },
+    {
+     "source": "ecb-fsr",
+     "title": "Financial Stability Review, November 2026",
+     "date": "2026-11-18",
+     "url": "https://www.banque-france.fr/en/press-release/risks-ai-valuations-fiscal-imbalances-and-geoeconomic-tensions-weigh-financial-stability-outlook",
+     "verification": "official press release",
+     "method": "expert risk assessment",
+     "geo": "europe",
+     "independence": "ecb",
+     "horizon": "next 6–12 months",
+     "rating": {
+      "native": "named key risk: abrupt repricing of euro area sovereign bonds as debt and borrowing needs grow",
+      "scale": "qualitative"
+     },
+     "quote": "elevated debt levels, growing sovereign borrowing needs ... are increasing the risk of abrupt repricing episodes",
+     "quant": [],
+     "confidence": null
     }
    ],
    "status": "established",
@@ -775,6 +829,24 @@
      "quant": [],
      "confidence": null,
      "quote": null
+    },
+    {
+     "source": "ecb-fsr",
+     "title": "Financial Stability Review, November 2026",
+     "date": "2026-11-18",
+     "url": "https://www.banque-france.fr/en/press-release/risks-ai-valuations-fiscal-imbalances-and-geoeconomic-tensions-weigh-financial-stability-outlook",
+     "verification": "official press release",
+     "method": "expert risk assessment",
+     "geo": "europe",
+     "independence": "ecb",
+     "horizon": "next 6–12 months",
+     "rating": {
+      "native": "named vulnerability: liquidity and leverage in parts of the non-bank sector, where macroprudential safeguards are less developed",
+      "scale": "qualitative"
+     },
+     "quote": null,
+     "quant": [],
+     "confidence": null
     }
    ],
    "status": "established",
@@ -941,6 +1013,24 @@
      "quant": [],
      "confidence": null,
      "quote": null
+    },
+    {
+     "source": "wmo-soc",
+     "title": "State of the Climate Update for COP31",
+     "date": "2026-11-09",
+     "url": "https://wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31",
+     "verification": "primary",
+     "method": "observation (temperature records, multiple datasets)",
+     "geo": "global",
+     "independence": "wmo-obs",
+     "horizon": "2026–2027",
+     "quote": null,
+     "confidence": null,
+     "rating": {
+      "native": "El Niño expected to raise the risk of extreme heat, drought and heavy rainfall well into 2027",
+      "scale": "qualitative outlook"
+     },
+     "quant": []
     }
    ],
    "status": "established",
@@ -1042,6 +1132,60 @@
      ],
      "quote": "barely moved the needle",
      "confidence": null
+    },
+    {
+     "source": "unep-egr",
+     "title": "Emissions Gap Report 2026",
+     "date": "2026-10",
+     "url": "https://unep.org/en/publications/report/emissions-gap-report-2026",
+     "via": "https://www.eco-business.com/news/countries-climate-plans-point-to-26c-as-15c-limit-set-to-be-breached-un/",
+     "verification": "primary",
+     "method": "modelling (scenario assessment)",
+     "geo": "global",
+     "independence": "unep",
+     "horizon": "to 2100",
+     "rating": {
+      "native": "limiting warming to 1.5 °C with no or limited overshoot is no longer possible; the lowest overshoot path peaks at about 1.7–1.8 °C around mid-century",
+      "scale": "qualitative, with scenario projections"
+     },
+     "quote": null,
+     "quant": [
+      {
+       "value": 2.6,
+       "unit": "°C by 2100",
+       "measure": "projected warming if all NDCs are fully implemented"
+      },
+      {
+       "value": 2.8,
+       "unit": "°C by 2100",
+       "measure": "projected warming under current policies (as reported by Eco-Business)"
+      }
+     ],
+     "confidence": null
+    },
+    {
+     "source": "wmo-soc",
+     "title": "State of the Climate Update for COP31",
+     "date": "2026-11-09",
+     "url": "https://wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31",
+     "verification": "primary",
+     "method": "observation (temperature records, multiple datasets)",
+     "geo": "global",
+     "independence": "wmo-obs",
+     "horizon": "2026–2027",
+     "quote": null,
+     "confidence": null,
+     "rating": {
+      "native": "2026 set to be one of the four warmest years on record; 2015–2026 the warmest twelve years",
+      "scale": "observed anomaly vs 1850–1900"
+     },
+     "quant": [
+      {
+       "value": 1.47,
+       "unit": "°C above 1850–1900",
+       "measure": "global mean surface temperature, January–September 2026"
+      }
+     ]
     }
    ],
    "status": "established",
@@ -1416,6 +1560,24 @@
      "quote": "the assessment may change rapidly as new epidemiological or virological information becomes available",
      "confidence": "May change rapidly with new information",
      "quant": []
+    },
+    {
+     "source": "ecdc-cdtr",
+     "title": "Avian influenza A(H5N1) human cases – United States – 2024–2026 (update 3 November)",
+     "date": "2026-11-03",
+     "url": "https://www.ecdc.europa.eu/en/public-health-events/2024-irv-00003",
+     "verification": "primary",
+     "method": "observation (epidemic intelligence)",
+     "geo": "global",
+     "independence": "ecdc",
+     "horizon": "12m",
+     "rating": {
+      "native": "two further human H5N1 cases in Yakima County, Washington State, one fatal; an October case followed exposure to infected dairy cattle",
+      "scale": "situation update"
+     },
+     "quote": null,
+     "quant": [],
+     "confidence": null
     }
    ],
    "status": "established",
@@ -1423,7 +1585,7 @@
   },
   {
    "id": "hlt-ebola-drc",
-   "title": "Ebola outbreak in eastern DRC",
+   "title": "Ebola (Bundibugyo) outbreak centred on DRC",
    "kind": "ongoing event",
    "domains": [
     "health"
@@ -1436,14 +1598,15 @@
     "12m"
    ],
    "status": "emerging",
-   "summary": "An Ebola outbreak in the Democratic Republic of the Congo is tracked by ECDC and named by FAO/WFP as a factor that could disrupt markets and humanitarian access.",
+   "summary": "A large Ebola outbreak caused by Bundibugyo virus, with community transmission in several DRC provinces and exported cases, tracked by WHO and ECDC; FAO/WFP name it as a factor that could disrupt markets and humanitarian access.",
    "hazard": "Ebola virus disease",
    "exposure": "Eastern DRC and neighbouring countries",
    "consequences": "Deaths, health system strain, disrupted food markets and access",
    "match": [
     "ebola",
     "drc",
-    "democratic republic of the congo"
+    "democratic republic of the congo",
+    "bundibugyo"
    ],
    "coding": null,
    "assessments": [
@@ -1482,6 +1645,35 @@
      "quant": [],
      "confidence": null,
      "quote": null
+    },
+    {
+     "source": "ecdc-cdtr",
+     "title": "Ebola disease outbreak caused by Bundibugyo virus – multi-country – 2026 (update 26 November)",
+     "date": "2026-11-26",
+     "url": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026",
+     "verification": "primary",
+     "method": "observation (epidemic intelligence)",
+     "geo": "global",
+     "independence": "ecdc",
+     "horizon": "12m",
+     "rating": {
+      "native": "community transmission ongoing in eight DRC provinces; a case reported by Nigeria (travel to Uganda) was evacuated to Switzerland",
+      "scale": "situation update"
+     },
+     "quote": null,
+     "quant": [
+      {
+       "value": 12021,
+       "unit": "confirmed cases",
+       "measure": "DRC, cumulative to 24 November 2026"
+      },
+      {
+       "value": 5904,
+       "unit": "deaths",
+       "measure": "DRC, related deaths to 24 November 2026"
+      }
+     ],
+     "confidence": null
     }
    ],
    "added": "2026-10-25"

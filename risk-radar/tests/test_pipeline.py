@@ -85,6 +85,23 @@ class UpdateDetection(unittest.TestCase):
         self.assertNotIn("backfill", by["Fresh report"])
         self.assertFalse(ingest.is_backfill(None, "2026-11-04T00:00:00Z"))
 
+    def test_renamed_page_is_not_new(self):
+        # ECDC added the year to its weekly report addresses in November 2026.
+        src = {"id": "ecdc-cdtr"}; state = {"seen": ["x"]}
+        signals = [{"id": "a", "source": "ecdc-cdtr", "title": "Communicable disease threats report, 10 - 16 October, week 42",
+                    "url": "https://www.ecdc.europa.eu/en/publications-data/communicable-disease-threats-report-10-16-october-week-42",
+                    "published": "2026-10-16T14:01:27Z"}]
+        items = [{"title": "Communicable disease threats report, 10 - 16 October 2026, week 42",
+                  "url": "https://www.ecdc.europa.eu/en/publications-data/communicable-disease-threats-report-10-16-october-2026-week-42",
+                  "published": "2026-10-16T14:01:27Z", "summary": ""},
+                 {"title": "Communicable disease threats report, 21 - 27 November 2026, week 48",
+                  "url": "https://www.ecdc.europa.eu/en/publications-data/communicable-disease-threats-report-21-27-november-2026-week-48",
+                  "published": "2026-11-27T14:00:00Z", "summary": ""}]
+        n = ingest.merge_items(src, items, state, signals, [], "2026-11-30T09:00:00Z", baseline=False)
+        self.assertEqual(n, 1)
+        self.assertEqual(len(signals), 2)
+        self.assertIn(ingest.item_id(items[0]["url"]), state["seen"])
+
     def test_page_hash_ignores_cosmetic_changes(self):
         base = "https://www.imf.org/en/Publications/GFSR"
         pat = r"/Publications/GFSR/Issues/20\d\d/"

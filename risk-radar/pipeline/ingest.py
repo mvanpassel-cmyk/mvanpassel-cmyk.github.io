@@ -268,14 +268,31 @@ def is_backfill(published, detected, days=BACKFILL_DAYS):
     return (d - p).days > days
 
 
+def renamed_key(source_id, title, published):
+    """Identity that survives a renamed page: same source, same publication time and the
+    same title once years and punctuation are ignored. ECDC renamed its weekly threat
+    reports in November 2026 ('...october-week-42' became '...october-2026-week-42'),
+    which made eight old reports look new."""
+    if not published:
+        return None
+    t = re.sub(r"\b(19|20)\d{2}\b", " ", (title or "").lower())
+    t = re.sub(r"[^a-z0-9]+", " ", t).strip()
+    return f"{source_id}|{str(published)[:16]}|{t}" if t else None
+
+
 def merge_items(src, items, prev_state, signals, matchers, detected, baseline):
     """Add unseen items to signals. Returns the number of new (announced) items."""
     known = set(prev_state.get("seen", []))
     existing = {s["id"] for s in signals}
+    existing_keys = {k for k in (renamed_key(s.get("source"), s.get("title"), s.get("published")) for s in signals) if k}
     new = 0
     for it in items:
         iid = item_id(it["url"])
         if iid in known or iid in existing:
+            continue
+        rkey = renamed_key(src["id"], it.get("title"), it.get("published"))
+        if rkey and rkey in existing_keys:
+            known.add(iid)               # the same report under a new address: not news
             continue
         rids = match_risks(it["title"] + " " + it["summary"], matchers)
         old = not baseline and is_backfill(it.get("published"), detected)
