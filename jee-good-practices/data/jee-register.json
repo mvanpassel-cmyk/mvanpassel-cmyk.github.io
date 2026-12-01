@@ -1,7 +1,7 @@
 {
  "source": "WHO SPH portal JEE Document Library (extranet.who.int/sph/jee/document-library)",
  "retrieved": "2026-10-16",
- "note": "Register only: no scores. Edition is inferred from the year in the title (<=2017 -> 1, 2018-2021 -> 2, >=2022 -> 3) and must be verified in each report before scores are shown. The library lists 125 entries; 117 were captured by country filter, so some may be missing. Some entries have no PDF link on the library page.",
+ "note": "Register only: no scores. Edition is inferred from the year in the title (<=2017 -> 1, 2018-2021 -> 2, >=2022 -> 3) and must be verified in each report before scores are shown. The library lists 125 entries; 117 were captured by country filter, so some may be missing. Some entries have no PDF link on the library page. On 2026-12-01 the library was re-read (15 pages): one entry was new (Pakistan mission report, no year or PDF link on the page; the 2023 third-edition report is in assessments.json from IRIS). The French-language third-edition reports on IRIS are recorded in assessments.json, not here.",
  "entries": [
   {
    "country": "Albania",
@@ -722,6 +722,16 @@
    "editionVerified": false,
    "reportPdfUrl": "https://extranet.who.int/sph/sites/default/files/document-library/document/JEE%20Report%20Pakistan%202016.pdf",
    "libraryPageUrl": "https://extranet.who.int/sph/jee-report-pakistan-2016"
+  },
+  {
+   "country": "Pakistan",
+   "title": "Joint external evaluation Pakistan Mission report",
+   "kind": "jee-report",
+   "year": null,
+   "editionInferred": null,
+   "editionVerified": false,
+   "reportPdfUrl": null,
+   "libraryPageUrl": "https://extranet.who.int/sph/joint-external-evaluation-pakistan-mission-report"
   },
   {
    "country": "Oman",
