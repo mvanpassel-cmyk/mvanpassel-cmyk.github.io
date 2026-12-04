@@ -1,5 +1,65 @@
 [
  {
+  "id": "llama-ab4172274f426cf4",
+  "date": "2026-12-02",
+  "added": "2026-12-04",
+  "title": "ApeChain Bridge: $9.9M in crypto stolen",
+  "victim": "ApeChain Bridge",
+  "country": "",
+  "region": "World",
+  "sector": "Crypto",
+  "type": "Crypto theft",
+  "impact": 2,
+  "people": null,
+  "usd": 9870000,
+  "status": "confirmed",
+  "impact_reason": "$9.9M stolen",
+  "summary": "Token & Share Accounting, Unbacked Mint",
+  "updates": [],
+  "sources": [
+   {
+    "name": "DeFiLlama",
+    "url": "https://defillama.com/hacks"
+   }
+  ],
+  "via": "defillama",
+  "first_recorded": {
+   "date": "2026-12-04",
+   "impact": 2,
+   "status": "confirmed"
+  }
+ },
+ {
+  "id": "hibp-LifeStance",
+  "date": "2026-12-01",
+  "added": "2026-12-04",
+  "title": "LifeStance: 1,683,676 accounts in a confirmed data breach",
+  "victim": "LifeStance",
+  "country": "",
+  "region": "World",
+  "sector": "Other",
+  "type": "Data breach",
+  "impact": 3,
+  "people": 1683676,
+  "usd": null,
+  "status": "confirmed",
+  "impact_reason": "1,683,676 accounts reported to Have I Been Pwned",
+  "summary": "In December 2026, the Redwire ransomware group published data they claimed to have obtained from LifeStance Health . The group sent emails directly to patients of the mental and behavioural health services provider, claiming the company had not paid a ransom…",
+  "updates": [],
+  "sources": [
+   {
+    "name": "Have I Been Pwned",
+    "url": "https://haveibeenpwned.com/Breach/LifeStance"
+   }
+  ],
+  "via": "hibp",
+  "first_recorded": {
+   "date": "2026-12-04",
+   "impact": 3,
+   "status": "confirmed"
+  }
+ },
+ {
   "id": "hibp-BreachForums2026",
   "date": "2026-12-01",
   "added": "2026-12-02",
@@ -1894,7 +1954,7 @@
   "type": "Data breach",
   "impact": 4,
   "people": null,
-  "usd": null,
+  "usd": 10393057,
   "status": "claimed",
   "impact_reason": "150 million images, some involving minors",
   "summary": "Researchers found an exposed store of 150 million images from the messaging app, some involving children; the company could not be reached.",
@@ -1902,11 +1962,21 @@
    {
     "name": "Cybernews",
     "url": "https://cybernews.com/security/kik-app-data-leak-exposed-images/"
+   },
+   {
+    "name": "DeFiLlama",
+    "url": "https://defillama.com/hacks"
    }
   ],
   "via": "news",
   "ai": false,
-  "updates": [],
+  "updates": [
+   {
+    "date": "2026-12-04",
+    "kind": "source",
+    "text": "DeFiLlama added as a source"
+   }
+  ],
   "first_recorded": {
    "date": "2026-11-25",
    "impact": 4,
