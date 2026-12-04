@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-04",
  "note": "Curated canonical risks. Every assessment links to its source; 'verification' says whether the finding was checked on the institution's own page or via a secondary report ('via'). 'coding' holds Risk Radar's own ordinal judgements (1 low, 2 medium, 3 high) for the experimental ranking only; they are not source-reported.",
  "risks": [
   {
@@ -779,6 +779,24 @@
      "quote": "elevated debt levels, growing sovereign borrowing needs ... are increasing the risk of abrupt repricing episodes",
      "quant": [],
      "confidence": null
+    },
+    {
+     "source": "oecd-eo",
+     "title": "OECD Economic Outlook, Volume 2026 Issue 2: Growth Holds, but with Thinner Buffers",
+     "date": "2026-12-04",
+     "url": "https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef.html",
+     "verification": "primary (publication page abstract and press-release headline checked 4 Dec 2026; the full PDF refused automated access, so growth percentages are not entered)",
+     "method": "modelling and projections",
+     "geo": "global",
+     "independence": "oecd",
+     "horizon": "2026–2028",
+     "rating": {
+      "native": "rising long-term interest rates named among the shocks weighing on the outlook; a sharp repricing in financial markets named as a downside risk",
+      "scale": "qualitative"
+     },
+     "quant": [],
+     "quote": "a sharp repricing in financial markets, mounting cyber risks, or more extreme weather events",
+     "confidence": null
     }
    ],
    "status": "established",
@@ -915,6 +933,24 @@
       }
      ],
      "quote": "heavily tilted to the downside",
+     "confidence": null
+    },
+    {
+     "source": "oecd-eo",
+     "title": "OECD Economic Outlook, Volume 2026 Issue 2: Growth Holds, but with Thinner Buffers",
+     "date": "2026-12-04",
+     "url": "https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef.html",
+     "verification": "primary (publication page abstract and press-release headline checked 4 Dec 2026; the full PDF refused automated access, so growth percentages are not entered)",
+     "method": "modelling and projections",
+     "geo": "global",
+     "independence": "oecd",
+     "horizon": "2026–2028",
+     "rating": {
+      "native": "risks skewed to the downside; a more prolonged Middle East conflict named as a key downside risk, with growth moderating in 2026 before an assumed easing of energy prices",
+      "scale": "qualitative"
+     },
+     "quant": [],
+     "quote": "risks are skewed to the downside",
      "confidence": null
     }
    ],
@@ -1694,8 +1730,8 @@
     "12m",
     "1-5y"
    ],
-   "summary": "West Nile virus, dengue, chikungunya and Crimean-Congo haemorrhagic fever are tracked weekly by ECDC in the EU/EEA.",
-   "hazard": "Mosquito- and tick-borne viruses",
+   "summary": "West Nile virus, dengue, chikungunya and Crimean-Congo haemorrhagic fever are tracked weekly by ECDC in the EU/EEA; the midge-borne Shamonda virus, first detected in Europe in 2026, is spreading among livestock.",
+   "hazard": "Mosquito-, tick- and midge-borne viruses",
    "exposure": "EU/EEA population, especially southern Europe in summer",
    "consequences": "Local outbreaks, pressure on blood safety and health services",
    "match": [
@@ -1704,7 +1740,10 @@
     "chikungunya",
     "crimean-congo",
     "tick-borne",
-    "mosquito"
+    "mosquito",
+    "shamonda",
+    "culicoides",
+    "biting midge"
    ],
    "coding": null,
    "assessments": [
@@ -1725,6 +1764,36 @@
      "quant": [],
      "confidence": null,
      "quote": null
+    },
+    {
+     "source": "ecdc-cdtr",
+     "title": "Joint animal and public health risk assessment of Shamonda virus in the European Union (EFSA and ECDC)",
+     "date": "2026-11-30",
+     "url": "https://www.ecdc.europa.eu/en/publications-data/joint-animal-and-public-health-risk-assessment-shamonda-virus-european-union",
+     "via": "https://www.efsa.europa.eu/en/news/shamonda-efsa-and-ecdc-assess-animal-and-public-health-risks",
+     "verification": "primary (ECDC publication page, EFSA Journal abstract 12476 and EFSA news item checked 4 Dec 2026)",
+     "method": "expert risk assessment",
+     "geo": "europe",
+     "independence": "ecdc-efsa",
+     "horizon": "12 months",
+     "rating": {
+      "native": "public-health impact low for the general population and medium for severely immunocompromised people (medium certainty); further spread to unaffected EU areas within 12 months highly likely (high certainty)",
+      "scale": "ECDC/EFSA qualitative impact and likelihood with certainty"
+     },
+     "quant": [
+      {
+       "value": 1,
+       "unit": "human infections",
+       "measure": "human Shamonda virus infections reported to date"
+      },
+      {
+       "value": 10,
+       "unit": "% of animals (lower bound, 'more than')",
+       "measure": "animals with clinical signs on affected cattle farms"
+      }
+     ],
+     "quote": "Further spread to currently unaffected EU areas within 12 months was assessed as highly likely (high certainty).",
+     "confidence": "high (spread); medium (public-health impact)"
     }
    ],
    "status": "established",

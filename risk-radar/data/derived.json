@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-04",
  "windowDays": 1095,
  "risks": {
   "geo-geoeconomic-confrontation": {
@@ -84,14 +84,15 @@
    "convergence": 0.4
   },
   "fin-sovereign-yields": {
-   "independent": 2,
-   "mentions": 2,
+   "independent": 3,
+   "mentions": 3,
    "methods": [
     "expert risk assessment",
-    "modelling and market analysis"
+    "modelling and market analysis",
+    "modelling and projections"
    ],
    "quantified": false,
-   "convergence": 0.4
+   "convergence": 0.8
   },
   "fin-nonbank-private-credit": {
    "independent": 2,
@@ -104,13 +105,14 @@
    "convergence": 0.4
   },
   "eco-energy-growth-shock": {
-   "independent": 1,
-   "mentions": 1,
+   "independent": 2,
+   "mentions": 2,
    "methods": [
+    "modelling and projections",
     "modelling and scenario analysis"
    ],
    "quantified": true,
-   "convergence": 0.0
+   "convergence": 0.4
   },
   "cli-extreme-weather": {
    "independent": 4,
@@ -199,13 +201,14 @@
    "convergence": 0.4
   },
   "hlt-vector-borne-europe": {
-   "independent": 1,
-   "mentions": 1,
+   "independent": 2,
+   "mentions": 2,
    "methods": [
+    "expert risk assessment",
     "observation"
    ],
-   "quantified": false,
-   "convergence": 0.0
+   "quantified": true,
+   "convergence": 0.4
   },
   "food-emerging-safety-hazards": {
    "independent": 1,
