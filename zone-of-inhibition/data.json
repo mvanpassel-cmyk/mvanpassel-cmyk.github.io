@@ -1,0 +1,2599 @@
+{
+ "meta": {
+  "title": "Zone of Inhibition",
+  "subtitle": "Twelve years of global promises on antimicrobial resistance, and how far each one reached",
+  "checked": "2026-12-07",
+  "checkedNote": "Checked on 7 December 2026, day two of the Abuja conference. The Abuja Compact is due to be adopted on 8 December; its items follow the draft as reported.",
+  "nextCheck": "After the final Abuja Compact text is published, then whenever a major dataset lands (TrACSS each autumn, GLASS, ANIMUSE, JMP)."
+ },
+ "statuses": [
+  {
+   "id": "delivered",
+   "label": "Delivered",
+   "icon": "✓",
+   "desc": "Done, on time or close to it."
+  },
+  {
+   "id": "late",
+   "label": "Delivered late",
+   "icon": "◷",
+   "desc": "Done, but well past the promised date."
+  },
+  {
+   "id": "ontrack",
+   "label": "On track",
+   "icon": "↗",
+   "desc": "Measured and moving at a pace that reaches the target."
+  },
+  {
+   "id": "partial",
+   "label": "Partial",
+   "icon": "◐",
+   "desc": "Real progress, but short of what was promised or too slow."
+  },
+  {
+   "id": "offtrack",
+   "label": "Off track",
+   "icon": "✕",
+   "desc": "Far from the target, flat or going the wrong way."
+  },
+  {
+   "id": "failed",
+   "label": "Not delivered",
+   "icon": "⊘",
+   "desc": "The deadline passed and it did not happen, or it was quietly dropped."
+  },
+  {
+   "id": "early",
+   "label": "Too early",
+   "icon": "…",
+   "desc": "Not yet due, or adopted this week."
+  },
+  {
+   "id": "nodata",
+   "label": "No public data",
+   "icon": "?",
+   "desc": "We could not find evidence either way."
+  }
+ ],
+ "meetings": [
+  {
+   "id": "hague2014",
+   "short": "The Hague 2014",
+   "disk": "HAG 14",
+   "year": 2014,
+   "date": "25–26 Jun 2014",
+   "place": "The Hague, Netherlands",
+   "kind": "Ministerial conference",
+   "name": "Ministerial Conference on Antibiotic Resistance: Joining Forces for Future Health",
+   "doc": "Outcome Statement",
+   "docUrl": "https://zoek.officielebekendmakingen.nl/blg-387295.pdf",
+   "who": "Health and agriculture ministers; no count of signatories given.",
+   "blurb": "The first ministerial meeting: it pushed for a WHO Global Action Plan and a UN high-level meeting, and set out One Health priorities."
+  },
+  {
+   "id": "unga2016",
+   "short": "UNGA 2016",
+   "disk": "UNG 16",
+   "year": 2016,
+   "date": "21 Sep 2016",
+   "place": "New York",
+   "kind": "UN high-level meeting",
+   "name": "First UN General Assembly High-Level Meeting on AMR",
+   "doc": "Political declaration (A/RES/71/3)",
+   "docUrl": "https://press.un.org/en/2016/ga11825.doc.htm",
+   "who": "All UN Member States, by acclamation.",
+   "blurb": "AMR became only the fourth health issue taken up by the General Assembly. Commitments were broad and almost free of numbers."
+  },
+  {
+   "id": "noordwijk2019",
+   "short": "Noordwijk 2019",
+   "disk": "NOO 19",
+   "year": 2019,
+   "date": "19–20 Jun 2019",
+   "place": "Noordwijk, Netherlands",
+   "kind": "Ministerial conference",
+   "name": "2nd Global High-Level Ministerial Conference on AMR: Accelerating Ambitions for Future Health",
+   "doc": "Conference outcomes (no single negotiated text)",
+   "docUrl": "https://www.woah.org/en/new-multi-partner-trust-fund-launched-to-combat-antimicrobial-resistance-globally/",
+   "who": "About 40 countries.",
+   "blurb": "Remembered for launching the AMR Multi-Partner Trust Fund, with a first Dutch contribution."
+  },
+  {
+   "id": "muscat2022",
+   "short": "Muscat 2022",
+   "disk": "MUS 22",
+   "year": 2022,
+   "date": "24–25 Nov 2022",
+   "place": "Muscat, Oman",
+   "kind": "Ministerial conference",
+   "name": "3rd Global High-Level Ministerial Conference on AMR",
+   "doc": "Muscat Ministerial Manifesto",
+   "docUrl": "https://www.who.int/news/item/25-11-2022-quadripartite-welcomes-new-political-commitments-in-fight-against-antimicrobial-resistance",
+   "who": "Endorsed by 47 Member States.",
+   "blurb": "The first numerical targets: less antimicrobial use on farms, no growth promoters, more Access antibiotics."
+  },
+  {
+   "id": "unga2024",
+   "short": "UNGA 2024",
+   "disk": "UNG 24",
+   "year": 2024,
+   "date": "26 Sep 2024",
+   "place": "New York",
+   "kind": "UN high-level meeting",
+   "name": "Second UN General Assembly High-Level Meeting on AMR",
+   "doc": "Political declaration (A/RES/79/2)",
+   "docUrl": "https://documents.un.org/doc/undoc/gen/n24/292/73/pdf/n2429273.pdf",
+   "who": "All UN Member States.",
+   "blurb": "The densest set of promises so far: a 10% cut in deaths, money, prevention, diagnostics and a new evidence panel, mostly by 2030."
+  },
+  {
+   "id": "jeddah2024",
+   "short": "Jeddah 2024",
+   "disk": "JED 24",
+   "year": 2024,
+   "date": "15–16 Nov 2024",
+   "place": "Jeddah, Saudi Arabia",
+   "kind": "Ministerial conference",
+   "name": "4th Global High-Level Ministerial Conference on AMR: From Declaration to Implementation",
+   "doc": "Jeddah Commitments",
+   "docUrl": "https://moh.gov.sa/Documents/16_11_THE_JEDDAH_COMMITMENTS.pdf",
+   "who": "Ministers from 57 countries took part.",
+   "blurb": "Turned the UN declaration into machinery: a troika, conferences every two years, and Saudi-based hubs."
+  },
+  {
+   "id": "abuja2026",
+   "short": "Abuja 2026",
+   "disk": "ABU 26",
+   "year": 2026,
+   "date": "6–8 Dec 2026",
+   "place": "Abuja, Nigeria",
+   "kind": "Ministerial conference",
+   "name": "5th Global High-Level Ministerial Conference on AMR: One Health, Advancing Global AMR Commitments to Local Action",
+   "doc": "Abuja Compact (draft; adoption due 8 Dec)",
+   "docUrl": "https://5thghlamr.health.gov.ng/",
+   "who": "The first one in Africa; ministers from health, agriculture and environment.",
+   "blurb": "Billed as the meeting that moves from promises to implementation. The disk has just been placed on the plate."
+  }
+ ],
+ "threads": [
+  {
+   "id": "deaths",
+   "label": "Deaths"
+  },
+  {
+   "id": "plans",
+   "label": "National action plans"
+  },
+  {
+   "id": "money",
+   "label": "Money"
+  },
+  {
+   "id": "data",
+   "label": "Surveillance and data"
+  },
+  {
+   "id": "humanuse",
+   "label": "Antibiotic use in people"
+  },
+  {
+   "id": "farm",
+   "label": "Antimicrobial use on farms"
+  },
+  {
+   "id": "agp",
+   "label": "Growth promoters and last-resort drugs"
+  },
+  {
+   "id": "prevention",
+   "label": "Prevention: IPC, WASH, vaccines"
+  },
+  {
+   "id": "dxrd",
+   "label": "Diagnostics, R&D and access"
+  },
+  {
+   "id": "environment",
+   "label": "Environment"
+  },
+  {
+   "id": "awareness",
+   "label": "Awareness and education"
+  },
+  {
+   "id": "governance",
+   "label": "Global machinery and evidence"
+  }
+ ],
+ "ambitions": [
+  {
+   "id": "H1",
+   "m": "hague2014",
+   "thread": "governance",
+   "text": "Back a WHO Global Action Plan on AMR, to be adopted in 2015, and help implement it.",
+   "deadline": "2015",
+   "kind": "deadline",
+   "status": "delivered",
+   "evidence": "The World Health Assembly adopted the plan in May 2015. Its successor, the plan for 2026–2036, followed in May 2026.",
+   "src": [
+    "bwho2017",
+    "whoGap2026"
+   ]
+  },
+  {
+   "id": "H2",
+   "m": "hague2014",
+   "thread": "governance",
+   "text": "Call for a UN General Assembly high-level meeting on AMR in 2016.",
+   "deadline": "2016",
+   "kind": "deadline",
+   "status": "delivered",
+   "evidence": "Held in New York on 21 September 2016. A second one followed in 2024 and a third is set for 2029.",
+   "src": [
+    "un2016",
+    "pd2024"
+   ]
+  },
+  {
+   "id": "H3",
+   "m": "hague2014",
+   "thread": "plans",
+   "text": "Health ministers lead a cross-government, One Health approach at home.",
+   "deadline": "",
+   "kind": "general",
+   "status": "partial",
+   "evidence": "In 2026, 55% of countries that answered the TrACSS survey rate their multisectoral mechanism as functioning (level C or higher), up from 20% in 2017.",
+   "src": [
+    "tracss"
+   ]
+  },
+  {
+   "id": "H4",
+   "m": "hague2014",
+   "thread": "data",
+   "text": "Harmonised, standardised surveillance of antimicrobial use and resistance.",
+   "deadline": "",
+   "kind": "general",
+   "status": "partial",
+   "evidence": "WHO's GLASS system had 130 countries enrolled by 2024, and 104 sent resistance data in 2021–2023. About 46% of countries sent no resistance data for 2023.",
+   "src": [
+    "quadBiennial",
+    "frontiers"
+   ]
+  },
+  {
+   "id": "H5",
+   "m": "hague2014",
+   "thread": "agp",
+   "text": "A common position on reserving new and last-resort antimicrobials for human medicine.",
+   "deadline": "",
+   "kind": "general",
+   "status": "offtrack",
+   "evidence": "Drugs WHO rates as critically important, such as tylosin, are still used as growth promoters, and four countries reported colistin for growth promotion to WOAH in 2026.",
+   "src": [
+    "woahAnimuse2026"
+   ]
+  },
+  {
+   "id": "H6",
+   "m": "hague2014",
+   "thread": "farm",
+   "text": "Get livestock and fish farmers to cut antibiotic use through better husbandry, animal health and hygiene.",
+   "deadline": "",
+   "kind": "general",
+   "status": "offtrack",
+   "evidence": "Antimicrobial use in animals fell only 3% between 2019 and 2024.",
+   "src": [
+    "woahAnimuse2026"
+   ]
+  },
+  {
+   "id": "H7",
+   "m": "hague2014",
+   "thread": "dxrd",
+   "text": "New partnerships, public–private included, to develop antimicrobials, diagnostics, vaccines and alternatives.",
+   "deadline": "",
+   "kind": "general",
+   "status": "partial",
+   "evidence": "New funders exist, yet the clinical antibacterial pipeline shrank from 97 agents (2023) to 90 (2025). Only 15 are innovative and 5 work against a critical-priority pathogen.",
+   "src": [
+    "whoPipeline2025",
+    "cidrapPipeline"
+   ]
+  },
+  {
+   "id": "H8",
+   "m": "hague2014",
+   "thread": "awareness",
+   "text": "Raise awareness, and establish a global Antibiotic Awareness Day.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "delivered",
+   "evidence": "It became a full week: World AMR Awareness Week runs every year from 18 to 24 November.",
+   "src": [
+    "unepWaaw"
+   ]
+  },
+  {
+   "id": "H9",
+   "m": "hague2014",
+   "thread": "governance",
+   "text": "Research the size, epidemiology and economic cost of AMR.",
+   "deadline": "",
+   "kind": "general",
+   "status": "delivered",
+   "evidence": "The GRAM burden estimates (Lancet 2022 and 2024) and the World Bank's 2017 economic study now underpin the UN targets.",
+   "src": [
+    "gram2024",
+    "pd2024"
+   ]
+  },
+  {
+   "id": "H10",
+   "m": "hague2014",
+   "thread": "governance",
+   "text": "Six countries pledged follow-up meetings in 2014–15: Ghana, Indonesia, Norway, Oman, Sweden and the United States.",
+   "deadline": "2015",
+   "kind": "deadline",
+   "status": "nodata",
+   "evidence": "Norway's Oslo meeting produced 'Commitments to Responsible Use of Antimicrobials in Humans' (2014). We did not trace the other five one by one.",
+   "src": [
+    "bwho2015",
+    "hague"
+   ]
+  },
+  {
+   "id": "U1",
+   "m": "unga2016",
+   "thread": "plans",
+   "text": "Develop multisectoral national action plans in line with the Global Action Plan.",
+   "deadline": "",
+   "kind": "general",
+   "status": "delivered",
+   "evidence": "Plans went from 79 countries (2017) to 170 (2024), or 178 by WHO's internal count. In 2026, 173 of the 183 countries that answered TrACSS had one.",
+   "src": [
+    "quadBiennial",
+    "tracss"
+   ]
+  },
+  {
+   "id": "U2",
+   "m": "unga2016",
+   "thread": "money",
+   "text": "Mobilise adequate, predictable and sustained funding for national plans.",
+   "deadline": "",
+   "kind": "general",
+   "status": "offtrack",
+   "evidence": "In 2024 only 10% of countries had a specific budget line for their AMR plan.",
+   "src": [
+    "quadBiennial"
+   ]
+  },
+  {
+   "id": "U3",
+   "m": "unga2016",
+   "thread": "governance",
+   "text": "Secretary-General to set up an ad hoc Interagency Coordination Group (IACG) and report back at the 73rd session.",
+   "deadline": "2019",
+   "kind": "deadline",
+   "status": "delivered",
+   "evidence": "The IACG was set up and reported in 2019. Its advice led to the Global Leaders Group, the multi-stakeholder platform and, eventually, the evidence panel.",
+   "src": [
+    "sgIacg",
+    "qjsIpea"
+   ]
+  },
+  {
+   "id": "U4",
+   "m": "unga2016",
+   "thread": "dxrd",
+   "text": "WHO, FAO and OIE to finalise a global development and stewardship framework for new antimicrobials, diagnostics and vaccines.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "failed",
+   "evidence": "A draft roadmap (2017) and a draft framework (2018) went out for consultation. No final framework followed.",
+   "src": [
+    "gdsf",
+    "un2016"
+   ]
+  },
+  {
+   "id": "U5",
+   "m": "unga2016",
+   "thread": "awareness",
+   "text": "Raise awareness of AMR across human, animal and environmental health.",
+   "deadline": "",
+   "kind": "general",
+   "status": "partial",
+   "evidence": "Countries rating their awareness work at the top two TrACSS levels: 28% in 2017, 36% in 2026. The Quadripartite calls progress stagnant.",
+   "src": [
+    "tracss",
+    "quadBiennial"
+   ]
+  },
+  {
+   "id": "N1",
+   "m": "noordwijk2019",
+   "thread": "money",
+   "text": "Launch an AMR Multi-Partner Trust Fund run by FAO, OIE and WHO.",
+   "deadline": "2019",
+   "kind": "mechanism",
+   "status": "delivered",
+   "evidence": "Launched in Noordwijk on 19 June 2019. UNEP joined the partnership in 2022.",
+   "src": [
+    "woahMptf2019",
+    "qjs2025"
+   ]
+  },
+  {
+   "id": "N2",
+   "m": "noordwijk2019",
+   "thread": "money",
+   "text": "Raise the fund's immediate appeal of US$70 million for the 2019–2020 workplan.",
+   "deadline": "2020",
+   "kind": "target",
+   "status": "failed",
+   "evidence": "Six years later the fund had received US$34.5 million in total (end 2025), from five donors.",
+   "src": [
+    "woahMptf2019",
+    "mptf2025"
+   ]
+  },
+  {
+   "id": "N3",
+   "m": "noordwijk2019",
+   "thread": "money",
+   "text": "Netherlands: about US$5 million to start the fund.",
+   "deadline": "2019",
+   "kind": "deadline",
+   "status": "delivered",
+   "evidence": "Paid. By the end of 2025 the Netherlands had deposited US$9.9 million in total, the second-largest donor after the United Kingdom.",
+   "src": [
+    "rijks2019",
+    "mptf2025"
+   ]
+  },
+  {
+   "id": "N4",
+   "m": "noordwijk2019",
+   "thread": "dxrd",
+   "text": "Netherlands: €5 million over five years to GARDP for new antibiotics.",
+   "deadline": "2024",
+   "kind": "deadline",
+   "status": "nodata",
+   "evidence": "We found no public close-out of this pledge.",
+   "src": [
+    "rijks2019"
+   ]
+  },
+  {
+   "id": "N5",
+   "m": "noordwijk2019",
+   "thread": "governance",
+   "text": "Act quickly on the IACG's recommendations for global governance.",
+   "deadline": "",
+   "kind": "general",
+   "status": "late",
+   "evidence": "The Global Leaders Group (2020) and the Multi-Stakeholder Partnership Platform (2022) followed. The independent evidence panel the IACG asked for launches only now, in Abuja.",
+   "src": [
+    "qjsIpea",
+    "react2019"
+   ]
+  },
+  {
+   "id": "M1",
+   "m": "muscat2022",
+   "thread": "farm",
+   "text": "Cut the total amount of antimicrobials used in agrifood systems by at least 30–50% by 2030.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "offtrack",
+   "evidence": "Animal use fell 3% between 2019 and 2024. The 2024 UN declaration then dropped the number altogether.",
+   "src": [
+    "whoMuscat",
+    "woahAnimuse2026",
+    "medicalbrief"
+   ],
+   "target": "farm"
+  },
+  {
+   "id": "M2",
+   "m": "muscat2022",
+   "thread": "agp",
+   "text": "Zero use of medically important antimicrobials in animals for non-veterinary purposes, such as growth promotion, and in crops for non-plant-health purposes.",
+   "deadline": "",
+   "kind": "target",
+   "status": "offtrack",
+   "evidence": "Nearly one in five WOAH Members still use antimicrobials as growth promoters, about the same share as a decade ago.",
+   "src": [
+    "omanMoh",
+    "woahAnimuse2026"
+   ],
+   "target": "agp"
+  },
+  {
+   "id": "M3",
+   "m": "muscat2022",
+   "thread": "humanuse",
+   "text": "Access-group antibiotics at least 60% of all human antibiotic use by 2030.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "partial",
+   "evidence": "Access made up 57% of use in the countries reporting to GLASS (December 2026). 58% of reporting countries already reach 60%.",
+   "src": [
+    "whoMuscat",
+    "glassDash2026",
+    "whoCta2025"
+   ],
+   "target": "access"
+  },
+  {
+   "id": "M4",
+   "m": "muscat2022",
+   "thread": "plans",
+   "text": "Revise national action plans with funding, milestones and national targets.",
+   "deadline": "",
+   "kind": "general",
+   "status": "offtrack",
+   "evidence": "In 2026, 23% of countries report full implementation of their plan with the necessary financing (TrACSS level D or E).",
+   "src": [
+    "tracss"
+   ]
+  },
+  {
+   "id": "M5",
+   "m": "muscat2022",
+   "thread": "data",
+   "text": "Report data to GLASS (WHO), InFARM (FAO) and ANIMUSE (WOAH).",
+   "deadline": "",
+   "kind": "general",
+   "status": "partial",
+   "evidence": "157 countries report to ANIMUSE and 117 have reported resistance data to GLASS, but only 28 had sent animal and food resistance data to InFARM by December 2024.",
+   "src": [
+    "quadBiennial",
+    "glassDash2026"
+   ]
+  },
+  {
+   "id": "M6",
+   "m": "muscat2022",
+   "thread": "money",
+   "text": "Public and private financiers to fund national plans and innovation.",
+   "deadline": "",
+   "kind": "general",
+   "status": "offtrack",
+   "evidence": "Dedicated budget lines for AMR plans remain rare: 10% of countries in 2024.",
+   "src": [
+    "quadBiennial"
+   ]
+  },
+  {
+   "id": "P1",
+   "m": "unga2024",
+   "thread": "deaths",
+   "text": "Cut deaths associated with bacterial AMR by 10% by 2030, from 4.95 million in 2019 to about 4.46 million.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "offtrack",
+   "para": "16",
+   "evidence": "The latest estimate is 4.71 million (2021). Forecasts point to about 5.8 million in 2030, some 30% above the target.",
+   "src": [
+    "gram2024",
+    "frontiers"
+   ],
+   "target": "deaths"
+  },
+  {
+   "id": "P2",
+   "m": "unga2024",
+   "thread": "plans",
+   "text": "By 2030 every country implements a funded One Health plan with national targets and a working coordination mechanism.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "offtrack",
+   "para": "24",
+   "evidence": "In 2026, 75% of countries implement their plan at least partly and 23% fully with financing. 55% have a functioning coordination mechanism.",
+   "src": [
+    "tracss"
+   ]
+  },
+  {
+   "id": "P3",
+   "m": "unga2024",
+   "thread": "governance",
+   "text": "Quadripartite to update the Global Action Plan on AMR by 2026.",
+   "deadline": "2026",
+   "kind": "deadline",
+   "status": "delivered",
+   "para": "25",
+   "evidence": "WOAH's members adopted the 2026–2036 plan on 21 May 2026 and the World Health Assembly two days later. FAO and UNEP are following.",
+   "src": [
+    "whoGap2026",
+    "woahGap2026"
+   ]
+  },
+  {
+   "id": "P4",
+   "m": "unga2024",
+   "thread": "governance",
+   "text": "Formalise the Quadripartite Joint Secretariat as the central coordinating mechanism.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "delivered",
+   "para": "26",
+   "evidence": "Formalised by the declaration itself. WHO hosts it as a standing secretariat with liaison officers at FAO, UNEP and WOAH.",
+   "src": [
+    "woahQjs",
+    "qjs2025"
+   ]
+  },
+  {
+   "id": "P5",
+   "m": "unga2024",
+   "thread": "money",
+   "text": "Keep the biennial ministerial conferences and broaden the donor base of the AMR Multi-Partner Trust Fund.",
+   "deadline": "",
+   "kind": "general",
+   "status": "partial",
+   "para": "28",
+   "evidence": "The conferences continue: Jeddah 2024, Abuja 2026, Brazil in 2028. The fund still had only five donors at the end of 2025.",
+   "src": [
+    "mptf2025",
+    "vonBrazil"
+   ]
+  },
+  {
+   "id": "P6",
+   "m": "unga2024",
+   "thread": "governance",
+   "text": "Establish an Independent Panel on Evidence for Action against AMR (IPEA) in 2025.",
+   "deadline": "2025",
+   "kind": "deadline",
+   "status": "late",
+   "para": "30",
+   "evidence": "Consultations ran through 2025 and 2026. The panel launches at the Abuja conference on 7 December 2026, about a year late.",
+   "src": [
+    "qjsRoadmap",
+    "unepIpea"
+   ]
+  },
+  {
+   "id": "P7",
+   "m": "unga2024",
+   "thread": "money",
+   "text": "US$100 million in catalytic funding so that at least 60% of countries have a funded national plan by 2030.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "offtrack",
+   "para": "36",
+   "evidence": "The trust fund has received US$34.5 million since 2019, of which US$4.0 million in 2025. Funded plans: 23% of countries in 2026.",
+   "src": [
+    "mptf2025",
+    "tracss"
+   ],
+   "target": "fundedNap"
+  },
+  {
+   "id": "P8",
+   "m": "unga2024",
+   "thread": "prevention",
+   "text": "100% of countries with basic water, sanitation, hygiene and waste services in all health facilities by 2030.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "offtrack",
+   "para": "62",
+   "evidence": "In 2025, 85% of health facilities had basic water, 72% basic hygiene and 71% basic waste services, but only 40% had basic sanitation.",
+   "src": [
+    "fpjJmp",
+    "oagJmp",
+    "jmp2026"
+   ],
+   "target": "wash"
+  },
+  {
+   "id": "P9",
+   "m": "unga2024",
+   "thread": "prevention",
+   "text": "90% of countries meet all WHO minimum requirements for infection prevention and control by 2030.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "offtrack",
+   "para": "62",
+   "evidence": "6% of countries met all minimum requirements in 2023–24, although 71% now have an active programme.",
+   "src": [
+    "whoIpc2024"
+   ],
+   "target": "ipc"
+  },
+  {
+   "id": "P10",
+   "m": "unga2024",
+   "thread": "humanuse",
+   "text": "At least 70% of human antibiotic use from WHO's Access group by 2030.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "offtrack",
+   "para": "64",
+   "evidence": "57% in countries reporting to GLASS, and only one in four countries reaches 70% (December 2026).",
+   "src": [
+    "glassDash2026"
+   ],
+   "target": "access"
+  },
+  {
+   "id": "P11",
+   "m": "unga2024",
+   "thread": "agp",
+   "text": "Phase out medically important antimicrobials as growth promoters. No deadline was set.",
+   "deadline": "",
+   "kind": "general",
+   "status": "offtrack",
+   "para": "66",
+   "evidence": "The share of WOAH Members using growth promoters has not moved in a decade. Countries that allow them use 45% more antimicrobials.",
+   "src": [
+    "woahAnimuse2026"
+   ],
+   "target": "agp"
+  },
+  {
+   "id": "P12",
+   "m": "unga2024",
+   "thread": "farm",
+   "text": "Strive to meaningfully reduce antimicrobial use in agrifood systems by 2030. No number was set.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "offtrack",
+   "para": "69",
+   "evidence": "Down 3% from 2019 to 2024. The new Global Action Plan warns farm use could rise 29.5% by 2040 without change.",
+   "src": [
+    "woahAnimuse2026",
+    "gapFarm",
+    "arcNov2026"
+   ],
+   "target": "farm"
+  },
+  {
+   "id": "P13",
+   "m": "unga2024",
+   "thread": "prevention",
+   "text": "Every country has an animal vaccination strategy with an implementation plan by 2030.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "nodata",
+   "para": "72",
+   "evidence": "No global indicator exists yet. Investment in animal-health vaccines has fallen 59% since 2018.",
+   "src": [
+    "quadBiennial"
+   ]
+  },
+  {
+   "id": "P14",
+   "m": "unga2024",
+   "thread": "data",
+   "text": "All countries report quality AMR and use data through GLASS, ANIMUSE and InFARM by 2030.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "partial",
+   "para": "99",
+   "evidence": "104 of 194 countries sent resistance data to GLASS for 2023, and 157 report animal use to ANIMUSE. Only 59 WOAH Members make their animal data public.",
+   "src": [
+    "frontiers",
+    "quadBiennial",
+    "arcNov2026"
+   ],
+   "target": "glass"
+  },
+  {
+   "id": "P15",
+   "m": "unga2024",
+   "thread": "dxrd",
+   "text": "80% of countries can test resistance in all GLASS bacterial and fungal pathogens by 2030.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "offtrack",
+   "para": "100",
+   "evidence": "In TrACSS 2026, 66 countries (34% of 194) report reference-lab testing for all 12 bacteria and both fungi. 131 (68%) cover all 12 bacteria.",
+   "src": [
+    "tracss"
+   ],
+   "target": "ast"
+  },
+  {
+   "id": "P16",
+   "m": "unga2024",
+   "thread": "environment",
+   "text": "Quadripartite to consider a system to monitor antimicrobial residues and resistance in the environment.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "offtrack",
+   "para": "101",
+   "evidence": "No global system yet. 11 countries report a national environmental AMR surveillance system (TrACSS 2026).",
+   "src": [
+    "tracss"
+   ]
+  },
+  {
+   "id": "P17",
+   "m": "unga2024",
+   "thread": "data",
+   "text": "95% of countries take part in the annual TrACSS survey by 2030.",
+   "deadline": "2030",
+   "kind": "target",
+   "status": "ontrack",
+   "para": "102",
+   "evidence": "Reached early: 186 countries (96%) in 2024. It slipped to 183 (94%) in 2026; the United States did not respond.",
+   "src": [
+    "quadBiennial",
+    "tracss"
+   ],
+   "target": "tracss"
+  },
+  {
+   "id": "P18",
+   "m": "unga2024",
+   "thread": "governance",
+   "text": "Quadripartite to lead biennial global reviews of the AMR response.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "ontrack",
+   "para": "103",
+   "evidence": "The second biennial report came out in July 2026.",
+   "src": [
+    "quadBiennial"
+   ]
+  },
+  {
+   "id": "P19",
+   "m": "unga2024",
+   "thread": "governance",
+   "text": "Secretary-General's progress report during the 81st General Assembly session.",
+   "deadline": "2027",
+   "kind": "deadline",
+   "status": "early",
+   "para": "105",
+   "evidence": "Due during the session that ends in September 2027.",
+   "src": [
+    "pd2024"
+   ]
+  },
+  {
+   "id": "P20",
+   "m": "unga2024",
+   "thread": "governance",
+   "text": "Next UN high-level meeting on AMR in 2029.",
+   "deadline": "2029",
+   "kind": "deadline",
+   "status": "early",
+   "para": "106",
+   "evidence": "Scope and format to be agreed no later than the 83rd session.",
+   "src": [
+    "pd2024"
+   ]
+  },
+  {
+   "id": "J1",
+   "m": "jeddah2024",
+   "thread": "governance",
+   "text": "Help the Quadripartite set up the Independent Panel on Evidence for Action in 2025.",
+   "deadline": "2025",
+   "kind": "deadline",
+   "status": "late",
+   "evidence": "Launching at the Abuja conference on 7 December 2026.",
+   "src": [
+    "qjsRoadmap",
+    "escmid"
+   ]
+  },
+  {
+   "id": "J2",
+   "m": "jeddah2024",
+   "thread": "governance",
+   "text": "Build the UN 2030 goals into the next Global Action Plan and its monitoring framework.",
+   "deadline": "2026",
+   "kind": "deadline",
+   "status": "delivered",
+   "evidence": "The 2026–2036 plan adopted in May 2026 reflects the 2024 commitments.",
+   "src": [
+    "whoGap2026",
+    "channelAfrica"
+   ]
+  },
+  {
+   "id": "J3",
+   "m": "jeddah2024",
+   "thread": "environment",
+   "text": "Ask UNEP, through the Quadripartite, to set up an environmental surveillance system.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "offtrack",
+   "evidence": "No global system has been announced. 11 countries report national environmental AMR surveillance (TrACSS 2026).",
+   "src": [
+    "tracss"
+   ]
+  },
+  {
+   "id": "J4",
+   "m": "jeddah2024",
+   "thread": "plans",
+   "text": "Create national AMR coordinating mechanisms where none exist, with sustainable financing and monitoring.",
+   "deadline": "",
+   "kind": "general",
+   "status": "partial",
+   "evidence": "Countries with no mechanism at all fell from 26 in 2024 to 11 in 2026. Financing is the weak part.",
+   "src": [
+    "tracss"
+   ]
+  },
+  {
+   "id": "J5",
+   "m": "jeddah2024",
+   "thread": "data",
+   "text": "Report regularly to GLASS, ANIMUSE and InFARM, and share genomic data where national law allows.",
+   "deadline": "",
+   "kind": "general",
+   "status": "partial",
+   "evidence": "59 WOAH Members had made their ANIMUSE data public by April 2026, up from 39 in January 2025.",
+   "src": [
+    "arcNov2026"
+   ]
+  },
+  {
+   "id": "J6",
+   "m": "jeddah2024",
+   "thread": "governance",
+   "text": "Regular meetings of food, drug and environment regulators, toward a common approach.",
+   "deadline": "",
+   "kind": "general",
+   "status": "partial",
+   "evidence": "The Quadripartite held a second Global Regulatory Authorities Summit on AMR in January 2026.",
+   "src": [
+    "unepReg"
+   ]
+  },
+  {
+   "id": "J7",
+   "m": "jeddah2024",
+   "thread": "agp",
+   "text": "Apply Codex guidance on prudent use and work toward ending antibiotics as growth promoters.",
+   "deadline": "",
+   "kind": "general",
+   "status": "offtrack",
+   "evidence": "123 countries have laws against growth promoters (TrACSS 2026, up from 98 in 2021), but use persists in about one in five WOAH Members.",
+   "src": [
+    "tracss",
+    "woahAnimuse2026"
+   ]
+  },
+  {
+   "id": "J8",
+   "m": "jeddah2024",
+   "thread": "farm",
+   "text": "WOAH to develop a veterinary equivalent of WHO's AWaRe antibiotic grouping.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "partial",
+   "evidence": "WOAH is revising the categorisation of its list of veterinary antimicrobials and is piloting new criteria in 2026.",
+   "src": [
+    "woahAmrwg2026"
+   ]
+  },
+  {
+   "id": "J9",
+   "m": "jeddah2024",
+   "thread": "awareness",
+   "text": "An AMR One Health Learning Hub in Saudi Arabia to train people in low- and middle-income countries.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "nodata",
+   "evidence": "Announced in November 2024. We found no public progress report.",
+   "src": [
+    "ksaInitiatives"
+   ]
+  },
+  {
+   "id": "J10",
+   "m": "jeddah2024",
+   "thread": "dxrd",
+   "text": "A Regional Antimicrobial Access and Logistics Hub in Saudi Arabia.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "nodata",
+   "evidence": "Announced as a pilot for WHO's Eastern Mediterranean region. We found no public progress report.",
+   "src": [
+    "hpwJeddah"
+   ]
+  },
+  {
+   "id": "J11",
+   "m": "jeddah2024",
+   "thread": "dxrd",
+   "text": "Invest in life-science and biotech capacity, including Saudi Arabia's 'Biotech Bridge'.",
+   "deadline": "2030",
+   "kind": "general",
+   "status": "nodata",
+   "evidence": "We found no public progress report.",
+   "src": [
+    "ksaInitiatives"
+   ]
+  },
+  {
+   "id": "J12",
+   "m": "jeddah2024",
+   "thread": "awareness",
+   "text": "Education, public campaigns and prescribing guidelines for all sectors.",
+   "deadline": "",
+   "kind": "general",
+   "status": "partial",
+   "evidence": "39% of countries ran campaigns reaching most priority groups (2024). AMR is in the curricula of all health trainees in 12–13% of high and upper-middle income countries, and in no lower-income country.",
+   "src": [
+    "quadBiennial"
+   ]
+  },
+  {
+   "id": "J13",
+   "m": "jeddah2024",
+   "thread": "prevention",
+   "text": "Implement WHO's IPC Global Action Plan 2024–2030 and the patient-safety plan.",
+   "deadline": "",
+   "kind": "general",
+   "status": "offtrack",
+   "evidence": "38% of countries rate their IPC programme at the top two TrACSS levels in 2026. WHO's IPC action plan aims for 50% by 2026, on a measure that also uses SPAR.",
+   "src": [
+    "tracss",
+    "whoIpcDash"
+   ]
+  },
+  {
+   "id": "J14",
+   "m": "jeddah2024",
+   "thread": "governance",
+   "text": "A troika of past, present and next host countries to hold countries to account.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "delivered",
+   "evidence": "Saudi Arabia sits in the troika at Abuja, where Nigeria is to hand over to Brazil, announced as host for 2028.",
+   "src": [
+    "abujaEvent",
+    "vonBrazil"
+   ]
+  },
+  {
+   "id": "J15",
+   "m": "jeddah2024",
+   "thread": "money",
+   "text": "Convene development banks, donors and philanthropies twice a year, and draw up a long-term financing roadmap.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "nodata",
+   "evidence": "We found no public record of these meetings or of a roadmap.",
+   "src": [
+    "jeddah"
+   ]
+  },
+  {
+   "id": "J16",
+   "m": "jeddah2024",
+   "thread": "governance",
+   "text": "Hold the ministerial conference every two years, the next one in 2026.",
+   "deadline": "2026",
+   "kind": "deadline",
+   "status": "delivered",
+   "evidence": "Abuja, 6–8 December 2026.",
+   "src": [
+    "abujaSite"
+   ]
+  },
+  {
+   "id": "A1",
+   "m": "abuja2026",
+   "thread": "plans",
+   "text": "Recommit to the goals of the 2024 UN political declaration.",
+   "deadline": "",
+   "kind": "general",
+   "status": "early",
+   "evidence": "In the draft Compact; adoption due 8 December 2026.",
+   "src": [
+    "hpwAbuja"
+   ]
+  },
+  {
+   "id": "A2",
+   "m": "abuja2026",
+   "thread": "money",
+   "text": "Put more AMR spending into routine government planning and budgets, and bring finance ministries in.",
+   "deadline": "",
+   "kind": "general",
+   "status": "early",
+   "evidence": "The draft notes that only about 10% of national plans are adequately financed.",
+   "src": [
+    "hpwAbuja"
+   ]
+  },
+  {
+   "id": "A3",
+   "m": "abuja2026",
+   "thread": "data",
+   "text": "Strengthen surveillance of resistance and of consumption (antibiotics, antiparasitics, antivirals) and report routinely to WHO, FAO and WOAH.",
+   "deadline": "",
+   "kind": "general",
+   "status": "early",
+   "evidence": "In the draft Compact.",
+   "src": [
+    "hpwAbuja"
+   ]
+  },
+  {
+   "id": "A4",
+   "m": "abuja2026",
+   "thread": "prevention",
+   "text": "Step up infection prevention, clean water and sanitation, diagnostics, appropriate antibiotics, R&D and regional manufacturing.",
+   "deadline": "",
+   "kind": "general",
+   "status": "early",
+   "evidence": "In the draft Compact.",
+   "src": [
+    "hpwAbuja"
+   ]
+  },
+  {
+   "id": "A5",
+   "m": "abuja2026",
+   "thread": "money",
+   "text": "Ask the World Bank, regional development banks and other funders to weigh AMR in grants and lending.",
+   "deadline": "",
+   "kind": "general",
+   "status": "early",
+   "evidence": "In the draft Compact.",
+   "src": [
+    "hpwAbuja"
+   ]
+  },
+  {
+   "id": "A6",
+   "m": "abuja2026",
+   "thread": "governance",
+   "text": "Report progress publicly and follow up through the troika.",
+   "deadline": "",
+   "kind": "mechanism",
+   "status": "early",
+   "evidence": "Host first: President Tinubu ordered annual reports on Nigeria's AMR response at the opening on 7 December.",
+   "src": [
+    "ptTinubu",
+    "agricNg"
+   ]
+  },
+  {
+   "id": "A7",
+   "m": "abuja2026",
+   "thread": "governance",
+   "text": "Hand the presidency to Brazil, host of the sixth conference in 2028.",
+   "deadline": "2028",
+   "kind": "deadline",
+   "status": "early",
+   "evidence": "Announced by Nigeria's ministries; the programme still lists the incoming host as to be confirmed.",
+   "src": [
+    "vonBrazil",
+    "abujaEvent"
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "id": "deaths",
+   "label": "Deaths associated with bacterial AMR",
+   "unit": "million a year",
+   "lowerBetter": true,
+   "scale": [
+    4.0,
+    6.0
+   ],
+   "baseline": {
+    "v": 4.95,
+    "y": "2019"
+   },
+   "latest": {
+    "v": 4.71,
+    "y": "2021"
+   },
+   "target": {
+    "v": 4.46,
+    "y": "2030"
+   },
+   "forecast": {
+    "v": 5.8,
+    "y": "2030"
+   },
+   "status": "offtrack",
+   "from": "UNGA 2024",
+   "note": "The 2021 estimate is below the 2019 baseline, but forecasts rise to about 5.8 million by 2030.",
+   "src": [
+    "gram2024",
+    "frontiers"
+   ]
+  },
+  {
+   "id": "access",
+   "label": "Human antibiotic use from the Access group",
+   "unit": "%",
+   "scale": [
+    0,
+    100
+   ],
+   "latest": {
+    "v": 57,
+    "y": "2026 dashboard"
+   },
+   "target": {
+    "v": 70,
+    "y": "2030"
+   },
+   "target2": {
+    "v": 60,
+    "y": "2030",
+    "label": "Muscat"
+   },
+   "status": "offtrack",
+   "from": "Muscat 2022 · UNGA 2024",
+   "note": "Only one in four reporting countries reaches 70%; 58% reach the older 60% benchmark.",
+   "src": [
+    "glassDash2026",
+    "whoCta2025"
+   ]
+  },
+  {
+   "id": "fundedNap",
+   "label": "Countries with a funded national action plan",
+   "unit": "%",
+   "scale": [
+    0,
+    100
+   ],
+   "latest": {
+    "v": 23,
+    "y": "2026"
+   },
+   "target": {
+    "v": 60,
+    "y": "2030"
+   },
+   "status": "offtrack",
+   "from": "UNGA 2024",
+   "note": "TrACSS levels D–E: full implementation with the necessary financing. In 2024, 29% had a costed and budgeted plan; 10% a budget line.",
+   "src": [
+    "tracss",
+    "quadBiennial"
+   ]
+  },
+  {
+   "id": "money",
+   "label": "Catalytic money in the AMR trust fund",
+   "unit": "US$ million",
+   "scale": [
+    0,
+    100
+   ],
+   "latest": {
+    "v": 34.5,
+    "y": "end 2025, since 2019"
+   },
+   "target": {
+    "v": 100,
+    "y": "2030"
+   },
+   "status": "offtrack",
+   "from": "UNGA 2024",
+   "note": "US$4.0 million arrived in 2025. The 2019 appeal alone asked for US$70 million.",
+   "src": [
+    "mptf2025"
+   ]
+  },
+  {
+   "id": "ipc",
+   "label": "Countries meeting all WHO minimum IPC requirements",
+   "unit": "%",
+   "scale": [
+    0,
+    100
+   ],
+   "latest": {
+    "v": 6,
+    "y": "2023–24"
+   },
+   "baseline": {
+    "v": 3.8,
+    "y": "2021–22"
+   },
+   "target": {
+    "v": 90,
+    "y": "2030"
+   },
+   "status": "offtrack",
+   "from": "UNGA 2024",
+   "note": "71% of countries have an active IPC programme, but very few meet every minimum requirement.",
+   "src": [
+    "whoIpc2024",
+    "unIpc2022"
+   ]
+  },
+  {
+   "id": "wash",
+   "label": "Health facilities with basic sanitation",
+   "unit": "%",
+   "scale": [
+    0,
+    100
+   ],
+   "latest": {
+    "v": 40,
+    "y": "2025"
+   },
+   "target": {
+    "v": 100,
+    "y": "2030"
+   },
+   "extra": "Basic water 85%, hygiene 72%, waste 71%.",
+   "status": "offtrack",
+   "from": "UNGA 2024",
+   "note": "The target is for every facility in every country; sanitation is the furthest behind.",
+   "src": [
+    "fpjJmp",
+    "oagJmp",
+    "jmp2026"
+   ]
+  },
+  {
+   "id": "ast",
+   "label": "Countries testing all GLASS bacteria and fungi",
+   "unit": "%",
+   "scale": [
+    0,
+    100
+   ],
+   "latest": {
+    "v": 34,
+    "y": "2026"
+   },
+   "target": {
+    "v": 80,
+    "y": "2030"
+   },
+   "extra": "All 12 bacteria only: 68%.",
+   "status": "offtrack",
+   "from": "UNGA 2024",
+   "note": "Our proxy from TrACSS 2026: a national reference lab testing all 12 GLASS bacteria plus both Candida and Aspergillus, out of 194 countries.",
+   "src": [
+    "tracss"
+   ]
+  },
+  {
+   "id": "glass",
+   "label": "Countries sending resistance data to GLASS",
+   "unit": "%",
+   "scale": [
+    0,
+    100
+   ],
+   "latest": {
+    "v": 54,
+    "y": "2023"
+   },
+   "baseline": {
+    "v": 13,
+    "y": "2016"
+   },
+   "target": {
+    "v": 100,
+    "y": "2030"
+   },
+   "status": "partial",
+   "from": "UNGA 2024",
+   "note": "104 of 194 countries, up from 25 in 2016.",
+   "src": [
+    "frontiers",
+    "glassSummary2025"
+   ]
+  },
+  {
+   "id": "tracss",
+   "label": "Countries answering TrACSS",
+   "unit": "%",
+   "scale": [
+    0,
+    100
+   ],
+   "latest": {
+    "v": 94,
+    "y": "2026"
+   },
+   "best": {
+    "v": 96,
+    "y": "2024"
+   },
+   "target": {
+    "v": 95,
+    "y": "2030"
+   },
+   "status": "ontrack",
+   "from": "UNGA 2024",
+   "note": "183 of 194 countries in 2026, down from 186 in 2024.",
+   "src": [
+    "tracss",
+    "quadBiennial"
+   ]
+  },
+  {
+   "id": "farm",
+   "label": "Change in antimicrobial use in animals",
+   "unit": "%",
+   "scale": [
+    -50,
+    10
+   ],
+   "lowerBetter": true,
+   "latest": {
+    "v": -3,
+    "y": "2019–2024"
+   },
+   "target": {
+    "v": -30,
+    "y": "2030",
+    "label": "Muscat −30%"
+   },
+   "target2": {
+    "v": -50,
+    "y": "2030",
+    "label": "−50%"
+   },
+   "status": "offtrack",
+   "from": "Muscat 2022 · UNGA 2024",
+   "note": "WOAH calls the 2030 commitment seriously at risk.",
+   "src": [
+    "woahAnimuse2026",
+    "arcNov2026"
+   ]
+  },
+  {
+   "id": "agp",
+   "label": "WOAH Members still using growth promoters",
+   "unit": "%",
+   "scale": [
+    0,
+    50
+   ],
+   "lowerBetter": true,
+   "latest": {
+    "v": 22,
+    "y": "2023"
+   },
+   "target": {
+    "v": 0,
+    "y": "no date set"
+   },
+   "status": "offtrack",
+   "from": "Muscat 2022 · UNGA 2024",
+   "note": "34 of 157 Members; the share has barely moved since 2017.",
+   "src": [
+    "quadBiennial",
+    "woahAnimuse2026"
+   ]
+  }
+ ],
+ "wins": [
+  {
+   "title": "Plans nearly everywhere",
+   "text": "National AMR plans went from 79 countries in 2017 to 178. In 2026, three in four countries say they are implementing theirs.",
+   "src": [
+    "quadBiennial",
+    "tracss"
+   ]
+  },
+  {
+   "title": "A new Global Action Plan, on time",
+   "text": "The 2026–2036 plan was adopted in May 2026, meeting the UN's 2026 deadline.",
+   "src": [
+    "whoGap2026"
+   ]
+  },
+  {
+   "title": "Countries keep reporting",
+   "text": "TrACSS reached the 95% participation target six years early. GLASS went from 25 reporting countries in 2016 to 104.",
+   "src": [
+    "quadBiennial",
+    "frontiers"
+   ]
+  },
+  {
+   "title": "AWaRe made it into medicine lists",
+   "text": "Countries that adopted WHO's AWaRe grouping in their essential medicines list rose from 36% (2021) to 62% (2026).",
+   "src": [
+    "tracss"
+   ]
+  },
+  {
+   "title": "The machinery got built",
+   "text": "Since 2016: an interagency group, a trust fund, a Global Leaders Group, a formal Quadripartite secretariat, a troika and, from this week, an evidence panel.",
+   "src": [
+    "qjsIpea",
+    "woahQjs",
+    "qjsRoadmap"
+   ]
+  },
+  {
+   "title": "Growth-promoter laws are spreading",
+   "text": "123 countries now have laws against antibiotics as growth promoters, up from 98 in 2021.",
+   "src": [
+    "tracss"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "title": "Deaths are heading the wrong way",
+   "text": "The target is 4.46 million by 2030. Forecasts say about 5.8 million.",
+   "src": [
+    "frontiers"
+   ]
+  },
+  {
+   "title": "The money never came",
+   "text": "23% of countries have a funded plan against a 60% target. The trust fund has raised about a third of the US$100 million goal since 2019, and the 2019 appeal for US$70 million was never met.",
+   "src": [
+    "tracss",
+    "mptf2025"
+   ]
+  },
+  {
+   "title": "Prevention is flat",
+   "text": "6% of countries meet all minimum IPC requirements, against a target of 90%. In TrACSS, IPC levels have barely changed since 2017.",
+   "src": [
+    "whoIpc2024",
+    "tracss"
+   ]
+  },
+  {
+   "title": "Farms barely moved",
+   "text": "Animal use fell 3% in five years, against a 30–50% cut. One in five WOAH Members still use growth promoters, colistin included.",
+   "src": [
+    "woahAnimuse2026"
+   ]
+  },
+  {
+   "title": "Most countries cannot test everything",
+   "text": "34% of countries can test all priority bacteria and fungi, against 80%. Fungal testing is the bottleneck.",
+   "src": [
+    "tracss"
+   ]
+  },
+  {
+   "title": "Deadlines slip, frameworks vanish",
+   "text": "The evidence panel came a year late. The 2016 development and stewardship framework was never finished.",
+   "src": [
+    "qjsRoadmap",
+    "gdsf"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "hague",
+   "title": "Outcome Statement, The Hague ministerial meeting 'Joining Forces for Future Health'",
+   "pub": "Government of the Netherlands",
+   "date": "2014-06-26",
+   "url": "https://zoek.officielebekendmakingen.nl/blg-387295.pdf"
+  },
+  {
+   "id": "bwho2015",
+   "title": "Bulletin of the WHO 2015;93(7) editorial, references to the Hague and Oslo outcome documents",
+   "pub": "WHO",
+   "date": "2015-07",
+   "url": "https://scielosp.org/pdf/bwho/2015.v93n7/439-439/en"
+  },
+  {
+   "id": "bwho2017",
+   "title": "Antimicrobial resistance: translating political commitment into national action",
+   "pub": "Bulletin of the WHO",
+   "date": "2017",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5407258/"
+  },
+  {
+   "id": "un2016",
+   "title": "World health leaders agree on action to combat antimicrobial resistance (GA/11825)",
+   "pub": "UN press",
+   "date": "2016-09-21",
+   "url": "https://press.un.org/en/2016/ga11825.doc.htm"
+  },
+  {
+   "id": "sgIacg",
+   "title": "Interagency Coordination Group on Antimicrobial Resistance",
+   "pub": "UN Secretary-General",
+   "date": "2017",
+   "url": "https://www.un.org/sg/en/node/220922"
+  },
+  {
+   "id": "gdsf",
+   "title": "Global Framework for Development and Stewardship to Combat AMR: draft",
+   "pub": "WHO",
+   "date": "2018",
+   "url": "https://www.who.int/publications/m/item/global-framework-for-development-stewardship-to-combat-antimicrobial-resistance-draft"
+  },
+  {
+   "id": "qjsIpea",
+   "title": "IPEA multi-stakeholder consultations (background: IACG recommendations)",
+   "pub": "Quadripartite Joint Secretariat (IPEA)",
+   "date": "2026",
+   "url": "https://www.qjsamr.org/independent-panel-for-evidence-for-action-against-amr/multi-stakeholder-consultations"
+  },
+  {
+   "id": "react2019",
+   "title": "Five focus areas at the 2nd Ministerial Conference on AMR hosted by the Netherlands",
+   "pub": "ReAct",
+   "date": "2019-06",
+   "url": "https://reactgroup.org/news-and-views/news-and-opinions/year-2019/five-focus-areas-at-the-2nd-ministerial-conference-on-amr-hosted-by-the-netherlands"
+  },
+  {
+   "id": "woahMptf2019",
+   "title": "New Multi-Partner Trust Fund launched to combat antimicrobial resistance globally",
+   "pub": "WOAH",
+   "date": "2019-06-19",
+   "url": "https://www.woah.org/en/new-multi-partner-trust-fund-launched-to-combat-antimicrobial-resistance-globally/"
+  },
+  {
+   "id": "rijks2019",
+   "title": "Ministeriële conferentie: mondiale strijd tegen antibioticaresistentie versnelling hoger",
+   "pub": "Rijksoverheid",
+   "date": "2019-06-19",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2019/06/19/ministeriele-conferentie-mondiale-strijd-tegen-antibioticaresistentie-versnelling-hoger"
+  },
+  {
+   "id": "mptf2025",
+   "title": "AMR Multi-Partner Trust Fund: consolidated annual financial report 2025",
+   "pub": "UN MPTF Office",
+   "date": "2026-05",
+   "url": "https://mptf.undp.org/sites/default/files/documents/2026-05/2025_financial_report_amr_mptf.pdf"
+  },
+  {
+   "id": "whoMuscat",
+   "title": "Quadripartite welcomes new political commitments in fight against antimicrobial resistance (Muscat Manifesto)",
+   "pub": "WHO",
+   "date": "2022-11-25",
+   "url": "https://www.who.int/news/item/25-11-2022-quadripartite-welcomes-new-political-commitments-in-fight-against-antimicrobial-resistance"
+  },
+  {
+   "id": "omanMoh",
+   "title": "AMR Conference came out with Muscat Manifesto",
+   "pub": "Ministry of Health, Oman",
+   "date": "2022-11-25",
+   "url": "https://www.moh.gov.om/en/media-center/news/amr-conference-came-out-with-muscat-manifesto/"
+  },
+  {
+   "id": "pd2024",
+   "title": "Political declaration of the high-level meeting on antimicrobial resistance (A/RES/79/2)",
+   "pub": "UN General Assembly",
+   "date": "2024-10-11",
+   "url": "https://documents.un.org/doc/undoc/gen/n24/292/73/pdf/n2429273.pdf"
+  },
+  {
+   "id": "medicalbrief",
+   "title": "World leaders pledge to slash AMR by 10% (dropped 30% animal-use target)",
+   "pub": "Medical Brief / Health Policy Watch",
+   "date": "2024-10",
+   "url": "https://www.medicalbrief.co.za/?p=185403"
+  },
+  {
+   "id": "jeddah",
+   "title": "The Jeddah Commitments",
+   "pub": "Ministry of Health, Saudi Arabia",
+   "date": "2024-11-16",
+   "url": "https://moh.gov.sa/Documents/16_11_THE_JEDDAH_COMMITMENTS.pdf"
+  },
+  {
+   "id": "hpwJeddah",
+   "title": "Jeddah Conference announces more measures to combat AMR, but implementation plans are still vague",
+   "pub": "Health Policy Watch",
+   "date": "2024-11-18",
+   "url": "https://healthpolicy-watch.news/more-measures-to-combat-amr/"
+  },
+  {
+   "id": "ksaInitiatives",
+   "title": "New initiatives launched as part of Jeddah Commitments",
+   "pub": "Ministry of Health, Saudi Arabia",
+   "date": "2024-11-17",
+   "url": "https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2024-11-17-001.aspx"
+  },
+  {
+   "id": "hpwAbuja",
+   "title": "Ministerial meeting offers governments a chance to recommit to fighting AMR (draft Abuja Compact)",
+   "pub": "Health Policy Watch",
+   "date": "2026-10",
+   "url": "https://healthpolicy-watch.news/governments-asked-to-recommit-to-fighting-antimicrobial-resistance-at-ministerial-meeting/"
+  },
+  {
+   "id": "abujaSite",
+   "title": "5th Global High-Level Ministerial Conference on AMR",
+   "pub": "Federal Ministry of Health, Nigeria",
+   "date": "2026-12",
+   "url": "https://5thghlamr.health.gov.ng/"
+  },
+  {
+   "id": "abujaEvent",
+   "title": "Conference programme: troika handover to the 6th meeting (2028)",
+   "pub": "Federal Ministry of Health, Nigeria",
+   "date": "2026-12",
+   "url": "https://5thghlamr.health.gov.ng/event"
+  },
+  {
+   "id": "vonBrazil",
+   "title": "Nigeria to host first African global AMR conference (handover to Brazil, 2028)",
+   "pub": "Voice of Nigeria",
+   "date": "2026-10",
+   "url": "https://von.gov.ng/nigeria-to-host-first-african-global-amr-conference/"
+  },
+  {
+   "id": "agricNg",
+   "title": "Nigeria to host first-ever global AMR conference on African soil",
+   "pub": "Federal Ministry of Agriculture, Nigeria",
+   "date": "2026-10",
+   "url": "https://agriculture.gov.ng/nigeria-to-host-first-ever-global-amr-conference-on-africa-soil-harps-on-prevention-through-multisectoral-approach/"
+  },
+  {
+   "id": "ptTinubu",
+   "title": "Tinubu orders annual reports on Nigeria's antimicrobial resistance response",
+   "pub": "Premium Times",
+   "date": "2026-12-07",
+   "url": "https://www.premiumtimesng.com/health/health-interviews/930727-tinubu-orders-annual-reports-on-nigerias-antimicrobial-resistance-response.html"
+  },
+  {
+   "id": "qjsRoadmap",
+   "title": "Roadmap for establishing the Independent Panel for Evidence for Action against AMR (IPEA)",
+   "pub": "IPEA roadmap",
+   "date": "2026-08-25",
+   "url": "https://www.qjsamr.org/independent-panel-for-evidence-for-action-against-amr/roadmap"
+  },
+  {
+   "id": "unepIpea",
+   "title": "Launch of the Independent Panel on Evidence for Action against AMR, 7 December 2026",
+   "pub": "UNEP",
+   "date": "2026-12",
+   "url": "https://www.unep.org/resources/filter/sort_by=published_at/sort_order=desc/items_per_page=20/page=0"
+  },
+  {
+   "id": "escmid",
+   "title": "AMR Science-Policy Forum 2026 reports (IPEA launch planned in Abuja)",
+   "pub": "ESCMID",
+   "date": "2026",
+   "url": "https://www.escmid.org/science-research/antimicrobial-resistance/news-archive/science-policy-forum-2026-reports/"
+  },
+  {
+   "id": "whoGap2026",
+   "title": "The World Health Assembly adopts updated Global Action Plan on AMR (2026–2036)",
+   "pub": "WHO",
+   "date": "2026-05-25",
+   "url": "https://who.int/news/item/25-05-2026-the-world-health-assembly-adopts-updated-global-action-plan-on-antimicrobial-resistance-(2026-2036)"
+  },
+  {
+   "id": "woahGap2026",
+   "title": "WOAH Members adopt the updated Global Action Plan on AMR",
+   "pub": "WOAH",
+   "date": "2026-05",
+   "url": "https://www.woah.org/en/woah-members-adopt-the-updated-global-action-plan-on-antimicrobial-resistance/"
+  },
+  {
+   "id": "channelAfrica",
+   "title": "WHO adopts updated global plan to address antimicrobial resistance",
+   "pub": "Channel Africa",
+   "date": "2026-05",
+   "url": "https://www.channelafrica.co.za/channelafrica/?p=35377"
+  },
+  {
+   "id": "woahQjs",
+   "title": "World leaders commit to decisive action on antimicrobial resistance (joint release)",
+   "pub": "WOAH",
+   "date": "2024-09-26",
+   "url": "https://www.woah.org/en/world-leaders-commit-to-decisive-action-on-antimicrobial-resistance/"
+  },
+  {
+   "id": "qjs2025",
+   "title": "The Quadripartite Joint Secretariat on AMR: progress report 2025",
+   "pub": "Quadripartite Joint Secretariat",
+   "date": "2025-11-03",
+   "url": "https://www.qjsamr.org/publications/m/item/the-quadripartite-joint-secretariat-on-amr-progress-report---2025"
+  },
+  {
+   "id": "quadBiennial",
+   "title": "Implementing the global action plan on AMR: second Quadripartite biennial report",
+   "pub": "Quadripartite biennial report",
+   "date": "2026-07",
+   "url": "https://www.woah.org/app/uploads/2026/07/implementing-the-global-action-plan-on-antimicrobial-resistance-second-quadripartite-biennial-report.pdf"
+  },
+  {
+   "id": "frontiers",
+   "title": "How far are we from the 2030 AMR targets? A global assessment of the UNGA commitment gaps (Lin R.)",
+   "pub": "Frontiers in Public Health",
+   "date": "2026-11-27",
+   "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1985298/full"
+  },
+  {
+   "id": "gram2024",
+   "title": "Global burden of bacterial antimicrobial resistance 1990–2021, with forecasts to 2050 (GRAM)",
+   "pub": "The Lancet",
+   "date": "2024-09",
+   "url": "https://doi.org/10.1016/S0140-6736(24)01867-1"
+  },
+  {
+   "id": "whoCta2025",
+   "title": "Global call to action to address antimicrobial resistance",
+   "pub": "WHO",
+   "date": "2025-10",
+   "url": "https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/amr-gcp-asa/global-call-to-action-to-address-amr---oct-2025.pdf"
+  },
+  {
+   "id": "glassDash2026",
+   "title": "WHO updates global AMR dashboard: 150 countries, only one in four meets the Access target",
+   "pub": "GSM Global News",
+   "date": "2026-12-02",
+   "url": "https://gsmglobalnews.com/article/d20261202-sub9383-glassamr1.html"
+  },
+  {
+   "id": "glassSummary2025",
+   "title": "Global antibiotic resistance surveillance report 2025 (GLASS), summary",
+   "pub": "WHO",
+   "date": "2025-10",
+   "url": "https://ora.ox.ac.uk/objects/uuid:bdc10423-c80c-42e8-8de3-5b370bca9178/files/s5712m911t"
+  },
+  {
+   "id": "woahAnimuse2026",
+   "title": "Antimicrobial use reduction slows as number of WOAH Members allowing growth promoters remains the same",
+   "pub": "WOAH (press release)",
+   "date": "2026-11-19",
+   "url": "https://www.einpresswire.com/article/957574965/antimicrobial-use-reduction-slows-as-number-of-woah-members-allowing-antimicrobials-as-growth-promoters-remains-same"
+  },
+  {
+   "id": "arcNov2026",
+   "title": "WOAH's tenth animal antimicrobial use report: conflicting trends, and a 2030 target at risk",
+   "pub": "Antibiotic Resistance Coalition newsletter",
+   "date": "2026-11",
+   "url": "https://anthonydso1.substack.com/p/antibiotic-resistance-coalition-newsletter-00d"
+  },
+  {
+   "id": "gapFarm",
+   "title": "Farm antibiotic use could rise 29.5% by 2040 as AMR week opens",
+   "pub": "Global Agriculture",
+   "date": "2026-11-18",
+   "url": "https://www.global-agriculture.com/food-nutrition-wellness/farm-antibiotic-use-could-rise-29-5-by-2040-as-amr-week-opens/"
+  },
+  {
+   "id": "whoIpc2024",
+   "title": "New report highlights need for sustained investment in infection prevention and control programmes",
+   "pub": "WHO",
+   "date": "2024-11-29",
+   "url": "https://www.who.int/news/item/29-11-2024-new-report-highlights-need-for-sustained-investment-in-infection-prevention-and-control-programmes"
+  },
+  {
+   "id": "unIpc2022",
+   "title": "Clean hands may make the difference between life and death (first global IPC report)",
+   "pub": "UN News",
+   "date": "2022-05",
+   "url": "https://news.un.org/en/story/2022/05/1117672"
+  },
+  {
+   "id": "whoIpcDash",
+   "title": "IPC global progress dashboard and targets",
+   "pub": "WHO",
+   "date": "2026",
+   "url": "https://data.who.int/dashboards/ipc"
+  },
+  {
+   "id": "fpjJmp",
+   "title": "6 in 10 health facilities worldwide fail to meet basic sanitation standards (WHO/UNICEF JMP)",
+   "pub": "Free Press Journal",
+   "date": "2026-08",
+   "url": "https://www.freepressjournal.in/world/6-in-10-health-facilities-worldwide-fail-to-meet-basic-sanitation-standards-who-unicef"
+  },
+  {
+   "id": "oagJmp",
+   "title": "WHO and UNICEF report highlights major gaps in health facility sanitation",
+   "pub": "Open Access Government",
+   "date": "2026-08",
+   "url": "https://www.openaccessgovernment.org/who-and-unicef-report-highlights-major-gaps-in-health-facility-sanitation/213286/"
+  },
+  {
+   "id": "jmp2026",
+   "title": "Progress on WASH, environmental cleaning and waste management in health care facilities 2015–2025",
+   "pub": "WHO/UNICEF JMP",
+   "date": "2026-08",
+   "url": "https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/"
+  },
+  {
+   "id": "whoPipeline2025",
+   "title": "WHO releases new reports on new tests and treatments in development for bacterial infections",
+   "pub": "WHO",
+   "date": "2025-10-02",
+   "url": "https://www.who.int/news/item/02-10-2025-who-releases-new-reports-on-new-tests-and-treatments-in-development-for-bacterial-infections"
+  },
+  {
+   "id": "cidrapPipeline",
+   "title": "Reports identify weakness in global pipeline for new antibiotics, diagnostics",
+   "pub": "CIDRAP",
+   "date": "2025-10",
+   "url": "https://www.cidrap.umn.edu/antimicrobial-stewardship/who-reports-identify-weakness-pipeline-new-antibiotics-diagnostics"
+  },
+  {
+   "id": "unepReg",
+   "title": "Management and response to AMR (second Global Regulatory Authorities Summit)",
+   "pub": "UNEP",
+   "date": "2026",
+   "url": "https://www.unep.org/topics/chemicals-and-pollution-action/pollution-and-health/antimicrobial-resistance-amr/management"
+  },
+  {
+   "id": "woahAmrwg2026",
+   "title": "Antimicrobial Resistance Working Group report to the 93rd General Session",
+   "pub": "WOAH",
+   "date": "2026-05-14",
+   "url": "https://www.woah.org/app/uploads/2026/04/gs93-2026-wd-tech-04-amr-group-en-4.pdf"
+  },
+  {
+   "id": "unepWaaw",
+   "title": "World AMR Awareness Week 2026",
+   "pub": "UNEP",
+   "date": "2026-11",
+   "url": "https://www.unep.org/en/events/campaign/world-amr-awareness-week-2026"
+  },
+  {
+   "id": "tracss",
+   "title": "Tracking AMR Country Self-assessment Survey (TrACSS): data exports 2017–2026, our own tabulation",
+   "pub": "TrACSS data, own tabulation",
+   "date": "2026-09-25",
+   "url": "https://amrcountryprogress.org/"
+  }
+ ],
+ "tracss": {
+  "years": [
+   2017,
+   2018,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "note": "Shares of the countries that answered each round (2017, 2018, 2021–2026; the 2019 and 2020 exports are not published in comparable form). Self-reported. Our own tabulation of the published exports.",
+  "series": [
+   {
+    "id": "plans",
+    "label": "Implementing their national plan",
+    "def": "2017–2021: level D–E (being implemented). 2022–2024: level C–E (approved and being implemented). 2025–2026: level C–E (implemented at least partially). Question wording changed twice.",
+    "pts": [
+     {
+      "y": 2017,
+      "v": 19.2,
+      "k": 29,
+      "n": 151
+     },
+     {
+      "y": 2018,
+      "v": 38.3,
+      "k": 59,
+      "n": 154
+     },
+     {
+      "y": 2021,
+      "v": 58.3,
+      "k": 95,
+      "n": 163
+     },
+     {
+      "y": 2022,
+      "v": 65.7,
+      "k": 109,
+      "n": 166
+     },
+     {
+      "y": 2023,
+      "v": 68.4,
+      "k": 121,
+      "n": 177
+     },
+     {
+      "y": 2024,
+      "v": 67.2,
+      "k": 125,
+      "n": 186
+     },
+     {
+      "y": 2025,
+      "v": 75.0,
+      "k": 138,
+      "n": 184
+     },
+     {
+      "y": 2026,
+      "v": 75.4,
+      "k": 138,
+      "n": 183
+     }
+    ],
+    "breaks": [
+     2022,
+     2025
+    ]
+   },
+   {
+    "id": "funded",
+    "label": "Plan with financing",
+    "def": "2022–2024: level D–E (costed and budgeted, or in the national budget). 2025–2026: level D–E (full implementation with the necessary financing).",
+    "pts": [
+     {
+      "y": 2022,
+      "v": 28.3,
+      "k": 47,
+      "n": 166
+     },
+     {
+      "y": 2023,
+      "v": 27.7,
+      "k": 49,
+      "n": 177
+     },
+     {
+      "y": 2024,
+      "v": 29.0,
+      "k": 54,
+      "n": 186
+     },
+     {
+      "y": 2025,
+      "v": 22.3,
+      "k": 41,
+      "n": 184
+     },
+     {
+      "y": 2026,
+      "v": 23.0,
+      "k": 42,
+      "n": 183
+     }
+    ],
+    "breaks": [
+     2025
+    ],
+    "target": {
+     "v": 60,
+     "y": 2030,
+     "label": "UNGA 2030: 60%"
+    }
+   },
+   {
+    "id": "coord",
+    "label": "Functioning One Health coordination",
+    "def": "Question 2.1 (4.1 before 2022), level C–E.",
+    "pts": [
+     {
+      "y": 2017,
+      "v": 19.9,
+      "k": 30,
+      "n": 151
+     },
+     {
+      "y": 2018,
+      "v": 34.4,
+      "k": 53,
+      "n": 154
+     },
+     {
+      "y": 2021,
+      "v": 50.3,
+      "k": 82,
+      "n": 163
+     },
+     {
+      "y": 2022,
+      "v": 48.8,
+      "k": 81,
+      "n": 166
+     },
+     {
+      "y": 2023,
+      "v": 52.0,
+      "k": 92,
+      "n": 177
+     },
+     {
+      "y": 2024,
+      "v": 46.2,
+      "k": 86,
+      "n": 186
+     },
+     {
+      "y": 2025,
+      "v": 54.9,
+      "k": 101,
+      "n": 184
+     },
+     {
+      "y": 2026,
+      "v": 54.6,
+      "k": 100,
+      "n": 183
+     }
+    ]
+   },
+   {
+    "id": "hsurv",
+    "label": "Standardised national AMR surveillance (human)",
+    "def": "Level D–E.",
+    "pts": [
+     {
+      "y": 2017,
+      "v": 25.8,
+      "k": 39,
+      "n": 151
+     },
+     {
+      "y": 2018,
+      "v": 25.3,
+      "k": 39,
+      "n": 154
+     },
+     {
+      "y": 2021,
+      "v": 53.4,
+      "k": 87,
+      "n": 163
+     },
+     {
+      "y": 2022,
+      "v": 56.6,
+      "k": 94,
+      "n": 166
+     },
+     {
+      "y": 2023,
+      "v": 58.2,
+      "k": 103,
+      "n": 177
+     },
+     {
+      "y": 2024,
+      "v": 53.8,
+      "k": 100,
+      "n": 186
+     },
+     {
+      "y": 2025,
+      "v": 58.2,
+      "k": 107,
+      "n": 184
+     },
+     {
+      "y": 2026,
+      "v": 59.6,
+      "k": 109,
+      "n": 183
+     }
+    ]
+   },
+   {
+    "id": "eml",
+    "label": "AWaRe adopted in the essential medicines list",
+    "def": "Level C–E; asked from 2021.",
+    "pts": [
+     {
+      "y": 2021,
+      "v": 36.2,
+      "k": 59,
+      "n": 163
+     },
+     {
+      "y": 2022,
+      "v": 42.2,
+      "k": 70,
+      "n": 166
+     },
+     {
+      "y": 2023,
+      "v": 44.6,
+      "k": 79,
+      "n": 177
+     },
+     {
+      "y": 2024,
+      "v": 48.4,
+      "k": 90,
+      "n": 186
+     },
+     {
+      "y": 2025,
+      "v": 58.2,
+      "k": 107,
+      "n": 184
+     },
+     {
+      "y": 2026,
+      "v": 62.3,
+      "k": 114,
+      "n": 183
+     }
+    ]
+   },
+   {
+    "id": "agp",
+    "label": "Law against antibiotic growth promoters",
+    "def": "Yes; asked from 2021.",
+    "pts": [
+     {
+      "y": 2021,
+      "v": 60.1,
+      "k": 98,
+      "n": 163
+     },
+     {
+      "y": 2022,
+      "v": 66.3,
+      "k": 110,
+      "n": 166
+     },
+     {
+      "y": 2023,
+      "v": 62.1,
+      "k": 110,
+      "n": 177
+     },
+     {
+      "y": 2024,
+      "v": 65.6,
+      "k": 122,
+      "n": 186
+     },
+     {
+      "y": 2025,
+      "v": 63.0,
+      "k": 116,
+      "n": 184
+     },
+     {
+      "y": 2026,
+      "v": 67.2,
+      "k": 123,
+      "n": 183
+     }
+    ]
+   },
+   {
+    "id": "ipc",
+    "label": "IPC programme at the top two levels",
+    "def": "Level D–E. WHO's IPC action plan aims for 50% by 2026 (a measure that also uses SPAR).",
+    "pts": [
+     {
+      "y": 2017,
+      "v": 36.4,
+      "k": 55,
+      "n": 151
+     },
+     {
+      "y": 2018,
+      "v": 31.2,
+      "k": 48,
+      "n": 154
+     },
+     {
+      "y": 2021,
+      "v": 34.4,
+      "k": 56,
+      "n": 163
+     },
+     {
+      "y": 2022,
+      "v": 38.0,
+      "k": 63,
+      "n": 166
+     },
+     {
+      "y": 2023,
+      "v": 38.4,
+      "k": 68,
+      "n": 177
+     },
+     {
+      "y": 2024,
+      "v": 38.7,
+      "k": 72,
+      "n": 186
+     },
+     {
+      "y": 2025,
+      "v": 35.3,
+      "k": 65,
+      "n": 184
+     },
+     {
+      "y": 2026,
+      "v": 37.7,
+      "k": 69,
+      "n": 183
+     }
+    ],
+    "target": {
+     "v": 50,
+     "y": 2026,
+     "label": "WHO 2026: 50%"
+    }
+   },
+   {
+    "id": "aware",
+    "label": "Awareness work at the top two levels",
+    "def": "Level D–E (not asked in 2018).",
+    "pts": [
+     {
+      "y": 2017,
+      "v": 27.8,
+      "k": 42,
+      "n": 151
+     },
+     {
+      "y": 2021,
+      "v": 39.9,
+      "k": 65,
+      "n": 163
+     },
+     {
+      "y": 2022,
+      "v": 37.3,
+      "k": 62,
+      "n": 166
+     },
+     {
+      "y": 2023,
+      "v": 39.0,
+      "k": 69,
+      "n": 177
+     },
+     {
+      "y": 2024,
+      "v": 40.3,
+      "k": 75,
+      "n": 186
+     },
+     {
+      "y": 2025,
+      "v": 35.9,
+      "k": 66,
+      "n": 184
+     },
+     {
+      "y": 2026,
+      "v": 36.1,
+      "k": 66,
+      "n": 183
+     }
+    ]
+   },
+   {
+    "id": "part",
+    "label": "Countries answering the survey",
+    "def": "Respondents out of 194 countries.",
+    "pts": [
+     {
+      "y": 2017,
+      "v": 77.8,
+      "k": 151,
+      "n": 194
+     },
+     {
+      "y": 2018,
+      "v": 79.4,
+      "k": 154,
+      "n": 194
+     },
+     {
+      "y": 2021,
+      "v": 84.0,
+      "k": 163,
+      "n": 194
+     },
+     {
+      "y": 2022,
+      "v": 85.6,
+      "k": 166,
+      "n": 194
+     },
+     {
+      "y": 2023,
+      "v": 91.2,
+      "k": 177,
+      "n": 194
+     },
+     {
+      "y": 2024,
+      "v": 95.9,
+      "k": 186,
+      "n": 194
+     },
+     {
+      "y": 2025,
+      "v": 94.8,
+      "k": 184,
+      "n": 194
+     },
+     {
+      "y": 2026,
+      "v": 94.3,
+      "k": 183,
+      "n": 194
+     }
+    ],
+    "target": {
+     "v": 95,
+     "y": 2030,
+     "label": "UNGA 2030: 95%"
+    }
+   }
+  ]
+ },
+ "hosts": {
+  "note": "Self-ratings in TrACSS (A lowest, E highest). Plan, coordination, IPC and AWaRe questions; arrows show change from 2025.",
+  "rows": [
+   {
+    "country": "Netherlands",
+    "role": "The Hague 2014 · Noordwijk 2019",
+    "items": [
+     {
+      "q": "2.3.a",
+      "label": "Plan",
+      "v2026": "C",
+      "v2025": "D"
+     },
+     {
+      "q": "2.1",
+      "label": "Coordination",
+      "v2026": "B",
+      "v2025": "C"
+     },
+     {
+      "q": "3.14",
+      "label": "IPC",
+      "v2026": "E",
+      "v2025": "E"
+     },
+     {
+      "q": "3.17",
+      "label": "AWaRe",
+      "v2026": "E",
+      "v2025": "E"
+     }
+    ],
+    "agpLaw": "Yes",
+    "ast12": true
+   },
+   {
+    "country": "Oman",
+    "role": "Muscat 2022",
+    "items": [
+     {
+      "q": "2.3.a",
+      "label": "Plan",
+      "v2026": "C",
+      "v2025": "C"
+     },
+     {
+      "q": "2.1",
+      "label": "Coordination",
+      "v2026": "E",
+      "v2025": "E"
+     },
+     {
+      "q": "3.14",
+      "label": "IPC",
+      "v2026": "E",
+      "v2025": "E"
+     },
+     {
+      "q": "3.17",
+      "label": "AWaRe",
+      "v2026": "E",
+      "v2025": "E"
+     }
+    ],
+    "agpLaw": "Yes",
+    "ast12": true
+   },
+   {
+    "country": "Saudi Arabia",
+    "role": "Jeddah 2024",
+    "items": [
+     {
+      "q": "2.3.a",
+      "label": "Plan",
+      "v2026": "E",
+      "v2025": "E"
+     },
+     {
+      "q": "2.1",
+      "label": "Coordination",
+      "v2026": "E",
+      "v2025": "E"
+     },
+     {
+      "q": "3.14",
+      "label": "IPC",
+      "v2026": "E",
+      "v2025": "E"
+     },
+     {
+      "q": "3.17",
+      "label": "AWaRe",
+      "v2026": "D",
+      "v2025": "D"
+     }
+    ],
+    "agpLaw": "Yes",
+    "ast12": true
+   },
+   {
+    "country": "Nigeria",
+    "role": "Abuja 2026",
+    "items": [
+     {
+      "q": "2.3.a",
+      "label": "Plan",
+      "v2026": "C",
+      "v2025": "C"
+     },
+     {
+      "q": "2.1",
+      "label": "Coordination",
+      "v2026": "D",
+      "v2025": "D"
+     },
+     {
+      "q": "3.14",
+      "label": "IPC",
+      "v2026": "C",
+      "v2025": "C"
+     },
+     {
+      "q": "3.17",
+      "label": "AWaRe",
+      "v2026": "C",
+      "v2025": "C"
+     }
+    ],
+    "agpLaw": "Yes",
+    "ast12": true
+   },
+   {
+    "country": "Brazil",
+    "role": "2028 (announced)",
+    "items": [
+     {
+      "q": "2.3.a",
+      "label": "Plan",
+      "v2026": "C",
+      "v2025": "C"
+     },
+     {
+      "q": "2.1",
+      "label": "Coordination",
+      "v2026": "C",
+      "v2025": "C"
+     },
+     {
+      "q": "3.14",
+      "label": "IPC",
+      "v2026": "E",
+      "v2025": "E"
+     },
+     {
+      "q": "3.17",
+      "label": "AWaRe",
+      "v2026": "C",
+      "v2025": "C"
+     }
+    ],
+    "agpLaw": "No",
+    "ast12": true
+   }
+  ]
+ }
+}

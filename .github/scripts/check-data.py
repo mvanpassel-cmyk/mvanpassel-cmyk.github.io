@@ -149,6 +149,42 @@ if nphi:
         if not p.get("checked"):
             warn(f"nphi-map: {pid} has no checked date")
 
+# ---- Zone of Inhibition (AMR pledge tracker) ---------------------------------
+zoi = load("zone-of-inhibition/data.json")
+if zoi:
+    st = {s["id"] for s in zoi["statuses"]}
+    ms = {m["id"] for m in zoi["meetings"]}
+    th = {t["id"] for t in zoi["threads"]}
+    src = {s["id"] for s in zoi["sources"]}
+    tg = {t["id"] for t in zoi["targets"]}
+    seen = set()
+    for a in zoi["ambitions"]:
+        aid = a.get("id", "?")
+        if aid in seen:
+            err(f"zone-of-inhibition: duplicate id {aid}")
+        seen.add(aid)
+        if a.get("status") not in st:
+            err(f"zone-of-inhibition: {aid} has unknown status {a.get('status')}")
+        if a.get("m") not in ms:
+            err(f"zone-of-inhibition: {aid} has unknown meeting {a.get('m')}")
+        if a.get("thread") not in th:
+            err(f"zone-of-inhibition: {aid} has unknown thread {a.get('thread')}")
+        if a.get("target") and a["target"] not in tg:
+            err(f"zone-of-inhibition: {aid} links unknown target {a['target']}")
+        if not a.get("src"):
+            err(f"zone-of-inhibition: {aid} has no source")
+        for s in a.get("src", []):
+            if s not in src:
+                err(f"zone-of-inhibition: {aid} cites unknown source {s}")
+    for key in ("targets", "wins", "gaps"):
+        for x in zoi.get(key, []):
+            for s in x.get("src", []):
+                if s not in src:
+                    err(f"zone-of-inhibition: {key} item cites unknown source {s}")
+    for s in zoi["sources"]:
+        if not s.get("url"):
+            err(f"zone-of-inhibition: source {s['id']} has no url")
+
 for w in warnings:
     print("warning:", w)
 for e in errors:

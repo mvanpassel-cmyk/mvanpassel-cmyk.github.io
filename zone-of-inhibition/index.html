@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zone of Inhibition: AMR promises 2014–2026, checked</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Every ambition from five ministerial conferences and two UN declarations on antimicrobial resistance, 2014–2026, checked against the latest evidence: what was delivered, what is off track.">
+<link rel="icon" type="image/png" sizes="32x32" href="/logos/zone-of-inhibition-32.png">
+<link rel="icon" type="image/svg+xml" href="/logos/zone-of-inhibition.svg">
+<link rel="apple-touch-icon" href="/logos/zone-of-inhibition-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: hero with an agar plate (one antibiotic disk per meeting, zone = share kept),
+   then scoreboard, wins and gaps, promise threads, TrACSS trends, hosts, Abuja, ledger, method. */
+:root{
+  color-scheme: light;
+  --bg:#f6f4ef; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#7d7b74; --line:#e2dfd6; --line2:#ecead9;
+  --accent:#e6007e; --cyan:#00a3e0; --yellow:#ffe600;
+  --s-delivered:#0f7b4f; --s-late:#5aa77b; --s-ontrack:#0091c9; --s-partial:#d39400; --s-offtrack:#e6007e; --s-failed:#6b1036; --s-early:#8b93a1; --s-nodata:#c4bfb3;
+  --serif:"Fraunces", Georgia, serif; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#121211; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f8d85; --line:#2e2d2a; --line2:#262522;
+    --s-delivered:#3fbf86; --s-late:#8fd1aa; --s-ontrack:#3cc3f5; --s-partial:#f2c14e; --s-offtrack:#ff4fa6; --s-failed:#c2477f; --s-early:#9aa3b2; --s-nodata:#5b5850;
+  }
+  .kicker i{mix-blend-mode:screen}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:58px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:color-mix(in srgb, currentColor 35%, transparent);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.15}
+h3{font-size:19px;line-height:1.25}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13.5px;line-height:1.5}
+button{font:inherit;color:inherit}
+
+/* hero */
+.hero{padding:34px 0 18px;border-bottom:1px solid var(--line);background:
+  radial-gradient(1200px 420px at 85% -10%, color-mix(in srgb, var(--yellow) 18%, transparent), transparent 60%),
+  radial-gradient(700px 380px at 0% 0%, color-mix(in srgb, var(--cyan) 10%, transparent), transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+@media (min-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px}}
+.kicker{font:500 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:9px;margin:0 0 14px}
+.kicker span{display:inline-flex;isolation:isolate}
+.kicker i{width:12px;height:12px;border-radius:3px;display:inline-block;mix-blend-mode:multiply;margin-right:-4px}
+.kicker i:nth-child(1){background:var(--cyan)}.kicker i:nth-child(2){background:var(--accent)}.kicker i:nth-child(3){background:var(--yellow)}
+h1{font-size:clamp(40px,7.4vw,68px);line-height:.98;font-weight:800;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--ink2)}
+.lede{font-size:clamp(17px,2.1vw,19.5px);line-height:1.5;color:var(--ink2);margin:16px 0 0;max-width:38em}
+.headline{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
+.hl{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.hl b{display:block;font:600 34px/1 var(--mono);letter-spacing:-.02em}
+.hl b small{font-size:16px;color:var(--muted);font-weight:500}
+.hl p{margin:7px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.hl.good b{color:var(--s-delivered)} .hl.bad b{color:var(--s-offtrack)}
+.tally{margin:16px 0 0}
+.tbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);gap:2px}
+.tbar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:9px;font-size:12.5px;color:var(--ink2)}
+.legend button{background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.legend .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.asof{margin:12px 0 0;font:12.5px/1.4 var(--mono);color:var(--muted)}
+
+/* plate */
+.plate-fig{margin:0;position:relative}
+#plate{width:100%;height:auto;display:block;max-width:600px;margin:0 auto;overflow:visible}
+#plate .disk{cursor:pointer}
+#plate .disk:focus{outline:none}
+#plate .disk:focus .ring, #plate .disk:hover .ring, #plate .disk.sel .ring{stroke:var(--accent);stroke-width:3}
+#plate .zlabel{font:600 15px var(--mono);fill:#3b3a36;letter-spacing:-.02em}
+#plate .dlabel{font:600 10.5px var(--mono);fill:#3b3a36;letter-spacing:.04em}
+#plate .mlabel{font:500 13px var(--sans);fill:var(--ink2)}
+#plate .rimtext{font:italic 400 15px var(--serif);fill:#6c675d}
+@media (prefers-color-scheme: dark){#plate .rimtext{fill:#a39d90}}
+.incub{animation:incub 2.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes incub{0%,100%{opacity:.35}50%{opacity:.9}}
+@media (prefers-reduced-motion: reduce){.incub{animation:none;opacity:.6}}
+.plate-cap{font-size:13.5px;color:var(--ink2);max-width:36em;margin:6px auto 0;text-align:center}
+.pick{margin:12px auto 0;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;min-height:64px}
+.pick h3{font-size:18px;margin-bottom:3px}
+.pick .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:9px 0 7px;background:var(--line)}
+.pick .bar span{display:block}
+.pick button.go{margin-top:8px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:6px 13px;font-size:13.5px;cursor:pointer}
+.sir{display:inline-block;font:600 11px/1 var(--mono);padding:4px 6px;border-radius:5px;margin-left:6px;vertical-align:2px;border:1px solid currentColor}
+
+/* nav */
+.secnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+.secnav .wrap::-webkit-scrollbar{display:none}
+.secnav a{white-space:nowrap;text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:999px;color:var(--ink2)}
+.secnav a:hover,.secnav a.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+
+section.blk{padding:46px 0 10px}
+.intro{color:var(--ink2);max-width:46em;margin:10px 0 22px}
+
+/* status chips */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;line-height:1;padding:5px 9px 5px 7px;border-radius:999px;white-space:nowrap;
+  background:color-mix(in srgb, var(--c) 15%, transparent);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent)}
+.st i{font-style:normal;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;background:var(--c);color:#fff;font-size:10px}
+
+/* scoreboard */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 13px;display:flex;flex-direction:column;gap:6px}
+.tcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tcard h3{font-size:17px}
+.tcard .from{font:12px/1.3 var(--mono);color:var(--muted)}
+.tcard .big{font:600 36px/1 var(--mono);letter-spacing:-.02em;margin-top:6px}
+.tcard .big small{font:500 14px var(--sans);color:var(--muted);letter-spacing:0;margin-left:4px}
+.tcard .vs{font-size:13.5px;color:var(--ink2)}
+.tcard svg{width:100%;height:auto;display:block;margin:4px 0 2px}
+.tcard .note{font-size:13px;color:var(--ink2);line-height:1.45;margin:0}
+.srcs{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0 0}
+.srcs a{color:var(--muted)}
+.trk-l{font:500 11px var(--mono);fill:var(--ink2)}
+.trk-v{font:600 12px var(--mono);fill:var(--ink)}
+
+/* kept vs broken */
+.kvb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 22px}
+.kvb div{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--surface)}
+.kvb b{font:600 30px/1 var(--mono)}
+.kvb p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+
+/* wins and gaps */
+.wg{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:860px){.wg{grid-template-columns:1fr 1fr}}
+.wg h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.wg ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:w}
+.wg li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px 12px 48px;position:relative;counter-increment:w}
+.wg li::before{content:counter(w);position:absolute;left:14px;top:13px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--mono);color:#fff;background:var(--c)}
+.wg li b{display:block;font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:3px}
+.wg li p{margin:0;font-size:14.5px;color:var(--ink2)}
+
+/* threads */
+.threads{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.tgrid{display:grid;grid-template-columns:minmax(132px,1.35fr) repeat(7,minmax(40px,1fr)) 54px;min-width:560px;align-items:center}
+.tgrid .hd{font:500 11.5px/1.2 var(--mono);color:var(--muted);text-align:center;padding:0 2px 8px;border-bottom:1px solid var(--line)}
+.tgrid .hd.l{text-align:left}
+.trow{display:contents}
+.tlab{font-size:13.5px;padding:10px 8px 10px 0;border-bottom:1px solid var(--line2);line-height:1.25}
+.tcell{position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:3px;padding:8px 2px;border-bottom:1px solid var(--line2);min-height:44px;z-index:1}
+.tline{height:2px;background:color-mix(in srgb, var(--ink) 22%, transparent);align-self:center;margin:0 18px;z-index:0;pointer-events:none}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--surface);cursor:pointer;border:0;padding:0}
+.dot:hover,.dot:focus-visible{transform:scale(1.25);outline:none}
+.tcount{font:600 12px var(--mono);text-align:right;border-bottom:1px solid var(--line2);padding:10px 0;min-height:44px;display:flex;align-items:center;justify-content:flex-end}
+.tnote{margin:16px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.tnote p{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;color:var(--ink2)}
+.tnote b{color:var(--ink)}
+.tgrid .hd .abbr{display:none}
+@media (max-width:600px){
+  .tgrid{grid-template-columns:86px repeat(7,minmax(0,1fr)) 22px;min-width:0}
+  .tgrid .hd .full{display:none} .tgrid .hd .abbr{display:inline}
+  .tgrid .hd{font-size:10px;padding:0 0 6px}
+  .tlab{font-size:12.5px;padding-right:4px}
+  .tcell{gap:2px;padding:8px 0}
+  .dot{width:11px;height:11px;box-shadow:0 0 0 1.5px var(--surface)}
+  .tline{margin:0 5px}
+  .tcount{font-size:11px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap}
+}
+.tip{position:fixed;z-index:50;max-width:300px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:9px 11px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+
+/* trends */
+.trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.trend{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px}
+.trend h3{font-family:var(--sans);font-size:14.5px;font-weight:600;letter-spacing:0}
+.trend .val{font:600 26px/1.1 var(--mono);margin-top:4px}
+.trend .val small{font:500 12.5px var(--sans);color:var(--muted);margin-left:4px}
+.trend svg{width:100%;height:auto;display:block;margin-top:4px}
+.trend .def{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.ax{font:500 10.5px var(--mono);fill:var(--muted)}
+
+/* hosts */
+.hosts{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+.host{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.host h3{font-size:18px}
+.host .role{font:12px/1.3 var(--mono);color:var(--muted);margin:3px 0 10px}
+.lvrow{display:grid;grid-template-columns:86px 1fr 18px;align-items:center;gap:6px;font-size:12.5px;margin:5px 0;color:var(--ink2)}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.lv span{height:16px;border-radius:3px;background:var(--line);font:600 10px/16px var(--mono);text-align:center;color:transparent}
+.lv span.on{background:var(--ink);color:var(--bg)}
+.lv span.was{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.chg{font:600 12px var(--mono);text-align:center}
+.chg.dn{color:var(--s-offtrack)} .chg.up{color:var(--s-delivered)}
+.host .flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.flag{font-size:11.5px;padding:3px 7px;border-radius:6px;background:var(--line2);color:var(--ink2)}
+.flag.no{background:color-mix(in srgb, var(--s-offtrack) 16%, transparent);color:var(--ink)}
+
+/* abuja */
+.abuja{border-radius:20px;padding:20px;background:
+  linear-gradient(135deg, color-mix(in srgb, var(--cyan) 10%, var(--surface)), color-mix(in srgb, var(--yellow) 14%, var(--surface)));border:1px solid var(--line)}
+.abuja ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.abuja li{display:grid;grid-template-columns:32px 1fr;gap:8px;font-size:14.5px}
+.abuja li .i{font:600 12px var(--mono);color:var(--muted);padding-top:2px}
+.live{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--s-offtrack)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;animation:incub 1.6s ease-in-out infinite}
+
+/* ledger */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer;color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .c{font-family:var(--mono);opacity:.7;margin-left:4px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 16px}
+.lrow input,.lrow select{font:inherit;font-size:14px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.lrow input{flex:1 1 220px}
+.count{font-size:13px;color:var(--muted)}
+.amb{display:grid;grid-template-columns:1fr;gap:6px 14px;padding:14px 0;border-top:1px solid var(--line)}
+@media (min-width:760px){.amb{grid-template-columns:150px 1fr 170px}}
+.amb .t{margin:0;font-weight:500}
+.amb .e{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+.amb .meta{font:12px/1.5 var(--mono);color:var(--muted)}
+.amb .meta b{color:var(--ink2);font-weight:500;display:block}
+.mtag{display:inline-block;font:600 11px var(--mono);padding:3px 6px;border-radius:5px;background:var(--line2);color:var(--ink2)}
+
+/* method */
+.method{display:grid;grid-template-columns:1fr;gap:24px;margin-top:18px}
+.method h3{margin:18px 0 8px}.method h3:first-child{margin-top:0}
+.method ul.stl{list-style:none;padding:0}.method ul.stl li{margin:6px 0}
+@media (min-width:860px){.method{grid-template-columns:1fr 1fr}}
+.method p,.method li{font-size:14.5px;color:var(--ink2)}
+.method ul{padding-left:18px}
+.lib{font-size:13px;line-height:1.5;color:var(--ink2);padding-left:18px;columns:1}
+@media (min-width:860px){.lib{columns:2;column-gap:28px}}
+.lib li{break-inside:avoid;margin-bottom:6px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font-size:13px;color:var(--muted)}
+.err{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker"><span><i></i><i></i><i></i></span> AMR promise tracker · 2014–2026</p>
+      <h1>Zone of <em>Inhibition</em></h1>
+      <p class="lede" id="lede">Every ambition from five ministerial conferences and two UN declarations on antimicrobial resistance, checked against the latest evidence.</p>
+      <div class="headline" id="headline"></div>
+      <div class="tally" id="tally"></div>
+      <p class="asof" id="asof"></p>
+    </div>
+    <figure class="plate-fig">
+      <svg id="plate" viewBox="0 0 600 600" role="img" aria-label="Agar plate with one antibiotic disk per meeting; the clear zone around each disk shows the share of its pledges delivered or on track"></svg>
+      <figcaption class="plate-cap">Read it like an antibiogram. Each disk is a meeting; the clear zone around it is the share of its pledges that were delivered or are on track. No zone, no effect. Tap a disk.</figcaption>
+      <div class="pick" id="pick" aria-live="polite"></div>
+    </figure>
+  </div>
+</header>
+
+<nav class="secnav" aria-label="Sections"><div class="wrap" id="secnav">
+  <a href="#scoreboard">2030 scoreboard</a><a href="#wins">Wins and gaps</a><a href="#threads">Promises on repeat</a><a href="#trends">Ten years of self-assessment</a><a href="#hosts">The hosts</a><a href="#abuja">Abuja now</a><a href="#ledger">All 69 pledges</a><a href="#method">Method and sources</a>
+</div></nav>
+
+<main>
+<section class="blk" id="scoreboard"><div class="wrap">
+  <h2>The 2030 scoreboard</h2>
+  <p class="intro">The promises that came with a number. Each bar runs from where the world stands now to where it said it would be. Only one is on track.</p>
+  <div class="kvb" id="kvb"></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="blk" id="wins"><div class="wrap">
+  <h2>What worked, what didn't</h2>
+  <p class="intro">The pattern is consistent: the world is good at building machinery and writing plans, and poor at changing how antimicrobials are used, funded and kept from being needed.</p>
+  <div class="wg" id="wg"></div>
+</div></section>
+
+<section class="blk" id="threads"><div class="wrap">
+  <h2>Promises on repeat</h2>
+  <p class="intro">Each row is one line of promises; each dot one pledge, coloured by its status. A long row of red dots is a promise that keeps being made because it keeps not being kept.</p>
+  <div class="threads"><div class="tgrid" id="tgrid"></div></div>
+  <div class="tnote" id="tnote"></div>
+</div></section>
+
+<section class="blk" id="trends"><div class="wrap">
+  <h2>Ten years of self-assessment</h2>
+  <p class="intro" id="trendIntro"></p>
+  <div class="trends" id="trendGrid"></div>
+</div></section>
+
+<section class="blk" id="hosts"><div class="wrap">
+  <h2>The hosts' own homework</h2>
+  <p class="intro" id="hostIntro"></p>
+  <div class="hosts" id="hostGrid"></div>
+</div></section>
+
+<section class="blk" id="abuja"><div class="wrap">
+  <div class="abuja" id="abujaBox"></div>
+</div></section>
+
+<section class="blk" id="ledger"><div class="wrap">
+  <h2>All pledges</h2>
+  <p class="intro">Each ambition, the evidence we found and where it comes from. Filter by meeting or status, or search.</p>
+  <div class="filters" id="fMeet" role="group" aria-label="Filter by meeting"></div>
+  <div class="filters" id="fStat" role="group" aria-label="Filter by status"></div>
+  <div class="lrow">
+    <input id="q" type="search" placeholder="Search pledges and evidence…" aria-label="Search">
+    <select id="fThread" aria-label="Filter by theme"></select>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="list"></div>
+</div></section>
+
+<section class="blk" id="method"><div class="wrap">
+  <h2>Method and sources</h2>
+  <div class="method" id="methodBox"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+"use strict";
+let D, S = {}, M = {}, SRC = {}, TH = {};
+const GOOD = new Set(["delivered","late","ontrack"]), SKIP = new Set(["early","nodata"]);
+const state = { m:"all", s:"all", t:"all", q:"" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const col = st => `var(--s-${st})`;
+// SVG presentation attributes do not resolve CSS variables in every browser: move them into style.
+const vfix = svg => svg.replace(/<([a-zA-Z]+)([^>]*?)(\/?)>/g, (m, tag, attrs, sl) => {
+  const st = []; attrs = attrs.replace(/\s(fill|stroke)="(var\(--[\w-]+\))"/g, (mm, k, v) => { st.push(k + ":" + v); return ""; });
+  if (!st.length) return m;
+  attrs = /\sstyle="/.test(attrs) ? attrs.replace(/\sstyle="([^"]*)"/, (mm, s0) => ` style="${s0};${st.join(";")}"`) : attrs + ` style="${st.join(";")}"`;
+  return `<${tag}${attrs}${sl}>`;
+});
+const fmt = v => (Math.round(v*100)/100).toLocaleString("en-GB").replace(/^-/, "−");
+const fv = (t, v) => t.unit === "%" ? fmt(v) + "%" : t.unit.startsWith("US$") ? "$" + fmt(v) + "m" : fmt(v) + "m";
+const when = y => /^\d{4}$/.test(String(y)) ? "by " + y : "(" + y + ")";
+
+fetch("data.json", {cache:"no-cache"}).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { D = d; init(); })
+  .catch(e => { document.querySelector("main").innerHTML = `<div class="wrap"><p class="err">Could not load the data (${esc(e.message)}).</p></div>`; });
+
+function init(){
+  D.statuses.forEach(s => S[s.id] = s);
+  D.meetings.forEach(m => M[m.id] = m);
+  D.sources.forEach(s => SRC[s.id] = s);
+  D.threads.forEach(t => TH[t.id] = t);
+  renderHero(); renderPlate(); renderScore(); renderWG(); renderThreads(); renderTrends(); renderHosts(); renderAbuja();
+  renderFilters(); renderList(); renderMethod(); navSpy();
+}
+
+/* ---------- helpers ---------- */
+function chip(st){ const s = S[st]; return `<span class="st" style="--c:${col(st)}"><i aria-hidden="true">${esc(s.icon)}</i>${esc(s.label)}</span>`; }
+function srcLinks(ids){ return ids.map(id => SRC[id] ? `<a href="${esc(SRC[id].url)}" rel="noopener" target="_blank">${esc(SRC[id].pub)}${SRC[id].date ? ", " + esc(SRC[id].date.slice(0,4)) : ""}</a>` : "").filter(Boolean).join(" · "); }
+function zone(mid){
+  const it = D.ambitions.filter(a => a.m === mid), as = it.filter(a => !SKIP.has(a.status)), g = as.filter(a => GOOD.has(a.status));
+  return { n: it.length, assessed: as.length, good: g.length, share: as.length ? g.length / as.length : null, items: it };
+}
+function sir(share){ if (share === null) return ["…","incubating"]; if (share >= .5) return ["S","susceptible"]; if (share >= .25) return ["I","intermediate"]; return ["R","resistant"]; }
+const tip = $("tip");
+function showTip(e, html){ tip.innerHTML = html; tip.classList.add("on"); moveTip(e); }
+function moveTip(e){ const x = Math.min(window.innerWidth - 310, (e.clientX ?? 0) + 14), y = (e.clientY ?? 0) + 14; tip.style.left = Math.max(8, x) + "px"; tip.style.top = y + "px"; }
+function hideTip(){ tip.classList.remove("on"); }
+
+/* ---------- hero ---------- */
+function renderHero(){
+  const A = D.ambitions, n = A.length;
+  const nMeet = D.meetings.filter(m => m.kind.startsWith("Ministerial")).length, nUn = D.meetings.length - nMeet;
+  $("lede").textContent = `All ${n} ambitions from ${nMeet} ministerial conferences and ${nUn} UN declarations on antimicrobial resistance, 2014–2026, checked against the latest evidence.`;
+  const dl = A.filter(a => a.kind === "deadline" && !SKIP.has(a.status)), dlG = dl.filter(a => GOOD.has(a.status));
+  const tg = A.filter(a => a.kind === "target" && !SKIP.has(a.status)), tgG = tg.filter(a => GOOD.has(a.status));
+  $("headline").innerHTML = `
+    <div class="hl good"><b>${dlG.length}<small> / ${dl.length}</small></b><p>dated process promises kept: plans, meetings, panels${dl.some(a=>a.status==="late")?" (some late)":""}</p></div>
+    <div class="hl bad"><b>${tgG.length}<small> / ${tg.length}</small></b><p>numerical targets on track: deaths, use, money, prevention, testing</p></div>`;
+  const order = D.statuses.map(s => s.id), cnt = {};
+  A.forEach(a => cnt[a.status] = (cnt[a.status] || 0) + 1);
+  $("tally").innerHTML = `<div class="tbar" role="img" aria-label="${order.map(s => (cnt[s]||0) + " " + S[s].label).join(", ")}">${order.filter(s => cnt[s]).map(s => `<span style="width:${100*cnt[s]/n}%;background:${col(s)}" title="${esc(S[s].label)}: ${cnt[s]}"></span>`).join("")}</div>
+    <div class="legend">${order.filter(s => cnt[s]).map(s => `<button data-s="${s}"><span class="sw" style="background:${col(s)}"></span>${esc(S[s].label)} <span class="num">${cnt[s]}</span></button>`).join("")}</div>`;
+  $("tally").querySelectorAll("button").forEach(b => b.onclick = () => { state.s = b.dataset.s; state.m = "all"; renderFilters(); renderList(); location.hash = "ledger"; });
+  $("asof").textContent = "Checked " + new Date(D.meta.checked).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}) + " · Abuja, day two";
+}
+
+/* ---------- plate ---------- */
+function renderPlate(){
+  const svg = $("plate"), C = 300, RD = 21, RING = 168;
+  const ms = D.meetings.slice(), centre = ms.pop(); // newest sits in the centre
+  const pos = {}; ms.forEach((m,i) => { const a = (-150 + i*60) * Math.PI/180; pos[m.id] = [C + RING*Math.cos(a), C + RING*Math.sin(a)]; });
+  pos[centre.id] = [C, C];
+  const zr = sh => RD + 4 + 62*sh;
+  let ticks = ""; for (let k=0; k<120; k++){ const a = k*3*Math.PI/180, r1 = 270, r2 = k%10===0 ? 258 : 264; ticks += `<line x1="${C+r1*Math.cos(a)}" y1="${C+r1*Math.sin(a)}" x2="${C+r2*Math.cos(a)}" y2="${C+r2*Math.sin(a)}"/>`; }
+  const zones = D.meetings.map(m => { const z = zone(m.id); return z.share ? `<circle cx="${pos[m.id][0]}" cy="${pos[m.id][1]}" r="${zr(z.share)}" fill="#000" filter="url(#soft)"/>` : ""; }).join("");
+  let disks = "";
+  D.meetings.forEach(m => {
+    const z = zone(m.id), [x,y] = pos[m.id], [code, word] = sir(z.share), lab = m.disk.split(" ");
+    const pct = z.share === null ? "" : Math.round(100*z.share) + "%";
+    const edge = z.share ? `<circle cx="${x}" cy="${y}" r="${zr(z.share)}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-dasharray="3 4"/>` : "";
+    const inc = z.share === null ? `<circle class="incub" cx="${x}" cy="${y}" r="${RD+16}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 6"/>` : "";
+    const labY = z.share ? y - zr(z.share) - 8 : y - RD - 10;
+    disks += `<g class="disk" data-m="${m.id}" tabindex="0" role="button" aria-label="${esc(m.short)}: ${z.good} of ${z.assessed} assessed pledges delivered or on track">
+      ${edge}${inc}
+      <circle cx="${x}" cy="${y+2}" r="${RD}" fill="rgba(0,0,0,.25)"/>
+      <circle class="ring" cx="${x}" cy="${y}" r="${RD}" fill="#fbfaf6" stroke="#d9d4c7" stroke-width="1.5"/>
+      <text class="dlabel" x="${x}" y="${y-2}" text-anchor="middle">${esc(lab[0])}</text>
+      <text class="dlabel" x="${x}" y="${y+10}" text-anchor="middle">${esc(lab[1]||"")}</text>
+      ${pct ? `<text class="zlabel" x="${x}" y="${labY}" text-anchor="middle">${pct}</text>` : `<text class="zlabel" x="${x}" y="${labY}" text-anchor="middle" style="font-size:12px">incubating</text>`}
+    </g>`;
+  });
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="agar" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#c8a45a"/><stop offset=".7" stop-color="#a6843f"/><stop offset="1" stop-color="#7d6230"/></radialGradient>
+      <radialGradient id="glass" cx="50%" cy="50%" r="50%"><stop offset=".9" stop-color="#ffffff" stop-opacity="0"/><stop offset=".97" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".1"/></radialGradient>
+      <filter id="lawnTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .93  0 0 0 0 .9  0 0 0 0 .8  0 0 0 -1.6 1.35"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <filter id="soft"><feGaussianBlur stdDeviation="1.6"/></filter>
+      <mask id="lawnMask"><circle cx="${C}" cy="${C}" r="250" fill="#fff"/>${zones}</mask>
+      <clipPath id="dish"><circle cx="${C}" cy="${C}" r="250"/></clipPath>
+    </defs>
+    <circle cx="${C}" cy="${C}" r="282" fill="#1c1b19"/>
+    <circle cx="${C}" cy="${C}" r="276" fill="#26241f" stroke="#8d877b" stroke-width="2"/>
+    <g stroke="#8d877b" stroke-width="1.2" opacity=".7">${ticks}</g>
+    <circle cx="${C}" cy="${C}" r="250" fill="url(#agar)"/>
+    <g mask="url(#lawnMask)" clip-path="url(#dish)">
+      <circle cx="${C}" cy="${C}" r="250" fill="#ece3cc"/>
+      <rect x="40" y="40" width="520" height="520" fill="#fff" filter="url(#lawnTex)" opacity=".85"/>
+    </g>
+    <circle cx="${C}" cy="${C}" r="252" fill="url(#glass)" pointer-events="none"/>
+    ${disks}
+    <path id="rimPath" d="M ${C-232} ${C} a 232 232 0 0 0 464 0" fill="none"/>
+    <text class="rimtext"><textPath href="#rimPath" startOffset="50%" text-anchor="middle">plate 1 · AMR pledges · read ${new Date(D.meta.checked).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</textPath></text>`;
+  svg.querySelectorAll(".disk").forEach(g => {
+    const go = () => pick(g.dataset.m);
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  // start on the meeting with the smallest measurable zone: the story's sharpest point
+  const worst = D.meetings.map(m => [m.id, zone(m.id).share]).filter(x => x[1] !== null).sort((a,b) => a[1]-b[1])[0];
+  pick(worst ? worst[0] : D.meetings[0].id, true);
+}
+function pick(mid, quiet){
+  const m = M[mid], z = zone(mid), [code, word] = sir(z.share);
+  $("plate").querySelectorAll(".disk").forEach(g => g.classList.toggle("sel", g.dataset.m === mid));
+  const order = D.statuses.map(s => s.id), cnt = {};
+  z.items.forEach(a => cnt[a.status] = (cnt[a.status]||0) + 1);
+  const breakdown = order.filter(s => cnt[s]).map(s => `${cnt[s]} ${S[s].label.toLowerCase()}`).join(" · ");
+  $("pick").innerHTML = `<h3>${esc(m.short)} <span class="sir" style="color:${z.share===null?col("early"):z.share>=.5?col("delivered"):z.share>=.25?col("partial"):col("offtrack")}" title="${word}">${code}</span></h3>
+    <div class="small muted">${esc(m.doc)} · ${esc(m.date)} · ${esc(m.who)}</div>
+    <div class="bar">${order.filter(s => cnt[s]).map(s => `<span style="width:${100*cnt[s]/z.n}%;background:${col(s)}"></span>`).join("")}</div>
+    <div class="small">${z.share === null ? `${z.n} pledges, all too early to judge. ` : `${z.good} of ${z.assessed} assessable pledges delivered or on track (${Math.round(100*z.share)}%). `}${breakdown}.</div>
+    <div class="small muted" style="margin-top:6px">${esc(m.blurb)}</div>
+    <button class="go" type="button">Show its ${z.n} pledges</button>`;
+  $("pick").querySelector(".go").onclick = () => { state.m = mid; state.s = "all"; renderFilters(); renderList(); $("ledger").scrollIntoView({behavior:"smooth"}); };
+}
+
+/* ---------- scoreboard ---------- */
+function track(t){
+  const [lo, hi] = t.scale, X = v => 12 + 276 * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo), y = 30;
+  const an = x => x < 46 ? "start" : x > 254 ? "end" : "middle", ax = x => x < 46 ? Math.max(2, x - 6) : x > 254 ? Math.min(298, x + 6) : x;
+  const c = col(t.status);
+  let s = `<rect x="12" y="${y-4}" width="276" height="8" rx="4" fill="var(--line)"/>`;
+  const L = t.latest.v, T = t.target.v, F = t.forecast ? t.forecast.v : null;
+  const a = F !== null ? Math.min(T, F) : Math.min(L, T), b = F !== null ? Math.max(T, F) : Math.max(L, T);
+  s += `<rect x="${X(a)}" y="${y-4}" width="${Math.max(2, X(b)-X(a))}" height="8" fill="url(#hatch-${t.status})"/>`;
+  if (!t.lowerBetter && lo === 0) s += `<rect x="12" y="${y-4}" width="${Math.max(0, X(L)-12)}" height="8" rx="4" fill="${c}" opacity=".85"/>`;
+  if (t.baseline) s += `<circle cx="${X(t.baseline.v)}" cy="${y}" r="5" fill="var(--surface)" stroke="var(--ink2)" stroke-width="1.6"/><text class="trk-l" x="${ax(X(t.baseline.v))}" y="${y-13}" text-anchor="${an(X(t.baseline.v))}">${fmt(t.baseline.v)} (${esc(t.baseline.y)})</text>`;
+  if (t.best) s += `<circle cx="${X(t.best.v)}" cy="${y}" r="4" fill="var(--surface)" stroke="${c}" stroke-width="1.6"/>`;
+  if (t.target2) s += `<line x1="${X(t.target2.v)}" x2="${X(t.target2.v)}" y1="${y-12}" y2="${y+10}" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="2 2"/><text class="trk-l" x="${ax(X(t.target2.v))}" y="${y-15}" text-anchor="${an(X(t.target2.v))}">${esc(t.target2.label || fmt(t.target2.v))}</text>`;
+  s += `<line x1="${X(T)}" x2="${X(T)}" y1="${y-12}" y2="${y+12}" stroke="var(--ink)" stroke-width="2.2"/><path d="M${X(T)} ${y-12} l9 3.5 -9 3.5z" fill="var(--ink)"/>`;
+  s += `<text class="trk-l" x="${ax(X(T))}" y="${y+24}" text-anchor="${an(X(T))}">${esc(t.target.label || "target " + fmt(T))}</text>`;
+  if (F !== null) s += `<path d="M${X(F)} ${y-7} l7 7 -7 7 -7 -7z" fill="var(--surface)" stroke="${c}" stroke-width="2"/><text class="trk-l" x="${ax(X(F))}" y="${y-12}" text-anchor="${an(X(F))}">forecast ${fmt(F)}</text>`;
+  s += `<circle cx="${X(L)}" cy="${y}" r="7" fill="${c}" stroke="var(--surface)" stroke-width="2"/>`;
+  const pat = `<defs><pattern id="hatch-${t.status}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${c}" opacity=".12"/><line x1="0" y1="0" x2="0" y2="6" stroke="${c}" stroke-width="2.4" opacity=".55"/></pattern></defs>`;
+  return vfix(`<svg viewBox="0 0 300 58" role="img" aria-label="${esc(t.label)}: ${fmt(L)} now, target ${fmt(T)}">${pat}${s}</svg>`);
+}
+function vsLine(t){
+  let v;
+  if (t.unit.startsWith("million")) v = `Target: ${fmt(t.target.v)} million a year ${when(t.target.y)}`;
+  else if (t.target2 && t.target2.v < 0) v = `Target: ${fv(t, t.target.v)} to ${fv(t, t.target2.v)} ${when(t.target.y)}`;
+  else v = `Target: ${fv(t, t.target.v)} ${when(t.target.y)}${t.target2 ? ` (${t.target2.label}: ${fv(t, t.target2.v)})` : ""}`;
+  return esc(v + "." + (t.extra ? " " + t.extra : ""));
+}
+function renderScore(){
+  const A = D.ambitions;
+  const grp = (kinds) => { const it = A.filter(a => kinds.includes(a.kind) && !SKIP.has(a.status)); return [it.filter(a => GOOD.has(a.status)).length, it.length]; };
+  const [dg, dn] = grp(["deadline"]), [mg, mn] = grp(["mechanism"]), [tg, tn] = grp(["target"]), [gg, gn] = grp(["general"]);
+  $("kvb").innerHTML = `
+    <div><b style="color:var(--s-delivered)">${dg}/${dn}</b><p>Dated process promises kept: a plan adopted, a meeting held, a panel set up.</p></div>
+    <div><b style="color:var(--s-partial)">${mg}/${mn}</b><p>New mechanisms working: funds, secretariats, hubs, monitoring systems.</p></div>
+    <div><b style="color:var(--s-offtrack)">${tg}/${tn}</b><p>Numerical targets on track. The one that is: countries answering a survey.</p></div>
+    <div><b style="color:var(--s-offtrack)">${gg}/${gn}</b><p>Broad intentions fully met, such as "raise awareness" or "mobilise funding".</p></div>`;
+  $("cards").innerHTML = D.targets.map(t => `
+    <article class="tcard">
+      <div class="top"><div><h3>${esc(t.label)}</h3><div class="from">${esc(t.from)}</div></div>${chip(t.status)}</div>
+      <div class="big">${fv(t, t.latest.v)}<small>${esc(t.latest.y)}</small></div>
+      <div class="vs">${vsLine(t)}</div>
+      ${track(t)}
+      <p class="note">${esc(t.note)}</p>
+      <p class="srcs">${srcLinks(t.src)}</p>
+    </article>`).join("");
+}
+
+/* ---------- wins and gaps ---------- */
+function renderWG(){
+  const li = (x) => `<li><b>${esc(x.title)}</b><p>${esc(x.text)}</p><p class="srcs">${srcLinks(x.src)}</p></li>`;
+  $("wg").innerHTML = `
+    <div style="--c:var(--s-delivered)"><h3>${chip("delivered")}<span>Where the world kept its word</span></h3><ol>${D.wins.map(li).join("")}</ol></div>
+    <div style="--c:var(--s-offtrack)"><h3>${chip("offtrack")}<span>Where it did not</span></h3><ol>${D.gaps.map(li).join("")}</ol></div>`;
+}
+
+/* ---------- threads ---------- */
+function renderThreads(){
+  const ms = D.meetings, A = D.ambitions;
+  const head = `<div class="hd l">Line of promises</div>${ms.map(m => `<div class="hd" title="${esc(m.short)}"><span class="full">${esc(m.short.replace(/^The /,"")).replace(/ (\d{4})$/, "<br>$1")}</span><span class="abbr">${esc(m.disk).replace(" ", "<br>")}</span></div>`).join("")}<div class="hd"><span class="full">Made</span><span class="abbr">×</span></div>`;
+  const rows = D.threads.map(t => {
+    const by = ms.map(m => A.filter(a => a.thread === t.id && a.m === m.id));
+    const idx = by.map((x,i) => x.length ? i : -1).filter(i => i >= 0);
+    return { t, by, idx };
+  }).sort((a,b) => b.idx.length - a.idx.length || A.filter(x=>x.thread===b.t.id).length - A.filter(x=>x.thread===a.t.id).length);
+  let html = head, r = 2;
+  rows.forEach(({t, by, idx}) => {
+    html += `<div class="tlab" style="grid-row:${r};grid-column:1">${esc(t.label)}</div>`;
+    if (idx.length > 1) html += `<div class="tline" style="grid-row:${r};grid-column:${idx[0]+2} / ${idx[idx.length-1]+3}"></div>`;
+    by.forEach((items, i) => {
+      html += `<div class="tcell" style="grid-row:${r};grid-column:${i+2}">${items.map(a => `<button class="dot" style="--c:${col(a.status)}" data-id="${a.id}" aria-label="${esc(a.id)}: ${esc(S[a.status].label)}"></button>`).join("")}</div>`;
+    });
+    html += `<div class="tcount" style="grid-row:${r};grid-column:9">${idx.length}×</div>`;
+    r++;
+  });
+  $("tgrid").innerHTML = html;
+  const byId = Object.fromEntries(A.map(a => [a.id, a]));
+  $("tgrid").querySelectorAll(".dot").forEach(b => {
+    const a = byId[b.dataset.id];
+    const h = `<b>${esc(a.id)} · ${esc(M[a.m].short)}</b><br>${esc(a.text)}<br><span style="opacity:.8">${esc(S[a.status].label)}: ${esc(a.evidence)}</span>`;
+    b.addEventListener("mouseenter", e => showTip(e, h)); b.addEventListener("mousemove", moveTip); b.addEventListener("mouseleave", hideTip);
+    b.addEventListener("focus", e => { const rc = b.getBoundingClientRect(); showTip({clientX:rc.left, clientY:rc.bottom}, h); }); b.addEventListener("blur", hideTip);
+    b.addEventListener("click", () => { hideTip(); state.m = "all"; state.s = "all"; state.t = "all"; state.q = a.id; $("q").value = a.id; renderFilters(); renderList(); $("ledger").scrollIntoView({behavior:"smooth"}); });
+  });
+  // the three most-repeated lines, with how they fared
+  const notes = rows.filter(x => x.t.id !== "governance").slice(0,3).map(({t, idx}) => {
+    const it = A.filter(a => a.thread === t.id && !SKIP.has(a.status)), g = it.filter(a => GOOD.has(a.status)).length, off = it.filter(a => ["offtrack","failed"].includes(a.status)).length;
+    return `<p><b>${esc(t.label)}:</b> promised at ${idx.length} of ${ms.length} meetings. Of ${it.length} pledges we could assess, ${g} ${g===1?"was":"were"} kept and ${off} ${off===1?"is":"are"} off track or not delivered.</p>`;
+  });
+  $("tnote").innerHTML = notes.join("");
+}
+
+/* ---------- trends ---------- */
+function spark(s){
+  const yrs = D.tracss.years, y0 = 2017, y1 = 2026, W = 320, H = 130, l = 26, r = 40, t = 12, b = 20;
+  const X = y => l + (W-l-r) * (y - y0) / (y1 - y0), Y = v => t + (H-t-b) * (1 - v/100);
+  let g = "";
+  [0,50,100].forEach(v => g += `<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text class="ax" x="${l-5}" y="${Y(v)+3.5}" text-anchor="end">${v}</text>`);
+  [2017,2018,2021,2026].forEach(y => g += `<text class="ax" x="${X(y)}" y="${H-5}" text-anchor="middle">${y===2017?"2017":"’"+String(y).slice(2)}</text>`);
+  g += `<rect x="${X(2018)+6}" y="${t}" width="${X(2021)-X(2018)-12}" height="${H-t-b}" fill="var(--line2)" opacity=".6"/><text class="ax" x="${(X(2018)+X(2021))/2}" y="${t+12}" text-anchor="middle">no data</text>`;
+  (s.breaks||[]).forEach(by => g += `<line x1="${X(by)-.5*(X(by)-X(by-1))}" x2="${X(by)-.5*(X(by)-X(by-1))}" y1="${t}" y2="${H-b}" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="1.5 3"/>`);
+  if (s.target){ g += `<line x1="${l}" x2="${W-r}" y1="${Y(s.target.v)}" y2="${Y(s.target.v)}" stroke="var(--s-offtrack)" stroke-width="1.4" stroke-dasharray="5 3"/><text class="ax" x="${W-r}" y="${Y(s.target.v)-4}" text-anchor="end" style="fill:var(--s-offtrack)">${esc(s.target.label)}</text>`; }
+  const p = s.pts;
+  for (let i=1; i<p.length; i++){
+    const gap = p[i].y - p[i-1].y > 1;
+    g += `<line x1="${X(p[i-1].y)}" y1="${Y(p[i-1].v)}" x2="${X(p[i].y)}" y2="${Y(p[i].v)}" stroke="var(--ink)" stroke-width="2.2" ${gap?'stroke-dasharray="3 4" opacity=".55"':''} stroke-linecap="round"/>`;
+  }
+  p.forEach((q,i) => g += `<circle cx="${X(q.y)}" cy="${Y(q.v)}" r="${i===p.length-1?4.5:3}" fill="${i===p.length-1?"var(--accent)":"var(--ink)"}" stroke="var(--surface)" stroke-width="1.5"><title>${q.y}: ${fmt(q.v)}% (${q.k} of ${q.n})</title></circle>`);
+  const last = p[p.length-1], first = p[0];
+  g += `<text class="ax" x="${X(last.y)+7}" y="${Y(last.v)+4}" style="fill:var(--ink);font-weight:600">${Math.round(last.v)}%</text>`;
+  return vfix(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.label)}: ${p.map(q => q.y + " " + Math.round(q.v) + "%").join(", ")}">${g}</svg>`);
+}
+function renderTrends(){
+  const tr = D.tracss;
+  $("trendIntro").innerHTML = `What countries say about themselves in the annual TrACSS survey, ${tr.years[0]}–${tr.years[tr.years.length-1]}. Plans, coordination and surveillance climbed; infection prevention, awareness and financing barely moved. ${esc(tr.note)} Every country's answers: <a href="../tracss-good-practices/">TrACSS 2026</a>.`;
+  $("trendGrid").innerHTML = tr.series.map(s => {
+    const p = s.pts, last = p[p.length-1], first = p[0], d = last.v - first.v;
+    return `<article class="trend"><h3>${esc(s.label)}</h3>
+      <div class="val">${Math.round(last.v)}%<small>${last.y} · ${d >= 0 ? "+" : "−"}${Math.abs(Math.round(d))} pts since ${first.y}</small></div>
+      ${spark(s)}<p class="def">${esc(s.def)}${s.breaks ? " Dotted lines: question reworded." : ""}</p></article>`;
+  }).join("");
+}
+
+/* ---------- hosts ---------- */
+function renderHosts(){
+  $("hostIntro").textContent = "How the countries that hosted the meetings rate themselves in TrACSS 2026. Hosting is no guarantee of doing well at home; the Netherlands, twice host, marked itself down this year on both its plan and its coordination.";
+  const L = ["A","B","C","D","E"];
+  $("hostGrid").innerHTML = D.hosts.rows.map(h => `
+    <article class="host"><h3>${esc(h.country)}</h3><div class="role">${esc(h.role)}</div>
+      ${h.items.map(it => { const now = L.indexOf(it.v2026), was = L.indexOf(it.v2025), ch = now>=0 && was>=0 && now!==was ? (now>was ? `<span class="chg up" title="Up from ${it.v2025}">↑</span>` : `<span class="chg dn" title="Down from ${it.v2025}">↓</span>`) : `<span class="chg"></span>`;
+        return `<div class="lvrow"><span>${esc(it.label)}</span><span class="lv" aria-label="${esc(it.label)} level ${esc(it.v2026||"none")}">${L.map((x,i) => `<span class="${i===now?"on":""} ${i===was&&was!==now?"was":""}">${x}</span>`).join("")}</span>${ch}</div>`; }).join("")}
+      <div class="flags"><span class="flag ${h.agpLaw==="Yes"?"":"no"}">Growth-promoter law: ${esc(h.agpLaw||"–")}</span><span class="flag ${h.ast12?"":"no"}">Tests all 12 GLASS bacteria: ${h.ast12?"yes":"no"}</span></div>
+    </article>`).join("") + `<p class="small muted" style="grid-column:1/-1;margin:2px 0 0">${esc(D.hosts.note)} A pink outline marks the 2025 level where it changed.</p>`;
+}
+
+/* ---------- Abuja ---------- */
+function renderAbuja(){
+  const m = M.abuja2026, it = D.ambitions.filter(a => a.m === "abuja2026");
+  const ipea = D.ambitions.find(a => a.id === "P6");
+  $("abujaBox").innerHTML = `<span class="live">Live · ${esc(m.date)}</span>
+    <h2 style="margin-top:8px">Abuja: the disk has just been placed</h2>
+    <p class="intro" style="margin-bottom:6px">The Abuja Compact is due to be adopted on 8 December. Until the final text is out, these items follow the draft as reported. Their zone on the plate stays empty until there is something to measure.</p>
+    <ul>${it.map(a => `<li><span class="i">${esc(a.id)}</span><span>${esc(a.text)}${/^In the draft Compact/.test(a.evidence) ? "" : ` <span class="muted small">${esc(a.evidence)}</span>`}</span></li>`).join("")}</ul>
+    <p class="small" style="margin-top:14px">Also in Abuja: the Independent Panel on Evidence for Action against AMR launches on 7 December 2026, a year after the 2025 date the UN set for it. <span class="muted">${srcLinks(ipea.src)}</span></p>
+    <p class="small muted">${srcLinks(["hpwAbuja","abujaSite"])}</p>`;
+}
+
+/* ---------- ledger ---------- */
+function renderFilters(){
+  const A = D.ambitions;
+  $("fMeet").innerHTML = [["all","All meetings",A.length], ...D.meetings.map(m => [m.id, m.short, A.filter(a => a.m === m.id).length])]
+    .map(([id,l,n]) => `<button class="chip" data-m="${id}" aria-pressed="${state.m===id}">${esc(l)}<span class="c">${n}</span></button>`).join("");
+  $("fStat").innerHTML = [["all","All statuses"], ...D.statuses.map(s => [s.id, s.label])]
+    .map(([id,l]) => `<button class="chip" data-s="${id}" aria-pressed="${state.s===id}">${id==="all"?"":`<span class="sw" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${col(id)};margin-right:5px"></span>`}${esc(l)}</button>`).join("");
+  $("fThread").innerHTML = `<option value="all">All themes</option>` + D.threads.map(t => `<option value="${t.id}" ${state.t===t.id?"selected":""}>${esc(t.label)}</option>`).join("");
+}
+$("fMeet").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.m = b.dataset.m; renderFilters(); renderList(); });
+$("fStat").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.s = b.dataset.s; renderFilters(); renderList(); });
+$("fThread").addEventListener("change", e => { state.t = e.target.value; renderList(); });
+$("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); renderList(); });
+function renderList(){
+  const q = state.q.toLowerCase();
+  const it = D.ambitions.filter(a => (state.m==="all" || a.m===state.m) && (state.s==="all" || a.status===state.s) && (state.t==="all" || a.thread===state.t)
+    && (!q || (a.id + " " + a.text + " " + a.evidence + " " + M[a.m].short).toLowerCase().includes(q)));
+  $("count").textContent = `${it.length} of ${D.ambitions.length}`;
+  $("list").innerHTML = it.length ? it.map(a => `
+    <article class="amb">
+      <div>${chip(a.status)}</div>
+      <div><p class="t">${esc(a.text)}</p><p class="e">${esc(a.evidence)}</p><p class="srcs">${srcLinks(a.src)}</p></div>
+      <div class="meta"><span class="mtag">${esc(M[a.m].short)}</span><b>${a.para ? "¶" + esc(a.para) + " · " : ""}${a.deadline ? "Due " + esc(a.deadline) : "No date set"}</b>${esc(TH[a.thread].label)} · ${esc(a.id)}</div>
+    </article>`).join("") : `<p class="muted">Nothing matches these filters.</p>`;
+}
+
+/* ---------- method ---------- */
+function renderMethod(){
+  const used = new Set(); D.ambitions.forEach(a => a.src.forEach(s => used.add(s))); D.targets.forEach(t => t.src.forEach(s => used.add(s)));
+  $("methodBox").innerHTML = `
+    <div>
+      <h3>What counts as an ambition</h3>
+      <p>Every commitment in the outcome documents that carries a number, a date or a new mechanism, plus the main thematic pledges. Paragraphs that only recognise, note or welcome are left out. The 2024 UN declaration has some 44 commitments; the 20 here are the ones with a figure, a deadline or a body to create. Noordwijk 2019 had no single negotiated text, so its items come from the official announcements.</p>
+      <h3>How a status is set</h3>
+      <ul class="stl">${D.statuses.map(s => `<li>${chip(s.id)} ${esc(s.desc)}</li>`).join("")}</ul>
+      <p>The zone on the plate is the share of a meeting's assessable pledges (all but "too early" and "no public data") that were delivered, delivered late or are on track. S, I and R borrow the antibiogram's categories: 50% and up, 25–49%, under 25%.</p>
+      <h3>Caveats</h3>
+      <ul>
+        <li>TrACSS is self-assessment. Countries rate themselves; the scale for national plans was reworded in 2022 and again in 2025.</li>
+        <li>Testing capacity is our proxy from TrACSS: a reference lab that tests all 12 GLASS bacteria and both Candida and Aspergillus.</li>
+        <li>WASH figures are shares of health facilities; the target is every facility in every country.</li>
+        <li>Access shares come from countries that report to GLASS, not from the whole world.</li>
+        <li>Abuja items follow the draft Compact as reported before adoption.</li>
+      </ul>
+      <p>${esc(D.meta.checkedNote)} Next check: ${esc(D.meta.nextCheck)}</p>
+      <p><a href="data.json">Download the data (JSON)</a></p>
+    </div>
+    <div>
+      <h3>Sources</h3>
+      <ol class="lib">${D.sources.filter(s => used.has(s.id)).map(s => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.title)}</a>. ${esc(s.pub)}, ${esc(s.date)}.</li>`).join("")}</ol>
+    </div>`;
+  $("foot").innerHTML = `Zone of Inhibition · ${D.ambitions.length} pledges, ${D.meetings.length} meetings, ${D.sources.length} sources · checked ${esc(D.meta.checked)} · <a href="data.json">data.json</a>`;
+}
+
+/* ---------- section nav highlight ---------- */
+function navSpy(){
+  const links = [...document.querySelectorAll(".secnav a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id)); } }), {rootMargin:"-45% 0px -50% 0px"});
+  secs.forEach(s => s && io.observe(s));
+}
+</script>
+<!-- bezoekersteller: GoatCounter, zonder cookies -->
+<script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/shared/zone-log.js" defer></script>
+</body>
+</html>
