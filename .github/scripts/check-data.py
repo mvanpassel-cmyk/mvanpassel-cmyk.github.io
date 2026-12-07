@@ -11,7 +11,7 @@ Checks only things that would silently break a page or mislabel evidence:
 No network, no dependencies. Run: python3 .github/scripts/check-data.py
 Exit code 1 on errors; warnings are printed but do not fail.
 """
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 errors, warnings = [], []
@@ -184,6 +184,35 @@ if zoi:
     for s in zoi["sources"]:
         if not s.get("url"):
             err(f"zone-of-inhibition: source {s['id']} has no url")
+    # meetings sit in a forum and a unit (one disk on the plate); dates drive the timeline
+    fo = {f["id"] for f in zoi.get("forums", [])}
+    pooled = {u["id"] for u in zoi.get("units", [])}
+    for m in zoi["meetings"]:
+        mid = m.get("id", "?")
+        if m.get("forum") not in fo:
+            err(f"zone-of-inhibition: meeting {mid} has unknown forum {m.get('forum')}")
+        if m.get("unit") not in pooled and m.get("unit") != mid:
+            err(f"zone-of-inhibition: meeting {mid} has unknown unit {m.get('unit')}")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(m.get("start", ""))):
+            err(f"zone-of-inhibition: meeting {mid} needs a start date (YYYY-MM-DD)")
+        for s in m.get("noteSrc", []):
+            if s not in src:
+                err(f"zone-of-inhibition: meeting {mid} cites unknown source {s}")
+        if m.get("silent") and any(a.get("m") == mid for a in zoi["ambitions"]):
+            err(f"zone-of-inhibition: meeting {mid} is marked silent but has pledges")
+    units = {m.get("unit") for m in zoi["meetings"]}
+    if len(units) > 9:
+        err(f"zone-of-inhibition: {len(units)} disks; the plate has room for 9")
+    for p in zoi.get("planned", []):
+        if p.get("forum") not in fo:
+            err(f"zone-of-inhibition: planned meeting {p.get('where')} has unknown forum")
+        for s in p.get("src", []):
+            if s not in src:
+                err(f"zone-of-inhibition: planned meeting {p.get('where')} cites unknown source {s}")
+    for r in zoi.get("clubs", {}).get("rows", []):
+        for k in ("rxh", "rxa", "agp"):
+            if r.get(k) not in ("Yes", "No", ""):
+                err(f"zone-of-inhibition: clubs row {r.get('country')} has odd {k} value {r.get(k)}")
 
 for w in warnings:
     print("warning:", w)
