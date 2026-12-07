@@ -118,6 +118,7 @@ def walk_refs(rel, o):
 for rel in [
     "ianphi-good-practices/data/ianphi.json",
     "tracss-good-practices/data/tracss-2025.json",
+    "tracss-good-practices/data/tracss-2026.json",
     "woah-pvs-good-practices/data/data.json",
     "climate-health-good-practices/data/data.json",
     "spar-good-practices/data/spar.json",
