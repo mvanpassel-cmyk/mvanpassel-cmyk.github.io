@@ -1,69 +1,8 @@
 {
- "generated": "2026-11-30T08:58:32Z",
+ "generated": "2026-12-07T08:53:55Z",
  "model": "claude-sonnet-5-5",
- "brief": "Three things matter in the next six weeks: the Gambia vote on 5 Dec, the G20 in Miami on 14-15 Dec, and the 17-18 Dec European Council. The special EU summit of 26-27 Nov ended without a budget deal, and Macron has tied his position to a 31 Dec deadline. I put a 2028-34 MFF deal at the December summit at about 10%, because 7 frugal states and 17 cohesion states are still far apart and any capital can block it. The health-specific events (AMR Abuja, UNAIDS PCB, Gavi Board, IGWG on PABS) are likely to produce process outcomes rather than breakthroughs, and I expect no PABS annex deal in January. I am well below the crowd on Manifold's 30% for 'Ukraine wins the war' and 27% for 'Ukraine partially controls Crimea at a ceasefire'. With the Russia-Ukraine ceasefire and peace-deal markets at 0-4%, neither looks plausible by 31 Dec.",
+ "brief": "Spain, Taiwan and the PABS slot have now resolved. Spain gave the PP and Vox a majority, the KMT kept a narrow edge in Taiwan's mayoral races, and the IGWG appears not to have met in the reserved December week. In the next six weeks the main items are the G20 in Doral (14-15 Dec), the European Council (17-18 Dec) and Nigeria's election (16 Jan), plus a quieter run of health meetings: AMR in Abuja, UNAIDS PCB59 and the Gavi Board. I expect no PABS breakthrough before the IGWG resumes on 11 Jan. WHA consideration is now pointed at May 2027, so this is process news, not a deal. The crowd prices almost every conflict and pandemic tail at 1-4%, and I agree. I am clearly below the crowd on a Hormuz sanctions-for-tolls deal (12% vs 26%), a US-Canada tariff deal by year-end (12% vs 32%), and Ukraine holding part of Crimea in a settlement (6% vs 27%).",
  "events": [
-  {
-   "id": "2026-12-01-world-aids-day",
-   "title": "World AIDS Day",
-   "start": "2026-12-01",
-   "end": null,
-   "place": "Global",
-   "cat": "health",
-   "src": "https://www.who.int/campaigns/world-aids-day",
-   "expect": "Expect UNAIDS and WHO statements stressing funding gaps and service disruption, with updated global HIV figures likely. It is a messaging day; the substantive decisions come at the PCB the following week.",
-   "calls": [
-    {
-     "id": "b88826543eed",
-     "q": "UNAIDS publishes a World AIDS Day report or update with new global HIV figures by 3 December 2026",
-     "by": "2026-12-03",
-     "p": 0.7
-    }
-   ],
-   "markets": [],
-   "watch": "A major donor announcing new HIV funding cuts or pledges on the day.",
-   "sources": []
-  },
-  {
-   "id": "2026-12-05-the-gambia-presidential-election",
-   "title": "The Gambia — presidential election",
-   "start": "2026-12-05",
-   "end": null,
-   "place": "The Gambia",
-   "cat": "election",
-   "src": "https://modeldiplomat.com/politics/elections/2026",
-   "expect": "Barrow is the favourite. Voting is first-past-the-post with no runoff, and the opposition is split between Darboe, Bensouda and Jammeh-backed Gibba. Cost of living, power cuts and corruption fuel anti-incumbent sentiment, so his margin is likely below 2021's 53%.",
-   "calls": [
-    {
-     "id": "12994151cb24",
-     "q": "Adama Barrow is declared winner of the 5 December presidential election",
-     "by": "2026-12-09",
-     "p": 0.72
-    },
-    {
-     "id": "e3aa8d64f169",
-     "q": "The Independent Electoral Commission announces the final presidential result by 8 December",
-     "by": "2026-12-08",
-     "p": 0.88
-    }
-   ],
-   "markets": [],
-   "watch": "Opposition consolidation behind one candidate, or disputes over counting and results.",
-   "sources": [
-    {
-     "url": "https://particle.news/story/gambia-prepares-to-decide-if-adama-barrow-wins-a-contentious-third-term",
-     "title": "Particle: Gambia Prepares to Decide If Adama Barrow Wins a Contentious Third Term"
-    },
-    {
-     "url": "https://www.inkl.com/news/the-gambias-presidential-election-whos-running-and-whats-shaping-the-vote",
-     "title": "The Gambia’s presidential election: who’s running and what’s shaping the vote?"
-    },
-    {
-     "url": "https://en.wikipedia.org/wiki/2026_Gambian_presidential_election",
-     "title": "2026 Gambian presidential election"
-    }
-   ]
-  },
   {
    "id": "2026-12-06-5th-global-high-level-ministerial-conference-on-",
    "title": "5th Global High-Level Ministerial Conference on AMR",
@@ -72,23 +11,17 @@
    "place": "Abuja, Nigeria",
    "cat": "amr",
    "src": "https://www.qjsamr.org/about-us/fifth-global-high-level-ministerial-conference-on-amr",
-   "expect": "The conference should go ahead and end with a non-binding ministerial declaration or commitments, as earlier AMR ministerials did. Expect pledges on national action plans, surveillance and access, but no new binding financing.",
+   "expect": "A ministerial outcome document (declaration or commitments) is likely, following the Jeddah 2024 pattern. It will be political and non-binding, likely with financing and surveillance language. Nothing forces new money, so expect pledges, not a binding instrument.",
    "calls": [
     {
-     "id": "5afd1d44213c",
-     "q": "The Abuja AMR ministerial conference concludes with an adopted declaration or outcome document",
+     "id": "1f867889ec5b",
+     "q": "The Abuja AMR ministerial conference publishes an adopted ministerial declaration or commitments text by 9 December 2026",
      "by": "2026-12-09",
-     "p": 0.85
-    },
-    {
-     "id": "0518fd1c5792",
-     "q": "The conference opens in Abuja on 6 December as scheduled",
-     "by": "2026-12-07",
-     "p": 0.94
+     "p": 0.75
     }
    ],
    "markets": [],
-   "watch": "A weak or disputed text, or low ministerial attendance from G7 members.",
+   "watch": "Any host or WHO statement that the outcome text is 'a chair's summary' only",
    "sources": []
   },
   {
@@ -99,23 +32,23 @@
    "place": "Brussels",
    "cat": "eu",
    "src": "https://www.consilium.europa.eu/en/meetings/epsco/2026/12/08/",
-   "expect": "The meeting should take place under the Irish presidency, with progress reports and policy debates on pending EU health files. A formal general approach or conclusions are possible but not certain; I don't have the agenda.",
+   "expect": "The health ministers meet in Brussels on one day. I could not verify the agenda. Expect progress reports and policy debate, such as the medicines and biotech files, rather than major final adoptions. The Dutch interest is the pharma/critical-medicines follow-up.",
    "calls": [
     {
-     "id": "ccb1ce854644",
-     "q": "EPSCO (Health) meets in Brussels on 8 December 2026",
+     "id": "0ad0e698aed3",
+     "q": "The Health EPSCO Council meets in Brussels on 8 December 2026 as scheduled",
      "by": "2026-12-08",
      "p": 0.97
     },
     {
-     "id": "911e93e77286",
-     "q": "The Council adopts a general approach or conclusions on at least one health item at the 8 December meeting",
+     "id": "fb6fc1dcf01c",
+     "q": "The Council announces a general approach or political agreement on at least one health legislative file at the 8 December meeting",
      "by": "2026-12-09",
-     "p": 0.5
+     "p": 0.3
     }
    ],
    "markets": [],
-   "watch": "The published agenda: a 'general approach' item would raise my second call.",
+   "watch": "Published provisional agenda showing 'general approach' or 'policy debate' items",
    "sources": []
   },
   {
@@ -126,17 +59,23 @@
    "place": "Abu Dhabi, UAE",
    "cat": "summit",
    "src": "https://sdgs.un.org/conferences/water2026",
-   "expect": "Expect a political outcome and a pledge-style 'water action' agenda adopted by consensus. Real financing commitments will be modest. I recall the UN dates as 2-4 December, so check them; the calls resolve either way.",
+   "expect": "UN water conferences have yielded voluntary commitments and agendas, not treaties. I expect a short outcome or political document plus a long list of voluntary pledges. A binding water instrument is very unlikely.",
    "calls": [
     {
-     "id": "6c95dcbe1213",
-     "q": "The UN Water Conference concludes with an adopted outcome document or declaration by 11 December",
+     "id": "969f4148eae9",
+     "q": "The UN Water Conference ends with a consensus-adopted political outcome document by 10 December 2026",
      "by": "2026-12-11",
-     "p": 0.8
+     "p": 0.55
+    },
+    {
+     "id": "911eabaf2315",
+     "q": "The conference adopts a legally binding water instrument by 10 December 2026",
+     "by": "2026-12-11",
+     "p": 0.02
     }
    ],
    "markets": [],
-   "watch": "US or other objections to wording on climate or rights could block consensus.",
+   "watch": "Late reports of text bracketed or blocked by a delegation",
    "sources": []
   },
   {
@@ -147,17 +86,50 @@
    "place": "Geneva",
    "cat": "health",
    "src": "https://www.unaids.org/en/Whoweare/PCB/59-2026",
-   "expect": "The Board will most likely focus on UNAIDS' future, funding shortfalls and its role within UN reform and WHO integration. Expect decisions on process and budget, not a dramatic structural outcome in one meeting.",
+   "expect": "The Board meets in Geneva amid the UN80 plan, which proposed winding down UNAIDS by end-2026. Expect decisions on transition, integration into WHO or other bodies, and budget. Outcomes are consensus-driven and low-drama, though the substance matters to Dutch HIV funding.",
    "calls": [
     {
-     "id": "c27517ca8a87",
-     "q": "PCB59 concludes by 11 December with adopted decisions published",
-     "by": "2026-12-14",
-     "p": 0.88
+     "id": "1466abfab039",
+     "q": "PCB59 concludes by 11 December 2026 with adopted decisions on UNAIDS's future or transition arrangements",
+     "by": "2026-12-12",
+     "p": 0.8
+    },
+    {
+     "id": "185ed28a377c",
+     "q": "PCB59 decides to dissolve UNAIDS with a fixed closure date by 11 December 2026",
+     "by": "2026-12-12",
+     "p": 0.25
     }
    ],
    "markets": [],
-   "watch": "Any proposal for a firm sunset or merger date for UNAIDS.",
+   "watch": "Draft decision points on the PCB59 documents page, especially any closure date",
+   "sources": []
+  },
+  {
+   "id": "2026-12-09-fiji-constitutional-referendum",
+   "title": "Fiji — constitutional referendum",
+   "start": "2026-12-09",
+   "end": null,
+   "place": "Fiji",
+   "cat": "election",
+   "src": "https://fijisun.com.fj/news/nation/third-reading-does-not-make-bill-a-law",
+   "expect": "I could not verify the question or polling. Fiji's constitution sets a very high bar for amending entrenched provisions, with approval needed from a large share of all registered voters. Even a popular proposal could fail on turnout arithmetic. Results should come within days.",
+   "calls": [
+    {
+     "id": "1c8d52306603",
+     "q": "Fiji's Elections Office announces provisional referendum results by 12 December 2026",
+     "by": "2026-12-12",
+     "p": 0.8
+    },
+    {
+     "id": "69a41b8fd63b",
+     "q": "The Fiji constitutional referendum is declared approved",
+     "by": "2026-12-16",
+     "p": 0.25
+    }
+   ],
+   "markets": [],
+   "watch": "Which provisions are on the ballot and the legal approval threshold",
    "sources": []
   },
   {
@@ -168,17 +140,17 @@
    "place": "—",
    "cat": "health",
    "src": "https://www.gavi.org/our-alliance/governance/gavi-board/calendar",
-   "expect": "The Board should handle budget and programme recalibration within a constrained funding envelope. Expect a communiqué with operational decisions; I don't expect a big new donor announcement from this meeting.",
+   "expect": "The Board meets amid tight donor funding and Gavi's recalibration of its 2026-2030 plan. Expect decisions on budget, programme prioritisation and the 2027 workplan. Gavi usually publishes a summary within days.",
    "calls": [
     {
-     "id": "7be5cffbe5f7",
-     "q": "Gavi publishes a summary or press release of Board decisions by 14 December 2026",
-     "by": "2026-12-14",
-     "p": 0.78
+     "id": "d2536fcb6a4a",
+     "q": "Gavi publishes a press release or decisions summary from the December 2026 Board meeting by 16 December 2026",
+     "by": "2026-12-16",
+     "p": 0.65
     }
    ],
    "markets": [],
-   "watch": "Announcements on donor pledges, vaccine programme cuts or leadership changes.",
+   "watch": "Leaks on cuts to programme ambitions or a new replenishment push",
    "sources": []
   },
   {
@@ -189,41 +161,37 @@
    "place": "Trump National Doral, Miami, USA",
    "cat": "summit",
    "src": "https://en.wikipedia.org/wiki/2026_G20_Miami_summit",
-   "expect": "Trump hosts a stripped-down summit on 'deregulation, energy abundance and innovation', with South Africa excluded. A full consensus declaration is roughly a coin flip, and health or pandemic language is unlikely. Putin attending in person is very unlikely.",
+   "expect": "Trump hosts at his Doral resort with South Africa excluded, and leaders of 19 countries are expected. Expect a slimmed, US-priority agenda and a short leaders' text at best. Health and WHO language is unlikely because the US has left WHO.",
    "calls": [
     {
-     "id": "adbb58cc8f47",
-     "q": "Trump attends the G20 summit in Doral in person",
+     "id": "7c440ac8d3b3",
+     "q": "The G20 Miami summit takes place on 14-15 December 2026 as scheduled",
      "by": "2026-12-15",
-     "p": 0.93
+     "p": 0.95
     },
     {
-     "id": "c648e7ef1f0b",
-     "q": "A joint leaders' declaration endorsed by all attending members is issued by 16 December",
+     "id": "d3d419820a51",
+     "q": "A joint leaders' declaration endorsed by all attending members is issued by 16 December 2026",
      "by": "2026-12-16",
      "p": 0.4
     },
     {
-     "id": "ff95b36c2d5b",
-     "q": "The summit outcome text explicitly mentions health or pandemic preparedness",
+     "id": "d673a2c997a1",
+     "q": "The G20 summit outcome text explicitly mentions the WHO",
      "by": "2026-12-16",
-     "p": 0.15
+     "p": 0.07
     }
    ],
    "markets": [],
-   "watch": "Whether the US issues a chair's summary instead of a negotiated declaration.",
+   "watch": "A US-drafted text circulated to sherpas, or leader no-shows announced",
    "sources": [
     {
-     "url": "https://www.state.gov/releases/office-of-the-spokesperson/2025/12/united-states-hosts-first-g20-sherpa-meeting",
-     "title": "United States Hosts First G20 Sherpa Meeting - United States Department of State"
+     "url": "https://www.nbcmiami.com/g20-miami/what-is-g20-summit-miami-world-leaders-will-gather-in-doral-for-the-annual-meeting/3895110/",
+     "title": "G20 Summit brings world leaders to Doral and it could change your commute"
     },
     {
-     "url": "https://warbrief.live/g20-summit-doral-december-2026-what-to-expect/",
-     "title": "G20 Summit Doral 2026: What to Expect in Miami"
-    },
-    {
-     "url": "https://wisevoter.com/world/us/2026/11/24/g20-summit-trump-doral-miami-december-2026",
-     "title": "G20 Summit to Convene at Trump Doral in Miami"
+     "url": "https://en.wikipedia.org/wiki/2026_G20_Miami_summit",
+     "title": "2026 G20 Miami summit"
     }
    ]
   },
@@ -235,37 +203,26 @@
    "place": "Brussels",
    "cat": "eu",
    "src": "https://www.consilium.europa.eu/en/meetings/future-euco-meetings/",
-   "expect": "The 26-27 Nov special summit ended with no budget deal. Costa will table a revised proposal, but Meloni, the frugals and the cohesion group are all holding firm. A deal in December is possible but unlikely, and talks probably spill into 2027. Sources differ on the dates (17-18 or 18-19 Dec).",
+   "expect": "Leaders will focus on Ukraine, defence and the Middle East. Conclusions on Ukraine are likely, perhaps without full unanimity as in recent summits. A Russia-Ukraine peace deal is not expected. The crowd prices a Dec 15 senior Russia-Ukraine meeting at 11% and I do not dispute that.",
    "calls": [
     {
-     "id": "ef5739fc1404",
-     "q": "EU leaders announce political agreement on the 2028-2034 MFF by 19 December 2026",
-     "by": "2026-12-19",
-     "p": 0.1
+     "id": "c414bbc115e7",
+     "q": "The European Council adopts conclusions on Ukraine by 18 December 2026",
+     "by": "2026-12-18",
+     "p": 0.88
     },
     {
-     "id": "74e64492eb57",
-     "q": "EU leaders announce political agreement on the 2028-2034 MFF by 31 December 2026",
-     "by": "2026-12-31",
-     "p": 0.14
+     "id": "a6faed037acf",
+     "q": "The EU formally opens a new accession negotiating cluster with Ukraine by 18 December 2026",
+     "by": "2026-12-18",
+     "p": 0.1
     }
    ],
-   "markets": [],
-   "watch": "A revised Costa box that frugals and Italy publicly accept before the summit.",
-   "sources": [
-    {
-     "url": "https://eualive.net/eu-leaders-end-marathon-summit-without-budget-deal-pushing-crunch-talks-to-december/",
-     "title": "EU leaders end marathon summit without budget deal, pushing crunch talks to December"
-    },
-    {
-     "url": "https://agenceurope.eu/en/bulletin/article/13991/2/mff-2028-2034-with-no-progress-made-eu27-postpone-hopes-of-a-compromise-until-december",
-     "title": "MFF 2028-2034 - with no progress made, EU27 postpone hopes of a compromise until December"
-    },
-    {
-     "url": "https://particle.news/story/eu-leaders-fail-to-seal-202834-budget-at-brussels-summit",
-     "title": "Particle: EU Leaders Fail To Seal 2028–34 Budget At Brussels Summit"
-    }
-   ]
+   "markets": [
+    "pm-1373238"
+   ],
+   "watch": "A veto threat from any capital or a Washington-brokered talks announcement",
+   "sources": []
   },
   {
    "id": "2027-01-01-lithuania-takes-over-the-eu-council-presidency",
@@ -275,17 +232,17 @@
    "place": "EU",
    "cat": "eu",
    "src": "https://www.consilium.europa.eu/en/council-eu/presidency-council-eu/",
-   "expect": "The rotation will happen automatically. The more consequential question is whether the MFF is still open, which would make it Lithuania's first priority file.",
+   "expect": "Presidency passes automatically on 1 January from Ireland to Lithuania. Expect priorities on defence, Eastern security and Ukraine, with the health agenda secondary. No real uncertainty about the handover.",
    "calls": [
     {
-     "id": "327b771d4c8e",
-     "q": "Lithuania assumes the rotating EU Council presidency on 1 January 2027",
-     "by": "2027-01-02",
+     "id": "8c94dbcf6566",
+     "q": "Lithuania holds the rotating EU Council presidency on 1 January 2027",
+     "by": "2027-01-01",
      "p": 0.99
     }
    ],
    "markets": [],
-   "watch": "A failed December summit would put the MFF straight on Lithuania's desk.",
+   "watch": "Published presidency programme and its health-file priorities",
    "sources": []
   },
   {
@@ -296,135 +253,155 @@
    "place": "Geneva",
    "cat": "health",
    "src": "https://www.who.int/news/item/13-11-2026-member-states-reiterate-commitment-to-finalize-pandemic-agreement-pabs-annex-by-may-2027",
-   "expect": "Talks resume, but the PABS annex is still unresolved, so I expect incremental text progress and no final agreement in one week. The annex is the gate for opening the Pandemic Agreement for signature.",
+   "expect": "The ninth round ended 13 Nov with a commitment to finalise for WHA in May 2027. Reporting points to January as the next step, so the December special session is off. Expect more text work, with benefit-sharing and contracts still contested. No final text in the first week.",
    "calls": [
     {
-     "id": "ae48cdaa4b73",
-     "q": "IGWG formal PABS negotiations resume in Geneva on 11 January 2027",
+     "id": "edc270a8c9f0",
+     "q": "The IGWG formal PABS session opens in Geneva on 11 January 2027",
      "by": "2027-01-12",
      "p": 0.93
     },
     {
-     "id": "ceef68822ba3",
-     "q": "IGWG announces agreed final text of the PABS annex by 15 January 2027",
+     "id": "5f48f3700c67",
+     "q": "A final agreed PABS annex text is announced by 15 January 2027",
      "by": "2027-01-16",
-     "p": 0.07
+     "p": 0.04
     }
    ],
    "markets": [],
-   "watch": "Convergence on benefit-sharing percentages and the contract model among Member States.",
+   "watch": "Bureau releasing a clean consolidated text before the session",
+   "sources": [
+    {
+     "url": "https://thedailyscout.com/s/Sk7kR7pF0CI",
+     "title": "WHO finalises pandemic agreement text"
+    },
+    {
+     "url": "https://healthpolicy-watch.news/despite-delays-negotiations-over-critical-pabs-annex-to-who-pandemic-treaty-reveal-signs-of-progress-heres-why/",
+     "title": "Despite Delays, Negotiations Over Critical PABS Annex To WHO Pandemic Treaty Reveal Signs Of Progress; Here’s Why - Health Policy Watch"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-18-world-economic-forum-annual-meeting",
+   "title": "World Economic Forum Annual Meeting",
+   "start": "2027-01-18",
+   "end": "2027-01-22",
+   "place": "Davos, Switzerland",
+   "cat": "summit",
+   "src": "https://www.davos.ch/en/experience/events/world-economic-forum-annual-meeting-2027",
+   "expect": "Davos goes ahead 18-22 Jan. Expect health financing and AI sessions, plus some Gavi/Global Fund-type announcements. WHO's DG usually attends. The outcomes are rhetorical rather than binding.",
+   "calls": [
+    {
+     "id": "dcbb6159a777",
+     "q": "The WEF Annual Meeting opens in Davos on 18 January 2027",
+     "by": "2027-01-18",
+     "p": 0.97
+    },
+    {
+     "id": "dcefcdc82746",
+     "q": "WHO Director-General Tedros speaks in person at Davos 2027",
+     "by": "2027-01-22",
+     "p": 0.75
+    }
+   ],
+   "markets": [],
+   "watch": "WEF's published participant list and programme",
    "sources": []
   }
  ],
  "odds": {
-  "mf-RiB3ECnJ48CXPeRVKKu7": {
-   "p": 0.08,
-   "crowd": 0.304,
-   "why": "No settlement is near. 'Win' is hard to meet by 31 Dec when peace-deal markets sit at 0-4%."
-  },
-  "mf-DxJpflB1KwrKx5xk5hSn": {
-   "p": 0.03,
-   "crowd": 0.27,
-   "why": "Needs a signed ceasefire or treaty first, which is very unlikely before year-end."
-  },
   "pi-9109": {
-   "p": 0.18,
-   "crowd": 0.22,
-   "why": "I lack current detail on funding deadlines, so I stay close to the crowd, slightly lower."
+   "p": 0.2,
+   "crowd": 0.23,
+   "why": "A few days remain and I cannot see a funding deadline in the calendar. The crowd looks roughly right."
+  },
+  "mf-nyyupACZLR": {
+   "p": 0.85,
+   "crowd": 0.886,
+   "why": "Near-term prices imply an exit is imminent. I discount slightly for definitional and timing risk."
+  },
+  "mf-xXSR7YFm8DpakUSOXxn0": {
+   "p": 0.9,
+   "crowd": 0.944,
+   "why": "Consistent with the related markets, but the war-end condition adds ambiguity."
   },
   "mf-2hOztUzsty": {
-   "p": 0.06,
-   "crowd": 0.082,
-   "why": "A specific attribution is unlikely to be confirmed within a month."
-  },
-  "mf-tgZqNznhpc": {
-   "p": 0.02,
-   "crowd": 0.034,
-   "why": "A large US Ebola outbreak is extremely unlikely."
-  },
-  "mf-uCgSCBeMsg9qlC2DSVVd": {
-   "p": 0.12,
-   "crowd": 0.162,
-   "why": "A specific funding decision is unlikely in a month; no evidence of an imminent grant."
-  },
-  "mf-2qSIdSL5cL": {
-   "p": 0.02,
-   "crowd": 0.035,
-   "why": "One month left and no sign of imminent normalisation."
-  },
-  "mf-tt0Uy260hp": {
-   "p": 0.01,
-   "crowd": 0.025,
-   "why": "Regime fall in a month is very unlikely; the crowd's leadership markets show continuity."
+   "p": 0.07,
+   "crowd": 0.075,
+   "why": "A specific origin claim, with a low chance of a settled attribution before year-end."
   },
   "pm-448037": {
    "p": 0.01,
    "crowd": 0.013,
-   "why": "A hantavirus pandemic would be unprecedented; there is no sign of sustained human spread."
+   "why": "No WHO pandemic declaration is in sight and only weeks remain."
   },
   "pm-95116": {
    "p": 0.01,
-   "crowd": 0.015,
-   "why": "No pandemic declaration is in sight, and the window is one month."
+   "crowd": 0.011,
+   "why": "Same logic: a pandemic declaration within 24 days is very unlikely."
   },
-  "pm-139482": {
-   "p": 0.02,
-   "crowd": 0.026,
-   "why": "A new coronavirus pandemic is very unlikely before year-end."
-  },
-  "pm-86950": {
-   "p": 0.02,
-   "crowd": 0.025,
-   "why": "WHO VOC designations are rare, and I see no signal of one."
+  "mf-tgZqNznhpc": {
+   "p": 0.01,
+   "crowd": 0.034,
+   "why": "More than 100 US Ebola cases would need a huge, unreported chain."
   },
   "pm-580337": {
-   "p": 0.12,
-   "crowd": 0.15,
-   "why": "A national emergency declaration is plausible but unlikely within a month."
-  },
-  "pm-73130": {
-   "p": 0.02,
-   "crowd": 0.033,
-   "why": "A US invasion of Iran in a month is very unlikely."
-  },
-  "pm-917892": {
-   "p": 0.02,
-   "crowd": 0.033,
-   "why": "All Russia-Ukraine meeting markets sit near zero; a leaders' meeting by 31 Dec is very unlikely."
-  },
-  "pm-455875": {
-   "p": 0.03,
-   "crowd": 0.021,
-   "why": "Normal traffic by year-end is very unlikely given current disruption."
+   "p": 0.05,
+   "crowd": 0.055,
+   "why": "A federal screwworm national emergency in weeks is unlikely; crowd roughly right."
   },
   "mf-ID1jBWOPnr2GjVrOPErn": {
-   "p": 0.8,
+   "p": 0.78,
    "crowd": 0.8,
-   "why": "I have no fresh information; I keep the crowd's view."
+   "why": "Efficacy data looked promising, but I cannot confirm readout timing."
   },
-  "mc-43327": {
-   "p": 0.01,
-   "crowd": 0.01,
-   "why": "No member state is close to leaving the EU."
+  "mf-uCgSCBeMsg9qlC2DSVVd": {
+   "p": 0.05,
+   "crowd": 0.072,
+   "why": "Funding decision by 1 Jan for a novel tool looks unlikely."
+  },
+  "pm-73130": {
+   "p": 0.03,
+   "crowd": 0.041,
+   "why": "No sign of imminent invasion; ceasefire price is 98% to Dec 11."
+  },
+  "mf-pSPnUEOygL": {
+   "p": 0.12,
+   "crowd": 0.258,
+   "why": "Needs sanctions relief and tolls together, while no US-Iran talks are priced before January."
+  },
+  "pm-48930": {
+   "p": 0.05,
+   "crowd": 0.095,
+   "why": "A direct NATO-Russia clash in 24 days is rare. Crowd 10% seems high."
+  },
+  "mf-DxJpflB1KwrKx5xk5hSn": {
+   "p": 0.06,
+   "crowd": 0.27,
+   "why": "Needs a signed settlement first, priced at roughly 4-6%, and Crimea control is a further step."
+  },
+  "pm-872544": {
+   "p": 0.12,
+   "crowd": 0.32,
+   "why": "No scheduled trigger in the calendar. A G20 side deal is possible, but 32% is too high."
+  },
+  "pm-1143487": {
+   "p": 0.04,
+   "crowd": 0.028,
+   "why": "Sporadic US plague cases occur, but few fall in a 24-day window."
+  },
+  "mf-2qSIdSL5cL": {
+   "p": 0.02,
+   "crowd": 0.035,
+   "why": "Saudi-Israel normalisation would need a major deal that is not on the calendar."
+  },
+  "pm-427694": {
+   "p": 0.02,
+   "crowd": 0.016,
+   "why": "OPEC exits are rare, and no signal is present."
   }
  },
  "also": [
-  {
-   "id": "2026-11-30-india-parliament-reconvenes",
-   "title": "India — Parliament reconvenes",
-   "start": "2026-11-30",
-   "end": "2026-12-03",
-   "place": "New Delhi, India",
-   "cat": "partners"
-  },
-  {
-   "id": "2026-12-09-fiji-constitutional-referendum",
-   "title": "Fiji — constitutional referendum",
-   "start": "2026-12-09",
-   "end": null,
-   "place": "Fiji",
-   "cat": "election"
-  },
   {
    "id": "2026-12-12-universal-health-coverage-day",
    "title": "Universal Health Coverage Day",
@@ -432,187 +409,195 @@
    "end": null,
    "place": "Global",
    "cat": "health"
+  },
+  {
+   "id": "2027-01-16-nigeria-presidential-and-national-assembly-elect",
+   "title": "Nigeria — presidential and National Assembly elections",
+   "start": "2027-01-16",
+   "end": null,
+   "place": "Nigeria",
+   "cat": "election"
   }
  ],
  "status": {
-  "settled_today": 0,
+  "settled_today": 1,
   "searches": 5,
   "events": 11,
   "odds": 18,
-  "last_run": "2026-12-01T19:30:51Z"
+  "last_run": "2026-12-07T08:53:55Z"
  },
  "score": {
-  "resolved": 27,
-  "open": 134,
+  "resolved": 42,
+  "open": 157,
   "market": {
-   "n": 0,
-   "claude": null,
-   "crowd": null,
+   "n": 1,
+   "claude": 0.846,
+   "crowd": 0.837,
    "claude_closer": 0
   },
   "own": {
-   "n": 27,
-   "claude": 0.147,
-   "right": 20
+   "n": 41,
+   "claude": 0.117,
+   "right": 33
   },
   "next_due": "2026-11-25"
  },
  "resolved": [
   {
-   "id": "bf06c4f42283",
+   "id": "60868395b561",
    "type": "own",
    "made": "2026-11-09",
-   "by": "2026-11-28",
-   "q": "EU leaders reach political agreement on the 2028-2034 MFF by 28 November 2026",
-   "p": 0.03,
-   "event": "Special European Council on the MFF 2028–2034",
+   "by": "2026-12-04",
+   "q": "The IGWG holds a further formal PABS meeting between 30 November and 4 December 2026",
+   "p": 0.3,
+   "event": "IGWG9 — PABS annex negotiations (WHO Pandemic Agreement)",
    "status": "no",
-   "settled": "2026-11-30",
+   "settled": "2026-12-07",
    "how": "Claude, with a source",
-   "source": "https://eualive.net/eu-leaders-end-marathon-summit-without-budget-deal-pushing-crunch-talks-to-december/"
+   "source": "https://thedailyscout.com/s/Sk7kR7pF0CI"
   },
   {
-   "id": "0a8358b747eb",
-   "type": "own",
-   "made": "2026-11-09",
-   "by": "2026-11-27",
-   "q": "The special European Council on the MFF takes place on 26-27 November 2026 as scheduled",
-   "p": 0.9,
-   "event": "Special European Council on the MFF 2028–2034",
-   "status": "yes",
-   "settled": "2026-11-30",
-   "how": "Claude, with a source",
-   "source": "https://particle.news/story/eu-leaders-fail-to-seal-202834-budget-at-brussels-summit"
-  },
-  {
-   "id": "436c48557dee",
-   "type": "own",
-   "made": "2026-11-09",
-   "by": "2026-11-28",
-   "q": "Palestinian Legislative Council elections are held in the West Bank or Gaza on 28 November 2026",
-   "p": 0.03,
-   "event": "Palestine — legislative election",
-   "status": "no",
-   "settled": "2026-11-30",
-   "how": "Claude, with a source",
-   "source": "https://en.wikipedia.org/wiki/Next_Palestinian_legislative_election"
-  },
-  {
-   "id": "e537858316d8",
+   "id": "a05c489282d0",
    "type": "own",
    "made": "2026-11-09",
    "by": "2026-11-29",
-   "q": "The KMT wins at least 12 of the 22 mayor/county-chief seats",
-   "p": 0.72,
-   "event": "Taiwan — local elections (nine-in-one)",
-   "status": "no",
-   "settled": "2026-11-30",
-   "how": "Claude, with a source",
-   "source": "https://www.nacionale.com/en/articles/taiwan-local-elections-2026-results-who-won-taipei-mayor-chiang-wan-an-puma-shen"
-  },
-  {
-   "id": "4b5ec04532a3",
-   "type": "own",
-   "made": "2026-11-16",
-   "by": "2026-11-27",
-   "q": "EU leaders reach political agreement on the 2028–2034 MFF by 27 November 2026",
-   "p": 0.03,
-   "event": "Special European Council on the MFF 2028–2034",
-   "status": "no",
-   "settled": "2026-11-30",
-   "how": "Claude, with a source",
-   "source": "https://eualive.net/eu-leaders-end-marathon-summit-without-budget-deal-pushing-crunch-talks-to-december/"
-  },
-  {
-   "id": "5a80b21e6653",
-   "type": "own",
-   "made": "2026-11-16",
-   "by": "2026-11-29",
-   "q": "Chiang Wan-an wins the Taipei mayoral election on 28 November 2026",
-   "p": 0.8,
-   "event": "Taiwan — local elections (nine-in-one)",
-   "status": "yes",
-   "settled": "2026-11-30",
-   "how": "Claude, with a source",
-   "source": "https://www.taiwanplus.com/news/taiwan-news/politics/261129002/kmt-taipei-mayor-chiang-wan-an-wins-second-term-as-dpp-expands-local-footprint"
-  },
-  {
-   "id": "0490b72bb4c7",
-   "type": "own",
-   "made": "2026-11-16",
-   "by": "2026-11-29",
-   "q": "Voting in the Palestinian legislative election takes place in the West Bank on 28 November 2026",
-   "p": 0.5,
-   "event": "Palestine — legislative election",
-   "status": "no",
-   "settled": "2026-11-30",
-   "how": "Claude, with a source",
-   "source": "https://en.wikipedia.org/wiki/Next_Palestinian_legislative_election"
-  },
-  {
-   "id": "a29a6a00d0f1",
-   "type": "own",
-   "made": "2026-11-23",
-   "by": "2026-11-27",
-   "q": "EU leaders reach a unanimous political agreement on the full MFF 2028–2034 at the special European Council",
-   "p": 0.07,
-   "event": "Special European Council on the MFF 2028–2034",
-   "status": "no",
-   "settled": "2026-11-30",
-   "how": "Claude, with a source",
-   "source": "https://particle.news/story/eu-leaders-fail-to-seal-202834-budget-at-brussels-summit"
-  },
-  {
-   "id": "fcfe5f346bae",
-   "type": "own",
-   "made": "2026-11-23",
-   "by": "2026-11-28",
-   "q": "Voting in the Palestinian legislative election takes place on 28 November 2026",
-   "p": 0.5,
-   "event": "Palestine — legislative election",
-   "status": "no",
-   "settled": "2026-11-30",
-   "how": "Claude, with a source",
-   "source": "https://en.wikipedia.org/wiki/Next_Palestinian_legislative_election"
-  },
-  {
-   "id": "a0c68f5b1eef",
-   "type": "own",
-   "made": "2026-11-23",
-   "by": "2026-11-29",
-   "q": "Chiang Wan-an wins the Taipei mayoral election",
+   "q": "The KMT wins more mayor/county-chief seats than the DPP on 28 November 2026",
    "p": 0.88,
    "event": "Taiwan — local elections (nine-in-one)",
    "status": "yes",
-   "settled": "2026-11-30",
+   "settled": "2026-12-07",
    "how": "Claude, with a source",
-   "source": "https://www.taiwanplus.com/news/taiwan-news/politics/261129002/kmt-taipei-mayor-chiang-wan-an-wins-second-term-as-dpp-expands-local-footprint"
+   "source": "https://ips.nsysu.edu.tw/en/explore/election/mayor/2026"
   },
   {
-   "id": "0d7bb35d9e15",
+   "id": "c4b2dadafa38",
    "type": "own",
    "made": "2026-11-09",
-   "by": "2026-11-20",
-   "q": "WHO calls a special World Health Assembly session in December 2026 to adopt the PABS annex, announced by 20 November 2026",
-   "p": 0.04,
-   "event": "IGWG9 — PABS annex negotiations (WHO Pandemic Agreement)",
-   "status": "no",
-   "settled": "2026-11-23",
+   "by": "2026-11-30",
+   "q": "The PP wins the most seats in Spain's 29 November 2026 election",
+   "p": 0.9,
+   "event": "Spain — snap general election",
+   "status": "yes",
+   "settled": "2026-12-07",
    "how": "Claude, with a source",
-   "source": "https://www.who.int/health-topics/who-pandemic-agreement"
+   "source": "https://www.elconstitucional.es/en/spain-general-election-2026-results-live-29n-vote-count-today_98_126.html"
   },
   {
-   "id": "a11b13d58981",
+   "id": "bfafe87381b5",
    "type": "own",
    "made": "2026-11-09",
-   "by": "2026-11-22",
-   "q": "COP31 adopts a final cover decision by 22 November 2026",
+   "by": "2026-11-30",
+   "q": "PP and Vox together win at least 176 of 350 Congress seats",
+   "p": 0.7,
+   "event": "Spain — snap general election",
+   "status": "yes",
+   "settled": "2026-12-07",
+   "how": "Claude, with a source",
+   "source": "https://www.elconstitucional.es/en/spain-general-election-2026-results-live-29n-vote-count-today_98_126.html"
+  },
+  {
+   "id": "1da0e45af492",
+   "type": "own",
+   "made": "2026-11-16",
+   "by": "2026-11-30",
+   "q": "The KMT wins more city and county top posts than the DPP in the 28 November 2026 local elections",
+   "p": 0.85,
+   "event": "Taiwan — local elections (nine-in-one)",
+   "status": "yes",
+   "settled": "2026-12-07",
+   "how": "Claude, with a source",
+   "source": "https://ips.nsysu.edu.tw/en/explore/election/mayor/2026"
+  },
+  {
+   "id": "1b6df2761266",
+   "type": "own",
+   "made": "2026-11-16",
+   "by": "2026-11-30",
+   "q": "The PP wins the most seats in the 29 November 2026 Spanish general election",
+   "p": 0.93,
+   "event": "Spain — snap general election",
+   "status": "yes",
+   "settled": "2026-12-07",
+   "how": "Claude, with a source",
+   "source": "https://www.elconstitucional.es/en/spain-general-election-2026-results-live-29n-vote-count-today_98_126.html"
+  },
+  {
+   "id": "fe30691ac531",
+   "type": "own",
+   "made": "2026-11-16",
+   "by": "2026-11-30",
+   "q": "PP and Vox together win at least 176 of 350 seats in the 29 November 2026 election",
+   "p": 0.85,
+   "event": "Spain — snap general election",
+   "status": "yes",
+   "settled": "2026-12-07",
+   "how": "Claude, with a source",
+   "source": "https://www.elconstitucional.es/en/spain-general-election-2026-results-live-29n-vote-count-today_98_126.html"
+  },
+  {
+   "id": "7234a23294fb",
+   "type": "own",
+   "made": "2026-11-16",
+   "by": "2026-12-04",
+   "q": "No formal IGWG negotiating meeting on the PABS annex is held between 30 November and 4 December 2026",
+   "p": 0.9,
+   "event": "IGWG — reserved dates for further PABS annex meetings (as needed)",
+   "status": "yes",
+   "settled": "2026-12-07",
+   "how": "Claude, with a source",
+   "source": "https://thedailyscout.com/s/Sk7kR7pF0CI"
+  },
+  {
+   "id": "897d100e72a7",
+   "type": "own",
+   "made": "2026-11-23",
+   "by": "2026-11-29",
+   "q": "The KMT wins more of the 22 mayor and county-magistrate posts than the DPP",
+   "p": 0.8,
+   "event": "Taiwan — local elections (nine-in-one)",
+   "status": "yes",
+   "settled": "2026-12-07",
+   "how": "Claude, with a source",
+   "source": "https://ips.nsysu.edu.tw/en/explore/election/mayor/2026"
+  },
+  {
+   "id": "3dfabe4b443e",
+   "type": "own",
+   "made": "2026-11-23",
+   "by": "2026-11-30",
+   "q": "The PP wins the most seats in Spain's 29 November general election",
+   "p": 0.93,
+   "event": "Spain — snap general election",
+   "status": "yes",
+   "settled": "2026-12-07",
+   "how": "Claude, with a source",
+   "source": "https://www.elconstitucional.es/en/spain-general-election-2026-results-live-29n-vote-count-today_98_126.html"
+  },
+  {
+   "id": "2d18175bfc1b",
+   "type": "own",
+   "made": "2026-11-23",
+   "by": "2026-11-30",
+   "q": "PP and Vox together win at least 176 of 350 seats",
    "p": 0.82,
-   "event": "COP31 — UN Climate Change Conference",
-   "status": "no",
-   "settled": "2026-11-23",
+   "event": "Spain — snap general election",
+   "status": "yes",
+   "settled": "2026-12-07",
    "how": "Claude, with a source",
-   "source": "https://www.cnn.com/2026/11/22/climate/cop31-summit-collapses-in-fossil-fuel-failure"
+   "source": "https://www.elconstitucional.es/en/spain-general-election-2026-results-live-29n-vote-count-today_98_126.html"
+  },
+  {
+   "id": "473ab7d79085",
+   "type": "own",
+   "made": "2026-11-23",
+   "by": "2026-11-30",
+   "q": "Vox wins at least 60 seats",
+   "p": 0.68,
+   "event": "Spain — snap general election",
+   "status": "no",
+   "settled": "2026-12-07",
+   "how": "Claude, with a source",
+   "source": "https://www.elconstitucional.es/en/spain-general-election-2026-results-live-29n-vote-count-today_98_126.html"
   }
  ]
 }
