@@ -48,6 +48,25 @@ commitment) show as dashed cards with their `note`.
 
 `kind` drives the headline: dated process promises kept vs numerical targets on track.
 
+## The EU companion page
+
+`eu/` is a separate page with its own `data.json`, on the EU specifically: the six 2030 targets
+(five from the 2023 Council Recommendation, one from Farm to Fork), the EU-level pledges behind them,
+a table of all 27 member states against each country's own 2030 figure, a timeline to 2029 and the
+same citation machinery as this page. It exists because the Netherlands holds the Council presidency
+from July to December 2029, the same half-year as the next UN high-level meeting on AMR.
+
+| Key in `eu/data.json` | What it holds |
+| --- | --- |
+| `targets` | the six 2030 targets. `mode: "level"` plots measured units (base, target); `mode: "change"` plots the percentage change ECDC publishes, with `tgtPct`, because ECDC revises the underlying baseline between editions |
+| `ambitions` | EU-level pledges, same shape as the parent page: `id`, `theme`, `doc`, `status`, `evidence`, `src` |
+| `countries` | 27 rows. Human consumption and its 2030 target, Access share, the three resistance indicators each with that country's own target, and veterinary sales |
+| `timeline` | 2001 to 2030, one entry per event, each with sources |
+| `websites`, `sources` | as on the parent page |
+
+Veterinary figures need care: the per-country column is mg per kg of biomass, while the EU target is
+mg per PCU. They are not the same basis, and the page says so.
+
 ## Citing
 
 - Every pledge has a permalink: `#` plus its id (`#P6`, `#G7-4`). The page opens the ledger on that

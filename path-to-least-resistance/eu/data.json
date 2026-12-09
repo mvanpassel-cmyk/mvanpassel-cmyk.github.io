@@ -1,0 +1,1522 @@
+{
+ "meta": {
+  "title": "AMR in the EU",
+  "parent": "The Path to Least Resistance",
+  "checked": "9 December 2026",
+  "checkedISO": "2026-12-09",
+  "baseline": 2019,
+  "deadline": 2030,
+  "presidency": {
+   "country": "Netherlands",
+   "from": "2029-07-01",
+   "to": "2029-12-31",
+   "trio": [
+    "Slovakia",
+    "Malta"
+   ]
+  },
+  "note": "Figures are the latest published: ECDC 2025 data released 18 November 2026, EMA veterinary sales for 2025 published in December 2026. Human targets run from a 2019 baseline, the veterinary target from 2018."
+ },
+ "burden": {
+  "deaths": 35000,
+  "deathsNote": "More than 35 000 people die each year in the EU/EEA as a direct consequence of antimicrobial-resistant infections, a toll ECDC compares to influenza, tuberculosis and HIV/AIDS combined.",
+  "hai": "Over 70% of the EU/EEA health burden of AMR comes from healthcare-associated infections.",
+  "src": [
+   "ecdcBurden",
+   "ecdcToolkit"
+  ]
+ },
+ "targets": [
+  {
+   "id": "T1",
+   "name": "Human antibiotic consumption",
+   "unit": "DDD per 1 000 inhabitants per day",
+   "base": 19.9,
+   "baseYear": 2019,
+   "now": 18.9,
+   "nowYear": 2025,
+   "target": 15.9,
+   "dir": "down",
+   "pct": -5,
+   "aim": "−20%",
+   "mode": "level",
+   "status": "offtrack",
+   "note": "Down 1.0 DID since 2019, a fifth of the way to the target with five years left. Consumption fell 8% between 2024 and 2025, the sharpest single-year drop so far.",
+   "src": [
+    "esacnet2025",
+    "councilRec"
+   ]
+  },
+  {
+   "id": "T2",
+   "name": "Access group share",
+   "unit": "% of total human antibiotic consumption",
+   "base": 61.1,
+   "baseYear": 2019,
+   "now": 62.5,
+   "nowYear": 2025,
+   "target": 65.0,
+   "dir": "up",
+   "pct": 1.4,
+   "aim": "≥65%",
+   "mode": "level",
+   "status": "partial",
+   "note": "The WHO AWaRe Access group: the first-line antibiotics that should make up the bulk of use. Nine countries are already at or above 65%.",
+   "src": [
+    "esacnet2025",
+    "councilRec"
+   ]
+  },
+  {
+   "id": "T3",
+   "name": "MRSA bloodstream infections",
+   "unit": "per 100 000 population",
+   "base": null,
+   "baseYear": 2019,
+   "now": 4.56,
+   "nowYear": 2025,
+   "target": null,
+   "dir": "down",
+   "pct": -19,
+   "aim": "−15%",
+   "status": "delivered",
+   "mode": "change",
+   "tgtPct": -15,
+   "level": "4.56 per 100 000 in 2025",
+   "note": "The one target the EU has met. ECDC warns that rises in the past two years now threaten it. Country range in 2025: 0.58 to 12.07.",
+   "src": [
+    "earsnet2025",
+    "ecdcEaad2026"
+   ]
+  },
+  {
+   "id": "T4",
+   "name": "Third-generation cephalosporin-resistant E. coli",
+   "unit": "bloodstream infections per 100 000 population",
+   "base": null,
+   "baseYear": 2019,
+   "now": 12.13,
+   "nowYear": 2025,
+   "target": null,
+   "dir": "down",
+   "pct": 16.4,
+   "aim": "−10%",
+   "status": "offtrack",
+   "mode": "change",
+   "tgtPct": -10,
+   "level": "12.13 per 100 000 in 2025",
+   "note": "Moving away from the target, not towards it. Country range in 2025: 3.40 to 24.61.",
+   "src": [
+    "earsnet2025",
+    "ecdcEaad2026"
+   ]
+  },
+  {
+   "id": "T5",
+   "name": "Carbapenem-resistant Klebsiella pneumoniae",
+   "unit": "bloodstream infections per 100 000 population",
+   "base": null,
+   "baseYear": 2019,
+   "now": 3.75,
+   "nowYear": 2025,
+   "target": null,
+   "dir": "down",
+   "pct": 72,
+   "aim": "−5%",
+   "status": "failed",
+   "mode": "change",
+   "tgtPct": -5,
+   "level": "3.75 per 100 000 in 2025",
+   "note": "The worst of the five. Infections resistant to a last-line antibiotic are up 72% since the baseline. Country range in 2025: 0.00 to 21.29.",
+   "src": [
+    "earsnet2025",
+    "ecdcEaad2026"
+   ]
+  },
+  {
+   "id": "T6",
+   "name": "Veterinary antimicrobial sales",
+   "unit": "mg per PCU, farmed animals and aquaculture",
+   "base": 118.3,
+   "baseYear": 2018,
+   "now": 96.5,
+   "nowYear": 2025,
+   "target": 59.2,
+   "dir": "down",
+   "pct": -18.4,
+   "aim": "−50%",
+   "mode": "level",
+   "status": "offtrack",
+   "note": "From the Farm to Fork strategy, not the Council Recommendation. Sales rose for the third year running in 2025, after falling steadily from 2018 to 2022.",
+   "src": [
+    "esuavet2025",
+    "f2f",
+    "mdpiTrends"
+   ]
+  }
+ ],
+ "ambitions": [
+  {
+   "id": "C1",
+   "theme": "targets",
+   "year": 2023,
+   "doc": "Council Recommendation 2023",
+   "text": "Five measurable EU targets for 2030 on antimicrobial consumption and resistance, against a 2019 baseline, with a national contribution for every Member State.",
+   "status": "delivered",
+   "evidence": "Adopted by the EPSCO Council on 13 June 2023 under the Swedish presidency. The Annex sets each Member State its own 2030 figure, so the EU target is the sum of 27 different national ones.",
+   "src": [
+    "councilRec",
+    "councilPr"
+   ],
+   "kind": "deadline",
+   "due": "2023"
+  },
+  {
+   "id": "C2",
+   "theme": "targets",
+   "year": 2023,
+   "doc": "Council Recommendation 2023",
+   "text": "Cut total human antibiotic consumption in the EU by 20% by 2030.",
+   "status": "offtrack",
+   "evidence": "18.9 DDD per 1 000 inhabitants per day in 2025, down 5% from 19.9 in 2019. Only Austria and Finland have reached their own 2030 figure. Sweden has reported no data since 2023.",
+   "src": [
+    "esacnet2025",
+    "councilRec"
+   ],
+   "kind": "target",
+   "due": "2030"
+  },
+  {
+   "id": "C3",
+   "theme": "targets",
+   "year": 2023,
+   "doc": "Council Recommendation 2023",
+   "text": "At least 65% of human antibiotic consumption from the WHO AWaRe Access group by 2030.",
+   "status": "partial",
+   "evidence": "62.5% in 2025, up from 61.1% in 2019. Nine countries are already at or above 65%: Belgium, Denmark, Finland, France, Germany, Ireland, Latvia, the Netherlands and Slovenia.",
+   "src": [
+    "esacnet2025"
+   ],
+   "kind": "target",
+   "due": "2030"
+  },
+  {
+   "id": "C4",
+   "theme": "targets",
+   "year": 2023,
+   "doc": "Council Recommendation 2023",
+   "text": "Cut MRSA bloodstream infections by 15% by 2030.",
+   "status": "delivered",
+   "evidence": "4.56 per 100 000 in 2025, 19% below the 2019 baseline, so the EU target is met five years early. ECDC reports that 14 countries met their own figure, but warns that increases in the past two years threaten the gain.",
+   "src": [
+    "earsnet2025",
+    "ecdcEaad2026"
+   ],
+   "kind": "target",
+   "due": "2030"
+  },
+  {
+   "id": "C5",
+   "theme": "targets",
+   "year": 2023,
+   "doc": "Council Recommendation 2023",
+   "text": "Cut bloodstream infections with third-generation cephalosporin-resistant E. coli by 10% by 2030.",
+   "status": "offtrack",
+   "evidence": "12.13 per 100 000 in 2025, 16.4% above the 2019 baseline. Three countries met their own figure: Bulgaria, Finland and France.",
+   "src": [
+    "earsnet2025"
+   ],
+   "kind": "target",
+   "due": "2030"
+  },
+  {
+   "id": "C6",
+   "theme": "targets",
+   "year": 2023,
+   "doc": "Council Recommendation 2023",
+   "text": "Cut bloodstream infections with carbapenem-resistant Klebsiella pneumoniae by 5% by 2030.",
+   "status": "failed",
+   "evidence": "3.75 per 100 000 in 2025, 72% above the 2019 baseline. ECDC reports five countries at or below their own figure. A 5% cut would now require reversing a rise more than fourteen times its size.",
+   "src": [
+    "earsnet2025",
+    "ecdcEaad2026"
+   ],
+   "kind": "target",
+   "due": "2030"
+  },
+  {
+   "id": "C7",
+   "theme": "plans",
+   "year": 2023,
+   "doc": "Council Recommendation 2023",
+   "text": "Every Member State to have a One Health national action plan on AMR, kept up to date.",
+   "status": "partial",
+   "evidence": "Supporting Member States to develop and update their national action plans is the first stated objective of EU-JAMRAI 2, which runs to the end of 2027. That the work is still needed shows the plans are not all current.",
+   "src": [
+    "councilRec",
+    "jamrai2"
+   ],
+   "kind": "deadline",
+   "due": "2024"
+  },
+  {
+   "id": "C8",
+   "theme": "surveillance",
+   "year": 2023,
+   "doc": "Council Recommendation 2023",
+   "text": "Reinforce surveillance and monitoring of AMR and antimicrobial consumption across human, animal and environmental health.",
+   "status": "delivered",
+   "evidence": "ECDC publishes ESAC-Net and EARS-Net every year; all 30 EU/EEA countries reported 2025 resistance data. EMA's ESUAvet covers veterinary sales and use, and the three agencies publish JIACRA jointly.",
+   "src": [
+    "earsnet2025",
+    "esacnet2025",
+    "esuavet2025",
+    "jiacra4"
+   ],
+   "kind": "deadline",
+   "due": ""
+  },
+  {
+   "id": "C9",
+   "theme": "environment",
+   "year": 2023,
+   "doc": "Council Recommendation 2023",
+   "text": "Address the environmental dimension of AMR, including the risk from antimicrobials used on plants.",
+   "status": "nodata",
+   "evidence": "No EU-level target, indicator or monitoring system for AMR in the environment has been set, so there is nothing to measure progress against.",
+   "src": [
+    "councilRec"
+   ],
+   "kind": "deadline",
+   "due": ""
+  },
+  {
+   "id": "F1",
+   "theme": "animals",
+   "year": 2020,
+   "doc": "Farm to Fork strategy",
+   "text": "Cut overall EU sales of antimicrobials for farmed animals and aquaculture by 50% by 2030, against a 2018 baseline.",
+   "status": "offtrack",
+   "evidence": "96.5 mg/PCU in 2025 against 118.3 in 2018: a fall of 18.4%, just over a third of the way. Sales rose for the third year in a row in 2025, so the trend is now going the wrong way.",
+   "src": [
+    "esuavet2025",
+    "f2f"
+   ],
+   "kind": "target",
+   "due": "2030"
+  },
+  {
+   "id": "F2",
+   "theme": "animals",
+   "year": 2019,
+   "doc": "Regulation (EU) 2019/6",
+   "text": "Make reporting of antimicrobial sales and use in animals mandatory for all Member States, and extend it from sales to actual use.",
+   "status": "delivered",
+   "evidence": "All 27 Member States plus Iceland and Norway have now reported both sales and use data. The voluntary ESVAC project became a legal obligation under the Veterinary Medicines Regulation, which has applied since January 2022.",
+   "src": [
+    "vetReg",
+    "fveAsu",
+    "esuavet2025"
+   ],
+   "kind": "deadline",
+   "due": "2022"
+  },
+  {
+   "id": "F3",
+   "theme": "animals",
+   "year": 2019,
+   "doc": "Regulation (EU) 2019/6",
+   "text": "Ban the routine prophylactic use of antimicrobials in groups of animals and their use to compensate for poor husbandry.",
+   "status": "partial",
+   "evidence": "In force since January 2022. Sales have fallen 18.4% since 2018, but the three successive annual rises since 2022 suggest the legal ban alone is not holding the line.",
+   "src": [
+    "vetReg",
+    "esuavet2025"
+   ],
+   "kind": "deadline",
+   "due": "2022"
+  },
+  {
+   "id": "F4",
+   "theme": "animals",
+   "year": 2024,
+   "doc": "JIACRA IV",
+   "text": "Show whether cutting antibiotic use in animals actually reduces resistance, using linked human and animal data.",
+   "status": "delivered",
+   "evidence": "JIACRA IV, published by ECDC, EFSA and EMA in February 2024, analysed E. coli from humans and food-producing animals together for the first time, and found that countries which cut consumption saw resistance fall. Antibiotic consumption in food-producing animals fell 44% between 2014 and 2021.",
+   "src": [
+    "jiacra4"
+   ],
+   "kind": "deadline",
+   "due": "2024"
+  },
+  {
+   "id": "R1",
+   "theme": "research",
+   "year": 2017,
+   "doc": "One Health Action Plan 2017",
+   "text": "Make the EU a best practice region on AMR, boost research and innovation, and shape the global agenda: the plan's three pillars.",
+   "status": "partial",
+   "evidence": "The plan ran without measurable targets. The Commission's own 2023 staff working document set out its achievements and the gaps, and the Council Recommendation was written to extend and complement it with concrete objectives.",
+   "src": [
+    "ohap2017",
+    "swd2023",
+    "comAmrPage"
+   ],
+   "kind": "deadline",
+   "due": ""
+  },
+  {
+   "id": "R2",
+   "theme": "research",
+   "year": 2023,
+   "doc": "Pharmaceutical package",
+   "text": "Create a new incentive for companies to develop priority antimicrobials against multi-drug-resistant pathogens.",
+   "status": "delivered",
+   "evidence": "The transferable exclusivity voucher is in the adopted package: a developer of a priority antimicrobial earns a voucher worth twelve months of extra data protection, which can be sold to another company. The Council adopted the package on 28 September 2026 and Parliament approved it on 25 November 2026.",
+   "src": [
+    "pharmaCouncil",
+    "pharmaEp"
+   ],
+   "kind": "deadline",
+   "due": "2026"
+  },
+  {
+   "id": "R3",
+   "theme": "research",
+   "year": 2025,
+   "doc": "Critical Medicines Act",
+   "text": "Secure the supply of critical medicines, antibiotics included, through stockpiling, collaborative procurement and more EU manufacturing.",
+   "status": "ontrack",
+   "evidence": "Parliament adopted its position on 20 January 2026 and approved the agreed text on 25 November 2026. Not yet in force. The Act names antibiotics explicitly, and recitals note that shortages of older antibiotics force substitution and so add to resistance.",
+   "src": [
+    "cmaEp",
+    "cmaCouncil"
+   ],
+   "kind": "deadline",
+   "due": "2027"
+  },
+  {
+   "id": "J1",
+   "theme": "jamrai",
+   "year": 2017,
+   "doc": "EU-JAMRAI 1",
+   "text": "Run a joint action across Member States on AMR and healthcare-associated infections.",
+   "status": "delivered",
+   "evidence": "The first EU-JAMRAI ran from 2017 to 2021 and was judged successful enough to be given a second, much larger edition.",
+   "src": [
+    "jamrai2"
+   ],
+   "kind": "deadline",
+   "due": "2021"
+  },
+  {
+   "id": "J2",
+   "theme": "jamrai",
+   "year": 2024,
+   "doc": "EU-JAMRAI 2",
+   "text": "Deliver a second joint action, 2024–2027: support national action plans, strengthen health system responsiveness, secure access to critical antibiotics and diagnostics, and reduce exposure to resistant bacteria.",
+   "status": "ontrack",
+   "evidence": "Launched in Paris on 13 February 2024, led by INSERM for France, with 128 partners from 30 countries and about €50 million from EU4Health plus €12.5 million from partners. It runs to 31 December 2027, so its results land before the Dutch presidency.",
+   "src": [
+    "jamrai2",
+    "jamraiGov"
+   ],
+   "kind": "deadline",
+   "due": "2027"
+  },
+  {
+   "id": "J3",
+   "theme": "jamrai",
+   "year": 2024,
+   "doc": "EU-JAMRAI 2",
+   "text": "Make Europe a benchmark for good practice on AMR, with concrete measures Member States can adopt.",
+   "status": "early",
+   "evidence": "Too early to judge. The joint action is in its third of four years and its outputs are not yet published as adopted national measures.",
+   "src": [
+    "jamrai2"
+   ],
+   "kind": "deadline",
+   "due": "2027"
+  },
+  {
+   "id": "G1",
+   "theme": "global",
+   "year": 2024,
+   "doc": "UN political declaration",
+   "text": "As EU Member States, back the global 10% reduction in AMR deaths by 2030 and the other commitments in the UN political declaration.",
+   "status": "ontrack",
+   "evidence": "All 27 Member States signed the declaration adopted on 7 October 2024. The EU's own 2030 targets predate it and are more specific, which puts the EU ahead of most of the world on measurable commitments.",
+   "src": [
+    "unDecl2024",
+    "councilRec"
+   ],
+   "kind": "deadline",
+   "due": "2030"
+  },
+  {
+   "id": "G2",
+   "theme": "global",
+   "year": 2026,
+   "doc": "Global Action Plan 2026–2036",
+   "text": "Implement the updated WHO Global Action Plan on AMR, adopted in May 2026, through EU and national policy.",
+   "status": "early",
+   "evidence": "Adopted at the World Health Assembly on 25 May 2026, with progress reports due to the Assembly in 2027, 2029 and 2031. Too early to judge delivery.",
+   "src": [
+    "gap2026"
+   ],
+   "kind": "deadline",
+   "due": "2031"
+  },
+  {
+   "id": "G3",
+   "theme": "global",
+   "year": 2024,
+   "doc": "UN political declaration",
+   "text": "Prepare for the next UN high-level meeting on AMR in 2029, which will review progress against the 2030 targets.",
+   "status": "early",
+   "evidence": "The 2029 high-level meeting falls in the second half of the year, during the Dutch presidency of the Council. It is the last political moment before the 2030 deadline for every EU target on this page.",
+   "src": [
+    "unDecl2024",
+    "presidency"
+   ],
+   "kind": "deadline",
+   "due": "2029"
+  }
+ ],
+ "countries": [
+  {
+   "code": "AT",
+   "name": "Austria",
+   "cons19": 11.6,
+   "cons25": 10.7,
+   "consT": 11.2,
+   "access": 63.7,
+   "mrsa": 1.61,
+   "mrsaT": 2.04,
+   "ecoli": 7.73,
+   "ecoliT": 6.43,
+   "crkp": 0.18,
+   "crkpT": 0.2,
+   "vet": 18.8,
+   "vetChg": -6.3
+  },
+  {
+   "code": "BE",
+   "name": "Belgium",
+   "cons19": 21.4,
+   "cons25": 19.0,
+   "consT": 17.5,
+   "access": 67.8,
+   "mrsa": 2.92,
+   "mrsaT": 2.46,
+   "ecoli": 13.25,
+   "ecoliT": 11.61,
+   "crkp": 0.46,
+   "crkpT": 0.26,
+   "vet": 30.4,
+   "vetChg": -13.4
+  },
+  {
+   "code": "BG",
+   "name": "Bulgaria",
+   "cons19": 21.7,
+   "cons25": 21.4,
+   "consT": 17.0,
+   "access": 41.6,
+   "mrsa": 0.97,
+   "mrsaT": 1.39,
+   "ecoli": 3.4,
+   "ecoliT": 4.05,
+   "crkp": 10.23,
+   "crkpT": 2.15,
+   "vet": 51.6,
+   "vetChg": -1.4
+  },
+  {
+   "code": "HR",
+   "name": "Croatia",
+   "cons19": 18.8,
+   "cons25": 20.5,
+   "consT": 17.1,
+   "access": 61.3,
+   "mrsa": 4.56,
+   "mrsaT": 2.57,
+   "ecoli": 8.35,
+   "ecoliT": 5.31,
+   "crkp": 6.11,
+   "crkpT": 1.15,
+   "vet": 32.4,
+   "vetChg": -9.3
+  },
+  {
+   "code": "CY",
+   "name": "Cyprus",
+   "cons19": 29.6,
+   "cons25": 22.2,
+   "consT": 22.0,
+   "access": 43.2,
+   "mrsa": 12.07,
+   "mrsaT": 5.62,
+   "ecoli": 23.3,
+   "ecoliT": 5.89,
+   "crkp": 21.29,
+   "crkpT": 2.48,
+   "vet": 107.3,
+   "vetChg": -5.9
+  },
+  {
+   "code": "CZ",
+   "name": "Czechia",
+   "cons19": 16.9,
+   "cons25": 16.8,
+   "consT": 15.4,
+   "access": 64.1,
+   "mrsa": 2.29,
+   "mrsaT": 2.88,
+   "ecoli": 10.78,
+   "ecoliT": 6.23,
+   "crkp": 0.35,
+   "crkpT": 0.09,
+   "vet": 20.2,
+   "vetChg": 4.5
+  },
+  {
+   "code": "DK",
+   "name": "Denmark",
+   "cons19": 15.3,
+   "cons25": 15.1,
+   "consT": 13.9,
+   "access": 76.7,
+   "mrsa": 0.77,
+   "mrsaT": 0.81,
+   "ecoli": 7.54,
+   "ecoliT": 6.28,
+   "crkp": 0.1,
+   "crkpT": 0.07,
+   "vet": 21.8,
+   "vetChg": -3.2
+  },
+  {
+   "code": "EE",
+   "name": "Estonia",
+   "cons19": 11.8,
+   "cons25": 12.6,
+   "consT": 11.4,
+   "access": 64.7,
+   "mrsa": 1.68,
+   "mrsaT": 0.81,
+   "ecoli": 9.27,
+   "ecoliT": 7.14,
+   "crkp": 0.44,
+   "crkpT": 0.0,
+   "vet": 17.5,
+   "vetChg": -8.3
+  },
+  {
+   "code": "FI",
+   "name": "Finland",
+   "cons19": 14.7,
+   "cons25": 12.7,
+   "consT": 13.4,
+   "access": 72.9,
+   "mrsa": 1.96,
+   "mrsaT": 1.03,
+   "ecoli": 7.08,
+   "ecoliT": 7.22,
+   "crkp": 0.06,
+   "crkpT": 0.06,
+   "vet": 8.0,
+   "vetChg": -6.9
+  },
+  {
+   "code": "FR",
+   "name": "France",
+   "cons19": 25.1,
+   "cons25": 22.8,
+   "consT": 18.3,
+   "access": 76.2,
+   "mrsa": 3.42,
+   "mrsaT": 4.6,
+   "ecoli": 6.61,
+   "ecoliT": 7.74,
+   "crkp": 0.21,
+   "crkpT": 0.22,
+   "vet": 16.1,
+   "vetChg": -1.5
+  },
+  {
+   "code": "DE",
+   "name": "Germany",
+   "cons19": null,
+   "cons25": 12.8,
+   "consT": 11.5,
+   "access": 65.7,
+   "mrsa": 2.78,
+   "mrsaT": 3.2,
+   "ecoli": 13.51,
+   "ecoliT": 10.58,
+   "crkp": 0.3,
+   "crkpT": 0.2,
+   "vet": 40.1,
+   "vetChg": 0.7
+  },
+  {
+   "code": "EL",
+   "name": "Greece",
+   "cons19": 34.4,
+   "cons25": 31.1,
+   "consT": 24.9,
+   "access": 43.0,
+   "mrsa": 5.48,
+   "mrsaT": 4.13,
+   "ecoli": 6.57,
+   "ecoliT": 2.58,
+   "crkp": 16.28,
+   "crkpT": 12.4,
+   "vet": 46.7,
+   "vetChg": 12.2
+  },
+  {
+   "code": "HU",
+   "name": "Hungary",
+   "cons19": 14.5,
+   "cons25": 14.6,
+   "consT": 13.1,
+   "access": 49.3,
+   "mrsa": 4.82,
+   "mrsaT": 3.73,
+   "ecoli": 8.79,
+   "ecoliT": 5.65,
+   "crkp": 1.55,
+   "crkpT": 0.09,
+   "vet": 43.6,
+   "vetChg": -12.2
+  },
+  {
+   "code": "IE",
+   "name": "Ireland",
+   "cons19": 22.6,
+   "cons25": 22.0,
+   "consT": 16.6,
+   "access": 74.1,
+   "mrsa": 2.73,
+   "mrsaT": 2.88,
+   "ecoli": 8.88,
+   "ecoliT": 7.45,
+   "crkp": 0.02,
+   "crkpT": 0.11,
+   "vet": 14.0,
+   "vetChg": -18.7
+  },
+  {
+   "code": "IT",
+   "name": "Italy",
+   "cons19": 21.7,
+   "cons25": 21.2,
+   "consT": 17.8,
+   "access": 51.4,
+   "mrsa": 10.27,
+   "mrsaT": 11.0,
+   "ecoli": 24.61,
+   "ecoliT": 20.2,
+   "crkp": 10.0,
+   "crkpT": 8.01,
+   "vet": 71.5,
+   "vetChg": -9.2
+  },
+  {
+   "code": "LV",
+   "name": "Latvia",
+   "cons19": 13.9,
+   "cons25": 15.8,
+   "consT": 12.6,
+   "access": 68.6,
+   "mrsa": 1.29,
+   "mrsaT": 1.8,
+   "ecoli": 11.13,
+   "ecoliT": 5.03,
+   "crkp": 1.67,
+   "crkpT": 0.0,
+   "vet": 13.4,
+   "vetChg": 1.4
+  },
+  {
+   "code": "LT",
+   "name": "Lithuania",
+   "cons19": 16.3,
+   "cons25": 19.0,
+   "consT": 14.7,
+   "access": 64.4,
+   "mrsa": 3.87,
+   "mrsaT": 2.05,
+   "ecoli": 13.73,
+   "ecoliT": 5.62,
+   "crkp": 2.08,
+   "crkpT": 0.52,
+   "vet": 21.5,
+   "vetChg": -19.0
+  },
+  {
+   "code": "LU",
+   "name": "Luxembourg",
+   "cons19": 21.1,
+   "cons25": 19.7,
+   "consT": 17.3,
+   "access": 63.3,
+   "mrsa": 1.33,
+   "mrsaT": 2.01,
+   "ecoli": 12.15,
+   "ecoliT": 8.98,
+   "crkp": 0.0,
+   "crkpT": 0.16,
+   "vet": 23.5,
+   "vetChg": 185.5
+  },
+  {
+   "code": "MT",
+   "name": "Malta",
+   "cons19": 20.7,
+   "cons25": 25.8,
+   "consT": 17.0,
+   "access": 58.3,
+   "mrsa": 2.57,
+   "mrsaT": 3.46,
+   "ecoli": 19.25,
+   "ecoliT": 10.89,
+   "crkp": 0.73,
+   "crkpT": 2.04,
+   "vet": 45.7,
+   "vetChg": 1.7
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "cons19": 9.5,
+   "cons25": 9.3,
+   "consT": 9.2,
+   "access": 70.7,
+   "mrsa": 0.58,
+   "mrsaT": 0.39,
+   "ecoli": 5.08,
+   "ecoliT": 4.54,
+   "crkp": 0.11,
+   "crkpT": 0.02,
+   "vet": 22.8,
+   "vetChg": -7.2
+  },
+  {
+   "code": "PL",
+   "name": "Poland",
+   "cons19": 23.6,
+   "cons25": 22.0,
+   "consT": 17.2,
+   "access": 57.1,
+   "mrsa": 4.25,
+   "mrsaT": 3.83,
+   "ecoli": 9.77,
+   "ecoliT": 6.7,
+   "crkp": 6.81,
+   "crkpT": 1.32,
+   "vet": 87.5,
+   "vetChg": 13.1
+  },
+  {
+   "code": "PT",
+   "name": "Portugal",
+   "cons19": 19.3,
+   "cons25": 18.3,
+   "consT": 17.6,
+   "access": 61.9,
+   "mrsa": 7.83,
+   "mrsaT": 9.34,
+   "ecoli": 13.61,
+   "ecoliT": 9.08,
+   "crkp": 6.06,
+   "crkpT": 2.78,
+   "vet": 42.2,
+   "vetChg": -14.8
+  },
+  {
+   "code": "RO",
+   "name": "Romania",
+   "cons19": 25.8,
+   "cons25": 24.2,
+   "consT": 18.8,
+   "access": 48.5,
+   "mrsa": 10.78,
+   "mrsaT": 11.25,
+   "ecoli": 9.7,
+   "ecoliT": 6.0,
+   "crkp": 18.66,
+   "crkpT": 6.76,
+   "vet": 45.2,
+   "vetChg": -4.6
+  },
+  {
+   "code": "SK",
+   "name": "Slovakia",
+   "cons19": 19.3,
+   "cons25": 18.8,
+   "consT": 17.6,
+   "access": 40.1,
+   "mrsa": 3.69,
+   "mrsaT": 4.51,
+   "ecoli": 7.31,
+   "ecoliT": 6.07,
+   "crkp": 1.92,
+   "crkpT": 0.5,
+   "vet": 22.3,
+   "vetChg": null
+  },
+  {
+   "code": "SI",
+   "name": "Slovenia",
+   "cons19": 13.0,
+   "cons25": 12.8,
+   "consT": 11.8,
+   "access": 69.8,
+   "mrsa": 3.6,
+   "mrsaT": 2.24,
+   "ecoli": 9.53,
+   "ecoliT": 6.9,
+   "crkp": 0.76,
+   "crkpT": 0.05,
+   "vet": 13.1,
+   "vetChg": 8.5
+  },
+  {
+   "code": "ES",
+   "name": "Spain",
+   "cons19": 24.9,
+   "cons25": 22.8,
+   "consT": 18.2,
+   "access": 61.6,
+   "mrsa": 4.44,
+   "mrsaT": 3.79,
+   "ecoli": 13.81,
+   "ecoliT": 7.06,
+   "crkp": 1.27,
+   "crkpT": 0.73,
+   "vet": 111.2,
+   "vetChg": 19.4
+  },
+  {
+   "code": "SE",
+   "name": "Sweden",
+   "cons19": 11.8,
+   "cons25": null,
+   "consT": 11.4,
+   "access": null,
+   "mrsa": 1.83,
+   "mrsaT": 1.3,
+   "ecoli": 10.47,
+   "ecoliT": 8.32,
+   "crkp": 0.08,
+   "crkpT": 0.03,
+   "vet": 6.1,
+   "vetChg": null
+  }
+ ],
+ "timeline": [
+  {
+   "year": 2001,
+   "title": "Community strategy against AMR",
+   "text": "The EU's first AMR strategy.",
+   "date": "",
+   "src": [
+    "eurlexSummary"
+   ]
+  },
+  {
+   "year": 2011,
+   "title": "First EU action plan, 2011–2016",
+   "text": "Twelve actions, and the first to take a One Health approach.",
+   "date": "",
+   "src": [
+    "ohap2017"
+   ]
+  },
+  {
+   "year": 2017,
+   "title": "European One Health Action Plan against AMR",
+   "text": "Three pillars: best practice region, research and innovation, global agenda. No measurable targets.",
+   "date": "2017-06-29",
+   "src": [
+    "ohap2017"
+   ]
+  },
+  {
+   "year": 2017,
+   "title": "EU-JAMRAI 1 starts",
+   "text": "The first joint action on AMR and healthcare-associated infections, running to 2021.",
+   "date": "",
+   "src": [
+    "jamrai2"
+   ]
+  },
+  {
+   "year": 2019,
+   "title": "Veterinary Medicines Regulation adopted",
+   "text": "Regulation (EU) 2019/6 makes reporting mandatory and bans routine prophylaxis. Applies from January 2022.",
+   "date": "2019-01-11",
+   "src": [
+    "vetReg"
+   ]
+  },
+  {
+   "year": 2019,
+   "title": "Baseline year for the EU 2030 targets",
+   "text": "Everything on the human side is measured against 2019. The veterinary target uses 2018.",
+   "date": "",
+   "src": [
+    "councilRec"
+   ]
+  },
+  {
+   "year": 2020,
+   "title": "Farm to Fork: halve veterinary sales by 2030",
+   "text": "A 50% cut in antimicrobial sales for farmed animals and aquaculture, against 2018.",
+   "date": "2020-05-20",
+   "src": [
+    "f2f"
+   ]
+  },
+  {
+   "year": 2023,
+   "title": "Council Recommendation: five 2030 targets",
+   "text": "Adopted by EPSCO on 13 June under the Swedish presidency, with a national contribution for every Member State.",
+   "date": "2023-06-13",
+   "src": [
+    "councilRec",
+    "councilPr"
+   ]
+  },
+  {
+   "year": 2024,
+   "title": "JIACRA IV",
+   "text": "ECDC, EFSA and EMA show that countries cutting consumption see resistance fall.",
+   "date": "2024-02-22",
+   "src": [
+    "jiacra4"
+   ]
+  },
+  {
+   "year": 2024,
+   "title": "EU-JAMRAI 2 launches in Paris",
+   "text": "128 partners, 30 countries, about €50 million from EU4Health. Runs to the end of 2027.",
+   "date": "2024-02-13",
+   "src": [
+    "jamrai2",
+    "jamraiGov"
+   ]
+  },
+  {
+   "year": 2024,
+   "title": "UN political declaration on AMR",
+   "text": "All 27 Member States sign up to a 10% cut in AMR deaths by 2030.",
+   "date": "2024-10-07",
+   "src": [
+    "unDecl2024"
+   ]
+  },
+  {
+   "year": 2026,
+   "title": "Global Action Plan 2026–2036 adopted",
+   "text": "The World Health Assembly adopts the updated plan, with reports due in 2027, 2029 and 2031.",
+   "date": "2026-05-25",
+   "src": [
+    "gap2026"
+   ]
+  },
+  {
+   "year": 2026,
+   "title": "Pharma package adopted",
+   "text": "Parliament approves the package on 25 November; it carries the transferable exclusivity voucher for priority antimicrobials.",
+   "date": "2026-11-25",
+   "src": [
+    "pharmaEp",
+    "pharmaCouncil"
+   ]
+  },
+  {
+   "year": 2026,
+   "title": "ECDC: still behind on several targets",
+   "text": "2025 data: consumption down only 5%, carbapenem-resistant Klebsiella up 72%.",
+   "date": "2026-11-18",
+   "src": [
+    "ecdcEaad2026",
+    "earsnet2025"
+   ]
+  },
+  {
+   "year": 2026,
+   "title": "EMA: veterinary sales rise for a third year",
+   "text": "Down 18.4% on 2018, but rising again since 2022.",
+   "date": "2026-12",
+   "src": [
+    "esuavet2025"
+   ]
+  },
+  {
+   "year": 2027,
+   "title": "EU-JAMRAI 2 ends; first WHA progress report",
+   "text": "Its results and the first report under the new Global Action Plan both land in 2027.",
+   "date": "2027-12-31",
+   "src": [
+    "jamrai2",
+    "gap2026"
+   ]
+  },
+  {
+   "year": 2029,
+   "title": "Netherlands holds the Council presidency",
+   "text": "July to December 2029, in a trio with Slovakia and Malta.",
+   "date": "2029-07-01",
+   "src": [
+    "presidency"
+   ]
+  },
+  {
+   "year": 2029,
+   "title": "UN high-level meeting on AMR",
+   "text": "The last political moment before the 2030 deadline, and it falls inside the Dutch presidency.",
+   "date": "2029-09-01",
+   "src": [
+    "unDecl2024"
+   ]
+  },
+  {
+   "year": 2030,
+   "title": "Every EU target falls due",
+   "text": "Five Council Recommendation targets and the Farm to Fork target.",
+   "date": "2030-12-31",
+   "src": [
+    "councilRec",
+    "f2f"
+   ]
+  }
+ ],
+ "websites": [
+  {
+   "group": "The EU framework",
+   "items": [
+    {
+     "name": "European Commission: EU action on AMR",
+     "url": "https://health.ec.europa.eu/antimicrobial-resistance/eu-action-antimicrobial-resistance_en",
+     "what": "DG SANTE's hub: the action plan, the Council Recommendation and the monitoring framework."
+    },
+    {
+     "name": "Council Recommendation 2023/C 220/01",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023H0622(01)",
+     "what": "The legal text with the five targets and, in the Annex, each country's own 2030 figure."
+    },
+    {
+     "name": "EU-JAMRAI 2",
+     "url": "https://eu-jamrai.eu/",
+     "what": "The joint action running to the end of 2027: work packages, partners and outputs."
+    },
+    {
+     "name": "EU AMR One Health Network",
+     "url": "https://health.ec.europa.eu/antimicrobial-resistance/eu-amr-one-health-network_en",
+     "what": "Where Member State experts from the three sectors meet."
+    }
+   ]
+  },
+  {
+   "group": "Where the EU numbers come from",
+   "items": [
+    {
+     "name": "ECDC: antimicrobial resistance",
+     "url": "https://www.ecdc.europa.eu/en/antimicrobial-resistance",
+     "what": "EARS-Net, ESAC-Net and HAI-Net, plus the yearly burden estimates."
+    },
+    {
+     "name": "ECDC Surveillance Atlas",
+     "url": "https://atlas.ecdc.europa.eu/",
+     "what": "Interactive resistance and consumption data by country, year and pathogen."
+    },
+    {
+     "name": "ECDC country factsheets on the 2030 targets",
+     "url": "https://antibiotic.ecdc.europa.eu/en/get-informed/country-overview-antibiotic-consumption",
+     "what": "One page per country: where it stands on each target."
+    },
+    {
+     "name": "EMA ESUAvet",
+     "url": "https://www.ema.europa.eu/en/veterinary-regulatory-overview/antimicrobial-resistance-veterinary-medicine/sales-use-antimicrobials-veterinary-medicine-europe",
+     "what": "Veterinary antimicrobial sales and use, now mandatory under Regulation 2019/6."
+    },
+    {
+     "name": "JIACRA reports",
+     "url": "https://www.ema.europa.eu/en/veterinary-regulatory-overview/antimicrobial-resistance-veterinary-medicine/analysis-antimicrobial-consumption-resistance-jiacra-reports",
+     "what": "The joint ECDC, EFSA and EMA analysis linking use and resistance across sectors."
+    },
+    {
+     "name": "EFSA: antimicrobial resistance",
+     "url": "https://www.efsa.europa.eu/en/topics/topic/antimicrobial-resistance",
+     "what": "Resistance in zoonotic and indicator bacteria from animals and food."
+    }
+   ]
+  },
+  {
+   "group": "Research and money",
+   "items": [
+    {
+     "name": "EU4Health programme",
+     "url": "https://hadea.ec.europa.eu/programmes/eu4health_en",
+     "what": "The fund behind EU-JAMRAI 2 and other AMR work."
+    },
+    {
+     "name": "Horizon Europe partnership on One Health AMR",
+     "url": "https://ohamr.eu/",
+     "what": "The co-funded research partnership on AMR across the three sectors."
+    },
+    {
+     "name": "JPIAMR",
+     "url": "https://jpiamr.eu/",
+     "what": "The joint programming initiative coordinating national AMR research funding."
+    },
+    {
+     "name": "HERA",
+     "url": "https://health.ec.europa.eu/health-emergency-preparedness-and-response-hera_en",
+     "what": "Health emergency preparedness, including medical countermeasures and antibiotic supply."
+    }
+   ]
+  },
+  {
+   "group": "The road to 2029",
+   "items": [
+    {
+     "name": "Council presidency calendar",
+     "url": "https://www.consilium.europa.eu/en/council-eu/presidency-council-eu/",
+     "what": "Confirms the Netherlands in July–December 2029, in a trio with Slovakia and Malta."
+    },
+    {
+     "name": "EPSCO Council",
+     "url": "https://www.consilium.europa.eu/en/council-eu/configurations/epsco/",
+     "what": "The health ministers' configuration a Dutch presidency would chair."
+    },
+    {
+     "name": "Rijksoverheid: antibioticaresistentie",
+     "url": "https://www.rijksoverheid.nl/onderwerpen/antibioticaresistentie",
+     "what": "Dutch policy, including the international track (in Dutch)."
+    },
+    {
+     "name": "The Path to Least Resistance: global tracker",
+     "url": "https://mvanpassel-cmyk.github.io/path-to-least-resistance/",
+     "what": "The global pledges this EU page sits inside: ministerials, UN, G7 and G20."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "councilRec",
+   "title": "Council Recommendation on stepping up EU actions to combat antimicrobial resistance in a One Health approach (2023/C 220/01)",
+   "pub": "Council of the EU, Official Journal C 220/1",
+   "date": "2023-06-22",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023H0622(01)",
+   "kind": "official"
+  },
+  {
+   "id": "councilPr",
+   "title": "Tackling antimicrobial resistance: Council adopts recommendation",
+   "pub": "Council of the EU (press release 440/23)",
+   "date": "2023-06-13",
+   "url": "https://www.consilium.europa.eu/en/press/press-releases/2023/06/13/tackling-antimicrobial-resistance-council-adopts-recommendation/",
+   "kind": "official"
+  },
+  {
+   "id": "ohap2017",
+   "title": "A European One Health Action Plan against Antimicrobial Resistance (AMR), COM(2017) 339 final",
+   "pub": "European Commission",
+   "date": "2017-06-29",
+   "url": "https://health.ec.europa.eu/system/files/2020-01/amr_2017_action-plan_0.pdf",
+   "kind": "official"
+  },
+  {
+   "id": "swd2023",
+   "title": "Commission Staff Working Document accompanying the proposal for a Council Recommendation, SWD(2023) 191",
+   "pub": "European Commission",
+   "date": "2023-04-26",
+   "url": "https://data.consilium.europa.eu/doc/document/ST-8417-2023-ADD-2/en/pdf",
+   "kind": "official"
+  },
+  {
+   "id": "comAmrPage",
+   "title": "EU action on antimicrobial resistance",
+   "pub": "European Commission, DG SANTE",
+   "date": "2026-01-01",
+   "url": "https://health.ec.europa.eu/antimicrobial-resistance/eu-action-antimicrobial-resistance_en",
+   "kind": "official"
+  },
+  {
+   "id": "esacnet2025",
+   "title": "Antimicrobial consumption in the EU/EEA (ESAC-Net) — Annual epidemiological report for 2025",
+   "pub": "ECDC",
+   "date": "2026-11-18",
+   "url": "https://www.ecdc.europa.eu/sites/default/files/documents/ESAC-Net-AER-2025.pdf",
+   "kind": "data"
+  },
+  {
+   "id": "earsnet2025",
+   "title": "Antimicrobial resistance in the EU/EEA (EARS-Net) — Annual epidemiological report for 2025",
+   "pub": "ECDC",
+   "date": "2026-11-18",
+   "url": "https://www.ecdc.europa.eu/sites/default/files/documents/EARS-Net-AER-2026.pdf",
+   "kind": "data"
+  },
+  {
+   "id": "earsCountries",
+   "title": "EARS-Net Annual Epidemiological Report — all countries, 2025 data",
+   "pub": "ECDC",
+   "date": "2026-11-18",
+   "url": "https://www.ecdc.europa.eu/sites/default/files/documents/EARS-Net-AER-All-Countries-2026.pdf",
+   "kind": "data"
+  },
+  {
+   "id": "ecdcEaad2026",
+   "title": "European Antibiotic Awareness Day 2026: urgent action needed to safeguard the effectiveness of antibiotics",
+   "pub": "ECDC (press release)",
+   "date": "2026-11-18",
+   "url": "https://www.ecdc.europa.eu/en/news-events/eaad-2026-launch",
+   "kind": "official"
+  },
+  {
+   "id": "ecdcToolkit",
+   "title": "European Antibiotic Awareness Day (EAAD): media toolkit",
+   "pub": "ECDC",
+   "date": "2026-11-18",
+   "url": "https://www.ecdc.europa.eu/en/publications-data/european-antibiotic-awareness-day-eaad-media-toolkit",
+   "kind": "official"
+  },
+  {
+   "id": "ecdcBurden",
+   "title": "35 000 annual deaths from antimicrobial resistance in the EU/EEA",
+   "pub": "ECDC (press release)",
+   "date": "2022-11-17",
+   "url": "https://www.ecdc.europa.eu/en/news-events/eaad-2022-launch",
+   "kind": "official"
+  },
+  {
+   "id": "esuavet2025",
+   "title": "European sales and use of antimicrobials for veterinary medicine: annual surveillance report for 2025",
+   "pub": "EMA (ESUAvet)",
+   "date": "2026-12",
+   "url": "https://www.ema.europa.eu/en/documents/report/european-sales-use-antimicrobials-veterinary-medicine-annual-surveillance-report-2025_en.pdf",
+   "kind": "data"
+  },
+  {
+   "id": "esuavet2024",
+   "title": "European sales and use of antimicrobials for veterinary medicine: annual surveillance report for 2024",
+   "pub": "EMA (ESUAvet)",
+   "date": "2025-01-01",
+   "url": "https://www.ema.europa.eu/en/documents/report/european-sales-use-antimicrobials-veterinary-medicine-annual-surveillance-report-2024_en.pdf",
+   "kind": "data"
+  },
+  {
+   "id": "fveAsu",
+   "title": "All 27 Member States report sales and use of antimicrobials in animals for the first time",
+   "pub": "Federation of Veterinarians of Europe (press release)",
+   "date": "2025-01-01",
+   "url": "https://fve.org/cms/wp-content/uploads/Press-release-ESUAvet_final.pdf",
+   "kind": "ngo"
+  },
+  {
+   "id": "emaGuideline",
+   "title": "Guideline on the reporting of antimicrobial sales and use in animals at the EU level",
+   "pub": "EMA",
+   "date": "2023-01-01",
+   "url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-reporting-antimicrobial-sales-and-use-animals-eu-level-denominators-and-indicators_en.pdf",
+   "kind": "official"
+  },
+  {
+   "id": "jiacra4",
+   "title": "Multi-agency report highlights importance of reducing antibiotic use (JIACRA IV)",
+   "pub": "ECDC, EFSA and EMA",
+   "date": "2024-02-22",
+   "url": "https://www.ema.europa.eu/en/news/multi-agency-report-highlights-importance-reducing-antibiotic-use",
+   "kind": "research"
+  },
+  {
+   "id": "jamrai2",
+   "title": "EU-JAMRAI 2: second Joint Action on Antimicrobial Resistance and Healthcare-Associated Infections",
+   "pub": "EU-JAMRAI 2 (INSERM), EU4Health grant 101127787",
+   "date": "2024-02-13",
+   "url": "https://eu-jamrai.eu/kom-paris-4/",
+   "kind": "official"
+  },
+  {
+   "id": "jamraiGov",
+   "title": "Strengthening antimicrobial resistance governance in Europe: a coordinated One Health approach",
+   "pub": "The Lancet Regional Health – Europe",
+   "date": "2025-11-18",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12767864/",
+   "kind": "research"
+  },
+  {
+   "id": "pharmaCouncil",
+   "title": "'Pharma package': Council adopts new rules for a fairer and more competitive EU pharmaceutical sector",
+   "pub": "Council of the EU (press release)",
+   "date": "2026-09-28",
+   "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/09/28/pharma-package-council-adopts-new-rules-for-a-fairer-and-more-competitive-eu-pharmaceutical-sector/",
+   "kind": "official"
+  },
+  {
+   "id": "pharmaEp",
+   "title": "European Parliament approves new EU medicines rules. What happens next?",
+   "pub": "Euronews",
+   "date": "2026-11-25",
+   "url": "https://www.euronews.com/2026/11/25/european-parliament-approves-new-eu-medicines-rules-what-happens-next",
+   "kind": "news"
+  },
+  {
+   "id": "cmaEp",
+   "title": "Critical medicines: EU measures to boost competitiveness and tackle shortages",
+   "pub": "European Parliament (press release)",
+   "date": "2026-01-20",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20260116IPR32437/critical-medicines-eu-measures-to-boost-competitiveness-and-tackle-shortages",
+   "kind": "official"
+  },
+  {
+   "id": "cmaCouncil",
+   "title": "Critical medicines act",
+   "pub": "Council of the EU (policy page)",
+   "date": "2026-11-25",
+   "url": "https://www.consilium.europa.eu/en/policies/critical-medicines-act/",
+   "kind": "official"
+  },
+  {
+   "id": "lancetEma",
+   "title": "Rising antimicrobial resistance in Europe: EMA and ECDC outline urgent actions to achieve EU targets",
+   "pub": "The Lancet Regional Health – Europe",
+   "date": "2025-11-18",
+   "url": "https://www.thelancet.com/journals/lanepe/article/PIIS2666-7762(25)00331-X/fulltext",
+   "kind": "research"
+  },
+  {
+   "id": "unDecl2024",
+   "title": "Political declaration of the high-level meeting on antimicrobial resistance, A/RES/79/2",
+   "pub": "UN General Assembly",
+   "date": "2024-10-07",
+   "url": "https://documents.un.org/doc/undoc/gen/n24/292/73/pdf/n2429273.pdf",
+   "kind": "official"
+  },
+  {
+   "id": "gap2026",
+   "title": "World Health Assembly adopts updated Global Action Plan on antimicrobial resistance",
+   "pub": "WHO",
+   "date": "2026-05-25",
+   "url": "https://who.int/news/item/25-05-2026-the-world-health-assembly-adopts-updated-global-action-plan-on-antimicrobial-resistance",
+   "kind": "official"
+  },
+  {
+   "id": "presidency",
+   "title": "The presidency of the Council of the EU",
+   "pub": "Council of the EU",
+   "date": "2026-01-01",
+   "url": "https://www.consilium.europa.eu/en/council-eu/presidency-council-eu/",
+   "kind": "official"
+  },
+  {
+   "id": "oecdHag2026",
+   "title": "Health at a Glance: Europe 2026, chapter 2: Antimicrobial resistance in the EU",
+   "pub": "OECD and European Commission",
+   "date": "2026-11-01",
+   "url": "https://www.oecd.org/en/publications/health-at-a-glance-europe-2026_9f30332f-en.html",
+   "kind": "research"
+  },
+  {
+   "id": "f2f",
+   "title": "Farm to Fork Strategy for a fair, healthy and environmentally-friendly food system, COM(2020) 381",
+   "pub": "European Commission",
+   "date": "2020-05-20",
+   "url": "https://food.ec.europa.eu/horizontal-topics/farm-fork-strategy_en",
+   "kind": "official"
+  },
+  {
+   "id": "mdpiTrends",
+   "title": "Comparative trends in human and veterinary antimicrobial consumption in the European Union, 2019–2024",
+   "pub": "Antibiotics (MDPI)",
+   "date": "2025-07-01",
+   "url": "https://www.mdpi.com/2079-6382/15/7/664",
+   "kind": "research"
+  },
+  {
+   "id": "vetReg",
+   "title": "Regulation (EU) 2019/6 on veterinary medicinal products",
+   "pub": "European Parliament and Council",
+   "date": "2019-01-11",
+   "url": "https://eur-lex.europa.eu/eli/reg/2019/6/oj",
+   "kind": "official"
+  },
+  {
+   "id": "eurlexSummary",
+   "title": "Antimicrobial resistance: EU action (summary of the 2011 action plan)",
+   "pub": "EUR-Lex",
+   "date": "2011-11-15",
+   "url": "https://eur-lex.europa.eu/EN/legal-content/summary/antimicrobial-resistance-eu-action.html",
+   "kind": "official"
+  }
+ ],
+ "themes": {
+  "targets": {
+   "label": "The 2030 targets"
+  },
+  "plans": {
+   "label": "National plans"
+  },
+  "surveillance": {
+   "label": "Surveillance"
+  },
+  "environment": {
+   "label": "Environment"
+  },
+  "animals": {
+   "label": "Animals and food"
+  },
+  "research": {
+   "label": "Research and supply"
+  },
+  "jamrai": {
+   "label": "EU-JAMRAI"
+  },
+  "global": {
+   "label": "The EU in the world"
+  }
+ },
+ "status": {
+  "delivered": {
+   "label": "Delivered",
+   "order": 1
+  },
+  "ontrack": {
+   "label": "On track",
+   "order": 2
+  },
+  "partial": {
+   "label": "Partial",
+   "order": 3
+  },
+  "offtrack": {
+   "label": "Off track",
+   "order": 4
+  },
+  "failed": {
+   "label": "Going backwards",
+   "order": 5
+  },
+  "early": {
+   "label": "Too early",
+   "order": 6
+  },
+  "nodata": {
+   "label": "No data",
+   "order": 7
+  },
+  "late": {
+   "label": "Delivered late",
+   "order": 8
+  }
+ }
+}

@@ -142,6 +142,11 @@ a.ref:hover{color:var(--ink)}
 .sites li a{font-weight:500}
 .sites li p{margin:2px 0 0;font-size:13.5px;color:var(--ink2)}
 .sites li small{font:11px var(--mono);color:var(--muted);word-break:break-all}
+.companion{display:block;border:1px solid var(--line);border-left:3px solid var(--cyan);background:var(--surface);border-radius:0 12px 12px 0;padding:15px 20px;margin:0 0 26px;text-decoration:none}
+.companion:hover{border-left-color:var(--accent)}
+.companion b{font-family:var(--serif);font-size:19px;font-weight:600;display:block}
+.companion span{display:block;margin-top:4px;color:var(--ink2);font-size:14.5px}
+.companion em{font-style:normal;color:var(--accent)}
 .hl a.show{font:12px var(--mono);color:inherit;opacity:.8}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
@@ -357,7 +362,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font
 </header>
 
 <nav class="secnav" aria-label="Sections"><div class="wrap" id="secnav">
-  <a href="#timeline">Timeline</a><a href="#scoreboard">2030 scoreboard</a><a href="#wins">Wins and gaps</a><a href="#threads">Promises on repeat</a><a href="#trends">Ten years of self-assessment</a><a href="#hosts">The hosts</a><a href="#clubs">G7 and G20 at home</a><a href="#abuja">Abuja now</a><a href="#ledger" id="navLedger">All pledges</a><a href="#links">Key websites</a><a href="#method">Method and sources</a>
+  <a href="#timeline">Timeline</a><a href="#scoreboard">2030 scoreboard</a><a href="#wins">Wins and gaps</a><a href="#threads">Promises on repeat</a><a href="#trends">Ten years of self-assessment</a><a href="#hosts">The hosts</a><a href="#clubs">G7 and G20 at home</a><a href="#abuja">Abuja now</a><a href="#ledger" id="navLedger">All pledges</a><a href="#links">Key websites</a><a href="eu/">AMR in the EU &rarr;</a><a href="#method">Method and sources</a>
 </div></nav>
 
 <main>
@@ -425,6 +430,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font
 </div></section>
 
 <section class="blk" id="links"><div class="wrap">
+  <a class="companion" href="eu/"><b>AMR in the EU <em>&rarr;</em></b><span>A companion page: the EU's six 2030 targets, the pledges behind them, and where all 27 member states stand &mdash; on the road to the 2029 high-level meeting and the Dutch Council presidency.</span></a>
   <h2>Key websites</h2>
   <p class="intro">Where to check any of this yourself: who runs the global response, where the data live, and the texts behind the pledges.</p>
   <div class="sites" id="sites"></div>
@@ -945,7 +951,7 @@ function renderMethod(){
 
 /* ---------- section nav highlight ---------- */
 function navSpy(){
-  const links = [...document.querySelectorAll(".secnav a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const links = [...document.querySelectorAll('.secnav a[href^="#"]')], secs = links.map(a => document.querySelector(a.getAttribute("href")));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id)); } }), {rootMargin:"-45% 0px -50% 0px"});
   secs.forEach(s => s && io.observe(s));
 }

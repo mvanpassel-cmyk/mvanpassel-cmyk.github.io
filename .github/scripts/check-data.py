@@ -212,6 +212,50 @@ if zoi:
     for s in zoi["sources"]:
         if s.get("kind", "official") not in ("official", "data", "research", "ngo", "news"):
             err(f"path-to-least-resistance: source {s['id']} has odd kind {s.get('kind')}")
+    eu = load("path-to-least-resistance/eu/data.json")
+    eu_src = {s["id"] for s in eu["sources"]}
+    for s in eu["sources"]:
+        if s.get("kind", "official") not in ("official", "data", "research", "ngo", "news"):
+            err(f"path-to-least-resistance/eu: source {s['id']} has odd kind {s.get('kind')}")
+    seen_ids = set()
+    for a in eu["ambitions"]:
+        if a["id"] in seen_ids:
+            err(f"path-to-least-resistance/eu: duplicate pledge id {a['id']}")
+        seen_ids.add(a["id"])
+        if a["status"] not in eu["status"]:
+            err(f"path-to-least-resistance/eu: pledge {a['id']} has unknown status {a['status']}")
+        if a["theme"] not in eu["themes"]:
+            err(f"path-to-least-resistance/eu: pledge {a['id']} has unknown theme {a['theme']}")
+        for s in a["src"]:
+            if s not in eu_src:
+                err(f"path-to-least-resistance/eu: pledge {a['id']} cites unknown source {s}")
+        if not a.get("evidence"):
+            err(f"path-to-least-resistance/eu: pledge {a['id']} has no evidence")
+    for t in eu["targets"]:
+        for s in t["src"]:
+            if s not in eu_src:
+                err(f"path-to-least-resistance/eu: target {t['id']} cites unknown source {s}")
+        if t.get("mode") == "change" and t.get("tgtPct") is None:
+            err(f"path-to-least-resistance/eu: target {t['id']} is in change mode but has no tgtPct")
+        if t.get("mode") == "level" and (t.get("base") is None or t.get("target") is None):
+            err(f"path-to-least-resistance/eu: target {t['id']} is in level mode but lacks base or target")
+    for t in eu["timeline"]:
+        for s in t["src"]:
+            if s not in eu_src:
+                err(f"path-to-least-resistance/eu: timeline entry {t['title']} cites unknown source {s}")
+    if len(eu["countries"]) != 27:
+        err(f"path-to-least-resistance/eu: expected 27 member states, found {len(eu['countries'])}")
+    for c_ in eu["countries"]:
+        if not re.fullmatch(r"[A-Z]{2}", c_["code"]):
+            err(f"path-to-least-resistance/eu: odd country code {c_['code']}")
+        for k in ("consT", "mrsaT", "ecoliT", "crkpT"):
+            if c_.get(k) is None:
+                err(f"path-to-least-resistance/eu: {c_['code']} has no {k}")
+    for g in eu.get("websites", []):
+        for w in g.get("items", []):
+            if not str(w.get("url", "")).startswith("https://") or not w.get("name"):
+                err(f"path-to-least-resistance/eu: website entry {w.get('name')} needs a name and an https url")
+
     for g in zoi.get("websites", []):
         for w in g.get("items", []):
             if not str(w.get("url", "")).startswith("https://") or not w.get("name"):
