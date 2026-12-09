@@ -46,6 +46,7 @@ header p{color:var(--muted);margin:0;max-width:56ch}
 .lang{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
 .body p{margin:0;color:var(--muted);font-size:14px}
 .body .upd{margin-top:8px;font-size:12px;opacity:.75}
+.body .upd span{opacity:.68}
 footer{margin-top:48px;color:var(--muted);font-size:13px}
 footer a{color:inherit}
 </style>
@@ -224,8 +225,11 @@ let active = "All";
 function iconHTML(t){
   return `<div class="icon"><img src="logos/${t.repo}.svg" alt="" loading="lazy"></div>`;
 }
-// Last real change per tool (data refreshes ignored), written daily by .github/workflows/tool-updates.yml
-let UPD = {};
+// Two dates per tool, written daily by .github/workflows/tool-updates.yml:
+// UPD = last change to the tool itself (data refreshes ignored), UPDATA = last data refresh.
+// Shown together only when they read differently, so a tool with a feed does not claim its
+// code changed today, and a tool without one still shows a single plain date.
+let UPD = {}, UPDATA = {};
 function ago(iso){
   const days = Math.floor((Date.now() - new Date(iso)) / 864e5);
   if (days < 1) return "today";
@@ -236,9 +240,13 @@ function ago(iso){
   const y = Math.round(days / 365); return y === 1 ? "a year ago" : y + " years ago";
 }
 function updated(t){
-  const iso = UPD[t.repo]; if (!iso) return "";
-  const exact = new Date(iso).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
-  return `<p class="upd" title="Last change to the tool itself: ${exact}">Updated ${ago(iso)}</p>`;
+  const iso = UPD[t.repo], dat = UPDATA[t.repo];
+  if (!iso && !dat) return "";
+  const fmt = s => new Date(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  if (iso && dat && ago(dat) !== ago(iso))
+    return `<p class="upd" title="Data refreshed ${fmt(dat)} &#183; tool itself last changed ${fmt(iso)}">Data ${ago(dat)} <span>&#183; tool ${ago(iso)}</span></p>`;
+  const one = dat && !iso ? dat : iso;
+  return `<p class="upd" title="Last change to the tool itself: ${fmt(one)}">Updated ${ago(one)}</p>`;
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
@@ -279,7 +287,7 @@ filters.addEventListener("click", e=>{
 });
 renderFilters(); render();
 fetch("shared/tool-updates.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)
-  .then(j=>{ if(j&&j.tools){ UPD=j.tools; render(); } }).catch(()=>{});
+  .then(j=>{ if(j&&j.tools){ UPD=j.tools; UPDATA=j.data||{}; render(); } }).catch(()=>{});
 </script>
 <!-- bezoekersteller: GoatCounter, zonder cookies -->
 <script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
