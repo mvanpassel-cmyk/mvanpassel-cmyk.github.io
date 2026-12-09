@@ -1,10 +1,11 @@
-# Zone of Inhibition
+# The Path to Least Resistance
 
 AMR promise tracker: every ambition from the global ministerial conferences on antimicrobial
 resistance (The Hague 2014, Noordwijk 2019, Muscat 2022, Jeddah 2024, Abuja 2026), the two
 UN General Assembly political declarations (2016, 2024) and the G7 (from 2015) and G20 (from 2016),
 checked against the latest evidence.
-Live: https://mvanpassel-cmyk.github.io/zone-of-inhibition/
+Live: https://mvanpassel-cmyk.github.io/path-to-least-resistance/
+(The old address, `/zone-of-inhibition/`, redirects here and keeps any `#` link.)
 
 Single page (`index.html`) that renders everything from `data.json`. No build step, no libraries.
 
@@ -42,9 +43,19 @@ commitment) show as dashed cards with their `note`.
 | `tracss` | TrACSS series 2017–2026, our own tabulation of the published exports (shares of respondents) |
 | `hosts` | host countries' TrACSS self-ratings, 2026 and 2025 |
 | `clubs` | the 19 G20 countries in TrACSS: plan level in 2018–19 (the G20's 2018 deadline) and 2026, prescription laws for people and animals, growth-promoter law |
-| `sources` | every source; every `src` refers to a `sources` id |
+| `sources` | every source; every `src` refers to a `sources` id. `kind`: official, data, research, ngo or news, shown in the source list |
+| `websites` | the "Key websites" section: groups of `name`, `url`, `what` |
 
 `kind` drives the headline: dated process promises kept vs numerical targets on track.
+
+## Citing
+
+- Every pledge has a permalink: `#` plus its id (`#P6`, `#G7-4`). The page opens the ledger on that
+  pledge and highlights it. Keep ids stable; add new ones rather than renumbering.
+- "Copy citation" puts the full reference on the clipboard: pledge text, meeting, paragraph, status on
+  `meta.checked`, the evidence and every source with its address.
+- Sources used on the page are numbered in data order; `[n]` after each source link jumps to the list,
+  and each list entry links back to the pledges that cite it (`#src-<id>`).
 
 ## G7 and G20
 

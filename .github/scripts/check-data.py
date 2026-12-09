@@ -149,8 +149,8 @@ if nphi:
         if not p.get("checked"):
             warn(f"nphi-map: {pid} has no checked date")
 
-# ---- Zone of Inhibition (AMR pledge tracker) ---------------------------------
-zoi = load("zone-of-inhibition/data.json")
+# ---- The Path to Least Resistance (AMR pledge tracker) ---------------------------------
+zoi = load("path-to-least-resistance/data.json")
 if zoi:
     st = {s["id"] for s in zoi["statuses"]}
     ms = {m["id"] for m in zoi["meetings"]}
@@ -161,58 +161,65 @@ if zoi:
     for a in zoi["ambitions"]:
         aid = a.get("id", "?")
         if aid in seen:
-            err(f"zone-of-inhibition: duplicate id {aid}")
+            err(f"path-to-least-resistance: duplicate id {aid}")
         seen.add(aid)
         if a.get("status") not in st:
-            err(f"zone-of-inhibition: {aid} has unknown status {a.get('status')}")
+            err(f"path-to-least-resistance: {aid} has unknown status {a.get('status')}")
         if a.get("m") not in ms:
-            err(f"zone-of-inhibition: {aid} has unknown meeting {a.get('m')}")
+            err(f"path-to-least-resistance: {aid} has unknown meeting {a.get('m')}")
         if a.get("thread") not in th:
-            err(f"zone-of-inhibition: {aid} has unknown thread {a.get('thread')}")
+            err(f"path-to-least-resistance: {aid} has unknown thread {a.get('thread')}")
         if a.get("target") and a["target"] not in tg:
-            err(f"zone-of-inhibition: {aid} links unknown target {a['target']}")
+            err(f"path-to-least-resistance: {aid} links unknown target {a['target']}")
         if not a.get("src"):
-            err(f"zone-of-inhibition: {aid} has no source")
+            err(f"path-to-least-resistance: {aid} has no source")
         for s in a.get("src", []):
             if s not in src:
-                err(f"zone-of-inhibition: {aid} cites unknown source {s}")
+                err(f"path-to-least-resistance: {aid} cites unknown source {s}")
     for key in ("targets", "wins", "gaps"):
         for x in zoi.get(key, []):
             for s in x.get("src", []):
                 if s not in src:
-                    err(f"zone-of-inhibition: {key} item cites unknown source {s}")
+                    err(f"path-to-least-resistance: {key} item cites unknown source {s}")
     for s in zoi["sources"]:
         if not s.get("url"):
-            err(f"zone-of-inhibition: source {s['id']} has no url")
+            err(f"path-to-least-resistance: source {s['id']} has no url")
     # meetings sit in a forum and a unit (one disk on the plate); dates drive the timeline
     fo = {f["id"] for f in zoi.get("forums", [])}
     pooled = {u["id"] for u in zoi.get("units", [])}
     for m in zoi["meetings"]:
         mid = m.get("id", "?")
         if m.get("forum") not in fo:
-            err(f"zone-of-inhibition: meeting {mid} has unknown forum {m.get('forum')}")
+            err(f"path-to-least-resistance: meeting {mid} has unknown forum {m.get('forum')}")
         if m.get("unit") not in pooled and m.get("unit") != mid:
-            err(f"zone-of-inhibition: meeting {mid} has unknown unit {m.get('unit')}")
+            err(f"path-to-least-resistance: meeting {mid} has unknown unit {m.get('unit')}")
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(m.get("start", ""))):
-            err(f"zone-of-inhibition: meeting {mid} needs a start date (YYYY-MM-DD)")
+            err(f"path-to-least-resistance: meeting {mid} needs a start date (YYYY-MM-DD)")
         for s in m.get("noteSrc", []):
             if s not in src:
-                err(f"zone-of-inhibition: meeting {mid} cites unknown source {s}")
+                err(f"path-to-least-resistance: meeting {mid} cites unknown source {s}")
         if m.get("silent") and any(a.get("m") == mid for a in zoi["ambitions"]):
-            err(f"zone-of-inhibition: meeting {mid} is marked silent but has pledges")
+            err(f"path-to-least-resistance: meeting {mid} is marked silent but has pledges")
     units = {m.get("unit") for m in zoi["meetings"]}
     if len(units) > 9:
-        err(f"zone-of-inhibition: {len(units)} disks; the plate has room for 9")
+        err(f"path-to-least-resistance: {len(units)} disks; the plate has room for 9")
     for p in zoi.get("planned", []):
         if p.get("forum") not in fo:
-            err(f"zone-of-inhibition: planned meeting {p.get('where')} has unknown forum")
+            err(f"path-to-least-resistance: planned meeting {p.get('where')} has unknown forum")
         for s in p.get("src", []):
             if s not in src:
-                err(f"zone-of-inhibition: planned meeting {p.get('where')} cites unknown source {s}")
+                err(f"path-to-least-resistance: planned meeting {p.get('where')} cites unknown source {s}")
+    for s in zoi["sources"]:
+        if s.get("kind", "official") not in ("official", "data", "research", "ngo", "news"):
+            err(f"path-to-least-resistance: source {s['id']} has odd kind {s.get('kind')}")
+    for g in zoi.get("websites", []):
+        for w in g.get("items", []):
+            if not str(w.get("url", "")).startswith("https://") or not w.get("name"):
+                err(f"path-to-least-resistance: website entry {w.get('name')} needs a name and an https url")
     for r in zoi.get("clubs", {}).get("rows", []):
         for k in ("rxh", "rxa", "agp"):
             if r.get(k) not in ("Yes", "No", ""):
-                err(f"zone-of-inhibition: clubs row {r.get('country')} has odd {k} value {r.get(k)}")
+                err(f"path-to-least-resistance: clubs row {r.get('country')} has odd {k} value {r.get(k)}")
 
 for w in warnings:
     print("warning:", w)
