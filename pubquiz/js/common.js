@@ -5,7 +5,8 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const fmt = (n) => (typeof n === 'number' && isFinite(n)) ? n.toLocaleString('nl-NL') : esc(n);
+  // jaartallen (1000–2100) zonder punt, zodat 1843 niet als 1.843 verschijnt
+  const fmt = (n) => (typeof n === 'number' && isFinite(n)) ? (Number.isInteger(n) && n >= 1000 && n <= 2100 ? String(n) : n.toLocaleString('nl-NL')) : esc(n);
 
   const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
