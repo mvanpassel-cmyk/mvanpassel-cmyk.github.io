@@ -280,6 +280,15 @@ const LEAD=[
  {n:'Brass Stab',osc:[{t:'sawtooth',d:-5,g:.3},{t:'sawtooth',d:6,g:.3},{t:'square',o:-1,g:.12}],cut:700,q:1.5,env:3000,fd:.1,a:.025,d:.25,s:.6,r:.1,vol:.42},
  {n:'Glow Pad',osc:[{t:'sawtooth',d:-10,g:.22},{t:'sawtooth',d:10,g:.22},{t:'triangle',o:-1,g:.25}],cut:1200,q:.7,env:500,fd:.6,a:.18,d:.8,s:.8,r:.5,vol:.42}];
 const PATCHES={drum:KITS,bass:BASS,lead:LEAD};
+/* sounds copied with Match Print (/match-print/, same site) come after the built-in presets; tracks remember them by id */
+const NB=BASS.length,NL=LEAD.length;
+function loadCopies(){let a=[];try{a=JSON.parse(localStorage.getItem('overprint.patches')||'[]')}catch(e){}
+  BASS.length=NB;LEAD.length=NL;
+  for(const p of a)if(p&&p.id&&Array.isArray(p.osc)&&p.osc.length)(p.kind==='bass'?BASS:LEAD).push(p)}
+function fixPatch(t){const list=PATCHES[t.type];if(!list)return;
+  if(t.pid){const k=list.findIndex(p=>p.id===t.pid);if(k>=0)t.patch=k;else{delete t.pid;t.patch=0}}
+  t.patch=Math.max(0,Math.min(list.length-1,t.patch|0))}
+loadCopies();
 const MAX=128;
 
 /* ---------- state ---------- */
@@ -319,7 +328,7 @@ function sanitize(o){
   if(!Array.isArray(o.tracks)||o.tracks.length!==3)return null;
   const out=Object.assign(blank(),o);delete out.parts;
   out.tracks=o.tracks.map(t=>{const ty=TYPES.includes(t&&t.type)?t.type:'lead',tr=Object.assign(newTrack(ty),t,{type:ty});
-    if(PATCHES[ty])tr.patch=Math.max(0,Math.min(PATCHES[ty].length-1,tr.patch|0));if(!Array.isArray(tr.free))tr.free=[];
+    fixPatch(tr);if(!Array.isArray(tr.free))tr.free=[];
     if(Array.isArray(tr.fx)){const o={};tr.fx.forEach((on,k)=>{if(on)o[OLD_FX[ty][k]]=true});tr.fx=o}
     if(!tr.fx||typeof tr.fx!=='object')tr.fx={};
     if(!Array.isArray(tr.ax)||tr.ax.length!==2||!tr.ax.every(a=>AX_FOR[ty].includes(a)))tr.ax=AX_DEF[ty].slice();
@@ -459,7 +468,13 @@ function drumHit(E,t,i,l,tm,v){
     else{const bp=filt('bandpass',2600,2),g=env(v*.32,.28*dm);osc('square',540*pm,tm+.35*dm).connect(bp);osc('square',800*pm,tm+.35*dm).connect(bp);chain(bp,g,out)}
   }
 }
-/* synth voice */
+/* synth voice. Optional patch fields (added for sounds copied with Match Print; built-in presets don't use them):
+   osc t:'wave' with h:[harmonic amplitudes] · uni:{n,c} unison, n voices per osc spread over ±c cents ·
+   nz noise level, nzd its decay (0 = held) · lfo:{r Hz, p pitch cents, f filter octaves, a tremolo 0-1, dl fade-in s} ·
+   pe:{st semitones, t s} pitch that starts off and settles */
+const WAVES=new WeakMap();
+function waveOf(A,h){let m=WAVES.get(h);if(!m){m=new WeakMap();WAVES.set(h,m)}let w=m.get(A);
+  if(!w){const n=h.length+1,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++)im[k]=h[k-1];w=A.createPeriodicWave(re,im);m.set(A,w)}return w}
 function voice(E,tm,f,dur,vel,bright,p,out,type,tx,ty){
   const A=E.ac,amp=A.createGain(),flt=A.createBiquadFilter();flt.type='lowpass';
   let cut=Math.min(p.cut*Math.pow(2,(tx-.5)*3+(bright-.5)*3.2),16000),q=p.q*(.8+.5*bright),envA=p.env*(.35+1.3*bright);
@@ -468,16 +483,34 @@ function voice(E,tm,f,dur,vel,bright,p,out,type,tx,ty){
   const pk=vel*p.vol,end=tm+Math.max(dur,p.a+.02),stopAt=end+p.r*6+.05;
   amp.gain.setValueAtTime(0,tm);amp.gain.linearRampToValueAtTime(pk,tm+p.a);
   amp.gain.setTargetAtTime(pk*p.s,tm+p.a,p.d);amp.gain.setTargetAtTime(0,end,p.r);
+  let lp=null,trem=null;const L=p.lfo;
+  if(L&&L.r&&(L.p||L.f||L.a)){
+    const lfo=A.createOscillator();lfo.frequency.value=L.r;lfo.start(tm);lfo.stop(stopAt);
+    const dl=L.dl||0,depth=v=>{const g=A.createGain();g.gain.setValueAtTime(dl?0:v,tm);if(dl)g.gain.linearRampToValueAtTime(v,tm+dl);lfo.connect(g);return g};
+    if(L.p)lp=depth(L.p);
+    if(L.f)depth(L.f*1200).connect(flt.detune);
+    if(L.a){const a=Math.min(1,L.a);trem=A.createGain();trem.gain.value=1-a/2;depth(a/2).connect(trem.gain)}
+  }
+  const uni=p.uni&&p.uni.n>1?p.uni:null,nV=uni?uni.n:1;
   let first=null;
-  for(const o of p.osc){
-    const oc=A.createOscillator();oc.type=o.t;oc.frequency.value=f*Math.pow(2,o.o||0);oc.detune.value=o.d||0;
-    const g=A.createGain();g.gain.value=o.g;oc.connect(g);g.connect(flt);
+  for(const o of p.osc)for(let u=0;u<nV;u++){
+    const oc=A.createOscillator();if(o.t==='wave')oc.setPeriodicWave(waveOf(A,o.h));else oc.type=o.t;
+    oc.frequency.value=f*Math.pow(2,o.o||0);
+    const dt=(o.d||0)+(uni?uni.c*(u/(nV-1)*2-1):0);
+    if(p.pe&&p.pe.st){oc.detune.setValueAtTime(dt+p.pe.st*100,tm);oc.detune.setTargetAtTime(dt,tm,p.pe.t||.03)}else oc.detune.value=dt;
+    if(lp)lp.connect(oc.detune);
+    const g=A.createGain();g.gain.value=o.g/Math.sqrt(nV);oc.connect(g);g.connect(flt);
     if(p.fm){const m=A.createOscillator();m.frequency.value=f*Math.pow(2,o.o||0)*p.fm.ratio;const mg=A.createGain();
       const idx=p.fm.index*f*(.15+bright*1.5)*(.6+tx*.8);mg.gain.setValueAtTime(idx,tm);mg.gain.setTargetAtTime(idx*p.fm.sus,tm,p.fm.decay);
       m.connect(mg);mg.connect(oc.frequency);m.start(tm);m.stop(stopAt)}
-    oc.start(tm);oc.stop(stopAt);first=first||oc;
+    // unison voices start a fraction of a cycle apart, so they don't all begin in phase
+    oc.start(tm+(u?u/nV/f:0));oc.stop(stopAt);first=first||oc;
   }
-  flt.connect(amp);amp.connect(out);
+  if(p.nz){const s=A.createBufferSource(),g=A.createGain();s.buffer=E.noise;s.loop=true;
+    g.gain.setValueAtTime(p.nz,tm);if(p.nzd)g.gain.setTargetAtTime(p.nz*.05,tm+p.a,p.nzd);
+    s.connect(g);g.connect(flt);s.start(tm,Math.random()*.5);s.stop(stopAt)}
+  if(trem){flt.connect(trem);trem.connect(amp)}else flt.connect(amp);
+  amp.connect(out);
   if(first&&E.live)first.onended=()=>{try{amp.disconnect()}catch(e){}};
 }
 function samplerOn(E,t,i,tm,midi,dur,y){
@@ -775,7 +808,7 @@ function render(){
 function patchInfo(t){
   if(t.type==='sampler'){const k=sampleList.findIndex(s=>s.id===t.sample);
     return {name:k>=0?sampleList[k].name:(sampleList.length?'Pick a sound':'No sound yet'),idx:k>=0?`${k+1} / ${sampleList.length} · your sounds`:'tap + Sound to upload'}}
-  const list=PATCHES[t.type];return {name:list[t.patch].n,idx:`${t.patch+1} / ${list.length} · swipe for sounds`};
+  const list=PATCHES[t.type];return {name:list[t.patch].n,idx:`${t.patch+1} / ${list.length} · ${list[t.patch].id?'copied with Match Print':'swipe for sounds'}`};
 }
 function vPlay(){
   const t=tr(),pi=patchInfo(t),samp=t.type==='sampler';
@@ -804,7 +837,7 @@ function bindPatch(){
   const go=d=>{
     if(t.type==='sampler'){if(!sampleList.length){pickSound();return}const k=sampleList.findIndex(s=>s.id===t.sample);
       t.sample=sampleList[((k<0?0:k+d)%sampleList.length+sampleList.length)%sampleList.length].id;ensureBufs()}
-    else{const list=PATCHES[t.type];t.patch=(t.patch+d+list.length)%list.length}
+    else{const list=PATCHES[t.type];t.patch=(t.patch+d+list.length)%list.length;if(list[t.patch].id)t.pid=list[t.patch].id;else delete t.pid}
     applyAll();touch();const pi=patchInfo(t);V.querySelector('.pname').textContent=pi.name;V.querySelector('.pidx').textContent=pi.idx;
     resume();if(!playing)setTimeout(preview,30)};
   V.querySelectorAll('.arrow').forEach(b=>b.onclick=()=>go(+b.dataset.d));
@@ -1024,7 +1057,12 @@ $('#play').onclick=()=>{playing?stop():start()};
 $('#rec').onclick=()=>{rec=!rec;if(rec&&!playing)start();uiTransport()};
 $('#go').onclick=()=>{resume();$('#start').hidden=true};
 window.addEventListener('resize',()=>drawAllDials());
-document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();else if(playing)wake(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();else{if(playing)wake(true);refreshCopies()}});
+// Match Print (another tab, or while this app was in the background) may have added copied sounds or samples
+async function refreshCopies(){loadCopies();S.tracks.forEach(fixPatch);
+  try{const all=await idbAll('samples');sampleList=(all||[]).map(p=>({id:p.id,name:p.name,dur:p.len/p.sr}))}catch(e){}
+  if(view==='play'||view==='songs')render()}
+window.addEventListener('storage',e=>{if(e.key==='overprint.patches'||e.key==='overprint.samples')refreshCopies()});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 render();uiTransport();requestAnimationFrame(frame);bootStorage();
 if(document.fonts)document.fonts.ready.then(drawAllDials);

@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Match Print</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/logos/match-print-32.png">
+<link rel="icon" type="image/svg+xml" href="/logos/match-print.svg">
+<link rel="apple-touch-icon" href="/logos/match-print-180.png">
+<meta name="apple-mobile-web-app-title" content="Match Print">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#111317">
+<meta name="description" content="Play it a synth sound you like, and it works out a patch that sounds the same, ready to play in Overprint.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --ink:#111317; --panel:#1a1d22; --panel-2:#23272e; --line:#323740; --paper:#eceae4; --dim:#858b95;
+  --c:#00a9e2; --m:#e6007e; --y:#ffd400; --rec:#ff4436;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--display)}
+body{padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  -webkit-tap-highlight-color:transparent}
+main{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:12px}
+header svg{width:40px;height:40px;flex:none}
+h1{font-size:34px;font-weight:900;letter-spacing:.02em;margin:0;line-height:1;text-transform:uppercase}
+.tag{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.step{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.step b{color:var(--paper);font-weight:700}
+.big{font-size:22px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;border-radius:12px;padding:14px 12px;background:var(--panel-2);border:1px solid var(--line)}
+.primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.row3 .big{font-size:18px;padding:14px 6px;white-space:nowrap}
+#drop{border:2px dashed var(--line);border-radius:12px;padding:18px 12px;text-align:center;font-family:var(--mono);font-size:13px;color:var(--dim);line-height:1.5}
+#drop.over{border-color:var(--c);color:var(--paper)}
+#rec.on{background:var(--rec);border-color:var(--rec);color:#fff}
+.meter{height:6px;border-radius:3px;background:var(--panel-2);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--c)}
+canvas{display:block;width:100%;border-radius:10px;touch-action:none}
+#wave{height:120px;background:#0c0d10}
+.small{font-family:var(--mono);font-size:12px;padding:8px 10px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);color:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line)}
+.prog{height:8px;border-radius:4px;background:var(--panel-2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--m),var(--y));transition:width .2s}
+.hint{font-family:var(--mono);font-size:12px;color:var(--dim);line-height:1.5;margin:0}
+.score{display:flex;align-items:center;gap:14px}
+.score .num{font-size:64px;font-weight:900;line-height:.9}
+.score .num small{font-size:24px}
+.score .verdict{font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.score .verdict small{display:block;font-family:var(--mono);font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--dim);margin-top:4px;line-height:1.45}
+.proof{background:var(--paper);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.proof canvas{border-radius:4px}
+.legend{display:flex;gap:12px;font-family:var(--mono);font-size:10px;color:#444;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#keys{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+#keys button{flex:none;width:40px;height:64px;border-radius:8px;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+#keys button.bk{background:#2c3038;color:var(--paper);height:52px}
+#keys button.root{box-shadow:inset 0 -4px 0 var(--m)}
+#keys button:active{transform:translateY(2px)}
+.sliders{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.sliders{grid-template-columns:1fr 1fr;column-gap:18px}}
+.sl label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:2px}
+.sl label b{color:var(--paper);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--m);margin:0;height:26px}
+input[type=text]{width:100%;font:inherit;font-size:20px;font-weight:800;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;color:var(--paper);padding:10px 12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{padding:10px;font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.seg button.on{background:var(--paper);color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:6px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;background:var(--panel-2);border-radius:10px;padding:8px 10px}
+.item b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item span{font-family:var(--mono);font-size:10px;color:var(--dim)}
+.item button.warn{background:var(--rec);color:#fff}
+.empty{font-family:var(--mono);font-size:12px;color:var(--dim);padding:6px 2px}
+a{color:var(--c)}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:13px;
+  padding:11px 16px;border-radius:12px;max-width:min(92vw,560px);transition:transform .25s;z-index:9;box-shadow:0 8px 30px #0008;line-height:1.4}
+#toast.show{transform:translate(-50%,0)}
+#toast a{color:var(--m);font-weight:700}
+.warnbox{border-left:3px solid var(--y);padding-left:10px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbfaf6"/><g style="isolation:isolate"><path style="mix-blend-mode:multiply" d="M8 34c4-16 8-16 12 0s8 16 12 0 8-16 12 0 8 16 12 0" fill="none" stroke="#00a3e0" stroke-width="7" stroke-linecap="round"/><path style="mix-blend-mode:multiply" d="M8 31c4-16 8-16 12 0s8 16 12 0 8-16 12 0 8 16 12 0" fill="none" stroke="#e6007e" stroke-width="7" stroke-linecap="round"/><circle style="mix-blend-mode:multiply" cx="48" cy="48" r="9" fill="#ffe600"/></g><path d="M44 48l3 3 6-7" fill="none" stroke="#1d1d1b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><h1>Match Print</h1><div class="tag">play it a synth sound · get the patch · use it in Overprint</div></div>
+</header>
+
+<section class="card" id="c1">
+  <div class="step"><span><b>1</b> · the sound you want</span><span id="clipname"></span></div>
+  <div id="drop">Drop an audio or video file here<br>or <button class="small" id="pick">choose a file</button></div>
+  <button class="big" id="rec">● Record with the mic</button>
+  <div class="meter" id="meter" hidden><i></i></div>
+  <p class="hint" id="rechint" hidden>Hold your phone close to the speaker. One clear note works best. Stops by itself after 10 s.</p>
+  <input type="file" id="file" accept="audio/*,video/*" hidden>
+</section>
+
+<section class="card" id="c2" hidden>
+  <div class="step"><span><b>2</b> · pick one note</span><button class="small" id="auto">Auto</button></div>
+  <canvas id="wave"></canvas>
+  <p class="hint">Drag across the waveform to choose the note to copy. A single note, from its start until it dies away, gives the best copy.</p>
+  <div class="row"><button class="big" id="playsel">▶ Listen</button><button class="big primary" id="go">Match it</button></div>
+  <div id="progbox" hidden><div class="prog"><i id="prog"></i></div><p class="hint" id="progtxt" style="margin-top:6px"></p></div>
+</section>
+
+<section class="card" id="c3" hidden>
+  <div class="step"><span><b>3</b> · the copy</span><button class="small" id="again">Refine more</button></div>
+  <div class="score"><div class="num" id="score">0<small>%</small></div><div class="verdict" id="verdict"></div></div>
+  <div class="chips" id="chips"></div>
+  <div class="row3"><button class="big" id="pa">▶ Orig.</button><button class="big" id="pb">▶ Copy</button><button class="big" id="pab">A → B</button></div>
+  <div class="proof">
+    <div class="legend"><span><i style="background:#00a3e0"></i>original</span><span><i style="background:#e6007e"></i>copy</span><span style="margin-left:auto">tone colour (harmonics)</span></div>
+    <canvas id="spec" style="height:110px"></canvas>
+    <div class="legend"><span style="margin-left:auto">loudness over time</span></div>
+    <canvas id="envc" style="height:70px"></canvas>
+  </div>
+  <div class="step"><span>play the copy</span></div>
+  <div id="keys"></div>
+</section>
+
+<section class="card" id="c4" hidden>
+  <div class="step"><span><b>4</b> · fine-tune by ear</span><button class="small" id="reset">Back to match</button></div>
+  <div class="sliders" id="sliders"></div>
+</section>
+
+<section class="card" id="c5" hidden>
+  <div class="step"><span><b>5</b> · send to Overprint</span></div>
+  <input type="text" id="name" maxlength="28" aria-label="Name of the sound">
+  <div class="seg" id="kind"><button data-k="bass">Bass</button><button data-k="lead">Lead</button></div>
+  <button class="big primary" id="send">Send to Overprint</button>
+  <div id="lowbox" class="warnbox" hidden><p class="hint">This copy is still rough. You can also send the recording itself, tuned to C, as a sample for a Sampler track. It sounds exactly right, but you can't shape it as much.</p></div>
+  <button class="big" id="sendsmp">Send as a sample</button>
+  <p class="hint">In Overprint, the copy appears among the Bass or Lead sounds (swipe the sound name). Samples appear under Sampler.</p>
+</section>
+
+<section class="card">
+  <div class="step"><span>your copies in Overprint</span><a class="small" href="/overprint/" style="text-decoration:none">Overprint →</a></div>
+  <div class="list" id="copies"></div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* synth voice. Optional patch fields (added for sounds copied with Match Print; built-in presets don't use them):
+   osc t:'wave' with h:[harmonic amplitudes] · uni:{n,c} unison, n voices per osc spread over ±c cents ·
+   nz noise level, nzd its decay (0 = held) · lfo:{r Hz, p pitch cents, f filter octaves, a tremolo 0-1, dl fade-in s} ·
+   pe:{st semitones, t s} pitch that starts off and settles */
+const WAVES=new WeakMap();
+function waveOf(A,h){let m=WAVES.get(h);if(!m){m=new WeakMap();WAVES.set(h,m)}let w=m.get(A);
+  if(!w){const n=h.length+1,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++)im[k]=h[k-1];w=A.createPeriodicWave(re,im);m.set(A,w)}return w}
+function voice(E,tm,f,dur,vel,bright,p,out,type,tx,ty){
+  const A=E.ac,amp=A.createGain(),flt=A.createBiquadFilter();flt.type='lowpass';
+  let cut=Math.min(p.cut*Math.pow(2,(tx-.5)*3+(bright-.5)*3.2),16000),q=p.q*(.8+.5*bright),envA=p.env*(.35+1.3*bright);
+  q*=.5+ty*1.8;envA*=.4+ty*1.4;
+  flt.Q.value=q;flt.frequency.setValueAtTime(Math.min(cut+envA,18000),tm);flt.frequency.setTargetAtTime(cut,tm+.002,p.fd);
+  const pk=vel*p.vol,end=tm+Math.max(dur,p.a+.02),stopAt=end+p.r*6+.05;
+  amp.gain.setValueAtTime(0,tm);amp.gain.linearRampToValueAtTime(pk,tm+p.a);
+  amp.gain.setTargetAtTime(pk*p.s,tm+p.a,p.d);amp.gain.setTargetAtTime(0,end,p.r);
+  let lp=null,trem=null;const L=p.lfo;
+  if(L&&L.r&&(L.p||L.f||L.a)){
+    const lfo=A.createOscillator();lfo.frequency.value=L.r;lfo.start(tm);lfo.stop(stopAt);
+    const dl=L.dl||0,depth=v=>{const g=A.createGain();g.gain.setValueAtTime(dl?0:v,tm);if(dl)g.gain.linearRampToValueAtTime(v,tm+dl);lfo.connect(g);return g};
+    if(L.p)lp=depth(L.p);
+    if(L.f)depth(L.f*1200).connect(flt.detune);
+    if(L.a){const a=Math.min(1,L.a);trem=A.createGain();trem.gain.value=1-a/2;depth(a/2).connect(trem.gain)}
+  }
+  const uni=p.uni&&p.uni.n>1?p.uni:null,nV=uni?uni.n:1;
+  let first=null;
+  for(const o of p.osc)for(let u=0;u<nV;u++){
+    const oc=A.createOscillator();if(o.t==='wave')oc.setPeriodicWave(waveOf(A,o.h));else oc.type=o.t;
+    oc.frequency.value=f*Math.pow(2,o.o||0);
+    const dt=(o.d||0)+(uni?uni.c*(u/(nV-1)*2-1):0);
+    if(p.pe&&p.pe.st){oc.detune.setValueAtTime(dt+p.pe.st*100,tm);oc.detune.setTargetAtTime(dt,tm,p.pe.t||.03)}else oc.detune.value=dt;
+    if(lp)lp.connect(oc.detune);
+    const g=A.createGain();g.gain.value=o.g/Math.sqrt(nV);oc.connect(g);g.connect(flt);
+    if(p.fm){const m=A.createOscillator();m.frequency.value=f*Math.pow(2,o.o||0)*p.fm.ratio;const mg=A.createGain();
+      const idx=p.fm.index*f*(.15+bright*1.5)*(.6+tx*.8);mg.gain.setValueAtTime(idx,tm);mg.gain.setTargetAtTime(idx*p.fm.sus,tm,p.fm.decay);
+      m.connect(mg);mg.connect(oc.frequency);m.start(tm);m.stop(stopAt)}
+    // unison voices start a fraction of a cycle apart, so they don't all begin in phase
+    oc.start(tm+(u?u/nV/f:0));oc.stop(stopAt);first=first||oc;
+  }
+  if(p.nz){const s=A.createBufferSource(),g=A.createGain();s.buffer=E.noise;s.loop=true;
+    g.gain.setValueAtTime(p.nz,tm);if(p.nzd)g.gain.setTargetAtTime(p.nz*.05,tm+p.a,p.nzd);
+    s.connect(g);g.connect(flt);s.start(tm,Math.random()*.5);s.stop(stopAt)}
+  if(trem){flt.connect(trem);trem.connect(amp)}else flt.connect(amp);
+  amp.connect(out);
+  if(first&&E.live)first.onended=()=>{try{amp.disconnect()}catch(e){}};
+}
+
+'use strict';
+/* Match Print: listen to one synth note, find an Overprint patch that sounds the same.
+   The patch is rendered with the very same voice() as Overprint, so what you hear here is what you get there. */
+const SR=44100, VEL=.825, BRIGHT=.5, TX=.5, TY=.4;   // Overprint's neutral pad position
+const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let toastT;
+function toast(html,ms=3200){const t=$('#toast');t.innerHTML=html;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
+const midiOf=f=>69+12*Math.log2(f/440), nameOf=m=>{m=Math.round(m);return NOTE[((m%12)+12)%12]+(Math.floor(m/12)-1)};
+
+/* ---------- live audio ---------- */
+let AC=null,E0=null;
+function audio(){
+  if(!AC){const C=window.AudioContext||window.webkitAudioContext;AC=new C({latencyHint:'interactive'});
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+    const comp=AC.createDynamicsCompressor();comp.threshold.value=-6;comp.ratio.value=6;comp.connect(AC.destination);
+    const g=AC.createGain();g.gain.value=.9;g.connect(comp);E0={ac:AC,live:true,noise:noiseBuf(AC),out:g}}
+  if(AC.state!=='running')AC.resume();return E0}
+function noiseBuf(ac){const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);let s=12345;
+  for(let i=0;i<d.length;i++){s=(s*1103515245+12345)&0x7fffffff;d[i]=s/0x3fffffff-1}return b}
+let playing=[];
+function stopAll(){playing.forEach(n=>{try{n.stop()}catch(e){}});playing=[]}
+function playBuf(data,when=0){const E=audio(),b=E.ac.createBuffer(1,data.length,SR);b.getChannelData(0).set(data);
+  const s=E.ac.createBufferSource();s.buffer=b;let pk=0;for(const v of data)pk=Math.max(pk,Math.abs(v));
+  const g=E.ac.createGain();g.gain.value=pk>0?.7/pk:1;s.connect(g);g.connect(E.out);s.start(E.ac.currentTime+.02+when);playing.push(s);return data.length/SR}
+
+/* ---------- FFT ---------- */
+const FFTC={};
+function fftTables(n){if(FFTC[n])return FFTC[n];const rev=new Uint32Array(n),bits=Math.log2(n);
+  for(let i=0;i<n;i++){let r=0;for(let b=0;b<bits;b++)r|=((i>>b)&1)<<(bits-1-b);rev[i]=r}
+  const cos=new Float64Array(n/2),sin=new Float64Array(n/2);for(let i=0;i<n/2;i++){cos[i]=Math.cos(2*Math.PI*i/n);sin[i]=-Math.sin(2*Math.PI*i/n)}
+  const hann=new Float64Array(n);for(let i=0;i<n;i++)hann[i]=.5-.5*Math.cos(2*Math.PI*i/n);
+  return FFTC[n]={rev,cos,sin,hann}}
+// magnitude spectrum of a Hann-windowed frame starting at `start`
+function spectrum(x,start,n){const T=fftTables(n),re=new Float64Array(n),im=new Float64Array(n);
+  for(let i=0;i<n;i++){const j=start+i;re[T.rev[i]]=(j>=0&&j<x.length?x[j]:0)*T.hann[i]}
+  for(let size=2;size<=n;size*=2){const h=size/2,step=n/size;
+    for(let i=0;i<n;i+=size)for(let j=0;j<h;j++){const k=j*step,a=i+j,b=a+h,tr=re[b]*T.cos[k]-im[b]*T.sin[k],ti=re[b]*T.sin[k]+im[b]*T.cos[k];
+      re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti}}
+  const m=new Float64Array(n/2);for(let i=0;i<n/2;i++)m[i]=Math.hypot(re[i],im[i]);return m}
+
+/* ---------- features used to compare sounds: a mel spectrogram in dB ---------- */
+const MN=1024,MH=441,MB=44;
+let MEL=null;
+function melBank(){if(MEL)return MEL;const hz2m=f=>2595*Math.log10(1+f/700),m2hz=m=>700*(Math.pow(10,m/2595)-1);
+  const lo=hz2m(30),hi=hz2m(16000),pts=[];for(let i=0;i<MB+2;i++)pts.push(m2hz(lo+(hi-lo)*i/(MB+1))*MN/SR);
+  MEL=[];for(let b=0;b<MB;b++){const a=pts[b],c=pts[b+1],e=pts[b+2],w=[];
+    for(let k=Math.floor(a);k<=Math.ceil(e)&&k<MN/2;k++){const v=k<c?(k-a)/(c-a):(e-k)/(e-c);if(v>0)w.push([k,v])}
+    if(!w.length)w.push([Math.round(c),1]);MEL.push(w)}return MEL}
+function feats(x,frames){const bank=melBank(),F=[];let mx=-1e9;
+  for(let t=0;t<frames;t++){const m=spectrum(x,t*MH-MN/2,MN),row=new Float32Array(MB);
+    for(let b=0;b<MB;b++){let s=1e-12;for(const [k,v] of bank[b])s+=m[k]*m[k]*v;row[b]=10*Math.log10(s);if(row[b]>mx)mx=row[b]}F.push(row)}
+  for(const row of F)for(let b=0;b<MB;b++)row[b]=Math.max(row[b]-mx,-72);return F}
+// average dB difference, loud parts of the original count more
+function dist(T,R){let s=0,w=0;for(let t=0;t<T.length;t++)for(let b=0;b<MB;b++){const q=T[t][b]>-48?1:.3;s+=q*Math.abs(T[t][b]-R[t][b]);w+=q}return s/w}
+const scoreOf=d=>Math.round(100*Math.exp(-d/15));
+
+/* ---------- pitch (YIN) ---------- */
+function yin(x,start,W,tmin,tmax){
+  const d=new Float64Array(tmax+2);if(start<0||start+W+tmax+1>=x.length)return null;
+  for(let tau=1;tau<=tmax+1;tau++){let s=0;for(let j=0;j<W;j++){const v=x[start+j]-x[start+j+tau];s+=v*v}d[tau]=s}
+  let run=0,best=-1,bv=1e9;const c=new Float64Array(tmax+2);c[0]=1;
+  for(let tau=1;tau<=tmax+1;tau++){run+=d[tau];c[tau]=run>0?d[tau]*tau/run:1}
+  for(let tau=Math.max(2,tmin);tau<=tmax;tau++){if(c[tau]<.15){while(tau+1<=tmax&&c[tau+1]<c[tau])tau++;best=tau;bv=c[tau];break}if(c[tau]<bv){bv=c[tau];best=tau}}
+  if(best<2||bv>.45)return null;
+  const a=c[best-1],b=c[best],e=c[best+1],den=a-2*b+e,sh=den?(a-e)/(2*den):0;
+  return {f:SR/(best+clamp(sh,-1,1)),conf:1-bv}}
+
+/* ---------- state ---------- */
+let clip=null;        // {x:Float32Array, name, width}
+let sel=[0,0];        // selection in samples
+let target=null;      // analysis + features of the selected note
+let patch=null,matched=null,best=null,copyId=null,kind='lead',busy=false;
+
+/* ---------- loading sound ---------- */
+async function toMono44(buf){
+  const len=Math.min(buf.length,buf.sampleRate*20),ch=buf.numberOfChannels;
+  let width=0;
+  if(ch>1){const L=buf.getChannelData(0),R=buf.getChannelData(1);let m=0,s=0;for(let i=0;i<len;i++){m+=(L[i]+R[i])**2;s+=(L[i]-R[i])**2}width=m>0?Math.sqrt(s/m):0}
+  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,oac=new O(1,Math.ceil(len*SR/buf.sampleRate),SR);
+  const src=oac.createBufferSource();src.buffer=buf;src.connect(oac.destination);src.start(0,0,len/buf.sampleRate);
+  const r=await oac.startRendering();return {x:r.getChannelData(0).slice(),width}}
+async function loadArrayBuffer(ab,name){
+  const E=audio();toast('Reading the sound…',8000);
+  try{const buf=await new Promise((res,rej)=>{const p=E.ac.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)});
+    const {x,width}=await toMono44(buf);
+    let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));if(pk<1e-4){toast('That file is silent');return}
+    clip={x,name:name.replace(/\.[^.]+$/,'').slice(0,40)||'Recording',width};
+    $('#clipname').textContent=clip.name;$('#name').value=clip.name.slice(0,28);
+    autoSelect();$('#c2').hidden=false;['#c3','#c4','#c5'].forEach(s=>$(s).hidden=true);target=null;drawWave();
+    toast('Got it. Check the selected note, then press Match it.');
+    $('#c2').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){console.error(e);toast("Can't read that file. Try MP3, WAV, M4A or a video file.")}}
+$('#pick').onclick=()=>{$('#file').value='';$('#file').click()};
+$('#file').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(f)loadArrayBuffer(await f.arrayBuffer(),f.name)};
+const drop=$('#drop');
+['dragenter','dragover'].forEach(k=>document.addEventListener(k,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(k=>document.addEventListener(k,e=>{e.preventDefault();if(k==='drop'||e.target===drop)drop.classList.remove('over')}));
+document.addEventListener('drop',async e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadArrayBuffer(await f.arrayBuffer(),f.name)});
+
+/* ---------- recording ---------- */
+let mr=null,recStream=null,recTimer=null,meterRAF=null;
+$('#rec').onclick=async()=>{
+  if(mr){mr.stop();return}
+  audio();
+  try{recStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){toast('No microphone access. Allow it in your browser settings, or drop a file instead.');return}
+  const chunks=[];mr=new MediaRecorder(recStream);
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=async()=>{clearTimeout(recTimer);cancelAnimationFrame(meterRAF);recStream.getTracks().forEach(t=>t.stop());
+    $('#rec').classList.remove('on');$('#rec').textContent='● Record with the mic';$('#meter').hidden=true;$('#rechint').hidden=true;
+    const blob=new Blob(chunks,{type:mr.mimeType||'audio/mp4'});mr=null;
+    if(blob.size)loadArrayBuffer(await blob.arrayBuffer(),'Recording '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))};
+  const an=AC.createAnalyser();an.fftSize=1024;AC.createMediaStreamSource(recStream).connect(an);
+  const buf=new Float32Array(an.fftSize),bar=$('#meter i');
+  const tick=()=>{an.getFloatTimeDomainData(buf);let p=0;for(const v of buf)p=Math.max(p,Math.abs(v));bar.style.width=Math.min(100,p*120)+'%';
+    bar.style.background=p>.95?'var(--rec)':'var(--c)';meterRAF=requestAnimationFrame(tick)};tick();
+  mr.start();recTimer=setTimeout(()=>mr&&mr.stop(),10000);
+  $('#rec').classList.add('on');$('#rec').textContent='■ Stop';$('#meter').hidden=false;$('#rechint').hidden=false;
+};
+
+/* ---------- picking the note ---------- */
+function envelope(x,a,b,hop=220,win=441){const n=Math.max(1,Math.floor((b-a)/hop)),e=new Float32Array(n);
+  for(let i=0;i<n;i++){let s=0;const st=a+i*hop;for(let j=0;j<win;j++){const v=x[st+j]||0;s+=v*v}e[i]=Math.sqrt(s/win)}return e}
+function autoSelect(){
+  // a 46 ms window: smooth enough for deep bass notes
+  const x=clip.x,e=envelope(x,0,x.length,220,2048),hop=220;let mx=0;for(const v of e)mx=Math.max(mx,v);
+  // the first note that reaches half the loudest level
+  let i=e.findIndex(v=>v>.5*mx);if(i<0)i=0;
+  let s=i;while(s>0&&e[s-1]>.04*mx&&i-s<40)s--;
+  let pk=s,end=e.length;for(let k=s;k<e.length;k++){if(e[k]>e[pk])pk=k;
+    if(k>pk+8){let low=1e9;for(let j=Math.max(pk,k-6);j<k;j++)low=Math.min(low,e[j]);
+      if(low<.3*mx&&e[k]>low*2.5&&e[k]>.2*mx&&k-s>24){end=k-2;break}}   // a new note starts after a real dip
+    if(e[k]<.015*mx){let q=true;for(let j=k;j<Math.min(e.length,k+12);j++)if(e[j]>.015*mx)q=false;if(q){end=k+6;break}}}
+  sel=[s*hop,Math.min(x.length,end*hop,s*hop+Math.round(3.5*SR))];
+  if(sel[1]-sel[0]<.08*SR)sel[1]=Math.min(x.length,sel[0]+Math.round(.5*SR))}
+$('#auto').onclick=()=>{if(!clip)return;autoSelect();drawWave();invalidate()};
+function invalidate(){target=null;['#c3','#c4','#c5'].forEach(s=>$(s).hidden=true)}
+function fit(cv){const r=window.devicePixelRatio||1,w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return cv.getContext('2d')}
+function drawWave(){
+  const cv=$('#wave'),g=fit(cv),W=cv.width,H=cv.height,x=clip.x,n=x.length;g.clearRect(0,0,W,H);
+  const a=sel[0]/n*W,b=sel[1]/n*W;g.fillStyle='rgba(0,169,226,.16)';g.fillRect(a,0,b-a,H);
+  for(let px=0;px<W;px++){let lo=0,hi=0;const s=Math.floor(px/W*n),e=Math.floor((px+1)/W*n);for(let i=s;i<e;i++){if(x[i]<lo)lo=x[i];if(x[i]>hi)hi=x[i]}
+    g.fillStyle=px>=a&&px<=b?'#00a9e2':'#4a505b';g.fillRect(px,H/2-hi*H*.46,1,Math.max(1,(hi-lo)*H*.46))}
+  g.fillStyle='#e6007e';g.fillRect(a-1,0,3,H);g.fillRect(b-1,0,3,H);
+  g.fillStyle='#eceae4';g.font=`${11*(window.devicePixelRatio||1)}px JetBrains Mono, monospace`;g.fillText(((sel[1]-sel[0])/SR).toFixed(2)+' s',a+6,16*(window.devicePixelRatio||1))}
+(()=>{const cv=$('#wave');let mode=null,x0=0;
+  const pos=e=>{const r=cv.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width,0,1)*clip.x.length};
+  cv.addEventListener('pointerdown',e=>{if(!clip)return;cv.setPointerCapture(e.pointerId);const p=pos(e),tol=14/cv.getBoundingClientRect().width*clip.x.length;
+    if(Math.abs(p-sel[0])<tol)mode='a';else if(Math.abs(p-sel[1])<tol)mode='b';else{mode='new';x0=p;sel=[p,p]}drawWave()});
+  cv.addEventListener('pointermove',e=>{if(!mode)return;const p=pos(e);if(mode==='a')sel[0]=Math.min(p,sel[1]-1);else if(mode==='b')sel[1]=Math.max(p,sel[0]+1);else sel=[Math.min(x0,p),Math.max(x0,p)];drawWave()});
+  cv.addEventListener('pointerup',()=>{if(!mode)return;mode=null;sel=[Math.round(sel[0]),Math.round(sel[1])];
+    if(sel[1]-sel[0]<.06*SR)sel[1]=Math.min(clip.x.length,sel[0]+Math.round(.6*SR));
+    if(sel[1]-sel[0]>4*SR){sel[1]=sel[0]+4*SR;toast('Kept the first 4 seconds')}drawWave();invalidate()})})();
+window.addEventListener('resize',()=>{if(clip)drawWave();if(target&&patch)drawProof()});
+$('#playsel').onclick=()=>{if(!clip)return;stopAll();playBuf(clip.x.subarray(sel[0],sel[1]))};
+
+/* ---------- listening: what is this sound made of? ---------- */
+function analyse(){
+  const raw=clip.x.subarray(sel[0],sel[1]);
+  // tidy start: begin right at the onset
+  const e0=envelope(raw,0,raw.length,110,220);let m0=0;for(const v of e0)m0=Math.max(m0,v);
+  let on=0;while(on<e0.length-1&&e0[on]<.03*m0)on++;on=Math.max(0,on-1)*110;
+  const len=Math.min(raw.length-on,Math.round(3*SR));
+  let x=raw.slice(on,on+len);let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));for(let i=0;i<x.length;i++)x[i]/=pk||1;
+  const secs=x.length/SR,hop=220;let env=envelope(x,0,x.length,hop,1024);
+  // pitch: a handful of confident frames
+  const W=2048,tmax=Math.min(1800,Math.floor(x.length/2)-W),cand=[];if(tmax<60)return Object.assign({x,secs,env,hop,f0:null,pitched:false,a:.01,s:1,d:1,r:.1,dur:secs});
+  for(let k=0;k<16;k++){const st=Math.floor((.05+.85*k/16)*(x.length-W-tmax-2));if(st<0)break;const r=yin(x,st,W,20,tmax);if(r&&r.conf>.6)cand.push(r.f)}
+  cand.sort((a,b)=>a-b);const f0=cand.length>=3?cand[Math.floor(cand.length/2)]:null;
+  if(f0)env=envelope(x,0,x.length,hop,clamp(Math.round(2.5*SR/f0),441,2400));   // a window of a few cycles, so low notes don't ripple
+  let emx=0,ip=0;env.forEach((v,i)=>{if(v>emx){emx=v;ip=i}});
+  const A={x,secs,env,hop,f0,pitched:!!f0,width:clip.width};
+  // amplitude envelope: attack, then decay to sustain, then release after the note ends
+  let ia=env.findIndex(v=>v>=.9*emx);if(ia<0)ia=ip;A.a=clamp(ia*hop/SR,.002,2);
+  const ta=ia*hop/SR,eps=emx*.004,lg=env.map(v=>Math.log(v+eps)),N=env.length;
+  let bestE=1e18,fit={s:.8,d:.3,off:secs,r:.1};
+  const Ss=[0,.02,.05,.1,.18,.28,.4,.52,.65,.78,.9,1],Ds=[],Rs=[.02,.05,.1,.2,.35,.6,1,1.8];for(let d=.01;d<6;d*=1.45)Ds.push(d);
+  const offs=[];for(let k=4;k<=10;k++)offs.push(ta+(secs-ta)*k/10);
+  for(const s of Ss)for(const d of Ds){
+    const base=new Float64Array(N);for(let i=ia;i<N;i++){const t=i*hop/SR;base[i]=emx*(s+(1-s)*Math.exp(-(t-ta)/d))}
+    for(const off of offs)for(const r of (off>=secs-.03?[.08]:Rs)){let err=0;const io=Math.floor(off*SR/hop),vo=base[Math.min(io,N-1)];
+      for(let i=ia;i<N;i++){const m=i<io?base[i]:vo*Math.exp(-(i*hop/SR-off)/r);const dd=lg[i]-Math.log(m+eps);err+=dd*dd}
+      if(err<bestE){bestE=err;fit={s,d,off,r}}}}
+  Object.assign(A,fit);A.dur=Math.max(fit.off,A.a+.03);
+  if(A.s<.2){A.dur=secs;A.r=Math.max(A.r,Math.min(A.d,2))}
+  if(!A.pitched)return A;
+  // harmonics, early (just after the attack) and settled
+  const N2=x.length>=8192+SR*.1?8192:4096,K=Math.min(64,Math.floor(17000/f0));
+  const at=t=>clamp(Math.round(t*SR)-N2/2,0,Math.max(0,x.length-N2));
+  const harm=st=>{const m=spectrum(x,st,N2),h=[],gap=f0*N2/SR;let nz=0,hz=0;
+    for(let k=1;k<=K;k++){const c=k*gap,w=Math.max(2,c*.025);let mx=0;for(let b=Math.floor(c-w);b<=Math.ceil(c+w)&&b<m.length;b++)if(b>0)mx=Math.max(mx,m[b]);h.push(mx);hz+=1.5*mx*mx;
+      let s=0,n=0;for(let b=Math.round((k+.35)*gap);b<=Math.round((k+.65)*gap)&&b<m.length;b++){s+=m[b]*m[b];n++}if(n)nz+=s/n*gap}
+    const top=Math.max(...h)||1;return {h:h.map(v=>v/top),noise:Math.sqrt(nz/Math.max(hz,1e-12))}};
+  const early=harm(at(A.a+.025)),late=harm(at(Math.min(A.a+Math.max(.15,(A.dur-A.a)*.5),A.dur-.05,secs-N2/SR/2)));
+  A.early=early.h;A.late=late.h;A.noise=Math.min(early.noise,late.noise);
+  // how much brighter is the start than the rest? (a filter sweep)
+  const cen=h=>{let s=0,w=0;h.forEach((v,k)=>{s+=v*v*(k+1);w+=v*v});return s/(w||1)};A.sweep=cen(A.early)/cen(A.late);
+  // how fast the brightness falls: the time to get 63% of the way from the bright start to the settled tone
+  {const ct=[];for(let t=A.a;t<Math.min(A.dur,secs-.05,A.a+2);t+=.02){const m=spectrum(x,Math.round(t*SR)-1024,2048);let s=0,w=0;for(let b=1;b<1024;b++){s+=m[b]*m[b]*b;w+=m[b]*m[b]}ct.push(s/(w||1))}
+    const c0=ct[0],c1=ct[ct.length-1];let k=ct.findIndex(v=>v<c1+(c0-c1)*.37);A.cenTau=k>0&&c0>c1*1.1?clamp(k*.02,.005,2):.15}
+  // pitch movement: a scoop at the start, and vibrato
+  const track=[];const tm=Math.min(Math.floor(SR/f0*1.4),tmax);
+  for(let st=0;st+2048+tm+2<x.length;st+=441){const r=yin(x,st,1024,Math.floor(SR/f0/1.4),tm);track.push(r?1200*Math.log2(r.f/f0):null)}
+  const first=track.slice(0,4).filter(v=>v!=null);
+  if(first.length&&Math.abs(first[0])>40&&Math.abs(first[0])<1300){A.pe={st:Math.round(first[0])/100,t:.03};
+    const k=track.findIndex(v=>v!=null&&Math.abs(v)<Math.abs(first[0])/2.7);if(k>0)A.pe.t=clamp(k*.01,.005,.4)}
+  const wob=(arr)=>{const v=arr.filter(q=>q!=null);if(v.length<40)return null;const n=v.length,mean=v.reduce((a,b)=>a+b,0)/n;
+    let sx=0,sxy=0;for(let i=0;i<n;i++){sx+=(i-n/2)**2;sxy+=(i-n/2)*(v[i]-mean)}const sl=sxy/sx,d=v.map((q,i)=>q-mean-sl*(i-n/2));
+    const sd=Math.sqrt(d.reduce((a,b)=>a+b*b,0)/n);let bl=0,bc=0;
+    for(let lag=12;lag<=30;lag++){let c=0,c0=0;for(let i=0;i+lag<n;i++){c+=d[i]*d[i+lag];c0+=d[i]*d[i]}c/=c0||1;if(c>bc){bc=c;bl=lag}}
+    return bc>.35?{rate:100/bl,sd}:null};
+  const i0=Math.floor((A.a+.12)*100),i1=Math.floor(Math.min(A.dur,secs)*100);
+  const vib=wob(track.slice(i0,i1));if(vib&&vib.sd>6)A.vib={r:+vib.rate.toFixed(2),p:Math.round(vib.sd*1.41)};
+  const ldb=[];for(let t=i0;t<i1;t++){const i=Math.floor(t*441/hop);if(i<N)ldb.push(20*Math.log10(env[i]+1e-9))}
+  const trm=wob(ldb);if(trm&&trm.sd>.8)A.trem={r:+trm.rate.toFixed(2),a:clamp(2*(Math.pow(10,trm.sd*1.41/20)-1),.05,.9)};
+  return A}
+
+/* ---------- building a patch ---------- */
+const lp2=(f,c,q)=>{const r=f/c;return 1/Math.sqrt((1-r*r)**2+(r/q)**2)};
+// which lowpass cutoff and resonance turn `src` into the harmonics `h`? (least squares in dB, overall level free)
+function fitFilter(h,src,f0){let best={cut:16000,q:.707,err:1e18};
+  const idx=[];h.forEach((v,k)=>{if(v>.003&&src[k]>0)idx.push(k)});if(idx.length<2)return best;
+  const hd=idx.map(k=>20*Math.log10(h[k])),sd=idx.map(k=>20*Math.log10(src[k])),w=idx.map(k=>h[k]>.03?1:.4);
+  for(let c=60;c<17000;c*=1.06)for(const q of [.5,.707,1,1.5,2.2,3.3,5,7.5,11,16]){
+    const d=idx.map((k,i)=>hd[i]-sd[i]-20*Math.log10(lp2((k+1)*f0,c,q)));let g=0,ws=0;d.forEach((v,i)=>{g+=v*w[i];ws+=w[i]});g/=ws;
+    let e=0;d.forEach((v,i)=>{e+=w[i]*(v-g)**2});e/=ws;if(e<best.err)best={cut:c,q,err:e}}
+  return best}
+function waveFrom(h0,tilt){const h=h0.map((v,k)=>v*Math.pow(k+1,tilt));const top=Math.max(...h)||1;return h.map(v=>+(v/top).toFixed(4))}
+function initPatches(A){
+  const base={n:'',kind,osc:[],cut:16000,q:.55,env:0,fd:.1,a:A.a,d:A.d,s:A.s,r:clamp(A.r,.01,5),vol:1,tilt:0,width:clip.width>.25?14:0,nz:0};
+  if(A.noise>.08)base.nz=clamp(A.noise*.35,0,.6);
+  if(A.pe)base.pe=A.pe;
+  base.lr=(A.vib||A.trem||{r:5}).r;base.vib=A.vib?A.vib.p:0;base.trem=A.trem?+A.trem.a.toFixed(2):0;
+  // classic waveforms through a filter: often the real recipe of a subtractive synth
+  const K=A.late.length,shapes={saw:k=>1/k,square:k=>k%2?1/k:0,triangle:k=>k%2?1/(k*k):0};
+  const fits=[];
+  for(const [nm,fn] of Object.entries(shapes)){const src=[];for(let k=1;k<=K;k++)src.push(fn(k));
+    const fl=fitFilter(A.late,src,A.f0),fe=fitFilter(A.early,src,A.f0);fits.push({nm,src,fl,fe})}
+  fits.sort((a,b)=>a.fl.err-b.fl.err);
+  const classic=fits.filter(f=>f.fl.err<=fits[0].fl.err*2.5).slice(0,2).map(f=>{const p=JSON.parse(JSON.stringify(base));p.h0=f.src;p.shape=f.nm;
+    p.cut=f.fl.cut;p.q=clamp(f.fl.q/1.281,.25,18);const sw=A.sweep>1.08?Math.max(0,f.fe.cut-f.fl.cut):0;p.env=clamp(sw/.96,0,12000);p.fd=A.cenTau||.15;return p});
+  // A: the settled tone colour, filter open
+  const pA=JSON.parse(JSON.stringify(base));pA.h0=A.late;
+  const out=[pA,...classic];
+  // B: the bright start as the oscillator, a filter that closes down to the settled tone
+  if(A.sweep>1.12){const pB=JSON.parse(JSON.stringify(base));pB.h0=A.early;let bc=16000,be=1e18;
+    for(let c=80;c<16000;c*=1.08){let e=0,n=0,g=0;const diffs=[];
+      A.early.forEach((v,k)=>{if(v>.003&&A.late[k]>.0005){diffs.push(20*Math.log10(A.late[k]/v)-20*Math.log10(lp2((k+1)*A.f0,c,.707)))}});
+      if(diffs.length<2)continue;g=diffs.reduce((a,b)=>a+b,0)/diffs.length;diffs.forEach(d=>{e+=(d-g)**2;n++});if(e/n<be){be=e/n;bc=c}}
+    pB.cut=bc;pB.env=clamp(14000-bc,0,12000)/.96;pB.fd=clamp(A.d*.6,.01,2);out.push(pB)}
+  // a steady wobble in loudness is often two detuned oscillators beating, not a tremolo: offer that reading too
+  if(A.trem)for(const p of out.slice()){const q=JSON.parse(JSON.stringify(p));q.trem=0;q.width=clamp(A.trem.r*1731/A.f0,2,45);out.push(q)}
+  return out}
+function toVoicePatch(p){
+  const v={n:p.n,kind:p.kind,osc:[{t:'wave',h:waveFrom(p.h0,p.tilt),g:.5}],cut:p.cut,q:p.q,env:p.env,fd:p.fd,a:p.a,d:p.d,s:p.s,r:p.r,vol:p.vol};
+  if(p.width>.5)v.uni={n:3,c:+p.width.toFixed(1)};
+  if(p.nz>.002){v.nz=+p.nz.toFixed(3);if(p.s<.2)v.nzd=+Math.max(p.d*.5,.01).toFixed(3)}
+  if(p.vib>=1||p.trem>=.01)v.lfo={r:+(+p.lr).toFixed(2),p:p.vib>=1?Math.round(p.vib):0,a:p.trem>=.01?+(+p.trem).toFixed(2):0};
+  if(p.pe)v.pe=Object.assign({},p.pe);
+  return v}
+async function render(p,f0,dur,secs,vol){
+  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,oac=new O(1,Math.ceil(secs*SR),SR);
+  const E={ac:oac,live:false,noise:noiseBuf(oac)},v=toVoicePatch(p);if(vol!=null)v.vol=vol;
+  const rnd=Math.random;Math.random=()=>.25;     // same noise every time, so tries compare fairly
+  try{voice(E,0,f0,dur,VEL,BRIGHT,v,oac.destination,p.kind,TX,TY)}finally{Math.random=rnd}
+  const b=await oac.startRendering();return b.getChannelData(0)}
+async function evaluate(p){const A=target;const y=await render(p,A.f0,A.dur,A.secs,1);return {y,d:dist(A.F,feats(y,A.F.length))}}
+
+/* ---------- refining: nudge one control at a time, keep what sounds closer ---------- */
+const PARAMS=[
+  {k:'tilt',lo:-1.6,hi:1.6,step:.3,lin:true},
+  {k:'cut',lo:60,hi:16000,step:.5},
+  {k:'env',lo:0,hi:12000,step:.7,off:150},
+  {k:'fd',lo:.004,hi:4,step:.6},
+  {k:'q',lo:.25,hi:18,step:.45},
+  {k:'a',lo:.001,hi:3,step:.6},
+  {k:'d',lo:.005,hi:8,step:.5},
+  {k:'s',lo:0,hi:1,step:.14,lin:true},
+  {k:'r',lo:.01,hi:5,step:.5},
+  {k:'nz',lo:0,hi:1,step:.9,off:.004},
+  {k:'width',lo:0,hi:45,step:9,lin:true},
+  {k:'trem',lo:0,hi:.9,step:.15,lin:true}];
+function nudge(p,P,dir,step){const v=p[P.k];let n;
+  if(P.lin)n=v+dir*step;else{const o=P.off||0;n=Math.exp(Math.log(v+o)+dir*step)-o}
+  return clamp(n,P.lo,P.hi)}
+async function refine(start,budget,onTick){
+  let cur=JSON.parse(JSON.stringify(start)),cd=(await evaluate(cur)).d,evals=1;
+  const steps=PARAMS.map(P=>P.step);let improvedPass=true,pass=0;
+  while(evals<budget&&pass<8){improvedPass=false;pass++;
+    for(let i=0;i<PARAMS.length&&evals<budget;i++){const P=PARAMS[i];
+      if(P.k==='env'&&cur.cut>=15000&&cur.env<1)continue;
+      for(const dir of [1,-1]){const v=nudge(cur,P,dir,steps[i]);if(v===cur[P.k])continue;
+        const c=JSON.parse(JSON.stringify(cur));c[P.k]=v;const r=await evaluate(c);evals++;
+        if(r.d<cd-.01){cur=c;cd=r.d;improvedPass=true;
+          // keep going the same way while it helps
+          for(let g=0;g<3&&evals<budget;g++){const v2=nudge(cur,P,dir,steps[i]);if(v2===cur[P.k])break;const c2=JSON.parse(JSON.stringify(cur));c2[P.k]=v2;
+            const r2=await evaluate(c2);evals++;if(r2.d<cd-.01){cur=c2;cd=r2.d}else break}
+          break}}
+      onTick&&onTick(evals,cd)}
+    if(!improvedPass)for(let i=0;i<steps.length;i++)steps[i]*=.5;
+    if(!improvedPass&&steps[1]<.06)break}
+  return {p:cur,d:cd}}
+
+/* ---------- the match ---------- */
+$('#go').onclick=()=>runMatch(false);
+$('#again').onclick=()=>runMatch(true);
+async function runMatch(more){
+  if(busy||!clip)return;busy=true;stopAll();
+  const go=$('#go'),pb=$('#progbox'),bar=$('#prog'),txt=$('#progtxt');go.disabled=true;$('#again').disabled=true;pb.hidden=false;
+  const say=(t,f)=>{txt.textContent=t;bar.style.width=Math.round(f*100)+'%'};
+  try{
+    if(!more||!target){
+      say('Listening: pitch, envelope, tone colour…',.03);await sleep(30);
+      const A=analyse();A.F=feats(A.x,Math.ceil(A.secs*SR/MH));target=A;
+      if(!A.pitched){busy=false;go.disabled=false;pb.hidden=true;showUnpitched();return}
+      kind=A.f0<165?'bass':'lead';
+      say('Trying starting points…',.06);
+      const tried=[];
+      for(const c of initPatches(A)){tried.push({p:c,d:(await evaluate(c)).d});
+        for(const w of [10,22]){const q=JSON.parse(JSON.stringify(c));q.width=w;tried.push({p:q,d:(await evaluate(q)).d})}}
+      tried.sort((a,b)=>a.d-b.d);
+      // the two most promising starts each get a short refinement, the winner gets the rest
+      const heads=[tried[0]];const other=tried.find(t=>t.p.h0!==tried[0].p.h0&&t.p.shape!==tried[0].p.shape);if(other)heads.push(other);
+      let k=0;for(const h of heads){const r=await refine(h.p,60,(n,d)=>say(`Comparing recipes · ${scoreOf(d)}% alike`,.08+.3*(k*60+n)/(heads.length*60)));
+        if(r.d<h.d){h.p=r.p;h.d=r.d}k++}
+      heads.sort((a,b)=>a.d-b.d);best=heads[0];copyId=null}
+    const budget=more?160:170,t0=performance.now();
+    say('Refining the copy…',.4);
+    const r=await refine(best.p,budget,(n,d)=>{say(`Refining the copy · try ${n} · ${scoreOf(d)}% alike`,(more?.05:.4)+(more?.93:.58)*n/budget)});
+    if(r.d<=best.d)best=r;
+    // match loudness to Overprint's own sounds
+    const y=await render(best.p,target.f0,target.dur,target.secs,1);let ss=0,pk=0;
+    const i0=Math.floor(target.a*SR),i1=Math.min(y.length,Math.floor(target.dur*SR));for(let i=i0;i<i1;i++){ss+=y[i]*y[i];pk=Math.max(pk,Math.abs(y[i]))}
+    const rms=Math.sqrt(ss/Math.max(1,i1-i0))||.1;best.p.vol=+clamp((kind==='bass'?.2:.11)/rms,.02,.9/(pk||1)).toFixed(3);
+    patch=JSON.parse(JSON.stringify(best.p));matched=JSON.parse(JSON.stringify(best.p));
+    console.log('match',(performance.now()-t0|0)+' ms',best.d.toFixed(2));
+    say('Done',1);await sleep(250);pb.hidden=true;
+    showResult(best.d);
+  }catch(e){console.error(e);toast('Something went wrong while matching. Try another note.');pb.hidden=true}
+  busy=false;go.disabled=false;$('#again').disabled=false}
+
+function showUnpitched(){
+  ['#c3','#c4'].forEach(s=>$(s).hidden=true);$('#c5').hidden=false;$('#send').hidden=true;$('#kind').hidden=true;$('#lowbox').hidden=false;
+  $('#lowbox p').textContent="No clear pitch in this note (a drum, noise or a chord?), so it can't become a synth patch. Send it as a sample instead and play it on a Sampler track.";
+  $('#c5').scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* ---------- results ---------- */
+let lastY=null,lastD=0;
+function showResult(d){
+  $('#c3').hidden=$('#c4').hidden=$('#c5').hidden=false;$('#send').hidden=false;$('#kind').hidden=false;
+  $('#lowbox p').textContent='This copy is still rough. You can also send the recording itself, tuned to C, as a sample for a Sampler track. It sounds exactly right, but you can\'t shape it as much.';
+  $('#send').textContent=copyId?'Update in Overprint':'Send to Overprint';
+  setKind(kind);buildSliders();buildKeys();updateScore(d);
+  const A=target,ch=[nameOf(midiOf(A.f0))+' · '+A.f0.toFixed(1)+' Hz',A.s<.2?'plucked / decaying':'held note',A.a>.08?'slow attack':'fast attack'];
+  if(A.sweep>1.12)ch.push('filter sweep');if(patch.vib>=1)ch.push(`vibrato ${(+patch.lr).toFixed(1)} Hz`);if(patch.trem>=.05)ch.push('tremolo');if(A.pe)ch.push('pitch scoop');
+  if(patch.width>.5)ch.push('wide / detuned');if(patch.nz>.01)ch.push('breathy noise');
+  $('#chips').innerHTML=ch.map(c=>`<span>${esc(c)}</span>`).join('');
+  $('#c3').scrollIntoView({behavior:'smooth',block:'start'})}
+async function updateScore(d){
+  if(d==null){const r=await evaluate(patch);d=r.d;lastY=r.y}else lastY=await render(patch,target.f0,target.dur,target.secs,1);
+  lastD=d;const s=scoreOf(d);$('#score').innerHTML=s+'<small>%</small>';
+  const v=s>=80?['Close copy','Should feel like the same synth.']:s>=66?['Good likeness','Same family. Fine-tune by ear if you like.']:s>=52?['Rough copy','The character is there, the details differ. Try another note, or send the sample.']:['Far off','This sound is beyond what the synth can do. The sample is the better choice.'];
+  $('#verdict').innerHTML=esc(v[0])+'<small>'+esc(v[1])+'</small>';$('#lowbox').hidden=s>=66;drawProof()}
+function drawProof(){
+  const A=target;if(!A||!lastY)return;
+  {const cv=$('#spec'),g=fit(cv),W=cv.width,H=cv.height;g.fillStyle='#fbfaf6';g.fillRect(0,0,W,H);
+    const N2=4096,st=clamp(Math.round((A.a+.1)*SR),0,Math.max(0,A.x.length-N2)),K=Math.min(40,Math.floor(16000/A.f0));
+    const hs=x=>{const m=spectrum(x,st,N2),h=[];for(let k=1;k<=K;k++){const c=k*A.f0*N2/SR,w=Math.max(2,c*.025);let mx=0;for(let b=Math.floor(c-w);b<=Math.ceil(c+w)&&b<m.length;b++)if(b>0)mx=Math.max(mx,m[b]);h.push(mx)}const t=Math.max(...h)||1;return h.map(v=>Math.max(0,1+20*Math.log10(v/t+1e-9)/60))};
+    const a=hs(A.x),b=hs(lastY),bw=W/K;g.globalCompositeOperation='multiply';
+    a.forEach((v,k)=>{g.fillStyle='#00a3e0';g.fillRect(k*bw+bw*.12,H-v*H,bw*.62,v*H)});
+    b.forEach((v,k)=>{g.fillStyle='#e6007e';g.fillRect(k*bw+bw*.3,H-v*H,bw*.62,v*H)});g.globalCompositeOperation='source-over'}
+  {const cv=$('#envc'),g=fit(cv),W=cv.width,H=cv.height;g.fillStyle='#fbfaf6';g.fillRect(0,0,W,H);
+    const ea=envelope(A.x,0,A.x.length,441,882),eb=envelope(lastY,0,A.x.length,441,882);
+    const top=Math.max(...ea)||1,topb=Math.max(...eb)||1,n=ea.length;g.globalCompositeOperation='multiply';
+    [[ea,top,'#00a3e0'],[eb,topb,'#e6007e']].forEach(([e,t,c])=>{g.beginPath();g.moveTo(0,H);e.forEach((v,i)=>{const db=Math.max(0,1+20*Math.log10(v/t+1e-9)/50);g.lineTo(i/(n-1)*W,H-db*H*.94)});g.lineTo(W,H);g.closePath();g.fillStyle=c;g.globalAlpha=.75;g.fill();g.globalAlpha=1});
+    g.globalCompositeOperation='source-over'}}
+
+$('#pa').onclick=()=>{stopAll();playBuf(target.x)};
+$('#pb').onclick=()=>{stopAll();playCopy(target.f0)};
+$('#pab').onclick=()=>{stopAll();const t=playBuf(target.x);setTimeout(()=>playCopy(target.f0),Math.round((t+.35)*1000))};
+function playCopy(f){const E=audio(),v=toVoicePatch(patch);let pk=0;if(lastY)for(const q of lastY)pk=Math.max(pk,Math.abs(q));
+  v.vol=pk>0?.7/pk:.5;   // level-matched to how the original is played back
+  voice(E,E.ac.currentTime+.03,f,target.dur,VEL,BRIGHT,v,E.out,kind,TX,TY)}
+function buildKeys(){
+  const root=Math.round(midiOf(target.f0)),box=$('#keys');let h='';
+  for(let m=root-12;m<=root+12;m++){const bk=[1,3,6,8,10].includes(((m%12)+12)%12);h+=`<button data-m="${m}" class="${bk?'bk':''} ${m===root?'root':''}">${nameOf(m)}</button>`}
+  box.innerHTML=h;box.querySelectorAll('button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();const m=+b.dataset.m;
+    playCopy(target.f0*Math.pow(2,(m-midiOf(target.f0))/12))});
+  requestAnimationFrame(()=>{const r=box.querySelector('.root');if(r)box.scrollLeft=r.offsetLeft-box.clientWidth/2+20})}
+
+/* ---------- fine-tuning ---------- */
+const SL=[
+  {k:'tilt',l:'Tone colour',lo:-1.6,hi:1.6,f:v=>v<-.1?'darker':v>.1?'brighter':'as heard'},
+  {k:'cut',l:'Filter',lo:60,hi:16000,log:1,f:v=>v>=15000?'open':Math.round(v)+' Hz'},
+  {k:'q',l:'Resonance',lo:.25,hi:18,log:1,f:v=>v.toFixed(1)},
+  {k:'env',l:'Filter sweep',lo:0,hi:12000,sq:1,f:v=>Math.round(v)+' Hz'},
+  {k:'fd',l:'Sweep time',lo:.004,hi:4,log:1,f:v=>ms(v)},
+  {k:'a',l:'Attack',lo:.001,hi:3,log:1,f:v=>ms(v)},
+  {k:'d',l:'Decay',lo:.005,hi:8,log:1,f:v=>ms(v)},
+  {k:'s',l:'Sustain',lo:0,hi:1,f:v=>Math.round(v*100)+'%'},
+  {k:'r',l:'Release',lo:.01,hi:5,log:1,f:v=>ms(v)},
+  {k:'width',l:'Width (detune)',lo:0,hi:45,f:v=>v<.5?'off':Math.round(v)+' cents'},
+  {k:'nz',l:'Noise',lo:0,hi:1,sq:1,f:v=>Math.round(v*100)+'%'},
+  {k:'vib',l:'Vibrato',lo:0,hi:120,f:v=>v<1?'off':Math.round(v)+' cents'},
+  {k:'trem',l:'Tremolo',lo:0,hi:.9,f:v=>v<.01?'off':Math.round(v*100)+'%'},
+  {k:'lr',l:'Wobble speed',lo:.5,hi:12,log:1,f:v=>(+v).toFixed(1)+' Hz'}];
+function ms(v){return v<1?Math.round(v*1000)+' ms':v.toFixed(2)+' s'}
+const getK=(p,k)=>p[k],setK=(p,k,v)=>{p[k]=v};
+const toPos=(s,v)=>s.log?Math.log(v/s.lo)/Math.log(s.hi/s.lo):s.sq?Math.sqrt((v-s.lo)/(s.hi-s.lo)):(v-s.lo)/(s.hi-s.lo);
+const fromPos=(s,u)=>s.log?s.lo*Math.pow(s.hi/s.lo,u):s.sq?s.lo+(s.hi-s.lo)*u*u:s.lo+(s.hi-s.lo)*u;
+let scoreT=null;
+function buildSliders(){
+  $('#sliders').innerHTML=SL.map((s,i)=>`<div class="sl"><label><span>${s.l}</span><b id="sv${i}"></b></label><input type="range" min="0" max="1000" data-i="${i}"></div>`).join('');
+  $('#sliders').querySelectorAll('input').forEach(inp=>{const s=SL[+inp.dataset.i];
+    const show=()=>{$('#sv'+inp.dataset.i).textContent=s.f(getK(patch,s.k))};
+    inp.value=Math.round(clamp(toPos(s,getK(patch,s.k)),0,1)*1000);show();
+    inp.oninput=()=>{setK(patch,s.k,+fromPos(s,inp.value/1000).toPrecision(4));show();clearTimeout(scoreT);scoreT=setTimeout(()=>updateScore(),250)};
+    inp.onchange=()=>{stopAll();playCopy(target.f0)}})}
+$('#reset').onclick=()=>{patch=JSON.parse(JSON.stringify(matched));buildSliders();updateScore();toast('Back to the matched settings')};
+
+/* ---------- sending to Overprint (same site, so it shares storage) ---------- */
+function setKind(k){kind=k;if(patch)patch.kind=k;$('#kind').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+$('#kind').querySelectorAll('button').forEach(b=>b.onclick=()=>setKind(b.dataset.k));
+const copies=()=>{try{return JSON.parse(localStorage.getItem('overprint.patches')||'[]')}catch(e){return []}};
+function putCopies(a){try{localStorage.setItem('overprint.patches',JSON.stringify(a));return true}catch(e){toast('Storage is full or blocked');return false}}
+$('#send').onclick=()=>{
+  if(!patch)return;const name=($('#name').value||'Copy').trim().slice(0,28);
+  const v=toVoicePatch(Object.assign({},patch,{n:name,kind}));copyId=copyId||'C'+Date.now().toString(36)+Math.floor(Math.random()*1e4);
+  v.id=copyId;v.src={f0:+target.f0.toFixed(2),dur:+target.dur.toFixed(3),score:scoreOf(lastD),at:Date.now()};
+  const a=copies(),i=a.findIndex(p=>p.id===copyId),upd=i>=0;if(upd)a[i]=v;else a.push(v);
+  if(!putCopies(a))return;
+  $('#send').textContent='Update in Overprint';listCopies();
+  toast(`${upd?'Updated':'Sent'}: <b>${esc(name)}</b> is now a ${kind==='bass'?'Bass':'Lead'} sound in Overprint. Swipe the sound name on a ${kind==='bass'?'Bass':'Lead'} track to find it. <a href="/overprint/">Open Overprint</a>`,6500)};
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('overprint',1);
+  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('layers'))d.createObjectStore('layers');if(!d.objectStoreNames.contains('samples'))d.createObjectStore('samples')};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+$('#sendsmp').onclick=async()=>{
+  if(!clip)return;const name=($('#name').value||clip.name).trim().slice(0,28);
+  try{
+    let x=clip.x.subarray(sel[0],Math.min(sel[1],sel[0]+SR*10));
+    const f0=target&&target.f0;
+    if(f0){// retune to middle C: Overprint plays samples as if they were a C
+      const rate=261.626/f0,O=window.OfflineAudioContext||window.webkitOfflineAudioContext,oac=new O(1,Math.min(SR*10,Math.ceil(x.length/rate)),SR);
+      const b=oac.createBuffer(1,x.length,SR);b.getChannelData(0).set(x);const s=oac.createBufferSource();s.buffer=b;s.playbackRate.value=rate;s.connect(oac.destination);s.start();
+      x=(await oac.startRendering()).getChannelData(0)}
+    let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));const g=pk>0?.9/pk:1,len=x.length,fade=Math.min(len,Math.round(SR*.006)),ch=new Int16Array(len);
+    for(let i=0;i<len;i++){let v=clamp(x[i]*g,-1,1);if(i>=len-fade)v*=(len-1-i)/fade;ch[i]=v<0?v*32768:v*32767}
+    const id='S'+Date.now().toString(36)+Math.floor(Math.random()*1e4),pack={id,name,sr:SR,len,ch:[ch]};
+    const d=await idbOpen();await new Promise((res,rej)=>{const tx=d.transaction('samples','readwrite');tx.objectStore('samples').put(pack,id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+    try{localStorage.setItem('overprint.samples',String(Date.now()))}catch(e){}
+    toast(`Sent the sample <b>${esc(name)}</b>${f0?' (tuned to C)':''}. In Overprint, switch a track to Sampler and pick it. <a href="/overprint/">Open Overprint</a>`,6500);
+  }catch(e){console.error(e);toast("Couldn't store the sample. Is storage blocked in this browser?")}};
+
+function listCopies(){
+  const a=copies(),box=$('#copies');
+  box.innerHTML=a.length?a.map((p,i)=>`<div class="item"><div style="min-width:0"><b>${esc(p.n)}</b><span>${p.kind==='bass'?'Bass':'Lead'}${p.src?` · ${p.src.score}% match · ${new Date(p.src.at).toLocaleDateString([], {day:'numeric',month:'short'})}`:''}</span></div>
+    <button class="small" data-p="${i}">▶</button><button class="small" data-x="${i}">Delete</button></div>`).join('')
+    :'<div class="empty">Nothing sent yet. Your copies show up here and in Overprint.</div>';
+  box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=a[+b.dataset.p],E=audio(),f=p.src?p.src.f0:(p.kind==='bass'?55:220);
+    voice(E,E.ac.currentTime+.03,f,p.src?p.src.dur:.6,VEL,BRIGHT,p,E.out,p.kind,TX,TY)});
+  box.querySelectorAll('[data-x]').forEach(b=>{let armed=0;b.onclick=()=>{if(!armed){armed=1;b.textContent='Sure?';b.classList.add('warn');
+    setTimeout(()=>{armed=0;b.textContent='Delete';b.classList.remove('warn')},2200);return}
+    const id=a[+b.dataset.x].id,rest=copies().filter(p=>p.id!==id);if(putCopies(rest)){if(id===copyId){copyId=null;$('#send').textContent='Send to Overprint'}listCopies()}}})}
+listCopies();
+</script>
+</body>
+</html>
