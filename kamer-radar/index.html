@@ -31,7 +31,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-text-size-adjust:100%}
 a{color:inherit}
 .wrap{max-width:900px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 14px 80px}
-header{display:flex;gap:14px;align-items:center;margin:6px 0 14px}
+header{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:6px 0 14px}
+header > div:not(.prof){flex:1 1 150px;min-width:0}
 header img{width:44px;height:44px;border-radius:11px;flex:none}
 h1{font:600 26px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:13px;margin-top:3px}
@@ -71,7 +72,7 @@ nav.tabs::-webkit-scrollbar{display:none}
 .row{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .row.past{opacity:.6}
 .row .top{display:flex;gap:8px;align-items:flex-start}
-.row .t{flex:1;font-weight:550;line-height:1.35}
+.row .t{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:550;line-height:1.35}
 .row .t a{text-decoration:none}
 .row .t a:hover{text-decoration:underline}
 .meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px;color:var(--muted);font-size:13px}
@@ -157,13 +158,13 @@ body.p-bz .prof button[aria-pressed="true"]{color:#fff}
 .fs{width:100%;border-collapse:separate;border-spacing:2px;font-size:12.5px;table-layout:fixed}
 .fs th{font-weight:600;color:var(--muted);font-size:11.5px;text-align:center;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fs th.f{text-align:left;width:26%}
-.fs td{text-align:center;border-radius:4px;padding:4px 0;font-variant-numeric:tabular-nums;cursor:pointer}
+.fs td{text-align:center;border-radius:4px;padding:4px 0;font-variant-numeric:tabular-nums;cursor:pointer;overflow:hidden}
 .fs td.f{text-align:left;cursor:default;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
 .fs td.f small{color:var(--muted);margin-left:4px}
 .fs td.e{color:var(--muted);opacity:.45;cursor:default}
 .fs td:not(.f):not(.e):hover{outline:2px solid var(--ink);outline-offset:-1px}
 .fs small.n{display:block;font-size:10px;opacity:.6;margin-top:-1px}
-@media (max-width:520px){.fs.wide{font-size:10.5px;border-spacing:1px}.fs.wide small.n,.fs.wide td.f small{display:none}.fs.wide th.f{width:23%}.fs.wide th{font-size:10px}}
+@media (max-width:520px){.fs .pc{display:none}.fs th:not(.f){vertical-align:bottom;overflow:visible;padding-bottom:4px}.fs th:not(.f) span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:10.5px;line-height:1}.fs.wide{font-size:10.5px;border-spacing:1px}.fs.wide small.n,.fs.wide td.f small{display:none}.fs.wide th.f{width:23%}.fs.wide th{font-size:10px}}
 </style>
 </head>
 <body>
@@ -794,7 +795,7 @@ window.addEventListener("hashchange", () => {
 // Fractiespiegel: per fractie per thema hoe vaak die vóór stemde, of hoeveel vragen en moties ze indiende.
 const ins = { view: kaal.get("insView", "puls"), mode: kaal.get("fsMode", "stem") };
 const SOORT = { v:["vragen","vraag","vragen"], m:["moties","motie","moties"], b:["brieven","brief","brieven"], t:["toezeggingen","toezegging","toezeggingen"] };
-const PULS_RIJEN = () => P.themas.map(x=>({ id:x.id, label:x.puls||x.label, c:`var(--th-${x.id})` }))
+const PULS_RIJEN = (smal) => P.themas.map(x=>({ id:x.id, label:smal ? (x.kort||x.label) : (x.puls||x.label), lang:x.label, c:`var(--th-${x.id})` }))
   .concat([{ id:"geld", label:"€ Geld", c:"var(--th-geld)" }, { id:"beide", label:"⇄ Ook "+P.ander, c:"var(--th-beide)" }]);
 
 function renderInsight(){
@@ -813,14 +814,16 @@ function renderInsight(){
 
 function renderPuls(body){
   const { weken, rijen } = D.puls;
-  const n = window.innerWidth < 640 ? 26 : 52;
+  // Telefoon: een halfjaar, smalle labelkolom met korte namen, dunne tussenruimte.
+  const smal = window.innerWidth < 640;
+  const n = smal ? 26 : 52;
   const off = weken.length - n, W = weken.slice(off);
   const tot = (r, i) => r.v[i] + r.m[i] + r.b[i] + r.t[i];
   const sum = (r, a, b) => { let s = 0; for(let i=a;i<b;i++) s += tot(r,i); return s; };
   const L = weken.length;
   // Trend: laatste vier weken tegen het gemiddelde van de 24 weken daarvoor (per vier weken).
   const trend = {};
-  for(const r of PULS_RIJEN()){
+  for(const r of PULS_RIJEN(smal)){
     const R = rijen[r.id]; const nu = sum(R, L-4, L), voor = sum(R, L-28, L-4) / 6;
     trend[r.id] = { nu, voor, x: nu / Math.max(voor, 0.75) };
   }
@@ -828,16 +831,16 @@ function renderPuls(body){
   const lead = stijgers.length
     ? `Loopt op: ${stijgers.map(x=>`<b style="color:var(--th-${x.id})">${x.label}</b> (${trend[x.id].x.toFixed(1).replace(".",",")}×)`).join(", ")} in de laatste vier weken.`
     : `Geen thema loopt opvallend op; de laatste vier weken zijn ongeveer zoals het halfjaar ervoor.`;
-  let h = `<p class="ins-lead">${lead}</p><div class="puls" style="grid-template-columns:minmax(78px,150px) repeat(${n},1fr) 46px">`;
+  let h = `<p class="ins-lead">${lead}</p><div class="puls" style="grid-template-columns:${smal ? "86px" : "150px"} repeat(${n},minmax(0,1fr)) ${smal ? "28px" : "46px"};gap:${smal ? 1 : 2}px">`;
   // maandlabels
   h += `<div></div>`;
   let lastM = "";
-  W.forEach((w,i)=>{ const m = MONTHS[+w.slice(5,7)-1]; const toon = m!==lastM && (i>0 || +w.slice(8,10) <= 10); h += `<div class="mo">${toon ? m : ""}</div>`; lastM = m; });
+  W.forEach((w,i)=>{ const m = MONTHS[+w.slice(5,7)-1]; const toon = m!==lastM && (i>0 || +w.slice(8,10) <= 10) && i < n-2; h += `<div class="mo">${toon ? m : ""}</div>`; lastM = m; });
   h += `<div class="mo" style="text-align:right">4 wk</div>`;
-  for(const r of PULS_RIJEN()){
+  for(const r of PULS_RIJEN(smal)){
     const R = rijen[r.id];
     let max = 1; for(let i=off;i<L;i++) max = Math.max(max, tot(R,i));
-    h += `<div class="lab" style="--c:${r.c}" title="${esc(r.label)}">${esc(r.label)}</div>`;
+    h += `<div class="lab" style="--c:${r.c}" title="${esc(r.lang||r.label)}">${esc(r.label)}</div>`;
     for(let i=off;i<L;i++){
       const t = tot(R,i);
       const tip = `${esc(r.label)}, week van ${fmt(weken[i])}: ` + (t ? Object.keys(SOORT).filter(k=>R[k][i]).map(k=>`${R[k][i]} ${R[k][i]===1?SOORT[k][1]:SOORT[k][2]}`).join(", ") : "niets");
@@ -881,7 +884,7 @@ function renderFracties(body){
   const inThema = (x, th) => !th || (x.thema||[]).includes(th);
   const stem = ins.mode==="stem";
   let h = `<div class="ins-h" style="margin:0 0 6px"><div class="seg" id="fsMode"><button type="button" data-m="stem" aria-pressed="${stem}">Stemgedrag</button><button type="button" data-m="init" aria-pressed="${!stem}">Eigen initiatief</button></div></div>`;
-  h += `<table class="fs${cols.length > 6 ? " wide" : ""}"><thead><tr><th class="f">Fractie</th>${cols.map(c=>`<th title="${esc(c.label)}"${c.id?` style="color:var(--th-${c.id})"`:""}>${esc(c.kort||c.label)}</th>`).join("")}</tr></thead><tbody>`;
+  h += `<table class="fs${cols.length > 6 ? " wide" : ""}"><thead><tr><th class="f">Fractie</th>${cols.map(c=>`<th title="${esc(c.label)}"${c.id?` style="color:var(--th-${c.id})"`:""}><span>${esc(c.kort||c.label)}</span></th>`).join("")}</tr></thead><tbody>`;
   const gestemd = moties.filter(m => m.voor.length || m.tegen.length);
   for(const f of fracties){
     h += `<tr><td class="f" title="${esc(f)}">${esc(f)}${size[f]?`<small>${size[f]}</small>`:""}</td>`;
@@ -892,7 +895,7 @@ function renderFracties(body){
         for(const m of ms){ if(m.voor.some(x=>x[0]===f)) v++; else if(m.tegen.some(x=>x[0]===f)) t++; }
         if(!(v+t)){ h += `<td class="e">–</td>`; continue; }
         const p = Math.round(100*v/(v+t));
-        h += `<td data-f="${esc(f)}" data-c="${c.id}" style="background:color-mix(in srgb, var(--ok-soft) ${p}%, var(--bad-soft));color:color-mix(in srgb, var(--ok) ${p}%, var(--bad))" title="${esc(f)} stemde vóór ${v} van ${v+t} moties${c.id?" over "+esc(c.label):""}">${p}%<small class="n">${v+t}</small></td>`;
+        h += `<td data-f="${esc(f)}" data-c="${c.id}" style="background:color-mix(in srgb, var(--ok-soft) ${p}%, var(--bad-soft));color:color-mix(in srgb, var(--ok) ${p}%, var(--bad))" title="${esc(f)} stemde vóór ${v} van ${v+t} moties${c.id?" over "+esc(c.label):""}">${p}<span class="pc">%</span><small class="n">${v+t}</small></td>`;
       } else {
         const nm = moties.filter(m => inThema(m, c.id) && m.indieners.some(p=>p.fractie===f)).length;
         const nv = vragen.filter(q => inThema(q, c.id) && q.indieners.some(p=>p.fractie===f)).length;
@@ -906,7 +909,7 @@ function renderFracties(body){
   }
   h += `</tbody></table>`;
   h += stem
-    ? `<p class="ins-note">Aandeel moties waar de fractie vóór stemde, per thema, over het afgelopen jaar (klein getal: aantal stemmingen). Let op: vóór een motie in een thema is niet hetzelfde als vóór dat thema; een motie kan ook om minder geld of minder inzet vragen. Tik een vakje om die moties te zien met hoe de fractie stemde.</p>`
+    ? `<p class="ins-note">Aandeel moties (in procenten) waar de fractie vóór stemde, per thema, over het afgelopen jaar (klein getal: aantal stemmingen). Let op: vóór een motie in een thema is niet hetzelfde als vóór dat thema; een motie kan ook om minder geld of minder inzet vragen. Tik een vakje om die moties te zien met hoe de fractie stemde.</p>`
     : `<p class="ins-note">Aantal moties (m) en Kamervragen (v) dat de fractie zelf indiende of mede-indiende, per thema, over het afgelopen jaar. Tik een vakje om ze te zien.</p>`;
   body.innerHTML = h;
   body.querySelector("#fsMode").onclick = e => { const b = e.target.closest("[data-m]"); if(!b) return; ins.mode = b.dataset.m; kaal.set("fsMode", ins.mode); renderInsight(); };
