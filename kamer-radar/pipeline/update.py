@@ -79,8 +79,24 @@ PROFIELEN = {
         "extra_zoek": [],
         "moties_jaar": True,               # een jaar moties, voor de fractiespiegel
         "themas": True,
+        # Humanitaire zaken die bij de minister van Buitenlandse Zaken liggen (Gaza, Soedan, UNRWA …)
+        # horen er ook bij; ze krijgen het label 'via BuZa'.
+        "buur": {"commissies": ["BUZA"], "begroting": "V",
+                 "functie": re.compile(r"Buitenlandse Zaken", re.I)},
     },
 }
+HUMANITAIR_BUZA = re.compile(
+    r"Gaza|humanit|noodhulp|noodsteun|\bUNRWA\b|\bOCHA\b|\bWFP\b|Wereldvoedselprogramma|hongersnood|"
+    r"voedselonzekerheid|Rode Kruis|Soedan|Sudan|Jemen|Rohingya|vluchtelingenkamp|hulpkonvooi|hulpgoederen|"
+    r"Palestijn|Westelijke Jordaanoever", re.I)
+# Zo duidelijk humanitair dat een motie erbij hoort, in welk dossier ze ook staat (bv. Raad Buitenlandse Zaken).
+HUMANITAIR_KERN = re.compile(
+    r"Gaza|\bUNRWA\b|humanitaire (hulp|toegang|situatie|crisis|noodsituatie)|noodhulp|hongersnood|"
+    r"Soedan|Sudan|Jemen|Rohingya", re.I)
+
+
+def via_buza(P, tekst):
+    return bool(P.get("buur") and HUMANITAIR_BUZA.search(tekst or ""))
 
 # ---------------------------------------------------------------- thema's (BZ) en geld
 THEMAS = {
@@ -197,7 +213,9 @@ def vragen(P, dagen=ARCHIEF_DAGEN):
     for z in rows:
         gericht = [a for a in z["ZaakActor"] if a["Relatie"] == "Gericht aan" and not a["Verwijderd"]]
         eigen = any(P["functie"].search(a.get("Functie") or "") for a in gericht)
-        if not (eigen or extra(P, z["Onderwerp"])):
+        buza = (not eigen and via_buza(P, z["Onderwerp"])
+                and any(P["buur"]["functie"].search(a.get("Functie") or "") for a in gericht))
+        if not (eigen or buza or extra(P, z["Onderwerp"])):
             continue
         docs = [x for x in z["Document"] if not x["Verwijderd"]]
         vraagdoc = next((x for x in docs if x["Soort"] == "Schriftelijke vragen"), None)
@@ -226,6 +244,7 @@ def vragen(P, dagen=ARCHIEF_DAGEN):
             "gericht": sorted({kort_functie(a.get("Functie")) for a in gericht if a.get("Functie")}),
             "vws": eigen,          # (historische naam) gericht aan een bewindspersoon van dit profiel
             "mondiaal": bool(MONDIAAL.search(z["Onderwerp"] or "")),
+            **({"buza": True} if buza else {}),
         })
     return res
 
@@ -301,7 +320,7 @@ def motie_titel(s):
     return s[:1].upper() + s[1:]
 
 
-def moties(P, doss, dagen=MOTIES_DAGEN):
+def moties(P, doss, dagen=MOTIES_DAGEN, buur_doss=frozenset()):
     rows = get("Zaak", {
         "$filter": f"Soort eq 'Motie' and Verwijderd eq false and GestartOp ge {iso(-dagen)}",
         "$select": "Id,Nummer,Onderwerp,GestartOp,Kabinetsappreciatie",
@@ -318,7 +337,12 @@ def moties(P, doss, dagen=MOTIES_DAGEN):
         docs = [x for x in z["Document"] if not x["Verwijderd"]]
         ksd = [k for x in docs for k in x["Kamerstukdossier"]]
         eigen = any((k["Nummer"], k["Toevoeging"] or "") in doss for k in ksd)
-        if not (eigen or extra(P, z["Onderwerp"])):
+        deb0 = next((p["Activiteit"]["Onderwerp"] for p in z["Agendapunt"]
+                     if p.get("Activiteit") and p["Activiteit"].get("Soort") != "Stemmingen"), "")
+        buza = not eigen and bool(P.get("buur")) and (
+            (any((k["Nummer"], k["Toevoeging"] or "") in buur_doss for k in ksd) and via_buza(P, f"{z['Onderwerp']} {deb0}"))
+            or bool(HUMANITAIR_KERN.search(z["Onderwerp"] or "")))
+        if not (eigen or buza or extra(P, z["Onderwerp"])):
             continue
         doc = next((x for x in docs if x["Soort"] and "otie" in x["Soort"]), docs[0] if docs else None)
 
@@ -379,6 +403,7 @@ def moties(P, doss, dagen=MOTIES_DAGEN):
             "tegen": tegen,
             "vws": eigen,
             "mondiaal": bool(MONDIAAL.search(z["Onderwerp"] or "")),
+            **({"buza": True} if buza else {}),
         })
     return res
 
@@ -396,8 +421,12 @@ def toezeggingen(P):
     res = []
     for t in rows:
         # Bij BZ: alleen toezeggingen van de BHO-bewindspersoon, niet die van de minister van BuZa.
+        buza = False
         if P["ministerie"] == "Buitenlandse Zaken" and not P["functie"].search(t.get("Functie") or ""):
-            continue
+            onderw = " ".join(a.get("Onderwerp") or "" for a in (t.get("Activiteit") or []))
+            if not via_buza(P, f"{t['Tekst']} {onderw}"):
+                continue
+            buza = True
         acts = sorted(t.get("Activiteit") or [], key=lambda a: a.get("Datum") or "")
         a = acts[0] if acts else None
         naam = re.sub(r"\s+", " ", (t["Naam"] or "").replace(",,", ",")).strip(" ,")
@@ -412,6 +441,7 @@ def toezeggingen(P):
             "gewijzigd": d(t["GewijzigdOp"]),
             "debat": {"nr": a["Nummer"], "onderwerp": a["Onderwerp"], "datum": d(a["Datum"]), "soort": a["Soort"]} if a else None,
             "mondiaal": bool(MONDIAAL.search(t["Tekst"] or "")),
+            **({"buza": True} if buza else {}),
         })
     return res
 
@@ -434,6 +464,12 @@ def brieven(P, agenda_items, dagen=ARCHIEF_DAGEN):
     rows = get("Zaak", {"$filter": f"{basis} and {voortouw_filter(P)}",
                         "$select": sel, "$expand": exp, "$orderby": "GestartOp desc"})
     eigen_ids = {z["Id"] for z in rows}
+    buza_ids = set()
+    if P.get("buur"):
+        buur = get("Zaak", {"$filter": f"{basis} and {voortouw_filter(P['buur'])}", "$select": sel, "$expand": exp})
+        buur = [z for z in buur if z["Id"] not in eigen_ids and via_buza(P, z["Onderwerp"])]
+        buza_ids = {z["Id"] for z in buur}
+        rows += buur
     if P["extra_zoek"]:
         kw = " or ".join(f"contains(Onderwerp,'{k}')" for k in P["extra_zoek"])
         more = get("Zaak", {"$filter": f"{basis} and ({kw})", "$select": sel, "$expand": exp})
@@ -476,6 +512,7 @@ def brieven(P, agenda_items, dagen=ARCHIEF_DAGEN):
             "antwoordOp": "-".join(filter(None, ref.groups())) if ref and onderwerp.lower().startswith("antwoorden op vragen") else None,
             "vws": z["Id"] in eigen_ids,
             "mondiaal": bool(MONDIAAL.search(onderwerp)),
+            **({"buza": True} if z["Id"] in buza_ids else {}),
         }
         res.append(item)
         if kamerstuk:
@@ -517,13 +554,26 @@ def agenda(P, terug=ARCHIEF_DAGEN):
         "$filter": f"Verwijderd eq false and Datum ge {van} and Datum lt {tot} and ({vt_or})",
         "$select": sel, "$orderby": "Datum",
     })
+    buza_nrs = set()
+    if P.get("buur"):
+        bo = " or ".join(f"Voortouwafkorting eq '{c}'" for c in P["buur"]["commissies"])
+        buur = get("Activiteit", {"$filter": f"Verwijderd eq false and Datum ge {van} and Datum lt {tot} and ({bo})",
+                                  "$select": sel, "$orderby": "Datum"})
+        buur = [a for a in buur if via_buza(P, a["Onderwerp"])]
+        buza_nrs = {a["Nummer"] for a in buur}
+        commissie += buur
     vt = "ZaakActor($select=ActorAfkorting;$filter=Relatie eq 'Voortouwcommissie')"
     plenair_alle = get("Activiteit", {
         "$filter": f"Verwijderd eq false and Datum ge {van} and Datum lt {tot} and startswith(Soort,'Plenair')",
         "$select": sel, "$orderby": "Datum",
         "$expand": f"Zaak($select=Id;$expand={vt}),Agendapunt($select=Id;$expand=Zaak($select=Id;$expand={vt}))",
     })
-    plenair = [a for a in plenair_alle if plenair_eigen(P, a) or extra(P, a["Onderwerp"])]
+    plenair = []
+    for a in plenair_alle:
+        if plenair_eigen(P, a) or extra(P, a["Onderwerp"]):
+            plenair.append(a)
+        elif via_buza(P, a["Onderwerp"]):
+            plenair.append(a); buza_nrs.add(a["Nummer"])
     res = []
     for a in commissie + plenair:
         if a["Soort"] in SKIP_SOORT:
@@ -542,6 +592,7 @@ def agenda(P, terug=ARCHIEF_DAGEN):
             "locatie": a.get("Locatie"),
             "plenair": a["Soort"].startswith("Plenair"),
             "mondiaal": bool(MONDIAAL.search(a["Onderwerp"] or "")),
+            **({"buza": True} if a["Nummer"] in buza_nrs else {}),
         })
     res.sort(key=lambda x: (x["datum"] or "", x["tijd"] or "99"))
     return res
@@ -592,6 +643,9 @@ def debatten(P, terug=DEBATTEN_TERUG):
             via = "zaken"
         if not via and extra(P, a["Onderwerp"]):
             via = "onderwerp"
+        if not via and via_buza(P, a["Onderwerp"]) and (
+                voortouw in P["buur"]["commissies"] or a["Soort"].startswith("Plenair")):
+            via = "buza"
         if not via:
             continue
         onderwerp = re.sub(r"\s+", " ", a["Onderwerp"] or "").strip()
@@ -611,6 +665,7 @@ def debatten(P, terug=DEBATTEN_TERUG):
             "via": via,
             "bewindspersonen": mins,
             "mondiaal": bool(MONDIAAL.search(onderwerp)),
+            **({"buza": True} if via == "buza" else {}),
         })
     res.sort(key=lambda x: (x["datum"] or "", x["tijd"] or "99", x["nr"]))
     return res
@@ -703,10 +758,14 @@ def haal(pid):
     print(f"== {P['naam']} ==")
     doss = dossiers(P)
     print(f"  {len(doss)} dossiers")
+    buur_doss = frozenset()
+    if P.get("buur"):
+        buur_doss = frozenset(dossiers(P["buur"])) - doss
+        print(f"  {len(buur_doss)} BuZa-dossiers (alleen humanitaire zaken)")
     out = {"profiel": pid, "bijgewerkt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
            "bron": "Gegevensmagazijn Tweede Kamer (open data)"}
     stappen = (("vragen", lambda: vragen(P)),
-               ("moties", lambda: moties(P, doss, ARCHIEF_DAGEN if P["moties_jaar"] else MOTIES_DAGEN)),
+               ("moties", lambda: moties(P, doss, ARCHIEF_DAGEN if P["moties_jaar"] else MOTIES_DAGEN, buur_doss)),
                ("toezeggingen", lambda: toezeggingen(P)), ("agenda", lambda: agenda(P)),
                ("debatten", lambda: debatten(P)), ("brieven", lambda: brieven(P, out["agenda"])))
     for naam, fn in stappen:
@@ -756,15 +815,22 @@ def main():
         except Exception as e:
             print(f"!! {pid}: {e}; bestanden van {pid} niet overschreven", file=sys.stderr)
             fout.append(pid)
-    if len(alle) > 1:
-        markeer_beide(alle)
-    else:  # één profiel: 'beide' alleen op grond van mondiale gezondheid
-        for out in alle.values():
-            for xs in out.values():
-                if isinstance(xs, list):
-                    for x in xs:
-                        if x.get("mondiaal"):
-                            x["beide"] = True
+    # Voor 'beide' ook de bestaande bestanden van een profiel dat nu niet is opgehaald gebruiken.
+    vergelijk = dict(alle)
+    for pid, Q in PROFIELEN.items():
+        if pid in vergelijk:
+            continue
+        try:
+            ref = {}
+            for naam in (Q["uit"], Q["jaar"]):
+                with open(os.path.join(DATA, naam), encoding="utf-8") as f:
+                    for k, v in json.load(f).items():
+                        if isinstance(v, list):
+                            ref.setdefault(k, []).extend(v)
+            vergelijk[pid] = ref
+        except OSError:
+            pass
+    markeer_beide(vergelijk)
     for pid, out in alle.items():
         schrijf(pid, out)
     oud = os.path.join(DATA, "vragen-jaar.json")

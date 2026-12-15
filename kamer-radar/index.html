@@ -251,7 +251,7 @@ const PROFIELEN = {
          foot2:"Zoeken gaat door alle tabbladen en een jaar terug voor Kamervragen, brieven en de agenda; moties gaan twee maanden terug." },
   bz:  { kort:"BHO", ander:"VWS", data:"data/bz.json", jaar:"data/bz-jaar.json", kw:DEFAULT_KW_BZ, themas:true,
          sub:"Buitenlandse Handel &amp; Ontwikkelingssamenwerking", titel:"Kamer-radar · BZ/BHO in de Tweede Kamer",
-         foot:"Bron: open data van de Tweede Kamer (Gegevensmagazijn), elke ochtend bijgewerkt. Kamervragen aan de bewindspersoon voor Buitenlandse Handel en Ontwikkelingssamenwerking (BHO), Kamerbrieven waar de commissie BHO het voortouw heeft, moties in BHO-dossiers (ook de BHO-begroting), toezeggingen van de BHO-bewindspersoon en activiteiten van de commissie BHO en plenaire debatten over BHO-zaken.",
+         foot:"Bron: open data van de Tweede Kamer (Gegevensmagazijn), elke ochtend bijgewerkt. Kamervragen aan de bewindspersoon voor Buitenlandse Handel en Ontwikkelingssamenwerking (BHO), Kamerbrieven waar de commissie BHO het voortouw heeft, moties in BHO-dossiers (ook de BHO-begroting), toezeggingen van de BHO-bewindspersoon en activiteiten van de commissie BHO en plenaire debatten over BHO-zaken. Humanitaire zaken die bij Buitenlandse Zaken liggen (Gaza en de Palestijnse gebieden, Soedan, Jemen, de Rohingya, UNRWA) komen er ook bij, met het label 'via BuZa'.",
          foot2:"Thema's worden herkend aan woorden in titel en debat, dus zie ze als wegwijzer, niet als oordeel. PPPR = pandemische paraatheid, preventie en respons. Zoeken gaat door alle tabbladen en een jaar terug, ook voor moties." },
 };
 const kaal = { get(k, f){ try{ const v = localStorage.getItem("kamerRadar."+k); return v==null ? f : JSON.parse(v); }catch(_){ return f; } },
@@ -567,6 +567,7 @@ function tags(x){
   if(P.themas) for(const t of x.thema||[]) h += `<span class="tg" style="--c:var(--th-${t})">${TH_LABEL[t]}</span>`;
   if(x.geld) h += `<span class="geld" title="Gaat over geld">${x.geld===true ? "€" : esc(x.geld)}</span>`;
   if(x.beide) h += `<span class="beide" title="Raakt VWS én BZ">⇄ ${P.ander}</span>`;
+  if(x.buza) h += `<span class="fr" title="Ligt bij de minister of commissie van Buitenlandse Zaken">via BuZa</span>`;
   return h;
 }
 
