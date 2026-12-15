@@ -52,7 +52,7 @@ jobs:
     needs: guard
     if: needs.guard.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
 
@@ -60,7 +60,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch VWS items from the Tweede Kamer open data
+      - name: Fetch VWS and BZ/BHO items from the Tweede Kamer open data
         run: python kamer-radar/pipeline/update.py
 
       - name: Commit if changed

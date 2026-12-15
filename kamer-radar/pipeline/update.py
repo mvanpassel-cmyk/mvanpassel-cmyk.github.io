@@ -1,17 +1,26 @@
-"""Kamer-radar: haalt dagelijks VWS-zaken uit de open data van de Tweede Kamer.
+"""Kamer-radar: haalt dagelijks Kamerzaken van VWS en van BHO (Buitenlandse Handel en
+Ontwikkelingssamenwerking, BZ) uit de open data van de Tweede Kamer.
 
 Bron: het Gegevensmagazijn (OData v4) van de Tweede Kamer, zonder sleutel.
-Schrijft kamer-radar/data/radar.json met vier onderdelen:
-  vragen        schriftelijke Kamervragen aan VWS-bewindspersonen (+ mondiale onderwerpen)
-  brieven       Kamerbrieven van VWS (+ mondiale onderwerpen), met de stand van een schriftelijk overleg
-  moties        moties in VWS-dossiers (+ mondiale onderwerpen), met stemuitslag
-  toezeggingen  openstaande en recent afgedane toezeggingen van VWS
-  agenda        commissie- en plenaire activiteiten over VWS-zaken
-  debatten      alle debatten waar VWS direct bij betrokken is (laatste drie maanden + komende), met aantal moties/toezeggingen
-Een jaar terug (vragen, brieven, agenda) staat in kamer-radar/data/jaar.json; de pagina laadt dat
-pas bij terugkijken of zoeken.
+Per profiel een hoofdbestand en een jaarbestand:
+  VWS  kamer-radar/data/radar.json  + data/jaar.json
+  BZ   kamer-radar/data/bz.json     + data/bz-jaar.json
+Onderdelen per profiel:
+  vragen        schriftelijke Kamervragen aan de bewindspersonen van het profiel
+  brieven       Kamerbrieven (voortouwcommissie), met de stand van een schriftelijk overleg
+  moties        moties in de dossiers van het profiel, met stemuitslag
+  toezeggingen  openstaande en recent afgedane toezeggingen
+  agenda        commissie- en plenaire activiteiten
+  debatten      debatten waar het profiel direct bij betrokken is (laatste drie maanden + komende)
+Elk item krijgt ook:
+  beide         raakt VWS en BZ allebei (zelfde zaak bij beide, of mondiale gezondheid)
+  geld          gaat over geld (budget, bijdragen, bezuinigingen); bedrag als het in de titel staat
+  thema         (BZ) gezondheid, srgr, pppr, humanitair, handel
+BZ krijgt daarnaast 'puls' (thema's per week, een jaar terug) en moties van een jaar in bz-jaar.json,
+voor de themapuls en de fractiespiegel op de pagina.
 
-Alleen standaardbibliotheek. Faalt zonder iets te overschrijven als een onderdeel leeg terugkomt.
+Alleen standaardbibliotheek. Een profiel dat een leeg onderdeel terugkrijgt, wordt niet
+overschreven; het andere profiel gaat gewoon door.
 """
 import datetime as dt
 import json
@@ -25,28 +34,96 @@ from concurrent.futures import ThreadPoolExecutor
 
 API = "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/"
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "data", "radar.json")
-ARCHIEF = os.path.join(HERE, "..", "data", "jaar.json")
+DATA = os.path.join(HERE, "..", "data")
 
 TODAY = dt.date.today()
-VRAGEN_DAGEN = 120      # vragen van de afgelopen vier maanden (hoofdbestand)
-ARCHIEF_DAGEN = 366     # terugkijken: vragen, brieven en agenda van het afgelopen jaar (data/jaar.json)
-MOTIES_DAGEN = 60       # moties van de afgelopen twee maanden
+VRAGEN_DAGEN = 120      # vragen en brieven van de afgelopen vier maanden (hoofdbestand)
+ARCHIEF_DAGEN = 366     # terugkijken: het afgelopen jaar (jaarbestand)
+MOTIES_DAGEN = 60       # moties in het hoofdbestand
 AFGEDAAN_DAGEN = 60     # afgedane toezeggingen nog even laten zien
 AGENDA_TERUG, AGENDA_VOORUIT = 14, 150
 DEBATTEN_TERUG = 92     # debatten van de afgelopen drie maanden (tab Debatten)
+PULS_WEKEN = 52
 
-# Bewindspersonen van VWS herkennen aan hun functie (namen wisselen per kabinet).
-VWS_FUNCTIE = re.compile(r"Volksgezondheid|Langdurige|Jeugd, Preventie|Maatschappelijke Zorg", re.I)
-VWS_MINISTERIE = "Volksgezondheid, Welzijn en Sport"
-
-# Mondiale gezondheid: ook meenemen als het niet bij VWS ligt (bv. BHO of BZ).
+# Mondiale gezondheid: raakt VWS en BZ allebei.
 MONDIAAL = re.compile(
     r"\bWHO\b|Wereldgezondheid|mondiale gezondheid|global health|pandemi|\bIHR\b|"
     r"Internationale Gezondheidsregeling|antimicrobi|antibioticaresist|ebola|mpox|"
     r"marburg|cholera|polio|malaria|tubercul|\bhiv\b|UNAIDS|Gavi|Global Fund|CEPI|"
     r"vogelgriep|zoön|one health|\bECDC\b|\bHERA\b|EU-Gezondheidsraad|uitbraak",
     re.I)
+
+PROFIELEN = {
+    "vws": {
+        "naam": "VWS",
+        "uit": "radar.json", "jaar": "jaar.json",
+        # Bewindspersonen herkennen aan hun functie (namen wisselen per kabinet).
+        "functie": re.compile(r"Volksgezondheid|Langdurige|Jeugd, Preventie|Maatschappelijke Zorg", re.I),
+        "commissies": ["VWS"],
+        "ministerie": "Volksgezondheid, Welzijn en Sport",
+        "begroting": "XVI",
+        "extra": MONDIAAL,                 # mondiale gezondheid ook meenemen als een ander ministerie het trekt
+        "extra_zoek": ["WHO", "Wereldgezondheid", "pandemi", "mondiale gezondheid", "Gezondheidsregeling",
+                       "antimicrobi", "antibiotica", "Gavi", "Global Fund", "UNAIDS", "CEPI", "ebola", "mpox"],
+        "moties_jaar": False,
+        "themas": False,
+    },
+    "bz": {
+        "naam": "BHO",
+        "uit": "bz.json", "jaar": "bz-jaar.json",
+        "functie": re.compile(r"Buitenlandse Handel|Ontwikkelingssamenwerking|Ontwikkelingshulp", re.I),
+        "commissies": ["BHO", "BuHaOS"],
+        "ministerie": "Buitenlandse Zaken",
+        "begroting": "XVII",
+        "extra": None,
+        "extra_zoek": [],
+        "moties_jaar": True,               # een jaar moties, voor de fractiespiegel
+        "themas": True,
+    },
+}
+
+# ---------------------------------------------------------------- thema's (BZ) en geld
+THEMAS = {
+    "gezondheid": re.compile(
+        r"gezondheid|\bWHO\b|Wereldgezondheid|\bzorg\b|zorgstelsel|Gavi|Global Fund|Wereldfonds|UNAIDS|\bhiv\b|aids\b|"
+        r"malaria|tubercul|vaccin|polio|cholera|ebola|mpox|marburg|antimicrobi|antibiotica|\bAMR\b|geneesmiddel|"
+        r"medicijn|ziekenhui|ondervoeding|\bUNICEF\b|kindersterfte|moedersterfte|mentale|ggz|\bNTD", re.I),
+    "srgr": re.compile(
+        r"SRGR|SRHR|seksuele|reproductiev|abortus|anticonceptie|gezinsplanning|She ?Decides|\bUNFPA\b|\bIPPF\b|"
+        r"genitale verminking|meisjesbesnijdenis|kindhuwelijk|LHBT|LGBT|gender|vrouwenrechten|rechten van vrouwen|"
+        r"meisjes en vrouwen|vrouwen en meisjes|moedersterfte|seksueel geweld|Mexico City", re.I),
+    "pppr": re.compile(
+        r"pandemi|paraatheid|preparedness|\bIHR\b|Gezondheidsregeling|\bCEPI\b|Pandemic Fund|uitbraak|epidemie|"
+        r"one health|zoön|vogelgriep|ebola|mpox|marburg|bioterror|biologische wapens|gezondheidsbeveiliging|"
+        r"health security|\bHERA\b|\bECDC\b", re.I),
+    "humanitair": re.compile(
+        r"humanit|noodhulp|noodsteun|vluchteling|ontheemd|\bUNHCR\b|\bUNRWA\b|\bOCHA\b|\bWFP\b|Wereldvoedselprogramma|"
+        r"hongersnood|honger\b|voedselonzekerheid|Rode Kruis|Dutch Relief Alliance|\bDRA\b|Gaza|Soedan|Sudan|Jemen|"
+        r"Sahel|Rohingya|Haïti|Congo|crisisgebied|hulporganisatie|wederopbouw|ramp\b|aardbeving|overstroming|cycloon", re.I),
+    "handel": re.compile(
+        r"\bhandel(s\w*)?\b|\bexport|\bimport|douane|tarieven|heffingen|Mercosur|\bWTO\b|\binvester|exportkrediet|"
+        r"Invest International|\bRVO\b|\bIMVO\b|due diligence|ketenverantwoordelijk|bedrijfsleven|\bondernem|"
+        r"economische diplomatie|grondstoffen|exportcontrole|vrijhandel|\bCETA\b|\bCSDDD\b|wapenexport", re.I),
+}
+GELD = re.compile(
+    r"€|\beuro\b|miljoen|miljard|\bbudget|begroting|bezuinig|\bbijdrage|financier|\bmiddelen\b|\bfonds|\bfund\b|"
+    r"\bHGIS\b|\bODA\b|0,7 ?%|subsidie|kasschuif|\bkorting(en)?\b|uitgaven|onderuitputting|garantie|exportkrediet|"
+    r"suppletoire|voorjaarsnota|najaarsnota|ontwikkelingsbudget|kortingen", re.I)
+BEDRAG = re.compile(
+    r"(?:€|EUR)\s?(\d[\d.,]*)\s?(miljoen|miljard|mln|mld|mrd)?|(\d[\d.,]*)\s?(miljoen|miljard|mln|mld|mrd)\s?(?:euro|€)?",
+    re.I)
+
+
+def bedrag(s):
+    """Eerste bedrag in een titel, als '€ 50 mln'; anders None."""
+    m = BEDRAG.search(s or "")
+    if not m:
+        return None
+    n, eenheid = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+    if not eenheid and not m.group(1):
+        return None
+    e = {"miljoen": "mln", "mln": "mln", "miljard": "mld", "mld": "mld", "mrd": "mld"}.get((eenheid or "").lower(), "")
+    return f"€ {n.rstrip('.,')}{' ' + e if e else ''}"
 
 
 def get(entity, params, limit=None):
@@ -97,8 +174,18 @@ def kort_functie(f):
              .replace("Buitenlandse Handel en Ontwikkelingssamenwerking", "BHO"))
 
 
+def voortouw_filter(P, pad="a"):
+    """OData-voorwaarde: voortouwcommissie is een van de commissies van het profiel."""
+    alts = " or ".join(f"{pad}/ActorAfkorting eq '{c}'" for c in P["commissies"])
+    return f"ZaakActor/any({pad}: {pad}/Relatie eq 'Voortouwcommissie' and ({alts}))"
+
+
+def extra(P, s):
+    return bool(P["extra"] and P["extra"].search(s or ""))
+
+
 # ---------------------------------------------------------------- Kamervragen
-def vragen(dagen=ARCHIEF_DAGEN):
+def vragen(P, dagen=ARCHIEF_DAGEN):
     rows = get("Zaak", {
         "$filter": f"Soort eq 'Schriftelijke vragen' and Verwijderd eq false and GestartOp ge {iso(-dagen)}",
         "$select": "Id,Nummer,Onderwerp,GestartOp,Afgedaan",
@@ -109,9 +196,8 @@ def vragen(dagen=ARCHIEF_DAGEN):
     res = []
     for z in rows:
         gericht = [a for a in z["ZaakActor"] if a["Relatie"] == "Gericht aan" and not a["Verwijderd"]]
-        vws = any(VWS_FUNCTIE.search(a.get("Functie") or "") for a in gericht)
-        mondiaal = bool(MONDIAAL.search(z["Onderwerp"] or ""))
-        if not (vws or mondiaal):
+        eigen = any(P["functie"].search(a.get("Functie") or "") for a in gericht)
+        if not (eigen or extra(P, z["Onderwerp"])):
             continue
         docs = [x for x in z["Document"] if not x["Verwijderd"]]
         vraagdoc = next((x for x in docs if x["Soort"] == "Schriftelijke vragen"), None)
@@ -138,23 +224,22 @@ def vragen(dagen=ARCHIEF_DAGEN):
             "uitstel": d(uitstel[-1]["Datum"]) if uitstel else None,
             "indieners": personen(z["ZaakActor"], ("Indiener", "Medeindiener")),
             "gericht": sorted({kort_functie(a.get("Functie")) for a in gericht if a.get("Functie")}),
-            "vws": vws,
-            "mondiaal": mondiaal,
+            "vws": eigen,          # (historische naam) gericht aan een bewindspersoon van dit profiel
+            "mondiaal": bool(MONDIAAL.search(z["Onderwerp"] or "")),
         })
     return res
 
 
-# ---------------------------------------------------------------- VWS-dossiers
+# ---------------------------------------------------------------- dossiers van het profiel
 GENERIEK = re.compile(r"Nota over de toestand|Voorjaarsnota|Najaarsnota|Kabinetsformatie|NAVO|"
                       r"begrotingsstaten|Jaarverslag en slotwet", re.I)
 EIGEN_DOSSIER = re.compile(r"^(Wijziging|Voorstel van wet|Goedkeuring|Regels|Initiatiefnota|Evaluatie)", re.I)
 
 
-def vws_dossiers():
-    """Kamerstukdossiers waarin VWS de voortouwcommissie heeft (sinds 2024)."""
+def dossiers(P):
+    """Kamerstukdossiers waarin het profiel de voortouwcommissie heeft (sinds 2024)."""
     zaken = get("Zaak", {
-        "$filter": "Verwijderd eq false and GestartOp ge 2024-01-01 and "
-                   "ZaakActor/any(a: a/Relatie eq 'Voortouwcommissie' and a/ActorAfkorting eq 'VWS')",
+        "$filter": f"Verwijderd eq false and GestartOp ge 2024-01-01 and {voortouw_filter(P)}",
         "$select": "Id",
         "$expand": "Kamerstukdossier($select=Nummer,Toevoeging,Titel)",
     })
@@ -167,14 +252,14 @@ def vws_dossiers():
     keep, kandidaten = set(), []
     for key, n in tel.items():
         t = titel[key]
-        if key[1] == "XVI":                      # VWS-begroting en suppletoire wetten
+        if key[1] == P["begroting"]:             # eigen begroting en suppletoire wetten
             keep.add(key)
         elif GENERIEK.search(t):
             continue
         elif n >= 2 or EIGEN_DOSSIER.search(t):
             kandidaten.append(key)
 
-    # Gedeelde dossiers (bv. Passend onderwijs, ICT) eruit: VWS moet een flink deel trekken.
+    # Gedeelde dossiers eruit: het profiel moet een flink deel trekken.
     def aandeel(key):
         toev = "null" if not key[1] else "'" + key[1].replace("'", "''") + "'"
         url = API + "Zaak?" + urllib.parse.urlencode({
@@ -216,9 +301,9 @@ def motie_titel(s):
     return s[:1].upper() + s[1:]
 
 
-def moties(dossiers):
+def moties(P, doss, dagen=MOTIES_DAGEN):
     rows = get("Zaak", {
-        "$filter": f"Soort eq 'Motie' and Verwijderd eq false and GestartOp ge {iso(-MOTIES_DAGEN)}",
+        "$filter": f"Soort eq 'Motie' and Verwijderd eq false and GestartOp ge {iso(-dagen)}",
         "$select": "Id,Nummer,Onderwerp,GestartOp,Kabinetsappreciatie",
         "$orderby": "GestartOp desc",
         "$expand": "ZaakActor($select=ActorNaam,ActorFractie,Relatie,Verwijderd),"
@@ -232,9 +317,8 @@ def moties(dossiers):
     for z in rows:
         docs = [x for x in z["Document"] if not x["Verwijderd"]]
         ksd = [k for x in docs for k in x["Kamerstukdossier"]]
-        vws = any((k["Nummer"], k["Toevoeging"] or "") in dossiers for k in ksd)
-        mondiaal = bool(MONDIAAL.search(z["Onderwerp"] or ""))
-        if not (vws or mondiaal):
+        eigen = any((k["Nummer"], k["Toevoeging"] or "") in doss for k in ksd)
+        if not (eigen or extra(P, z["Onderwerp"])):
             continue
         doc = next((x for x in docs if x["Soort"] and "otie" in x["Soort"]), docs[0] if docs else None)
 
@@ -293,16 +377,16 @@ def moties(dossiers):
             "gepland": gepland,
             "voor": voor,
             "tegen": tegen,
-            "vws": vws,
-            "mondiaal": mondiaal,
+            "vws": eigen,
+            "mondiaal": bool(MONDIAAL.search(z["Onderwerp"] or "")),
         })
     return res
 
 
 # ---------------------------------------------------------------- Toezeggingen
-def toezeggingen():
+def toezeggingen(P):
     rows = get("Toezegging", {
-        "$filter": f"Verwijderd eq false and Ministerie eq '{VWS_MINISTERIE}' and "
+        "$filter": f"Verwijderd eq false and Ministerie eq '{P['ministerie']}' and "
                    f"(Status eq 'Openstaand' or Status eq 'Deels Afgedaan' or "
                    f"(Status eq 'Afgedaan' and GewijzigdOp ge {iso(-AFGEDAAN_DAGEN)}))",
         "$select": "Nummer,Tekst,Naam,Functie,Status,DatumNakoming,Aanmaakdatum,GewijzigdOp,ActiviteitNummer",
@@ -311,6 +395,9 @@ def toezeggingen():
     })
     res = []
     for t in rows:
+        # Bij BZ: alleen toezeggingen van de BHO-bewindspersoon, niet die van de minister van BuZa.
+        if P["ministerie"] == "Buitenlandse Zaken" and not P["functie"].search(t.get("Functie") or ""):
+            continue
         acts = sorted(t.get("Activiteit") or [], key=lambda a: a.get("Datum") or "")
         a = acts[0] if acts else None
         naam = re.sub(r"\s+", " ", (t["Naam"] or "").replace(",,", ",")).strip(" ,")
@@ -329,32 +416,28 @@ def toezeggingen():
     return res
 
 
-# ---------------------------------------------------------------- Agenda
-SKIP_SOORT = {"Petitie", "Reservering", "Werkbezoek"}
-
-
 # ---------------------------------------------------------------- Kamerbrieven + schriftelijk overleg
+SKIP_SOORT = {"Petitie", "Reservering", "Werkbezoek"}
 KAMERSTUK_REF = re.compile(r"\(Kamerstuk(?:ken)? (\d+)(?:-([A-Z0-9]+))?-(\d+)\)")
-MONDIAAL_ZOEK = ["WHO", "Wereldgezondheid", "pandemi", "mondiale gezondheid", "Gezondheidsregeling",
-                 "antimicrobi", "antibiotica", "Gavi", "Global Fund", "UNAIDS", "CEPI", "ebola", "mpox"]
 
 
 def norm(s):
     return re.sub(r"\W+", " ", (s or "").lower()).strip()
 
 
-def brieven(agenda_items, dagen=ARCHIEF_DAGEN):
+def brieven(P, agenda_items, dagen=ARCHIEF_DAGEN):
     exp = ("Document($select=Soort,DocumentNummer,Datum,Volgnummer,Verwijderd;"
            "$expand=Kamerstukdossier($select=Nummer,Toevoeging,Titel)),"
            "Kamerstukdossier($select=Nummer,Toevoeging,Titel)")
     sel = "Id,Nummer,Onderwerp,GestartOp"
     basis = f"Verwijderd eq false and Soort eq 'Brief regering' and GestartOp ge {iso(-dagen)}"
-    rows = get("Zaak", {"$filter": basis + " and ZaakActor/any(a: a/Relatie eq 'Voortouwcommissie' and a/ActorAfkorting eq 'VWS')",
+    rows = get("Zaak", {"$filter": f"{basis} and {voortouw_filter(P)}",
                         "$select": sel, "$expand": exp, "$orderby": "GestartOp desc"})
-    vws_ids = {z["Id"] for z in rows}
-    kw = " or ".join(f"contains(Onderwerp,'{k}')" for k in MONDIAAL_ZOEK)
-    extra = get("Zaak", {"$filter": f"{basis} and ({kw})", "$select": sel, "$expand": exp})
-    rows += [z for z in extra if z["Id"] not in vws_ids and MONDIAAL.search(z["Onderwerp"] or "")]
+    eigen_ids = {z["Id"] for z in rows}
+    if P["extra_zoek"]:
+        kw = " or ".join(f"contains(Onderwerp,'{k}')" for k in P["extra_zoek"])
+        more = get("Zaak", {"$filter": f"{basis} and ({kw})", "$select": sel, "$expand": exp})
+        rows += [z for z in more if z["Id"] not in eigen_ids and extra(P, z["Onderwerp"])]
 
     # Inbrengdata van schriftelijke overleggen uit de agenda (ook toekomstige), op onderwerp
     so_datum = {}
@@ -391,7 +474,7 @@ def brieven(agenda_items, dagen=ARCHIEF_DAGEN):
             "antwoordDid": verslag[-1]["DocumentNummer"] if verslag else None,
             # Antwoorden op een SO komen vaak als aparte brief "Antwoorden op vragen commissie over … (Kamerstuk x-y)"
             "antwoordOp": "-".join(filter(None, ref.groups())) if ref and onderwerp.lower().startswith("antwoorden op vragen") else None,
-            "vws": z["Id"] in vws_ids,
+            "vws": z["Id"] in eigen_ids,
             "mondiaal": bool(MONDIAAL.search(onderwerp)),
         }
         res.append(item)
@@ -416,11 +499,22 @@ def brieven(agenda_items, dagen=ARCHIEF_DAGEN):
     return res
 
 
-def agenda(terug=ARCHIEF_DAGEN):
+# ---------------------------------------------------------------- Agenda
+def plenair_eigen(P, a):
+    """Een plenaire activiteit hoort bij het profiel als minstens de helft van de zaken erin het
+    profiel als voortouw heeft (een begroting van een ander ministerie met één zaakje telt niet)."""
+    zaken = list(a["Zaak"]) + [z for p in a["Agendapunt"] for z in p["Zaak"]]
+    sets = [s for s in ({x["ActorAfkorting"] for x in z["ZaakActor"]} - {"TK", None} for z in zaken) if s]
+    eigen = sum(bool(s & set(P["commissies"])) for s in sets)
+    return bool(sets) and eigen / len(sets) >= 0.5
+
+
+def agenda(P, terug=ARCHIEF_DAGEN):
     sel = "Id,Nummer,Soort,Onderwerp,Datum,Aanvangstijd,Eindtijd,Status,Besloten,DatumSoort,Locatie,Noot,Voortouwafkorting"
     van, tot = iso(-terug), iso(AGENDA_VOORUIT)
+    vt_or = " or ".join(f"Voortouwafkorting eq '{c}'" for c in P["commissies"])
     commissie = get("Activiteit", {
-        "$filter": f"Verwijderd eq false and Datum ge {van} and Datum lt {tot} and Voortouwafkorting eq 'VWS'",
+        "$filter": f"Verwijderd eq false and Datum ge {van} and Datum lt {tot} and ({vt_or})",
         "$select": sel, "$orderby": "Datum",
     })
     vt = "ZaakActor($select=ActorAfkorting;$filter=Relatie eq 'Voortouwcommissie')"
@@ -429,15 +523,7 @@ def agenda(terug=ARCHIEF_DAGEN):
         "$select": sel, "$orderby": "Datum",
         "$expand": f"Zaak($select=Id;$expand={vt}),Agendapunt($select=Id;$expand=Zaak($select=Id;$expand={vt}))",
     })
-    plenair = []
-    for a in plenair_alle:
-        zaken = list(a["Zaak"]) + [z for p in a["Agendapunt"] for z in p["Zaak"]]
-        # Voortouw per zaak, zonder 'TK' (plenair). Een begroting van een ander ministerie met
-        # één VWS-zaakje erin telt niet: minstens de helft van de zaken moet VWS zijn.
-        sets = [s for s in ({x["ActorAfkorting"] for x in z["ZaakActor"]} - {"TK", None} for z in zaken) if s]
-        vws = sum("VWS" in s for s in sets)
-        if (sets and vws / len(sets) >= 0.5) or MONDIAAL.search(a["Onderwerp"] or ""):
-            plenair.append(a)
+    plenair = [a for a in plenair_alle if plenair_eigen(P, a) or extra(P, a["Onderwerp"])]
     res = []
     for a in commissie + plenair:
         if a["Soort"] in SKIP_SOORT:
@@ -470,11 +556,11 @@ def debat_status(onderwerp, status):
     return status
 
 
-def debatten(terug=DEBATTEN_TERUG):
-    """Alle debatten waar VWS direct bij betrokken is: VWS heeft het voortouw, een VWS-bewindspersoon
-    doet mee (ook bij debatten van andere commissies, tweeminutendebatten, begroting, vragenuur),
-    of bij plenaire debatten hoort minstens de helft van de zaken bij VWS. Geen overleggen,
-    briefings of procedures."""
+def debatten(P, terug=DEBATTEN_TERUG):
+    """Alle debatten waar het profiel direct bij betrokken is: zijn commissie heeft het voortouw,
+    een bewindspersoon van het profiel doet mee (ook bij debatten van andere commissies,
+    tweeminutendebatten, begroting, vragenuur), of bij plenaire debatten hoort minstens de helft
+    van de zaken bij het profiel. Geen overleggen, briefings of procedures."""
     sel = "Id,Nummer,Soort,Onderwerp,Datum,Aanvangstijd,Eindtijd,Status,Besloten,DatumSoort,Locatie,Voortouwafkorting"
     van, tot = iso(-terug), iso(AGENDA_VOORUIT)
     basis = f"Verwijderd eq false and Datum ge {van} and Datum lt {tot}"
@@ -494,20 +580,17 @@ def debatten(terug=DEBATTEN_TERUG):
         mins = []
         for x in a["ActiviteitActor"]:
             if (not x.get("Verwijderd") and x["Relatie"] == "Bewindspersoon c.a."
-                    and VWS_FUNCTIE.search(x["Functie"] or "") and x["ActorNaam"] not in mins):
+                    and P["functie"].search(x["Functie"] or "") and x["ActorNaam"] not in mins):
                 mins.append(x["ActorNaam"])
         voortouw = a.get("Voortouwafkorting")
         via = None
-        if voortouw == "VWS":
+        if voortouw in P["commissies"]:
             via = "voortouw"
         elif mins:
             via = "bewindspersoon"
-        elif a["Soort"].startswith("Plenair"):
-            zaken = list(a["Zaak"]) + [z for p in a["Agendapunt"] for z in p["Zaak"]]
-            sets = [s for s in ({x["ActorAfkorting"] for x in z["ZaakActor"]} - {"TK", None} for z in zaken) if s]
-            if sets and sum("VWS" in s for s in sets) / len(sets) >= 0.5:
-                via = "zaken"
-        if not via and MONDIAAL.search(a["Onderwerp"] or ""):
+        elif a["Soort"].startswith("Plenair") and plenair_eigen(P, a):
+            via = "zaken"
+        if not via and extra(P, a["Onderwerp"]):
             via = "onderwerp"
         if not via:
             continue
@@ -534,7 +617,7 @@ def debatten(terug=DEBATTEN_TERUG):
 
 
 def koppel_debatten(deb, moties_, toez):
-    """Per debat: aantal moties (laatste twee maanden) en toezeggingen dat eruit voortkwam."""
+    """Per debat: aantal moties en toezeggingen dat eruit voortkwam."""
     m, t = {}, {}
     for x in moties_:
         if x.get("debatNr"):
@@ -547,43 +630,149 @@ def koppel_debatten(deb, moties_, toez):
         a["toezeggingen"] = t.get(a["nr"], 0)
 
 
-def main():
-    t0 = time.time()
-    print("VWS-dossiers…")
-    dossiers = vws_dossiers()
-    print(f"  {len(dossiers)} dossiers")
-    out = {"bijgewerkt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
+# ---------------------------------------------------------------- verrijken: thema, geld, beide
+# De naam van ministerie en commissie zegt niets over het thema ("Begroting Buitenlandse Handel en …").
+NAAM_BHO = re.compile(r"(Buitenlandse )?Handel en Ontwikkelings(samenwerking|hulp)", re.I)
+
+
+def teksten(soort, x):
+    """(tekst voor thema's, tekst voor geld) per soort item."""
+    if soort == "moties":
+        return " ".join(filter(None, [x["volledig"], x.get("debat")])), x["volledig"]
+    if soort == "toezeggingen":
+        return " ".join(filter(None, [x["tekst"], (x.get("debat") or {}).get("onderwerp")])), x["tekst"]
+    if soort == "brieven":
+        return " ".join(filter(None, [x["onderwerp"], (x.get("dossier") or {}).get("titel")])), x["onderwerp"]
+    return x["onderwerp"], x["onderwerp"]
+
+
+def verrijk(P, out):
+    for soort in ("vragen", "brieven", "moties", "toezeggingen", "agenda", "debatten"):
+        for x in out[soort]:
+            t_thema, t_geld = teksten(soort, x)
+            t_thema = NAAM_BHO.sub(" ", t_thema or "")
+            if P["themas"]:
+                x["thema"] = [k for k, r in THEMAS.items() if r.search(t_thema)]
+            if soort not in ("agenda", "debatten") and GELD.search(t_geld or ""):
+                x["geld"] = bedrag(t_geld) or True
+
+
+def markeer_beide(alle):
+    """'beide' = dezelfde zaak staat bij VWS en BZ, of het gaat over mondiale gezondheid."""
+    nrs = {p: {s: {x["nr"] for x in out[s]} for s in out if isinstance(out[s], list)} for p, out in alle.items()}
+    for p, out in alle.items():
+        ander = [q for q in alle if q != p]
+        for s, xs in out.items():
+            if not isinstance(xs, list):
+                continue
+            for x in xs:
+                if x.get("mondiaal") or any(x["nr"] in nrs[q].get(s, ()) for q in ander):
+                    x["beide"] = True
+
+
+def maandag(iso_s):
+    dd = dt.date.fromisoformat(iso_s)
+    return (dd - dt.timedelta(days=dd.weekday())).isoformat()
+
+
+def puls(out):
+    """Thema's per week, een jaar terug: aantal vragen, moties, brieven en toezeggingen."""
+    deze = maandag(TODAY.isoformat())
+    weken = [(dt.date.fromisoformat(deze) - dt.timedelta(weeks=i)).isoformat() for i in range(PULS_WEKEN - 1, -1, -1)]
+    idx = {w: i for i, w in enumerate(weken)}
+    rijen = {k: {s: [0] * len(weken) for s in "vmbt"} for k in list(THEMAS) + ["geld", "beide"]}
+    for soort, s in (("vragen", "v"), ("moties", "m"), ("brieven", "b"), ("toezeggingen", "t")):
+        for x in out[soort]:
+            if not x.get("datum"):
+                continue
+            i = idx.get(maandag(x["datum"]))
+            if i is None:
+                continue
+            for k in x.get("thema", []):
+                rijen[k][s][i] += 1
+            if x.get("geld"):
+                rijen["geld"][s][i] += 1
+            if x.get("beide"):
+                rijen["beide"][s][i] += 1
+    return {"weken": weken, "rijen": rijen}
+
+
+# ---------------------------------------------------------------- hoofdprogramma
+def haal(pid):
+    P = PROFIELEN[pid]
+    print(f"== {P['naam']} ==")
+    doss = dossiers(P)
+    print(f"  {len(doss)} dossiers")
+    out = {"profiel": pid, "bijgewerkt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
            "bron": "Gegevensmagazijn Tweede Kamer (open data)"}
-    for naam, fn in (("vragen", vragen), ("moties", lambda: moties(dossiers)),
-                     ("toezeggingen", toezeggingen), ("agenda", agenda), ("debatten", debatten),
-                     ("brieven", lambda: brieven(out["agenda"]))):
-        print(naam + "…")
+    stappen = (("vragen", lambda: vragen(P)),
+               ("moties", lambda: moties(P, doss, ARCHIEF_DAGEN if P["moties_jaar"] else MOTIES_DAGEN)),
+               ("toezeggingen", lambda: toezeggingen(P)), ("agenda", lambda: agenda(P)),
+               ("debatten", lambda: debatten(P)), ("brieven", lambda: brieven(P, out["agenda"])))
+    for naam, fn in stappen:
+        print(" ", naam + "…", end=" ", flush=True)
         out[naam] = fn()
-        print(f"  {len(out[naam])}")
+        print(len(out[naam]))
         if not out[naam]:
-            sys.exit(f"Leeg resultaat voor {naam}; radar.json niet overschreven.")
-
+            raise RuntimeError(f"Leeg resultaat voor {naam}")
     koppel_debatten(out["debatten"], out["moties"], out["toezeggingen"])
+    verrijk(P, out)
+    return out
 
+
+def schrijf(pid, out):
+    P = PROFIELEN[pid]
     # Het jaar gaat in een apart bestand, zodat de pagina snel opent; het hoofdbestand houdt
-    # vier maanden vragen en brieven en de agenda vanaf twee weken terug.
+    # vier maanden vragen en brieven, twee maanden moties en de agenda vanaf twee weken terug.
     jaar = {"bijgewerkt": out["bijgewerkt"], "vanaf": iso(-ARCHIEF_DAGEN),
             "vragen": out["vragen"], "brieven": out["brieven"], "agenda": out["agenda"]}
+    if P["moties_jaar"]:
+        jaar["moties"] = out["moties"]
+    if P["themas"]:
+        out["puls"] = puls(out)
     recent = iso(-VRAGEN_DAGEN)
-    out["vragen"] = [v for v in out["vragen"] if (v["datum"] or "") >= recent]
-    out["brieven"] = [b for b in out["brieven"] if (b["datum"] or "") >= recent or b["so"] in ("wacht", "gepland")]
-    out["agenda"] = [a for a in out["agenda"] if (a["datum"] or "") >= iso(-AGENDA_TERUG)]
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-    with open(ARCHIEF, "w", encoding="utf-8") as f:
-        json.dump(jaar, f, ensure_ascii=False, separators=(",", ":"))
-    oud = os.path.join(os.path.dirname(OUT), "vragen-jaar.json")
+    hoofd = dict(out)
+    hoofd["vragen"] = [v for v in out["vragen"] if (v["datum"] or "") >= recent]
+    hoofd["brieven"] = [b for b in out["brieven"] if (b["datum"] or "") >= recent or b["so"] in ("wacht", "gepland")]
+    hoofd["agenda"] = [a for a in out["agenda"] if (a["datum"] or "") >= iso(-AGENDA_TERUG)]
+    hoofd["moties"] = [m for m in out["moties"] if (m["datum"] or "") >= iso(-MOTIES_DAGEN) or m["uitslag"] == "ingediend"]
+    if P["moties_jaar"]:
+        hoofd["motiesJaar"] = True
+    os.makedirs(DATA, exist_ok=True)
+    for naam, inhoud in ((P["uit"], hoofd), (P["jaar"], jaar)):
+        with open(os.path.join(DATA, naam), "w", encoding="utf-8") as f:
+            json.dump(inhoud, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{P['naam']}: {os.path.getsize(os.path.join(DATA, P['uit'])) // 1024} kB hoofd, "
+          f"{os.path.getsize(os.path.join(DATA, P['jaar'])) // 1024} kB jaar")
+
+
+def main():
+    t0 = time.time()
+    keuze = sys.argv[1:] or list(PROFIELEN)
+    alle, fout = {}, []
+    for pid in keuze:
+        try:
+            alle[pid] = haal(pid)
+        except Exception as e:
+            print(f"!! {pid}: {e}; bestanden van {pid} niet overschreven", file=sys.stderr)
+            fout.append(pid)
+    if len(alle) > 1:
+        markeer_beide(alle)
+    else:  # één profiel: 'beide' alleen op grond van mondiale gezondheid
+        for out in alle.values():
+            for xs in out.values():
+                if isinstance(xs, list):
+                    for x in xs:
+                        if x.get("mondiaal"):
+                            x["beide"] = True
+    for pid, out in alle.items():
+        schrijf(pid, out)
+    oud = os.path.join(DATA, "vragen-jaar.json")
     if os.path.exists(oud):
         os.remove(oud)
-    print(f"Jaar: {len(jaar['vragen'])} vragen, {len(jaar['brieven'])} brieven, {len(jaar['agenda'])} activiteiten "
-          f"sinds {jaar['vanaf']}, {os.path.getsize(ARCHIEF) // 1024} kB")
-    print(f"Klaar in {time.time() - t0:.0f}s, {os.path.getsize(OUT) // 1024} kB")
+    print(f"Klaar in {time.time() - t0:.0f}s")
+    if fout:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
