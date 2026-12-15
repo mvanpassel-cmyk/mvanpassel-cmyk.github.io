@@ -117,8 +117,8 @@ body.p-bz .prof button[aria-pressed="true"]{color:#fff}
 @media (prefers-color-scheme:dark){.prof button[aria-pressed="true"],.chip[aria-pressed="true"]{color:#15181d}}
 
 /* Thema's, geld en overlap */
-:root{--th-gezondheid:#0a7c86;--th-srgr:#c2185b;--th-pppr:#6d4bc3;--th-humanitair:#c77700;--th-handel:#2563eb;--th-geld:#2f7d32;--th-beide:#7a6a55}
-@media (prefers-color-scheme:dark){:root{--th-gezondheid:#4fc1ca;--th-srgr:#f06292;--th-pppr:#a78bfa;--th-humanitair:#f2b03a;--th-handel:#7aa7ff;--th-geld:#7bc47f;--th-beide:#c9b79c}}
+:root{--th-mondiaal:#0a7c86;--th-paraatheid:#6d4bc3;--th-preventie:#2f8f4e;--th-stelsel:#2563eb;--th-langdurig:#c77700;--th-jeugd:#c2185b;--th-geneesmiddelen:#7a4e2d;--th-gezondheid:#0a7c86;--th-srgr:#c2185b;--th-pppr:#6d4bc3;--th-humanitair:#c77700;--th-handel:#2563eb;--th-geld:#2f7d32;--th-beide:#7a6a55}
+@media (prefers-color-scheme:dark){:root{--th-mondiaal:#4fc1ca;--th-paraatheid:#a78bfa;--th-preventie:#6fcf8f;--th-stelsel:#7aa7ff;--th-langdurig:#f2b03a;--th-jeugd:#f06292;--th-geneesmiddelen:#d2a27c;--th-gezondheid:#4fc1ca;--th-srgr:#f06292;--th-pppr:#a78bfa;--th-humanitair:#f2b03a;--th-handel:#7aa7ff;--th-geld:#7bc47f;--th-beide:#c9b79c}}
 .themes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 12px;padding-bottom:1px}
 .themes::-webkit-scrollbar{display:none}
 .chip.th{display:inline-flex;align-items:center;gap:6px}
@@ -156,13 +156,14 @@ body.p-bz .prof button[aria-pressed="true"]{color:#fff}
 .puls .tr.up{color:var(--mag);font-weight:650}
 .fs{width:100%;border-collapse:separate;border-spacing:2px;font-size:12.5px;table-layout:fixed}
 .fs th{font-weight:600;color:var(--muted);font-size:11.5px;text-align:center;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fs th.f{text-align:left;width:31%}
+.fs th.f{text-align:left;width:26%}
 .fs td{text-align:center;border-radius:4px;padding:4px 0;font-variant-numeric:tabular-nums;cursor:pointer}
 .fs td.f{text-align:left;cursor:default;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
 .fs td.f small{color:var(--muted);margin-left:4px}
 .fs td.e{color:var(--muted);opacity:.45;cursor:default}
 .fs td:not(.f):not(.e):hover{outline:2px solid var(--ink);outline-offset:-1px}
 .fs small.n{display:block;font-size:10px;opacity:.6;margin-top:-1px}
+@media (max-width:520px){.fs.wide{font-size:10.5px;border-spacing:1px}.fs.wide small.n,.fs.wide td.f small{display:none}.fs.wide th.f{width:23%}.fs.wide th{font-size:10px}}
 </style>
 </head>
 <body>
@@ -237,19 +238,28 @@ const DEFAULT_KW_BZ = ["WHO","gezondheid","SRGR","pandemi","paraatheid","humanit
   "CEPI","vaccin","AMR","antimicrobi","Indonesië","Zuid-Afrika","Kenia","India"];
 
 // ---- twee profielen: VWS en BZ (Buitenlandse Handel en Ontwikkelingssamenwerking)
-const THEMAS = [
+const THEMAS_BZ = [
   { id:"gezondheid", label:"Gezondheid" },
-  { id:"srgr", label:"SRGR & gender" },
+  { id:"srgr", label:"SRGR & gender", kort:"SRGR" },
   { id:"pppr", label:"PPPR" },
   { id:"humanitair", label:"Humanitair" },
   { id:"handel", label:"Handel" },
 ];
+const THEMAS_VWS = [
+  { id:"mondiaal", label:"Mondiaal", kort:"Mondiaal" },
+  { id:"paraatheid", label:"Paraatheid & publieke gezondheid", kort:"Paraat", puls:"Paraatheid & PG" },
+  { id:"preventie", label:"Preventie & leefstijl", kort:"Preventie" },
+  { id:"stelsel", label:"Zorgstelsel & personeel", kort:"Stelsel", puls:"Zorgstelsel" },
+  { id:"langdurig", label:"Ouderen & langdurige zorg", kort:"Langdurig", puls:"Ouderen & Wlz" },
+  { id:"jeugd", label:"Jeugd, ggz & geboortezorg", kort:"Jeugd/ggz", puls:"Jeugd & ggz" },
+  { id:"geneesmiddelen", label:"Geneesmiddelen", kort:"Medicijnen" },
+];
 const PROFIELEN = {
-  vws: { kort:"VWS", ander:"BZ", data:"data/radar.json", jaar:"data/jaar.json", kw:DEFAULT_KW, themas:false,
+  vws: { kort:"VWS", ander:"BZ", data:"data/radar.json", jaar:"data/jaar.json", kw:DEFAULT_KW, themas:THEMAS_VWS,
          sub:"VWS in de Tweede Kamer", titel:"Kamer-radar · VWS in de Tweede Kamer",
          foot:"Bron: open data van de Tweede Kamer (Gegevensmagazijn), elke ochtend bijgewerkt. Kamervragen aan VWS-bewindspersonen, Kamerbrieven van VWS met hun schriftelijk overleg, moties in VWS-dossiers, toezeggingen van VWS en activiteiten van de commissie VWS en plenaire debatten over VWS-zaken. Onderwerpen over mondiale gezondheid komen er ook bij als een ander ministerie ze trekt.",
-         foot2:"Zoeken gaat door alle tabbladen en een jaar terug voor Kamervragen, brieven en de agenda; moties gaan twee maanden terug." },
-  bz:  { kort:"BHO", ander:"VWS", data:"data/bz.json", jaar:"data/bz-jaar.json", kw:DEFAULT_KW_BZ, themas:true,
+         foot2:"Thema's worden herkend aan woorden in titel en debat, dus zie ze als wegwijzer, niet als oordeel. Zoeken gaat door alle tabbladen en een jaar terug, ook voor moties." },
+  bz:  { kort:"BHO", ander:"VWS", data:"data/bz.json", jaar:"data/bz-jaar.json", kw:DEFAULT_KW_BZ, themas:THEMAS_BZ,
          sub:"Buitenlandse Handel &amp; Ontwikkelingssamenwerking", titel:"Kamer-radar · BZ/BHO in de Tweede Kamer",
          foot:"Bron: open data van de Tweede Kamer (Gegevensmagazijn), elke ochtend bijgewerkt. Kamervragen aan de bewindspersoon voor Buitenlandse Handel en Ontwikkelingssamenwerking (BHO), Kamerbrieven waar de commissie BHO het voortouw heeft, moties in BHO-dossiers (ook de BHO-begroting), toezeggingen van de BHO-bewindspersoon en activiteiten van de commissie BHO en plenaire debatten over BHO-zaken. Humanitaire zaken die bij Buitenlandse Zaken liggen (Gaza en de Palestijnse gebieden, Soedan, Jemen, de Rohingya, UNRWA) komen er ook bij, met het label 'via BuZa'.",
          foot2:"Thema's worden herkend aan woorden in titel en debat, dus zie ze als wegwijzer, niet als oordeel. PPPR = pandemische paraatheid, preventie en respons. Zoeken gaat door alle tabbladen en een jaar terug, ook voor moties." },
@@ -543,7 +553,7 @@ function renderThemes(){
   if(!P.themas){ el.innerHTML = ""; el.hidden = true; return; }
   el.hidden = false;
   el.innerHTML = `<button class="chip th" style="--c:var(--muted)" data-th="" aria-pressed="${!state.thema}">Alle thema's</button>`
-    + THEMAS.map(x=>`<button class="chip th" style="--c:var(--th-${x.id})" data-th="${x.id}" aria-pressed="${state.thema===x.id}">${x.label}</button>`).join("");
+    + P.themas.map(x=>`<button class="chip th" style="--c:var(--th-${x.id})" data-th="${x.id}" aria-pressed="${state.thema===x.id}">${x.label}</button>`).join("");
   el.onclick = e => {
     const b = e.target.closest("[data-th]"); if(!b) return;
     state.thema = b.dataset.th || null; state.shown = 40;
@@ -560,11 +570,11 @@ function people(list, max=3){
   return p + (list.length>max ? ` +${list.length-max}` : "");
 }
 const marks = x => `${x._new?'<span class="new">nieuw</span>':""}${x._star?'<span class="star">★</span>':""}`;
-const TH_LABEL = Object.fromEntries(THEMAS.map(x=>[x.id, x.label]));
+let TH_LABEL = {};
 // Kleine labels onder een rij: thema's (BZ), geld en overlap met het andere ministerie.
 function tags(x){
   let h = "";
-  if(P.themas) for(const t of x.thema||[]) h += `<span class="tg" style="--c:var(--th-${t})">${TH_LABEL[t]}</span>`;
+  if(P.themas) for(const t of x.thema||[]) if(TH_LABEL[t]) h += `<span class="tg" style="--c:var(--th-${t})">${TH_LABEL[t]}</span>`;
   if(x.geld) h += `<span class="geld" title="Gaat over geld">${x.geld===true ? "€" : esc(x.geld)}</span>`;
   if(x.beide) h += `<span class="beide" title="Raakt VWS én BZ">⇄ ${P.ander}</span>`;
   if(x.buza) h += `<span class="fr" title="Ligt bij de minister of commissie van Buitenlandse Zaken">via BuZa</span>`;
@@ -784,8 +794,8 @@ window.addEventListener("hashchange", () => {
 // Fractiespiegel: per fractie per thema hoe vaak die vóór stemde, of hoeveel vragen en moties ze indiende.
 const ins = { view: kaal.get("insView", "puls"), mode: kaal.get("fsMode", "stem") };
 const SOORT = { v:["vragen","vraag","vragen"], m:["moties","motie","moties"], b:["brieven","brief","brieven"], t:["toezeggingen","toezegging","toezeggingen"] };
-const PULS_RIJEN = () => THEMAS.map(x=>({ id:x.id, label:x.label, c:`var(--th-${x.id})` }))
-  .concat([{ id:"geld", label:"€ Geld", c:"var(--th-geld)" }, { id:"beide", label:"⇄ Ook VWS", c:"var(--th-beide)" }]);
+const PULS_RIJEN = () => P.themas.map(x=>({ id:x.id, label:x.puls||x.label, c:`var(--th-${x.id})` }))
+  .concat([{ id:"geld", label:"€ Geld", c:"var(--th-geld)" }, { id:"beide", label:"⇄ Ook "+P.ander, c:"var(--th-beide)" }]);
 
 function renderInsight(){
   const box = document.getElementById("insight");
@@ -814,11 +824,11 @@ function renderPuls(body){
     const R = rijen[r.id]; const nu = sum(R, L-4, L), voor = sum(R, L-28, L-4) / 6;
     trend[r.id] = { nu, voor, x: nu / Math.max(voor, 0.75) };
   }
-  const stijgers = THEMAS.filter(x => trend[x.id].nu >= 3 && trend[x.id].x >= 1.5).sort((a,b)=>trend[b.id].x-trend[a.id].x);
+  const stijgers = P.themas.filter(x => trend[x.id].nu >= 3 && trend[x.id].x >= 1.5).sort((a,b)=>trend[b.id].x-trend[a.id].x);
   const lead = stijgers.length
     ? `Loopt op: ${stijgers.map(x=>`<b style="color:var(--th-${x.id})">${x.label}</b> (${trend[x.id].x.toFixed(1).replace(".",",")}×)`).join(", ")} in de laatste vier weken.`
     : `Geen thema loopt opvallend op; de laatste vier weken zijn ongeveer zoals het halfjaar ervoor.`;
-  let h = `<p class="ins-lead">${lead}</p><div class="puls" style="grid-template-columns:minmax(78px,108px) repeat(${n},1fr) 46px">`;
+  let h = `<p class="ins-lead">${lead}</p><div class="puls" style="grid-template-columns:minmax(78px,150px) repeat(${n},1fr) 46px">`;
   // maandlabels
   h += `<div></div>`;
   let lastM = "";
@@ -844,7 +854,7 @@ function renderPuls(body){
     const c = e.target.closest(".c.on"); if(!c) return;
     const r = c.dataset.r, i = +c.dataset.i, R = rijen[r];
     const k = Object.keys(SOORT).sort((a,b)=>R[b][i]-R[a][i])[0];
-    state.thema = THEMAS.some(x=>x.id===r) ? r : null;
+    state.thema = P.themas.some(x=>x.id===r) ? r : null;
     state.only.geld = r==="geld"; state.only.beide = r==="beide";
     state.week = weken[i]; state.q = ""; state.only.nieuw = false; state.shown = 40;
     state.tab = SOORT[k][0];
@@ -867,11 +877,11 @@ function renderFracties(body){
   const size = {};
   for(const m of moties) for(const [f,n] of m.voor.concat(m.tegen)) size[f] = Math.max(size[f]||0, m.stemming==="Hoofdelijk" ? 0 : n);
   const fracties = Object.keys(size).sort((a,b)=> size[b]-size[a] || a.localeCompare(b,"nl"));
-  const cols = THEMAS.map(x=>({ id:x.id, label:x.label })).concat([{ id:"", label:"Alle" }]);
+  const cols = P.themas.map(x=>({ id:x.id, label:x.label, kort:x.kort })).concat([{ id:"", label:"Alle" }]);
   const inThema = (x, th) => !th || (x.thema||[]).includes(th);
   const stem = ins.mode==="stem";
   let h = `<div class="ins-h" style="margin:0 0 6px"><div class="seg" id="fsMode"><button type="button" data-m="stem" aria-pressed="${stem}">Stemgedrag</button><button type="button" data-m="init" aria-pressed="${!stem}">Eigen initiatief</button></div></div>`;
-  h += `<table class="fs"><thead><tr><th class="f">Fractie</th>${cols.map(c=>`<th title="${esc(c.label)}"${c.id?` style="color:var(--th-${c.id})"`:""}>${esc(c.id==="srgr"?"SRGR":c.label)}</th>`).join("")}</tr></thead><tbody>`;
+  h += `<table class="fs${cols.length > 6 ? " wide" : ""}"><thead><tr><th class="f">Fractie</th>${cols.map(c=>`<th title="${esc(c.label)}"${c.id?` style="color:var(--th-${c.id})"`:""}>${esc(c.kort||c.label)}</th>`).join("")}</tr></thead><tbody>`;
   const gestemd = moties.filter(m => m.voor.length || m.tegen.length);
   for(const f of fracties){
     h += `<tr><td class="f" title="${esc(f)}">${esc(f)}${size[f]?`<small>${size[f]}</small>`:""}</td>`;
@@ -927,6 +937,7 @@ window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(()
 // ================================================================ laden en wisselen
 function zetProfiel(pid){
   PID = pid; P = PROFIELEN[pid];
+  TH_LABEL = Object.fromEntries((P.themas||[]).map(x=>[x.id, x.label]));
   kaal.set("profiel", pid);
   document.body.classList.toggle("p-bz", pid==="bz");
   document.querySelectorAll("#prof button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p===pid));

@@ -65,8 +65,8 @@ PROFIELEN = {
         "extra": MONDIAAL,                 # mondiale gezondheid ook meenemen als een ander ministerie het trekt
         "extra_zoek": ["WHO", "Wereldgezondheid", "pandemi", "mondiale gezondheid", "Gezondheidsregeling",
                        "antimicrobi", "antibiotica", "Gavi", "Global Fund", "UNAIDS", "CEPI", "ebola", "mpox"],
-        "moties_jaar": False,
-        "themas": False,
+        "moties_jaar": True,               # een jaar moties, voor de fractiespiegel
+        "themas": "vws",
     },
     "bz": {
         "naam": "BHO",
@@ -78,7 +78,7 @@ PROFIELEN = {
         "extra": None,
         "extra_zoek": [],
         "moties_jaar": True,               # een jaar moties, voor de fractiespiegel
-        "themas": True,
+        "themas": "bz",
         # Humanitaire zaken die bij de minister van Buitenlandse Zaken liggen (Gaza, Soedan, UNRWA …)
         # horen er ook bij; ze krijgen het label 'via BuZa'.
         "buur": {"commissies": ["BUZA"], "begroting": "V",
@@ -99,7 +99,7 @@ def via_buza(P, tekst):
     return bool(P.get("buur") and HUMANITAIR_BUZA.search(tekst or ""))
 
 # ---------------------------------------------------------------- thema's (BZ) en geld
-THEMAS = {
+THEMAS_BZ = {
     "gezondheid": re.compile(
         r"gezondheid|\bWHO\b|Wereldgezondheid|\bzorg\b|zorgstelsel|Gavi|Global Fund|Wereldfonds|UNAIDS|\bhiv\b|aids\b|"
         r"malaria|tubercul|vaccin|polio|cholera|ebola|mpox|marburg|antimicrobi|antibiotica|\bAMR\b|geneesmiddel|"
@@ -121,6 +121,31 @@ THEMAS = {
         r"Invest International|\bRVO\b|\bIMVO\b|due diligence|ketenverantwoordelijk|bedrijfsleven|\bondernem|"
         r"economische diplomatie|grondstoffen|exportcontrole|vrijhandel|\bCETA\b|\bCSDDD\b|wapenexport", re.I),
 }
+# Thema's aan de VWS-kant
+THEMAS_VWS = {
+    "mondiaal": MONDIAAL,
+    "paraatheid": re.compile(
+        r"pandemi|paraatheid|infectieziekte|uitbraak|\bGGD|publieke gezondheid|\bRIVM\b|vaccin|vogelgriep|"
+        r"zoön|one health|\bIHR\b|crisisstructuur|antimicrobi|antibioticaresist|\bAMR\b|bevolkingsonderzoek", re.I),
+    "preventie": re.compile(
+        r"preventie|\broken|rookverbod|tabak|vape|vapen|e-sigaret|nicotine|alcohol|overgewicht|obesitas|suiker|"
+        r"leefstijl|drugs|verslaving|gokken|\bsport|bewegen|gezonde (schoolkantine|voeding)|valpreventie", re.I),
+    "stelsel": re.compile(
+        r"zorgverzeker|eigen risico|zorgpremie|basispakket|ziekenhui|huisarts|\bNZa\b|wachttijd|wachtlijst|"
+        r"zorgkosten|zorgaanbieder|acute zorg|spoedeisende|ambulance|zorgpersoneel|arbeidsmarkt|personeelstekort|"
+        r"medisch-specialist|beschikbaarheidsbijdrage|IGJ|Integraal Zorgakkoord|\bIZA\b|\bAZWA\b|zorgfraude", re.I),
+    "langdurig": re.compile(
+        r"ouderen|verpleeghui|\bWlz\b|langdurige zorg|wijkverpleging|mantelzorg|dementie|\bWmo\b|gehandicapt|"
+        r"thuiszorg|zorgwoning|huishoudelijke hulp|persoonsgebonden budget|\bpgb\b|levenseinde", re.I),
+    "jeugd": re.compile(
+        r"jeugd|kinderen|\bggz\b|mentale|psychisch|psychiatr|eetstoorni|wachtlijst ggz|kinderopvang|"
+        r"zwanger|geboortezorg|kraamzorg", re.I),
+    "geneesmiddelen": re.compile(
+        r"geneesmiddel|medicijn|apothe|hulpmiddel|medische technologie|\bCBG\b|\bEMA\b|biosimilar|"
+        r"farma|vaccinproductie|medische producten|weesgeneesmiddel", re.I),
+}
+THEMA_SETS = {"bz": THEMAS_BZ, "vws": THEMAS_VWS}
+
 GELD = re.compile(
     r"€|\beuro\b|miljoen|miljard|\bbudget|begroting|bezuinig|\bbijdrage|financier|\bmiddelen\b|\bfonds|\bfund\b|"
     r"\bHGIS\b|\bODA\b|0,7 ?%|subsidie|kasschuif|\bkorting(en)?\b|uitgaven|onderuitputting|garantie|exportkrediet|"
@@ -687,7 +712,8 @@ def koppel_debatten(deb, moties_, toez):
 
 # ---------------------------------------------------------------- verrijken: thema, geld, beide
 # De naam van ministerie en commissie zegt niets over het thema ("Begroting Buitenlandse Handel en …").
-NAAM_BHO = re.compile(r"(Buitenlandse )?Handel en Ontwikkelings(samenwerking|hulp)", re.I)
+NAAM_BHO = re.compile(r"(Buitenlandse )?Handel en Ontwikkelings(samenwerking|hulp)|"
+                      r"Volksgezondheid, Welzijn en Sport|Jeugd, Preventie en Sport|Langdurige Zorg, Jeugd en Sport", re.I)
 
 
 def teksten(soort, x):
@@ -707,7 +733,7 @@ def verrijk(P, out):
             t_thema, t_geld = teksten(soort, x)
             t_thema = NAAM_BHO.sub(" ", t_thema or "")
             if P["themas"]:
-                x["thema"] = [k for k, r in THEMAS.items() if r.search(t_thema)]
+                x["thema"] = [k for k, r in THEMA_SETS[P["themas"]].items() if r.search(t_thema)]
             if soort not in ("agenda", "debatten") and GELD.search(t_geld or ""):
                 x["geld"] = bedrag(t_geld) or True
 
@@ -730,12 +756,12 @@ def maandag(iso_s):
     return (dd - dt.timedelta(days=dd.weekday())).isoformat()
 
 
-def puls(out):
+def puls(P, out):
     """Thema's per week, een jaar terug: aantal vragen, moties, brieven en toezeggingen."""
     deze = maandag(TODAY.isoformat())
     weken = [(dt.date.fromisoformat(deze) - dt.timedelta(weeks=i)).isoformat() for i in range(PULS_WEKEN - 1, -1, -1)]
     idx = {w: i for i, w in enumerate(weken)}
-    rijen = {k: {s: [0] * len(weken) for s in "vmbt"} for k in list(THEMAS) + ["geld", "beide"]}
+    rijen = {k: {s: [0] * len(weken) for s in "vmbt"} for k in list(THEMA_SETS[P["themas"]]) + ["geld", "beide"]}
     for soort, s in (("vragen", "v"), ("moties", "m"), ("brieven", "b"), ("toezeggingen", "t")):
         for x in out[soort]:
             if not x.get("datum"):
@@ -788,7 +814,7 @@ def schrijf(pid, out):
     if P["moties_jaar"]:
         jaar["moties"] = out["moties"]
     if P["themas"]:
-        out["puls"] = puls(out)
+        out["puls"] = puls(P, out)
     recent = iso(-VRAGEN_DAGEN)
     hoofd = dict(out)
     hoofd["vragen"] = [v for v in out["vragen"] if (v["datum"] or "") >= recent]
