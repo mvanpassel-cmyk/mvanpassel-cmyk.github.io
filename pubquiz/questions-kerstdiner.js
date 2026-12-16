@@ -9,6 +9,8 @@ window.QUIZ = {
   theme: 'xmas',
   emoji: '🎄',
   defaultTime: 30,
+  // stemvragen: wie met de meerderheid meestemt krijgt 10 punten
+  votePoints: 10,
 
   rounds: [
     {
@@ -71,6 +73,15 @@ window.QUIZ = {
       ]
     },
     {
+      title: 'Wie van ons…?', emoji: '🗳️',
+      questions: [
+        { type: 'vote', q: 'Wie zou het langst overleven zonder smartphone?', time: 25 },
+        { type: 'vote', q: 'Wie spreekt volgens ons de meeste talen?', time: 25 },
+        { type: 'vote', q: 'Wie leest de meeste boeken per jaar?', time: 25 },
+        { type: 'vote', q: 'Wie heeft de grootste kans om een vliegtuig te missen?', time: 25 }
+      ]
+    },
+    {
       title: 'Brussel en de wereld', emoji: '🌍',
       questions: [
         {
@@ -101,6 +112,19 @@ window.QUIZ = {
           options: ['Denemarken', 'Noorwegen', 'Letland', 'Litouwen'],
           answer: 0,
           info: 'Denemarken. 🇩🇰 God jul!'
+        }
+      ]
+    },
+    {
+      title: 'Finale', emoji: '🏁',
+      questions: [
+        {
+          type: 'estimate',
+          q: 'Schattingsvraag: hoeveel kilometer is het van Den Haag naar Beijing, in vogelvlucht?',
+          unit: 'km',
+          answer: 7875,
+          time: 40,
+          info: 'Ongeveer 7.875 km in een rechte lijn over de aardbol, van het centrum van Den Haag naar het Plein van de Hemelse Vrede. Een vlucht is langer, want vliegtuigen vliegen zelden precies de kortste route.'
         }
       ]
     }
