@@ -1,11 +1,11 @@
-/* Kerstquiz IZ voor het kerstdiner (december 2026). Geladen door host-kerstdiner.html. Spelcode XMASIZ.
+/* Kerstquiz IZ voor het kerstdiner (december 2026). Geladen door host-kerstdiner.html. Spelcode IZKERST.
    answer: index van het goede antwoord (0 = A), een lijst indexen, of 'all' als alles goed is.
    image: pad naar een foto in deze map (verdwijnt vanzelf zolang het bestand er niet is). */
 
 window.QUIZ = {
   title: 'Kerstquiz IZ',
   subtitle: 'Kerstdiner Internationale Zaken · 2026',
-  code: 'XMASIZ',
+  code: 'IZKERST',
   theme: 'xmas',
   emoji: '🎄',
   defaultTime: 30,
