@@ -46,6 +46,7 @@
   /* ---------------- opstart ---------------- */
   async function boot() {
     QZ.registerSW();
+    if (QUIZ.theme) QZ.applyTheme(QUIZ.theme);
     app.innerHTML = '<div class="wrap"><p class="pulse">Verbinden…</p></div>';
     try {
       await Store.init();
@@ -123,7 +124,7 @@
   async function openGame(c) {
     let res;
     try {
-      res = await Store.claimHost(c, { title: QUIZ.title || 'Pubquiz', subtitle: QUIZ.subtitle || '' });
+      res = await Store.claimHost(c, Object.assign({ title: QUIZ.title || 'Pubquiz', subtitle: QUIZ.subtitle || '' }, QUIZ.theme ? { theme: QUIZ.theme } : {}));
     } catch (e) {
       console.error(e);
       return showSetup('Spel aanmaken lukte niet: ' + e.message);
@@ -182,6 +183,7 @@
     const startedAt = Math.round(Store.now());
     const q = { type: it.type, text: it.q, cat: it.roundTitle, emoji: it.roundEmoji, num: it.num || 0, total: scoredTotal };
     if (it.unit) q.unit = it.unit;
+    if (it.image) q.image = it.image;
     if (it.type === 'mc') q.options = it.options;
     if (it.type === 'vote') { q.options = playersSorted(); if (it.points > 0) q.points = it.points; }
     closingFor = null;
@@ -278,6 +280,7 @@
     const u = new URL('index.html', location.href);
     u.search = '';
     u.searchParams.set('c', code);
+    if (QUIZ.theme) u.searchParams.set('t', QUIZ.theme);
     if (params.has('demo')) u.searchParams.set('demo', '');
     return u.toString().replace('demo=', 'demo');
   }
@@ -329,7 +332,7 @@
         let body = '';
         if (q.type === 'mc') {
           body = '<div class="opts two">' + (q.options || []).map((o, i) =>
-            '<div class="opt o' + i + (peek && i === it.answer ? ' hostkey' : '') + '"><span class="letter">' + QZ.LETTERS[i] + '</span><span class="label">' + esc(o) + '</span></div>').join('') + '</div>' +
+            '<div class="opt o' + i + (peek && QZ.isRight(it.answer, i) ? ' hostkey' : '') + '"><span class="letter">' + QZ.LETTERS[i] + '</span><span class="label">' + esc(o) + '</span></div>').join('') + '</div>' +
             (peek ? '<p class="muted small">Gestippeld = goede antwoord (alleen jij ziet dit).</p>' : '');
         } else if (q.type === 'vote') {
           body = '<p class="muted">Iedereen kiest een collega. ' + (q.points ? 'Stem je met de meerderheid mee, dan krijg je ' + q.points + ' punten.' : 'Geen punten, wel eer.') + '</p>';
@@ -337,14 +340,14 @@
           body = '<p class="muted">Spelers typen een getal.' + (peek ? ' Antwoord: <b>' + QZ.fmt(it.answer) + '</b>' : '') + '</p>';
         }
         return '<div class="card"><div class="eyebrow">' + esc(q.emoji) + ' ' + esc(q.cat) + ' · ' + (q.type === 'vote' ? 'Stemvraag' : 'Vraag ' + q.num + ' van ' + q.total) + '</div>' +
-          '<div class="qtext">' + esc(q.text) + '</div>' +
+          '<div class="qtext">' + esc(q.text) + '</div>' + QZ.imgHtml(q.image) +
           '<div class="timer" id="tbar"><i></i></div><div class="timer-row"><span id="tleft"></span><span><b>' + nAns + '</b> / ' + on + ' geantwoord</span></div>' +
           body + (st.phase === 'closing' ? '<p class="center pulse">⏰ Tijd is om, antwoorden worden verwerkt…</p>' : '') + '</div>';
       }
       case 'reveal': {
         const q = st.q || {};
         return '<div class="card"><div class="eyebrow">' + esc(q.emoji) + ' ' + esc(q.cat) + ' · ' + (q.type === 'vote' ? 'Stemvraag' : 'Vraag ' + q.num + ' van ' + q.total) + '</div>' +
-          '<div class="qtext">' + esc(q.text) + '</div>' + QZ.revealHtml(game, null, true) + '</div>';
+          '<div class="qtext">' + esc(q.text) + '</div>' + QZ.imgHtml(q.image) + QZ.revealHtml(game, null, true) + '</div>';
       }
       case 'scores': {
         const rows = QZ.board(game);
@@ -463,7 +466,7 @@
         return a.a;
       };
       let truth = '';
-      if (it.type === 'mc') truth = it.options[it.answer];
+      if (it.type === 'mc') truth = it.answer === 'all' ? 'alles goed' : [].concat(it.answer).map((x) => it.options[x]).join(' / ');
       else if (it.type === 'estimate') truth = it.answer;
       else {
         const c = {};
@@ -482,7 +485,7 @@
   }
 
   function invite(withUrl) {
-    return '🚆 ' + (QUIZ.title || 'Pubquiz') + '! Tik op de link, vul je naam in en doe mee' +
+    return (QUIZ.emoji || '🚆') + ' ' + (QUIZ.title || 'Pubquiz') + '! Tik op de link, vul je naam in en doe mee' +
       (withUrl === false ? '' : ': ' + joinUrl()) + ' (code ' + code + ')';
   }
 

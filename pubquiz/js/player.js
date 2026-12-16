@@ -34,6 +34,7 @@
   /* ---------------- opstart ---------------- */
   async function boot() {
     QZ.registerSW();
+    if (params.get('t')) QZ.applyTheme(params.get('t'));
     app.innerHTML = shell('<div class="card center"><p class="pulse">Verbinden…</p></div>');
     try {
       await Store.init();
@@ -85,7 +86,7 @@
     lastKey = 'join';
     app.innerHTML = shell(
       '<div class="card">' +
-      '<div class="big-emoji center">🚆</div>' +
+      '<div class="big-emoji center">' + (document.body.classList.contains('theme-xmas') ? '🎄' : '🚆') + '</div>' +
       '<h1 class="center">Doe mee met de pubquiz</h1>' +
       (error ? '<div class="banner err">' + esc(error) + '</div>' : '') +
       '<form id="joinForm" autocomplete="off">' +
@@ -156,6 +157,7 @@
       return showJoin('Dit spel bestaat niet (meer). Vraag de quizmaster om de juiste link.');
     }
     game = g;
+    if (g && g.meta && g.meta.theme) QZ.applyTheme(g.meta.theme);
     if (g.players && g.players[Store.uid] && g.players[Store.uid].name) myName = g.players[Store.uid].name;
     const st = g.state || {};
     if (pending && (pending.code !== code || (st.qkey !== pending.qkey && st.phase === 'question'))) {
@@ -323,7 +325,7 @@
         : '<form id="estForm"><input id="estimate" type="text" inputmode="numeric" placeholder="Jouw schatting' + (q.unit ? ' (' + esc(q.unit) + ')' : '') + '"' + (timeUp ? ' disabled' : '') + '>' +
           '<button class="btn primary block" type="submit"' + (timeUp ? ' disabled' : '') + '>Verstuur schatting</button></form>';
     }
-    return '<div class="card">' + qHeader(st) + timerHtml() + body + statusLine(st, a) +
+    return '<div class="card">' + qHeader(st) + QZ.imgHtml(q.image) + timerHtml() + body + statusLine(st, a) +
       (timeUp && !a ? '<p class="center muted" style="margin-top:12px">⏰ Tijd is om.</p>' : '') + '</div>';
   }
 
@@ -336,7 +338,7 @@
     let top = '';
     if (q.type === 'mc') {
       if (!a) top = '<div class="score-pop bad">Geen antwoord</div>';
-      else if (a.a === (st.reveal || {}).correct) top = '<div class="score-pop ok">Goed! +' + (pts[Store.uid] || 0) + '</div>';
+      else if (QZ.isRight((st.reveal || {}).correct, a.a)) top = '<div class="score-pop ok">Goed! +' + (pts[Store.uid] || 0) + '</div>';
       else top = '<div class="score-pop bad">Helaas</div>';
     } else if (q.type === 'estimate') {
       if (!a) top = '<div class="score-pop bad">Geen schatting</div>';
@@ -347,7 +349,7 @@
         (q.points && a ? (pts[Store.uid] ? '<div class="score-pop ok">Met de meerderheid mee! +' + pts[Store.uid] + '</div>' : '<div class="score-pop bad">Niet met de meerderheid mee</div>') : '');
     }
     if (!a && pending && pending.qkey === st.qkey) top += '<p class="muted small">Je antwoord kwam niet op tijd binnen (geen verbinding).</p>';
-    return '<div class="card">' + qHeader(st) + '<div class="center">' + top + '</div>' + QZ.revealHtml(game, Store.uid, false) + '</div>' +
+    return '<div class="card">' + qHeader(st) + QZ.imgHtml(q.image) + '<div class="center">' + top + '</div>' + QZ.revealHtml(game, Store.uid, false) + '</div>' +
       (mine && (q.type !== 'vote' || q.points) ? '<p class="center muted">Je staat <b>' + mine.rank + 'e</b> met <b>' + mine.score + '</b> punten.</p>' : '');
   }
 

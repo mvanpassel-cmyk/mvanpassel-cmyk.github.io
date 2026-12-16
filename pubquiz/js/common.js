@@ -50,7 +50,7 @@
     const list = Object.keys(answers || {}).map((id) => [id, answers[id]]);
     if (q.type === 'mc') {
       list.forEach(([id, a]) => {
-        if (a && a.a === q.answer) {
+        if (a && isRight(q.answer, a.a)) {
           const frac = Math.max(0, Math.min(1, 1 - (Number(a.ms) || 0) / durationMs));
           pts[id] = 10 + Math.round(5 * frac); // 10 voor goed + max. 5 snelheidsbonus
         } else {
@@ -98,7 +98,7 @@
 
   /** Kleine confetti-regen (alleen CSS-animatie, geen bibliotheek). */
   function confetti(container) {
-    const colors = ['#00AEEF', '#EC008C', '#FFE100', '#F4F1EA'];
+    const colors = document.body.classList.contains('theme-xmas') ? ['#d7263d', '#2a9d5c', '#f2c14e', '#ffffff'] : ['#00AEEF', '#EC008C', '#FFE100', '#F4F1EA'];
     const box = document.createElement('div');
     box.className = 'confetti';
     for (let i = 0; i < 80; i++) {
@@ -205,14 +205,14 @@
       html += '<div class="opts">';
       (q.options || []).forEach((o, i) => {
         const cls = ['opt', 'o' + i];
-        if (i === rv.correct) cls.push('correct'); else cls.push('dim');
+        if (isRight(rv.correct, i)) cls.push('correct'); else cls.push('dim');
         if (mine && mine.a === i) cls.push('chosen');
         html += '<div class="' + cls.join(' ') + '"><span class="letter">' + LETTERS[i] + '</span><span class="label">' + esc(o) + '</span>' +
           '<span class="count">' + (counts[i] || 0) + '</span></div>';
       });
       html += '</div>';
       if (isHost) {
-        const right = Object.keys(answers).filter((id) => answers[id].a === rv.correct);
+        const right = Object.keys(answers).filter((id) => isRight(rv.correct, answers[id].a));
         right.sort((a, b) => (answers[a].ms || 0) - (answers[b].ms || 0));
         html += '<p class="muted">' + right.length + ' van de ' + nAns + ' antwoorden goed.' +
           (right.length ? ' Snelste: <b>' + esc(nameOf(right[0])) + '</b> (' + secs(answers[right[0]].ms) + ' s).' : '') + '</p>';
@@ -245,11 +245,47 @@
     return html;
   }
 
+  /** Is antwoord a goed? correct mag een index zijn, een lijst indexen, of 'all' (alles goed). */
+  function isRight(correct, a) {
+    if (a === undefined || a === null) return false;
+    if (correct === 'all') return true;
+    if (Array.isArray(correct)) return correct.indexOf(a) >= 0;
+    return a === correct;
+  }
+
+  /** Foto bij een vraag (verdwijnt vanzelf als het bestand er nog niet is). */
+  function imgHtml(src) {
+    return src ? '<img class="qimg" src="' + esc(src) + '" alt="" onerror="this.remove()">' : '';
+  }
+
+  /** Thema (bijv. 'xmas'): klasse op body plus sneeuw. */
+  function applyTheme(theme) {
+    theme = String(theme || '').replace(/[^a-z0-9-]/gi, '');
+    if (!theme || document.body.classList.contains('theme-' + theme)) return;
+    document.body.classList.add('theme-' + theme);
+    if (theme === 'xmas' && !document.querySelector('.snow')) {
+      const box = document.createElement('div');
+      box.className = 'snow'; box.setAttribute('aria-hidden', 'true');
+      const flakes = ['❄', '❅', '❆', '•'];
+      for (let i = 0; i < 36; i++) {
+        const f = document.createElement('i');
+        f.textContent = flakes[i % flakes.length];
+        f.style.left = Math.random() * 100 + '%';
+        f.style.fontSize = (8 + Math.random() * 14) + 'px';
+        f.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+        f.style.animationDuration = (9 + Math.random() * 12) + 's';
+        f.style.animationDelay = (-Math.random() * 20) + 's';
+        box.appendChild(f);
+      }
+      document.body.appendChild(box);
+    }
+  }
+
   function registerSW() {
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
   }
 
-  window.QZ = { DEFAULT_CODE, esc, fmt, LETTERS, totals, board, scoreQuestion, tally, secs, placeLabel, confetti, registerSW, deltas, boardHtml, podiumHtml, revealHtml, speedRanking, speedHtml };
+  window.QZ = { DEFAULT_CODE, esc, fmt, LETTERS, totals, board, scoreQuestion, tally, secs, placeLabel, confetti, registerSW, isRight, imgHtml, applyTheme, deltas, boardHtml, podiumHtml, revealHtml, speedRanking, speedHtml };
 })();
