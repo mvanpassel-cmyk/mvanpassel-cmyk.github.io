@@ -68,6 +68,7 @@ a{color:inherit}
 #hud{position:fixed;inset:0;pointer-events:none;transition:opacity .5s}
 #hud>*{pointer-events:auto}
 body.idle #hud,body.idle #shade{opacity:0}
+body.idle #hud>*{pointer-events:none}
 body.idle{cursor:none}
 .start #hud,.travelling #hud{opacity:0;pointer-events:none}
 .start #hud>*,.travelling #hud>*{pointer-events:none}
@@ -189,7 +190,8 @@ body.idle{cursor:none}
   <p>Every portal is a public live stream that its owner publishes on YouTube to be watched: tourist offices, ports, nature reserves, railway enthusiasts, observatories. No security cameras, no private spaces. The stream and its sound belong to the channel named under each place.</p>
   <p id="aboutCount"></p>
   <p>Cameras go offline, lose daylight or get covered in snow. If a portal will not open, the page moves on by itself, and a weekly check retires streams that have stopped.</p>
-  <p class="keys">Keys: space or right arrow for somewhere else, left arrow to go back, D daylight, M sound, S keep, F full screen.</p>
+  <p>Tap the picture to hide the controls, and tap again to bring them back.</p>
+  <p class="keys">Keys: space or right arrow for somewhere else, left arrow to go back, H hide or show the controls, D daylight, M sound, S keep, F full screen.</p>
 </div></div>
 
 <script src="../nphi-map/lib/d3.min.js"></script>
@@ -210,7 +212,7 @@ const store = {
   set(k, v) { try { localStorage.setItem("pv." + k, JSON.stringify(v)); } catch (e) { /* private window: preferences just do not stick */ } },
 };
 const S = { cams: [], cur: null, hist: [], pos: -1, theme: null, country: null, day: store.get("day", false), favs: new Set(store.get("favs", [])),
-  km: 0, closed: new Set(), fails: 0, drift: null, land: null, token: 0, sound: false };
+  km: 0, closed: new Set(), fails: 0, drift: null, land: null, token: 0, sound: false, hudOff: false };
 let player = null, playerReady = null, lastState = -1;
 
 /* ---------- sun and distance ---------- */
@@ -356,6 +358,7 @@ async function go(cam, viaHistory) {
   $("#iris").classList.add("open");
   history.replaceState(null, "", "?cam=" + cam.id);
   poke();
+  if (S.hudOff) document.body.classList.add("idle");
 }
 function stop(msg) {
   document.body.classList.remove("travelling"); document.body.classList.add("start");
@@ -387,7 +390,19 @@ function render() {
   if (parts.length) { f.append("Only " + parts.join(", ")); const b = document.createElement("button"); b.type = "button"; b.textContent = "Show everything"; b.onclick = () => { S.theme = S.country = null; render(); }; f.append(b); }
 }
 let toastT; function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3600); }
-let idleT; function poke() { document.body.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => { if (S.cur && !document.querySelector(".sheet:not([hidden])") && !document.body.classList.contains("travelling")) document.body.classList.add("idle"); }, 7000); }
+/* controls: a tap on the picture hides or shows them; with a mouse they also fade after 7 s of stillness */
+let idleT, lastPointer = "mouse";
+function poke() {
+  if (S.hudOff) return;
+  document.body.classList.remove("idle"); clearTimeout(idleT);
+  if (lastPointer !== "mouse") return;      // on touch the controls stay until the picture is tapped
+  idleT = setTimeout(() => { if (S.cur && !document.querySelector(".sheet:not([hidden])") && !document.body.classList.contains("travelling")) document.body.classList.add("idle"); }, 7000);
+}
+function toggleHud() {
+  if (!S.cur || document.body.matches(".start,.travelling")) return;
+  if (document.body.classList.contains("idle")) { S.hudOff = false; poke(); }
+  else { S.hudOff = true; clearTimeout(idleT); document.body.classList.add("idle"); }
+}
 
 /* ---------- sheets ---------- */
 function openSheet(id) { document.querySelectorAll(".sheet").forEach(s => s.hidden = s.id !== id); const s = $("#" + id); (s.querySelector("input") || s.querySelector("[data-close]")).focus(); }
@@ -432,14 +447,20 @@ $("#bDay").onclick = () => { setDay(!S.day); if (S.day && S.cur && !lightOk(S.cu
 $("#bDrift").onclick = toggleDrift; $("#bBack").onclick = back; $("#bFav").onclick = toggleFav; $("#bSound").onclick = toggleSound; $("#bFull").onclick = full;
 $("#bShare").onclick = () => navigator.clipboard.writeText(location.href).then(() => toast("Link to this portal copied."), () => toast("Copy the address from the address bar."));
 document.querySelectorAll(".sheet").forEach(s => s.addEventListener("click", e => { if (e.target === s || e.target.hasAttribute("data-close")) closeSheets(); }));
-["mousemove", "pointerdown", "keydown", "touchstart"].forEach(ev => addEventListener(ev, poke, { passive: true }));
+addEventListener("pointerdown", e => { lastPointer = e.pointerType || "mouse"; }, { passive: true, capture: true });
+addEventListener("pointermove", e => { if (e.pointerType === "mouse") { lastPointer = "mouse"; poke(); } }, { passive: true });
+addEventListener("keydown", poke, { passive: true });
+addEventListener("click", e => {
+  if (e.target.closest("button, a, input, .sheet, #toast")) return;
+  toggleHud();
+});
 addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT") { if (e.key === "Escape") closeSheets(); return; }
   if (e.key === "Escape") return closeSheets();
   if (document.querySelector(".sheet:not([hidden])") || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase();
   if (k === " " || k === "arrowright") { if (e.target.tagName === "BUTTON" && k === " ") return; e.preventDefault(); go(); }
-  else if (k === "arrowleft") back(); else if (k === "d") $("#bDay").click(); else if (k === "m") toggleSound(); else if (k === "s") toggleFav(); else if (k === "f") full();
+  else if (k === "arrowleft") back(); else if (k === "d") $("#bDay").click(); else if (k === "m") toggleSound(); else if (k === "s") toggleFav(); else if (k === "f") full(); else if (k === "h") toggleHud();
 });
 setInterval(() => { clock(); if (S.cur && !document.hidden) drawMini(); }, 30000);
 
