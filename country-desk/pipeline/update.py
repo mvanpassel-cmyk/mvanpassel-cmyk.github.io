@@ -665,9 +665,12 @@ def main():
             if len(fresh) >= 3:
                 prev = [h["headline"] for h in (live.get("digest") or {}).get("highlights", [])]
                 try:
-                    d = parse_digest(claude_request(digest_prompt(c, profile, fresh, prev)), fresh, today)
-                    if d is None:
-                        raise RuntimeError("reply was not valid JSON")
+                    for _ in range(2):           # one retry: now and then a reply is not valid JSON
+                        d = parse_digest(claude_request(digest_prompt(c, profile, fresh, prev)), fresh, today)
+                        if d is not None:
+                            break
+                    else:
+                        raise RuntimeError("reply was not valid JSON (twice)")
                     live["moves"] = merge_moves(live.get("moves", []), d.pop("moves"), now)
                     if d["highlights"]:
                         live["digest"] = d
