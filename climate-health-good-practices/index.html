@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/logos/climate-health-good-practices-180.png">
 <meta name="description" content="Good practices on climate-resilient and low-carbon health systems, organised by the ten components of the WHO Operational Framework, with links to JEE, SPAR and PHEPA and a country snapshot.">
 <style>
-:root{--bg:#f6f4ef;--ink:#1c1f26;--muted:#667085;--card:#fff;--line:#e4e0d6;--accent:#1f5f4a;--warn:#e0a526;--yes:#1f7a4d;--no:#98a2b3}
+:root{--bg:#f6f4ef;--ink:#1c1f26;--muted:#667085;--card:#fff;--line:#e4e0d6;--accent:#1f5f4a;--warn:#e0a526;--yes:#1f7a4d;--no:#667085}
 @media (prefers-color-scheme:dark){:root{--bg:#14161b;--ink:#eceae4;--muted:#9aa1ae;--card:#1c1f26;--line:#2b303a;--accent:#7fd1ae;--yes:#7fd1ae;--no:#5d6573}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -74,6 +74,8 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 
 /* Phones: chips and tags big enough to tap (about 32px) */
 @media (pointer:coarse){.chip,.tag{padding:8px 12px;margin:0 6px 6px 0;line-height:1.3}}
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

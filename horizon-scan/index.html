@@ -114,6 +114,8 @@ pre.report{white-space:pre-wrap;word-break:break-word;font:13.5px/1.55 ui-monosp
   pre.report{max-height:none;background:#fff;color:#000;border:0}
   .card{border:0;padding:0}
 }
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -517,5 +519,6 @@ function sample(){
 
 load();render();
 </script>
+<script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

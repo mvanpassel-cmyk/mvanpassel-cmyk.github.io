@@ -119,6 +119,8 @@ body.idle{cursor:none}
   .hide-s{display:none}
 }
 @media (prefers-reduced-motion:reduce){ #iris{transition:none} .ring{animation:none} }
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body class="start">
@@ -418,7 +420,7 @@ function buildPlaces() {
 
 /* ---------- controls ---------- */
 function setDay(v) { S.day = v; store.set("day", v); $("#bDay").setAttribute("aria-pressed", v); }
-function toggleSound() { if (!player) return; S.sound = !S.sound; S.sound ? (player.unMute(), player.setVolume(60)) : player.mute(); $("#bSound").setAttribute("aria-pressed", S.sound); }
+function toggleSound() { if (!player) return; S.sound = !S.sound; if (player.unMute) S.sound ? (player.unMute(), player.setVolume(60)) : player.mute(); $("#bSound").setAttribute("aria-pressed", S.sound); }
 function toggleFav() { const c = S.cur; if (!c) return; S.favs.has(c.id) ? S.favs.delete(c.id) : S.favs.add(c.id); store.set("favs", [...S.favs]); render(); }
 function back() { if (S.pos > 0) { S.pos--; go(S.hist[S.pos], true); } else toast("This is the first portal."); }
 function toggleDrift() { const on = !S.drift; clearInterval(S.drift); S.drift = on ? setInterval(() => { if (!document.hidden && !document.querySelector(".sheet:not([hidden])")) go(); }, 180000) : null; $("#bDrift").setAttribute("aria-pressed", on); if (on) toast("Drifting: a new portal every three minutes."); }

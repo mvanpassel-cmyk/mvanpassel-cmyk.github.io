@@ -166,6 +166,8 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gr
 footer h2 { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0 0 6px; font-weight: 500; }
 footer p { margin: 0 0 6px; }
 footer ul { margin: 0; padding-left: 18px; }
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

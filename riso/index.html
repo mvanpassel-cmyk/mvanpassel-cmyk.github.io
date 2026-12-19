@@ -372,6 +372,8 @@ body.xmode .toast{background:#06191a;color:#9ff7e9;font-family:var(--mono);lette
 }
 @media (prefers-reduced-motion:reduce){ .xscreen::before{animation:none} }
 
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

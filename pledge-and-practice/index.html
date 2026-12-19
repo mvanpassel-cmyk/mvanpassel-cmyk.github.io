@@ -15,7 +15,7 @@
    scorecard, pledge framework, money, attention, risks, map, parliament, timeline, notes, library. */
 :root{
   color-scheme: light;
-  --bg:#f6f4ef; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#7d7b74; --line:#e2dfd6; --line2:#ecead3;
+  --bg:#f6f4ef; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#6a6861; --line:#e2dfd6; --line2:#ecead3;
   --accent:#e6007e; --cyan:#00a3e0; --yellow:#ffe600;
   --ev-delivered:#104281; --ev-on-track:#2a78d6; --ev-partial:#86b6ef; --ev-fading:#cde2fb; --ev-none:transparent;
   --bar:#2a78d6; --bar-plan:#86b6ef; --heat0:#f1f0ea;
@@ -244,6 +244,8 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:28px 0 60px;font
 footer .cl li{margin-bottom:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (forced-colors: active){.sw,.ucell{border:1px solid CanvasText}}
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

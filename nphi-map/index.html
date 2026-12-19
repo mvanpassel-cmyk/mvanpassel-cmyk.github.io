@@ -54,7 +54,7 @@ svg#map{display:block;width:100%;height:auto;cursor:grab;touch-action:none}
 .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
 .tag{border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted)}
 .st{border-radius:999px;padding:0 8px;color:#fff;font-weight:600}
-.st.ongoing{background:var(--act);color:#06262b}.st.completed{background:var(--done)}.st.planned{background:var(--plan)}.st.unclear{background:var(--par);color:#3a2a00}
+.st.ongoing{background:var(--act)}@media (prefers-color-scheme:dark){.st.ongoing{color:#06262b}}.st.completed{background:var(--done)}.st.planned{background:var(--plan)}.st.unclear{background:var(--par);color:#3a2a00}
 .note{font-size:12px;color:var(--muted);margin-top:6px}
 .warn{border-left:3px solid var(--par);padding:2px 12px;color:var(--muted);font-size:13px;margin:20px 0}
 #pfBtn[aria-pressed="true"]{background:var(--pf);border-color:var(--pf);color:#fff}
@@ -88,6 +88,8 @@ svg#map{display:block;width:100%;height:auto;cursor:grab;touch-action:none}
 .thl .lbl{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 .thl button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line)}
 footer{margin-top:36px;color:var(--muted);font-size:13px}
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -107,7 +109,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13px}
   <div class="bar" id="fStatus"><span class="lbl">Status</span></div>
   <div class="bar" id="fKind"><span class="lbl">Type</span></div>
   <div class="bar">
-    <span class="lbl">Institute</span><select id="fActor"><option value="">All</option></select>
+    <span class="lbl">Institute</span><select id="fActor" aria-label="Institute"><option value="">All</option></select>
   </div>
   </details>
 

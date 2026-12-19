@@ -16,7 +16,7 @@
    TrACSS trends, hosts, G7/G20 members, Abuja, ledger, method. */
 :root{
   color-scheme: light;
-  --bg:#f6f4ef; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#7d7b74; --line:#e2dfd6; --line2:#ecead9;
+  --bg:#f6f4ef; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#6a6861; --line:#e2dfd6; --line2:#ecead9;
   --accent:#e6007e; --cyan:#00a3e0; --yellow:#ffe600;
   --s-delivered:#0f7b4f; --s-late:#5aa77b; --s-ontrack:#0091c9; --s-partial:#d39400; --s-offtrack:#e6007e; --s-failed:#6b1036; --s-early:#8b93a1; --s-nodata:#c4bfb3;
   --serif:"Fraunces", Georgia, serif; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -339,6 +339,8 @@ button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:
 .lib li{break-inside:avoid;margin-bottom:6px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font-size:13px;color:var(--muted)}
 .err{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

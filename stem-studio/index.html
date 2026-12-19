@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e0f11; --panel:#16181b; --panel2:#1d2024; --line:#2a2e33; --text:#ece8df; --dim:#8b9098; --faint:#5a5f66;
+  --bg:#0e0f11; --panel:#16181b; --panel2:#1d2024; --line:#2a2e33; --text:#ece8df; --dim:#8b9098; --faint:#858b94;
   --c:#00a0e3; --m:#e6007e; --y:#ffd400; --k:#111; --red:#ff5a3c; --violet:#7d6bff; --ok:#3ccf8e;
   --radius:10px; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
   --ctl:300px;
@@ -136,6 +136,7 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;bac
   .wave{min-height:64px}
   .songtitle{max-width:100%;flex-basis:100%;order:-1}
 }
+@media (max-width:600px){.modes{display:flex;flex-direction:column}.mode{width:100%}}
 </style>
 </head>
 <body>

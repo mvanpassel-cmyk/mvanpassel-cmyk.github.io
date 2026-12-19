@@ -79,6 +79,8 @@ svg text { font-family: var(--font-body); }
 .empty { color: var(--muted); padding: 40px 0; text-align: center; }
 footer { margin-top: 40px; font-size: 13px; color: var(--muted); max-width: 72ch; }
 @media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } .card:hover { border-color: var(--bar-eu); } }
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 
 </head>

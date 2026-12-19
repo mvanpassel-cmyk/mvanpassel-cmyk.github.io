@@ -128,7 +128,8 @@ input[type=search]{flex:1 1 220px}
 .inc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .inc .sev{width:52px;height:52px;border-radius:3px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
   font:900 26px/1 var(--display);font-stretch:75%}
-.inc .sev small{font:600 9px/1 var(--mono);letter-spacing:.06em;opacity:.85;margin-top:2px}
+.inc .sev small{font:600 9px/1 var(--mono);letter-spacing:.06em;margin-top:2px}
+.inc .sev.lt{color:#14120c}
 .inc.claimed .sev,.inc.disputed .sev{background:transparent;color:var(--c);border:3px dashed var(--c)}
 .inc h3{margin:0 0 3px;font:800 clamp(18px,3.2vw,21px)/1.2 var(--display);font-stretch:90%;text-wrap:balance}
 .inc p{margin:0 0 6px;color:var(--muted);font-size:15px;max-width:70ch}
@@ -208,6 +209,8 @@ footer li b{color:var(--ink)}
   select{flex:1 1 45%}
 }
 @media (prefers-reduced-motion:reduce){.ticker .track{animation:none;overflow-x:auto}.ticker .live i{animation:none}}
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -435,7 +438,7 @@ function list(){
     const reg=i.region==="NL"?'<span class="tag nl">NL</span>':i.region==="EU"?`<span class="tag eu">${esc(i.country||"EU")}</span>`:(i.country?`<span class="tag">${esc(i.country)}</span>`:"");
     const ups=i.updates||[],fr=i.first_recorded;
     const hist=ups.length?`<details class="hist"><summary>History (${ups.length} update${ups.length>1?"s":""})</summary><ol>${fr?`<li>${esc(fr.date)}: first recorded as impact ${fr.impact}, ${esc(fr.status)}</li>`:""}${ups.map(u=>`<li>${esc(u.date)}: ${esc(u.text)}</li>`).join("")}</ol></details>`:"";
-    h+=`<article class="inc ${esc(i.status)}" id="${esc(i.id)}"><div class="sev" style="--c:var(--s${i.impact})">${i.impact}<small>of 5</small></div><div>
+    h+=`<article class="inc ${esc(i.status)}" id="${esc(i.id)}"><div class="sev${i.impact===2||i.impact===3?" lt":""}" style="--c:var(--s${i.impact})">${i.impact}<small>of 5</small></div><div>
       <h3>${isNew(i)?'<span class="badge">New</span> ':isUpdated(i)?'<span class="badge">Updated</span> ':""}${esc(i.title)}</h3>${i.summary?`<p>${esc(i.summary)}</p>`:""}
       <div class="judge"><span class="imp">Impact ${i.impact} · ${CLS[i.impact].n}</span>${i.impact_reason?`<span class="why">${esc(i.impact_reason)}</span>`:""}<span class="st ${esc(i.status)}">${esc(i.status)}</span>${i.restored?'<span class="st restored">Restored</span>':""}</div>
       <div class="meta"><span>${fmtDate(i)}</span>${reg}<span class="tag">${esc(i.type)}</span><span class="tag">${esc(i.sector)}</span>${i.ai?'<span class="tag ai">AI</span>':""}${i.chain?`<button class="tag chain" data-chain="${esc(i.chain)}" title="Show every incident in this chain">⛓ ${esc(chainName(i.chain))}</button>`:""}${size}

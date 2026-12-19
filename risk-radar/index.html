@@ -139,6 +139,8 @@ footer{margin-top:30px;color:var(--dim);font-size:12.5px}
 .btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
 .empty{padding:20px;text-align:center;color:var(--muted)}
 .hide{display:none!important}
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

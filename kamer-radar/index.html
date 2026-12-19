@@ -165,6 +165,8 @@ body.p-bz .prof button[aria-pressed="true"]{color:#fff}
 .fs td:not(.f):not(.e):hover{outline:2px solid var(--ink);outline-offset:-1px}
 .fs small.n{display:block;font-size:10px;opacity:.6;margin-top:-1px}
 @media (max-width:520px){.fs .pc{display:none}.fs th:not(.f){vertical-align:bottom;overflow:visible;padding-bottom:4px}.fs th:not(.f) span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:10.5px;line-height:1}.fs.wide{font-size:10.5px;border-spacing:1px}.fs.wide small.n,.fs.wide td.f small{display:none}.fs.wide th.f{width:23%}.fs.wide th{font-size:10px}}
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -488,7 +490,7 @@ function fractieOptions(items){
   return [...s].sort((a,b)=>a.localeCompare(b,"nl"));
 }
 function sel(id, opts, val){
-  return `<select data-f="${id}">${opts.map(([v,l])=>`<option value="${esc(v)}"${v===val?" selected":""}>${esc(l)}</option>`).join("")}</select>`;
+  return `<select data-f="${id}" aria-label="${esc(id[0].toUpperCase()+id.slice(1))}">${opts.map(([v,l])=>`<option value="${esc(v)}"${v===val?" selected":""}>${esc(l)}</option>`).join("")}</select>`;
 }
 const PERIODE = [["recent","Afgelopen 4 maanden"],["jaar","Afgelopen jaar"]];
 function renderTools(){

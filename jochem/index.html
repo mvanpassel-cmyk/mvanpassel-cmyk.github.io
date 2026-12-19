@@ -58,6 +58,8 @@ h3{font:600 1.15rem/1.2 ui-serif,Georgia,serif;margin:44px 0 12px}
 .item p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
 .empty{color:var(--muted);padding:12px 0}
 footer{margin-top:40px;color:var(--muted);font-size:.8rem}
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

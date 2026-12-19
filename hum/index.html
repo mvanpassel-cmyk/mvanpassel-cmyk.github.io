@@ -77,6 +77,8 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:1px
 .cnote b{display:block;margin-bottom:4px}.cnote p{margin:0;color:var(--muted);line-height:1.45}
 footer{margin-top:34px;color:var(--muted);font-size:13px}footer a{color:inherit}
 @media(max-width:520px){.stage{grid-template-columns:1fr;justify-items:center;text-align:center}.meter{margin-inline:auto}.live .big{font-size:34px}canvas{height:210px}.row>label{min-width:100%}}
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

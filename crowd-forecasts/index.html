@@ -135,6 +135,8 @@ h2.group small{font-weight:500;letter-spacing:0;text-transform:none}
   .vs a{grid-template-columns:minmax(0,1fr) auto}
   .vs a .diff{grid-column:2}
 }
+/* iPhone: fields under 16px make Safari zoom in when tapped */
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

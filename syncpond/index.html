@@ -64,6 +64,7 @@ select,input[type=text]{height:40px;border-radius:20px;border:1px solid var(--ed
 .list span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .note{font-size:13px;color:var(--mist);margin:0}
 #hint{position:fixed;left:0;right:0;top:42%;text-align:center;pointer-events:none;z-index:1;padding:0 30px;font-size:17px;color:var(--mist);transition:opacity .5s}
+#hint.start{top:auto;bottom:calc(128px + env(safe-area-inset-bottom,0px))}
 #toast{position:fixed;left:50%;top:calc(74px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:5;background:var(--foam);color:var(--water);font-weight:700;padding:8px 16px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:86vw;text-align:center}
 #toast.on{opacity:1}
 @media(min-width:760px){.sheet{left:auto;right:12px;bottom:auto;top:calc(74px + env(safe-area-inset-top,0px));width:372px;max-height:calc(100vh - 96px);margin:0}}
@@ -522,7 +523,7 @@ $("rec").onclick = async () => {
   } catch (e) { toast("The MP3 could not be made"); }
   recL = []; recR = [];
 };
-head(); if (P.nodes.length) setTimeout(() => $("hint").textContent = "Tap anywhere to start the sound.", 0); requestAnimationFrame(draw);
+head(); if (P.nodes.length) setTimeout(() => { $("hint").textContent = "Tap anywhere to start the sound."; $("hint").classList.add("start"); }, 0); requestAnimationFrame(draw);
 window.__pond = { get P(){ return P; }, stats, get pulse(){ return pulse; }, get waves(){ return waves; }, get pt(){ return pt; }, samples };
 </script>
 <script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
