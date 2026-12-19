@@ -26,7 +26,6 @@ const JOBS = [
   { repo: LANDING, file: 'risk-radar.yml',      name: 'Risk Radar',            every: 'monday', hour: 0 },
   { repo: LANDING, file: 'country-desk.yml',    name: 'Country Desk',          every: 'monday', hour: 1 },
   { repo: LANDING, file: 'portal-view.yml',     name: 'Portal View',           every: 'monday', hour: 2 },
-  { repo: LANDING, file: 'they-talk.yml',       name: 'They Talk',             every: 'monday', hour: 2, inputs: { clock: '1' } },
 ];
 
 function due(job, now) {

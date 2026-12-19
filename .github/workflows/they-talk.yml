@@ -1,10 +1,9 @@
-name: They Talk conversation
+name: They Talk conversation (by hand only)
 
+# The first season of They Talk, now in they-talk/archive/. No schedule any more:
+# since 19 December 2026 the page shows what AIs say on their own forums, picked by a
+# weekly Claude task (see they-talk/WEEKLY.md). Each run here costs API credit.
 on:
-  schedule:
-    # Weekly, Monday early UTC (GitHub often starts scheduled runs hours late).
-    # Each week: one conversation (news and open alternate) plus one "found in the wild" item.
-    - cron: "23 2 * * 1"
   workflow_dispatch:
     inputs:
       mode:
