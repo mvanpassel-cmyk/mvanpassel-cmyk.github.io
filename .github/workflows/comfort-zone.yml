@@ -3,7 +3,7 @@ name: Comfort Zone front pages
 # Daily, free (no API key): the Google News health section of 60 country editions.
 on:
   schedule:
-    - cron: "31 3 * * *"
+    - cron: "31 20 * * *"  # GitHub starts this 6 to 16 hours late, so it is set the evening before
   workflow_dispatch:
 
 permissions:

@@ -8,7 +8,7 @@ on:
     paths-ignore:
       - "shared/tool-updates.json"
   schedule:
-    - cron: "41 3 * * *"
+    - cron: "41 21 * * *"  # GitHub starts this 6 to 16 hours late, so it is set the evening before
   workflow_dispatch:
 
 permissions:

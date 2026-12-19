@@ -2,7 +2,7 @@ name: Kamer-radar daily update
 
 on:
   schedule:
-    - cron: "23 4 * * *"   # elke ochtend vroeg (05:23/06:23 Nederlandse tijd)
+    - cron: "23 19 * * *"  # GitHub starts this 6 to 16 hours late, so it is set the evening before
   workflow_dispatch:
   push:
     branches: [main]

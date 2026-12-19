@@ -2,7 +2,7 @@ name: Vacaturemonitor daily update
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 19 * * *"  # GitHub starts this 6 to 16 hours late, so it is set the evening before
   workflow_dispatch:
   push:
     branches: [main]
