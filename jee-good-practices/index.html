@@ -381,13 +381,13 @@ function vCountry(evid){
   } else if(!ev){
     html+=`<p class="muted">Choose a report above.</p>`;
   } else if(String(ev.edition)==="3"){
-    const gaps=D.fw.indicators.filter(i=>ev.scores[i.id]&&ev.scores[i.id][0]<=st.thr).map(i=>({id:i.id,title:i.title,score:ev.scores[i.id][0],page:ev.scores[i.id][1]}));
+    const gaps=D.fw.indicators.filter(i=>ev.scores[i.id]&&ev.scores[i.id][0]<=st.thr).map(i=>({id:i.id,title:i.title,score:ev.scores[i.id][0],page:ev.scores[i.id][1],alt:ev.scores[i.id][2]}));
     html+=`<p class="small muted">${esc(ev.title)} · <a href="${esc(ev.pdfUrl)}" rel="noopener">open the report</a>. The report's priority actions are specific to the country; the good practices here are general options.</p>`+gapList(gaps,ev);
   } else {
     const E=D.as.editions[ev.edition]; const gaps=E.indicators.filter(i=>ev.scores[i.id]&&ev.scores[i.id][0]<=st.thr);
     const areaSet=new Set(); gaps.forEach(i=>(XWALK[i.area]||[]).forEach(a=>areaSet.add(a)));
     html+=`<div class="note">This report uses the ${ev.edition==1?"first":"second"} edition of the JEE tool. Its indicators differ from the third edition, so the good practices are matched by technical area, not indicator by indicator.</div>
-    <h2>Indicators at level ${st.thr} or lower (${gaps.length})</h2><table class="lv"><tbody>${gaps.map(i=>`<tr><td><strong>${esc(i.id)}</strong> ${esc(i.title)}</td><td style="width:150px">${lv(ev.scores[i.id][0])} <a href="${esc(ev.pdfUrl)}#page=${ev.scores[i.id][1]}" rel="noopener">report p. ${ev.scores[i.id][1]}</a></td><td class="small">${(XWALK[i.area]||[]).map(a=>`<a class="tag" href="#/areas/${a}">${a} ${esc(SHORT[a])}</a>`).join("")}</td></tr>`).join("")||`<tr><td class="muted">No indicator at or below this level.</td></tr>`}</tbody></table>
+    <h2>Indicators at level ${st.thr} or lower (${gaps.length})</h2><table class="lv"><tbody>${gaps.map(i=>`<tr><td><strong>${esc(i.id)}</strong> ${esc(i.title)}</td><td style="width:150px">${lv(ev.scores[i.id][0])} <a href="${esc(ev.pdfUrl)}#page=${ev.scores[i.id][1]}" rel="noopener">report p. ${ev.scores[i.id][1]}</a><span class="small muted">${altNote(ev.scores[i.id][2])}</span></td><td class="small">${(XWALK[i.area]||[]).map(a=>`<a class="tag" href="#/areas/${a}">${a} ${esc(SHORT[a])}</a>`).join("")}</td></tr>`).join("")||`<tr><td class="muted">No indicator at or below this level.</td></tr>`}</tbody></table>
     <h2>Matching technical areas today</h2><div class="tiles">${[...areaSet].map(a=>`<a class="tile" href="#/areas/${a}"><div class="id">${a}</div><div class="nm">${esc(SHORT[a])}</div><div class="meta">${areaStats(D.areas[a]).gp} good practices</div></a>`).join("")}</div>`;
   }
   view.innerHTML=html; fillNphi();
@@ -401,6 +401,7 @@ function partnerHTML(ids){
   if(!rows.length) return "";
   return `<details class="more"><summary>Countries strong on several of these gaps (${rows.length})</summary><ul class="small">${rows.map(r=>`<li><strong>${esc(r.e.country)} ${r.e.year}</strong>: level 4–5 on ${r.ids.length} of ${ids.length} · ${r.ids.map(id=>chip(r.e,id,id)).join("")}</li>`).join("")}</ul></details>`;
 }
+const altNote=n=>n?`; the report's own summary table says ${n}`:"";   // third value of a score: the report contradicts itself
 function gapList(gaps,ev){
   if(!gaps.length){ if(!ev) return `<p class="muted">No indicator rated at or below this level yet. Rate the indicators below.</p>`;
     const next=[2,3].find(n=>n>st.thr&&D.fw.indicators.some(i=>ev.scores[i.id]&&ev.scores[i.id][0]<=n));
@@ -408,7 +409,7 @@ function gapList(gaps,ev){
   let out=`<h2>${gaps.length} indicator${gaps.length>1?"s":""} at level ${st.thr} or lower</h2>`+partnerHTML(gaps.map(g=>g.id));
   const seenA=new Set();
   gaps.forEach(g=>{ const all=D.solByInd[g.id]||[]; const ps=D.pByInd[g.id]||[];
-    out+=`<div class="card"><h3>${lv(g.score)}<a href="#/indicator/${g.id}">${g.id} ${esc(g.title)}</a>${ev&&g.page?` <span class="small muted">· <a href="${esc(ev.pdfUrl)}#page=${g.page}" rel="noopener">report p. ${g.page}</a></span>`:""}</h3>
+    out+=`<div class="card"><h3>${lv(g.score)}<a href="#/indicator/${g.id}">${g.id} ${esc(g.title)}</a>${ev&&g.page?` <span class="small muted">· <a href="${esc(ev.pdfUrl)}#page=${g.page}" rel="noopener">report p. ${g.page}</a>${altNote(g.alt)}</span>`:""}</h3>
     ${topCompact(g.id)}
     ${ps.length?ps.map(p=>`<p class="small" style="margin:4px 0"><strong>${esc(p.title)}.</strong> ${esc(p.summary)}</p>`).join(""):""}
     <p class="small" style="margin:6px 0 0"><a href="#/indicator/${g.id}/key"><strong>${all.length} good practices for ${g.id}</strong>, per technical question →</a></p>${ev&&!seenA.has(D.ind[g.id].areaId)?(seenA.add(D.ind[g.id].areaId),nphiSlot(D.ind[g.id].areaId,ev.country)):""}</div>`; });
@@ -436,7 +437,7 @@ function vScores(){
   else head+=`<div class="note">Third-edition reports (mission 2022 onward) come from WHO's IRIS repository; the year is the year of the mission. The Netherlands (2025) was assessed jointly with an ECDC preparedness assessment.</div>`;
   if(!ev.length){ view.innerHTML=head+`<p class="muted">No evaluations match.</p>`; bindScores(ev,E); return; }
   if(st.mode==="chart"){ view.innerHTML=head+chartHTML(ev,E,ed); bindScores(ev,E); return; }
-  if(st.mode==="dist"){ view.innerHTML=head+distHTML(ev,E,ed)+`<p class="note">Scores were read automatically from the report PDFs and can contain extraction errors; check them in the report (the matrix view links to each page). Missing scores are not counted as zero.</p>`; bindScores(ev,E); return; }
+  if(st.mode==="dist"){ view.innerHTML=head+distHTML(ev,E,ed)+`<p class="note">Scores were read automatically from the report PDFs, from the chapters and again from the summary table. Check a score in the report before you quote it; the matrix view links to each page. Missing scores are not counted as zero.</p>`; bindScores(ev,E); return; }
   let t=`<div class="mwrap"><table class="mx"><caption class="sr">JEE v${ed} scores: rows are indicators, columns are country evaluations</caption><thead><tr><th class="rh" scope="col">${st.mode==="ind"?"Indicator":"Technical area"}</th>${ev.map(e=>`<th class="ch" scope="col" title="${esc(e.country)} ${e.year}"><div>${esc(e.country)} ${e.year}</div></th>`).join("")}</tr></thead><tbody>`;
   const cell=(e,rowLabel,score,id)=> score? `<td><button class="cell v${score[0]}" data-e="${e.id}" data-i="${esc(id)}" aria-label="${esc(e.country)} ${e.year}, ${esc(rowLabel)}: score ${score[0]}, ${LABELS[score[0]]}">${score[0]}</button></td>` : `<td class="na" title="No score extracted">·</td>`;
   if(st.mode==="ind"){
@@ -492,13 +493,13 @@ function bindScores(ev,E){
   view.querySelectorAll("button.cell").forEach(b=>b.onclick=()=>{
     const e=D.evals.find(x=>x.id===b.dataset.e); const id=b.dataset.i; const sc=e.scores[id]; const ind=E.indicators.find(i=>i.id===id);
     const p=$("#panel"); p.hidden=false;
-    p.innerHTML=`<h3>${esc(e.country)} ${e.year} · ${esc(id)} · ${lv(sc[0])}${LABELS[sc[0]]}</h3><dl class="kv"><dt>Indicator</dt><dd>${esc(ind.title)}</dd><dt>Report</dt><dd>${esc(e.title)} · <a href="${esc(e.pdfUrl)}#page=${sc[1]}" rel="noopener">open at PDF page ${sc[1]}</a> · <a href="${esc(e.libraryUrl)}" rel="noopener">WHO library entry</a></dd></dl>`+(String(e.edition)==="3"&&D.ind[id]?`<p><a href="#/indicator/${esc(id)}">Good practices and peer countries for ${esc(id)} →</a></p>`:"");
+    p.innerHTML=`<h3>${esc(e.country)} ${e.year} · ${esc(id)} · ${lv(sc[0])}${LABELS[sc[0]]}</h3><dl class="kv"><dt>Indicator</dt><dd>${esc(ind.title)}</dd><dt>Report</dt><dd>${esc(e.title)} · <a href="${esc(e.pdfUrl)}#page=${sc[1]}" rel="noopener">open at PDF page ${sc[1]}</a> · <a href="${esc(e.libraryUrl)}" rel="noopener">WHO library entry</a></dd>${sc[2]?`<dt>Note</dt><dd>The report contradicts itself: its summary table gives ${sc[2]}. Shown here is the score in the chapter.</dd>`:""}</dl>`+(String(e.edition)==="3"&&D.ind[id]?`<p><a href="#/indicator/${esc(id)}">Good practices and peer countries for ${esc(id)} →</a></p>`:"");
     p.scrollIntoView({block:"nearest"});
   });
 }
 function exportCsv(ev,E){
-  const rows=[["country","evaluation_year","jee_edition","indicator_id","indicator_title","score","score_label","pdf_page","report_title","report_pdf_url"]];
-  ev.forEach(e=>E.indicators.forEach(i=>{const s=e.scores[i.id]; rows.push([e.country,e.year,e.edition,i.id,i.title,s?s[0]:"",s?LABELS[s[0]]:"not extracted",s?s[1]:"",e.title,e.pdfUrl])}));
+  const rows=[["country","evaluation_year","jee_edition","indicator_id","indicator_title","score","score_label","pdf_page","score_in_summary_table_if_different","report_title","report_pdf_url"]];
+  ev.forEach(e=>E.indicators.forEach(i=>{const s=e.scores[i.id]; rows.push([e.country,e.year,e.edition,i.id,i.title,s?s[0]:"",s?LABELS[s[0]]:"not extracted",s?s[1]:"",s&&s[2]?s[2]:"",e.title,e.pdfUrl])}));
   const csv=rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"})); a.download=`jee-v${st.edition}-scores.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
