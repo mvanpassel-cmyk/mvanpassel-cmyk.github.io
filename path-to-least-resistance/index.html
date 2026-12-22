@@ -56,6 +56,7 @@ button{font:inherit;color:inherit}
 h1{font-size:clamp(40px,7.4vw,68px);line-height:.98;font-weight:800;letter-spacing:-.025em}
 h1 em{font-style:italic;font-weight:400;color:var(--ink2)}
 .lede{font-size:clamp(17px,2.1vw,19.5px);line-height:1.5;color:var(--ink2);margin:16px 0 0;max-width:38em}
+.short{margin:10px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink2);max-width:42em}
 .headline{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
 .hl{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
 .hl b{display:block;font:600 34px/1 var(--mono);letter-spacing:-.02em}
@@ -351,6 +352,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font
       <p class="kicker"><span><i></i><i></i><i></i></span> AMR promise tracker · 2014–2026</p>
       <h1>The Path to <em>Least Resistance</em></h1>
       <p class="lede" id="lede">Every ambition from five ministerial conferences and two UN declarations on antimicrobial resistance, checked against the latest evidence.</p>
+      <p class="short">Short on time? <a href="../promises-kept/">Promises Made, Promises Kept</a> follows 13 of these promises from meeting to meeting.</p>
       <div class="headline" id="headline"></div>
       <div class="tally" id="tally"></div>
       <p class="asof" id="asof"></p>
@@ -499,7 +501,7 @@ function route(){
 function pledgeUrl(a){ return location.origin + location.pathname + "#" + a.id; }
 function citation(a){
   const m = M[a.m], src = (a.src || []).filter(id => SRC[id]).map(id => `${SRC[id].pub}, ${SRC[id].title} (${SRC[id].date}), ${SRC[id].url}`);
-  return `${a.id}. "${a.text}" ${m.name || m.short}, ${m.place || m.where}, ${m.date}${a.para ? ", para. " + a.para : ""}. `
+  return `${a.id}. "${a.text}" ${m.name || m.short}, ${m.place || m.where}, ${m.date}${a.para ? ", para. " + a.para : a.ref ? ", " + a.ref : ""}. `
     + `Status at ${D.meta.checked}: ${S[a.status].label}. ${a.evidence} Sources: ${src.join("; ")}. `
     + `${D.meta.title}, ${pledgeUrl(a)}`;
 }
@@ -515,7 +517,7 @@ function srcLinks(ids){ return (ids || []).map(id => SRC[id] ? `<a href="${esc(S
 function usedSources(){
   const used = new Set(), add = xs => (xs || []).forEach(s => used.add(s));
   D.ambitions.forEach(a => add(a.src)); D.targets.forEach(t => add(t.src)); D.wins.concat(D.gaps).forEach(x => add(x.src));
-  D.meetings.forEach(m => add(m.noteSrc)); add(["tracssHist", "tracss", "hpwAbuja", "abujaSite"]);
+  D.meetings.forEach(m => add(m.noteSrc)); add(["tracssHist", "tracss", "abujaCompact"]);
   return D.sources.filter(s => used.has(s.id)).map(s => s.id);
 }
 // A unit is one disk on the plate and one column in the threads: a single meeting, or a pooled series (G7, G20).
@@ -581,7 +583,7 @@ function renderHero(){
   $("tally").innerHTML = `<div class="tbar" role="img" aria-label="${order.map(s => (cnt[s]||0) + " " + S[s].label).join(", ")}">${order.filter(s => cnt[s]).map(s => `<span style="width:${100*cnt[s]/n}%;background:${col(s)}" title="${esc(S[s].label)}: ${cnt[s]}"></span>`).join("")}</div>
     <div class="legend">${order.filter(s => cnt[s]).map(s => `<button data-s="${s}"><span class="sw" style="background:${col(s)}"></span>${esc(S[s].label)} <span class="num">${cnt[s]}</span></button>`).join("")}</div>`;
   $("tally").querySelectorAll("button").forEach(b => b.onclick = () => { state.s = b.dataset.s; state.m = "all"; state.k = "all"; renderFilters(); renderList(); location.hash = "ledger"; });
-  $("asof").textContent = "Checked " + new Date(D.meta.checked).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}) + " · Abuja, day two";
+  $("asof").textContent = "Checked " + new Date(D.meta.checked).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}) + ", against the adopted Abuja Compact";
 }
 
 /* ---------- plate ---------- */
@@ -867,12 +869,11 @@ function renderClubs(){
 function renderAbuja(){
   const m = M.abuja2026, it = D.ambitions.filter(a => a.m === "abuja2026");
   const ipea = D.ambitions.find(a => a.id === "P6");
-  $("abujaBox").innerHTML = `<span class="live">Live · ${esc(m.date)}</span>
-    <h2 style="margin-top:8px">Abuja: the disk has just been placed</h2>
-    <p class="intro" style="margin-bottom:6px">The Abuja Compact was due to be adopted on 8 December; the final text is not yet published. Until it is, these items follow the draft as reported. Their zone on the plate stays empty until there is something to measure.${m.note ? ` ${esc(m.note)}` : ""}</p>
-    <ul>${it.map(a => `<li><span class="i">${esc(a.id)}</span><span>${esc(a.text)}${/^In the draft Compact/.test(a.evidence) ? "" : ` <span class="muted small">${esc(a.evidence)}</span>`}</span></li>`).join("")}</ul>
+  $("abujaBox").innerHTML = `<h2>Abuja: what the Compact promises</h2>
+    <p class="intro" style="margin-bottom:6px">The <a href="${esc(m.docUrl)}" rel="noopener" target="_blank">Abuja Compact</a> was adopted on 8 December 2026: ${words(12)} commitments, not legally binding. It is too early to judge them, so the zone on the plate stays empty until there is something to measure. What the text repeats from the UN, and what it leaves out, is in <a href="../promises-kept/#abuja">Promises Made, Promises Kept</a>.${m.note ? ` ${esc(m.note)}` : ""}</p>
+    <ul>${it.map(a => `<li><span class="i">${esc(a.id)}</span><span>${esc(a.text)}${/^Adopted on 8 December/.test(a.evidence) ? "" : ` <span class="muted small">${esc(a.evidence)}</span>`}</span></li>`).join("")}</ul>
     <p class="small" style="margin-top:14px">Also in Abuja: the Quadripartite launched the Independent Panel on Evidence for Action against AMR on 7 December 2026, a year after the 2025 date the UN set for it. <span class="muted">${srcLinks(ipea.src)}</span></p>
-    <p class="small muted">${srcLinks(["hpwAbuja","abujaSite"].concat(m.noteSrc || []))}</p>`;
+    <p class="small muted">${srcLinks(["abujaCompact"].concat(m.noteSrc || []))}</p>`;
 }
 
 /* ---------- ledger ---------- */
@@ -905,7 +906,7 @@ function renderList(){
     <article class="amb" id="${esc(a.id)}">
       <div>${chip(a.status)}</div>
       <div><p class="t">${esc(a.text)}</p><p class="e">${esc(a.evidence)}</p><p class="srcs">${srcLinks(a.src)}</p></div>
-      <div class="meta"><span class="mtag">${esc(M[a.m].short)}</span><b>${a.para ? "¶" + esc(a.para) + " · " : ""}${a.deadline ? "Due " + esc(a.deadline) : "No date set"}</b>${esc(TH[a.thread].label)} · ${esc(a.id)}
+      <div class="meta"><span class="mtag">${esc(M[a.m].short)}</span><b>${a.para ? "¶" + esc(a.para) + " · " : a.ref ? esc(a.ref[0].toUpperCase() + a.ref.slice(1)) + " · " : ""}${a.deadline ? "Due " + esc(a.deadline) : "No date set"}</b>${esc(TH[a.thread].label)} · ${esc(a.id)}
         <span class="pl"><a href="#${esc(a.id)}" title="Permanent link to this pledge">#${esc(a.id)}</a><button type="button" data-cite="${esc(a.id)}">Copy citation</button></span></div>
     </article>`).join("") : `<p class="muted">Nothing matches these filters.</p>`;
   $("list").querySelectorAll("[data-cite]").forEach(b => b.onclick = () => { const a = D.ambitions.find(x => x.id === b.dataset.cite); copy(citation(a), `Citation for ${a.id} copied`); });
@@ -934,7 +935,7 @@ function renderMethod(){
         <li>Testing capacity is our proxy from TrACSS: a reference lab that tests all 12 GLASS bacteria and both Candida and Aspergillus.</li>
         <li>WASH figures are shares of health facilities; the target is every facility in every country.</li>
         <li>Access shares come from countries that report to GLASS, not from the whole world.</li>
-        <li>Abuja items follow the draft Compact as reported before adoption.</li>
+        <li>Abuja items follow the adopted Compact: its 12 commitments, plus four promises in the preamble and closing section. None can be judged yet.</li>
         <li>G7 and G20 laws and plan levels come from TrACSS. The US has not answered since 2024, so its 2024 answers are used. A law on paper says nothing about enforcement, such as over-the-counter sales.</li>
         <li>G7 compliance scores are the G7 Research Group's, for commitments made in 2021–2023.</li>
       </ul>

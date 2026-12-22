@@ -1,0 +1,50 @@
+# Promises Made, Promises Kept
+
+13 promises on antimicrobial resistance, followed through the seven meetings of ministers and the UN since 2014
+(The Hague, UN 2016, Noordwijk, Muscat, UN 2024, Jeddah, Abuja) and checked against the facts.
+Live: https://mvanpassel-cmyk.github.io/promises-kept/
+
+The short front page to [The Path to Least Resistance](../path-to-least-resistance/), which holds every pledge with
+its evidence. One page (`index.html`) that renders everything from `data.json`. No build step, no libraries.
+
+## The idea
+
+The firmer a promise, the thicker its line and the heavier its words. Two questions per text: could you measure the
+result, and is there a date?
+
+| level | meaning |
+|---|---|
+| (no step) | no promise found: dotted line |
+| 1 | a concern, no promise |
+| 2 | a promise in general terms |
+| 3 | measurable, or with a date |
+| 4 | measurable and with a date |
+
+A general line that "reaffirms" earlier texts does not count as repeating a promise. Noordwijk 2019 had no joint text,
+so only its announcements count. For Muscat 2022 only a draft (27 September 2022) and the official summaries are public.
+
+What came of it: `kept` (done, even if late), `moving` (the figures improve, goal not reached), `off` (flat, worse, or
+still far away). Where a promise has more than one figure, the first one shown decides.
+
+## data.json
+
+| key | what |
+|---|---|
+| `meta.checked` | date of the last full check |
+| `meetings` | the seven texts, in order, with a link |
+| `trails` | the promises: `group`, `title`, `result` (one line), `steps` (`m` meeting, `lv` level, `t` wording, `ref` place in the text, optional `u` link), `kept` (`x` is the position between meetings: 0 is The Hague, 6 is Abuja), `happened`, `meters` or `line` (the figure), `src`, `archive` (pledge ids in the full record) |
+| `abuja` | which UN targets the Compact repeats and leaves out, and what it adds |
+| `next` | the next moments to check |
+| `sources` | every source, with its link |
+
+## Updating
+
+- Change the figure here and in `path-to-least-resistance/data.json`: `python3 .github/scripts/check-data.py`
+  compares the ones both pages show, the pledge ids and the counts in the page description.
+- If a promise changes group: update the counts in the `<meta name="description">` and rerun `make-share.py`
+  (the preview picture shown when the link is shared).
+- Links are permanent: `#farms`, `#money` and so on. Keep the ids.
+- Moments: the UN Secretary-General's report (by September 2027), TrACSS each autumn, GLASS, ANIMUSE, new
+  estimates of deaths, the conference in 2028.
+
+Typeface: Archivo (SIL Open Font License, see `fonts/OFL.txt`), served from this folder.

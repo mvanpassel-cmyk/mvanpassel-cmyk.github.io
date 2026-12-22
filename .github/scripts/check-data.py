@@ -265,6 +265,48 @@ if zoi:
             if r.get(k) not in ("Yes", "No", ""):
                 err(f"path-to-least-resistance: clubs row {r.get('country')} has odd {k} value {r.get(k)}")
 
+# ---- Promises Made, Promises Kept (the short front page to the pledge tracker) --------------
+pk = load("promises-kept/data.json")
+if pk:
+    where = "promises-kept"
+    meets = {m["id"] for m in pk["meetings"]}
+    groups = [g["id"] for g in pk["groups"]]
+    pledges = {a["id"] for a in zoi["ambitions"]} if zoi else set()
+    cited = set()
+    for t in pk["trails"]:
+        if t["group"] not in groups:
+            err(f"{where}: {t['id']} has unknown group {t['group']}")
+        for x in t["steps"]:
+            if x["m"] not in meets or x["lv"] not in (1, 2, 3, 4) or not x.get("t") or not x.get("ref"):
+                err(f"{where}: {t['id']} has an incomplete step at {x.get('m')}")
+        for x in t["src"]:
+            cited.add(x)
+            if x not in pk["sources"]:
+                err(f"{where}: {t['id']} cites unknown source {x}")
+        for x in t["archive"]:
+            if zoi and x not in pledges:
+                err(f"{where}: {t['id']} links to pledge {x}, which is not in path-to-least-resistance")
+    for k, x in pk["sources"].items():
+        if not str(x.get("u", "")).startswith("https://"):
+            err(f"{where}: source {k} has no https url")
+        if k not in cited:
+            warn(f"{where}: source {k} is not used")
+    # the counts in the page's description must match the data
+    n = {g: sum(t["group"] == g for t in pk["trails"]) for g in groups}
+    line = f"{n['kept']} kept, {n['moving']} moving, {n['off']} off course"
+    if line not in (ROOT / "promises-kept/index.html").read_text(encoding="utf-8"):
+        err(f"{where}: index.html should say '{line}' in its description; also rerun make-share.py")
+    # figures that both AMR pages show must be the same
+    if zoi:
+        old = {t["id"]: t["latest"]["v"] for t in zoi["targets"]}
+        for trail, i, target in [("money", 0, "fundedNap"), ("money", 1, "money"), ("first-choice-antibiotics", 0, "access"),
+                                 ("data-and-testing", 0, "glass"), ("data-and-testing", 1, "ast"), ("infection-prevention", 0, "ipc"),
+                                 ("infection-prevention", 1, "wash"), ("growth-promoters", 0, "agp")]:
+            t = next((t for t in pk["trails"] if t["id"] == trail), None)
+            v = t["meters"][i]["v"] if t and len(t["meters"]) > i else None
+            if v != old.get(target):
+                err(f"{where}: {trail} shows {v}, path-to-least-resistance shows {old.get(target)} ({target})")
+
 for w in warnings:
     print("warning:", w)
 for e in errors:

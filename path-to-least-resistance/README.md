@@ -37,7 +37,7 @@ commitment) show as dashed cards with their `note`.
 | `meetings` | every outcome document: `id`, `short`, `where`, `start` (YYYY-MM-DD), `date` (as written), `forum`, `unit`, `disk` (single meetings), `doc`, `docUrl`, `who`, `blurb`; optional `silent`, `upcoming`, `note`, `noteSrc[]` |
 | `planned` | meetings already fixed for later years (`year`, `forum`, `where`, `label`, `src[]`), timeline only |
 | `threads` | lines of promises used for the "Promises on repeat" grid |
-| `ambitions` | `id`, `m` (meeting), `thread`, `text` (our paraphrase), `deadline`, `kind` (deadline / mechanism / target / general), `status`, `evidence`, `src[]`, optional `para` (UN paragraph) and `target` (scoreboard id) |
+| `ambitions` | `id`, `m` (meeting), `thread`, `text` (our paraphrase), `deadline`, `kind` (deadline / mechanism / target / general), `status`, `evidence`, `src[]`, optional `para` (UN paragraph), `ref` (place in another text, such as "commitment 5") and `target` (scoreboard id) |
 | `targets` | the 2030 scoreboard: `scale`, `latest`, `target`, optional `target2`, `baseline`, `forecast`, `best`, `lowerBetter` |
 | `wins`, `gaps` | the curated highlights |
 | `tracss` | TrACSS series 2017–2026, our own tabulation of the published exports (shares of respondents) |
@@ -80,15 +80,17 @@ mg per PCU. They are not the same basis, and the page says so.
 
 Leaders' declarations plus health and finance ministers' texts. Only commitments that can be checked
 are kept; a year that only restated earlier lines gets no meeting entry. Recent summits with no AMR
-commitment at all (G7 2025 and 2026, G20 2025, G20 Miami 2026) are kept as `silent` meetings so the
+commitment at all (G7 2025 and 2026, G20 2025 and 2026) are kept as `silent` meetings so the
 silence shows on the timeline. To add a meeting: give it `forum` and `unit` (`g7` or `g20`), a `start`
 date and its pledges with ids `G7-n` / `G20-n`.
 
 ## Updating
 
-- After the final Abuja Compact text is published: replace the A-items with the adopted text.
-- After the G20 Miami summit (14–15 Dec 2026): check the declaration for AMR; drop `upcoming`, and
-  drop `silent` if it contains a checkable commitment.
+- `/promises-kept/` is the short front page to this record: 13 promises followed from text to text. It has
+  its own `data.json` and links to pledge ids here, so change both together. `check-data.py` compares the
+  figures the two pages share and the pledge ids it links to.
+- The Abuja items (A1–A17) follow the adopted Compact of 8 December 2026. They stay `early` until there is
+  something to measure; the first moment is the Secretary-General's report, due by September 2027.
 - Each autumn when TrACSS is released: rerun the tabulation (shares of respondents; NAP levels were
   reworded in 2022 and 2025, see `tracss.series[].def`), update `hosts`, `clubs`, P2, P7, P15, P17, J4,
   G7-1 to G7-3 and G20-2 to G20-4.
