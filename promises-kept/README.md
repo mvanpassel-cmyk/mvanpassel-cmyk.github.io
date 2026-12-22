@@ -1,6 +1,6 @@
 # Promises Made, Promises Kept
 
-13 promises on antimicrobial resistance, followed through the seven meetings of ministers and the UN since 2014
+13 promises on antimicrobial resistance, followed through the seven summits of ministers and the UN since 2014
 (The Hague, UN 2016, Noordwijk, Muscat, UN 2024, Jeddah, Abuja) and checked against the facts.
 Live: https://mvanpassel-cmyk.github.io/promises-kept/
 
