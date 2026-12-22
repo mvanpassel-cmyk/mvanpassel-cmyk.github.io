@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Train of Thought</title>
+<meta name="description" content="Masterclasses made to order for the train: type a topic, get a researched 25-minute spoken lesson that plays offline.">
+<meta name="theme-color" content="#0e1320">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Train of Thought">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/logos/train-of-thought-32.png">
+<link rel="icon" type="image/svg+xml" href="/logos/train-of-thought.svg">
+<link rel="apple-touch-icon" href="/logos/train-of-thought-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#0e1320; --car:#161d2c; --car2:#1d2638; --rail:#2b354a; --rail2:#3a465f;
+  --paper:#ebe6da; --muted:#929cae; --dim:#6b7588;
+  --c:#1cb7f2; --m:#ff4aa8; --y:#ffe24a; --warn:#ff8a73;
+  --ui:"Overpass",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --read:"Literata",ui-serif,Georgia,serif;
+  --r-s:6px; --r-m:12px;
+  --gut:16px;
+  --dock-h:0px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--paper);font:16px/1.5 var(--ui);min-height:100vh;
+  padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--c)}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) var(--gut) 48px}
+[hidden]{display:none!important}
+
+/* ---------- masthead ---------- */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.top img{width:40px;height:40px;border-radius:10px;flex:none}
+.top h1{margin:0;font:800 clamp(24px,6vw,30px)/1 var(--ui);letter-spacing:-.02em;flex:1;
+  text-shadow:-1px 0 rgba(28,183,242,.45),1px 0 rgba(255,74,168,.35)}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rail);background:transparent;border-radius:50%;cursor:pointer;flex:none}
+.icon-btn:hover{border-color:var(--rail2)}
+.icon-btn svg{width:20px;height:20px}
+
+/* ---------- make ---------- */
+.ask{font:600 21px/1.25 var(--ui);margin:0 0 10px;display:block}
+textarea,input[type=text],input[type=password],input[type=url],select{
+  width:100%;background:var(--car);border:1px solid var(--rail);border-radius:var(--r-s);padding:12px 14px;line-height:1.4}
+textarea{resize:vertical}
+#topic{font-size:18px;min-height:58px}
+textarea:focus,input:focus,select:focus{border-color:var(--c);outline:none}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.idea{border:1px dashed var(--rail2);background:transparent;border-radius:999px;padding:5px 12px;font-size:14px;color:var(--muted);cursor:pointer;text-align:left}
+.idea:hover{color:var(--paper);border-color:var(--muted)}
+details.more{margin-top:14px;border-top:1px solid var(--rail);padding-top:10px}
+details.more summary{cursor:pointer;color:var(--muted);font-size:15px;list-style:none;display:flex;align-items:center;gap:8px;min-height:32px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details.more[open] summary::before{transform:rotate(45deg)}
+.field{margin:14px 0}
+.field>span,.legend{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+fieldset{border:0;margin:14px 0;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:7px 14px;border:1px solid var(--rail);border-radius:999px;font-size:14px}
+.seg input:checked+span{background:var(--paper);color:var(--night);border-color:var(--paper)}
+.seg input:focus-visible+span{outline:2px solid var(--y);outline-offset:2px}
+.seg small{display:block;font-size:12px;opacity:.75}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:18px}
+.primary{background:var(--y);color:#1a1606;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:16px;cursor:pointer}
+.primary:disabled{opacity:.5;cursor:default}
+.ghost{background:transparent;border:1px solid var(--rail2);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:15px}
+.ghost:hover{border-color:var(--muted)}
+.ghost.danger{color:var(--warn);border-color:rgba(255,138,115,.4)}
+.note{font-size:14px;color:var(--muted);margin:0}
+
+/* ---------- making: three stations on a line ---------- */
+.making{margin-top:22px;padding:18px;background:var(--car);border:1px solid var(--rail);border-radius:var(--r-m)}
+.making h3{margin:0 0 2px;font-size:18px}
+.making .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.stations{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:6px 0 14px}
+.stations::before{content:"";position:absolute;left:16.66%;right:16.66%;top:9px;height:4px;background:var(--c);border-radius:2px;opacity:.55}
+.stations .done-line{position:absolute;left:16.66%;top:9px;height:4px;background:var(--m);border-radius:2px;mix-blend-mode:screen;transition:width .6s}
+.st{position:relative;text-align:center;font-size:13px;color:var(--muted)}
+.st i{display:block;width:22px;height:22px;margin:0 auto 6px;border-radius:50%;background:var(--night);border:4px solid var(--c)}
+.st.done i{border-color:var(--m)}
+.st.now i{border-color:var(--y);background:var(--y)}
+.st.now{color:var(--paper)}
+.log{list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted);max-height:9.5em;overflow:hidden;display:flex;flex-direction:column-reverse}
+.log li{padding:2px 0;border-top:1px solid rgba(43,53,74,.6)}
+.log li:first-child{color:var(--paper)}
+.teleprompter{font:italic 16px/1.6 var(--read);color:var(--paper);opacity:.9;margin:12px 0 0;max-height:6.4em;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+.making .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.err{color:var(--warn);font-size:15px;margin:12px 0 0}
+
+/* ---------- library ---------- */
+.lib{margin-top:40px}
+.lib-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.lib-head h2{margin:0;font-size:21px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--rail);background:transparent;padding:4px 12px;border-radius:999px;font-size:14px;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed=true]{color:var(--night);background:var(--paper);border-color:var(--paper)}
+.list{list-style:none;margin:0;padding:0}
+.ep{border-top:1px solid var(--rail)}
+.ep:last-child{border-bottom:1px solid var(--rail)}
+.ep button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:2px 14px;width:100%;padding:14px 2px;cursor:pointer}
+.ep button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.ep .t{font-weight:600;font-size:17px;line-height:1.3}
+.ep .s{grid-column:1;color:var(--muted);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep .meta{grid-column:2;grid-row:1 / span 2;text-align:right;font-size:13px;color:var(--muted);white-space:nowrap;align-self:start;padding-top:3px}
+.badge{display:inline-flex;align-items:center;gap:6px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--dim)}
+.badge.ready::before{background:var(--y);border-color:var(--y)}
+.badge.script::before{border-color:var(--c)}
+.badge.busy::before{border-color:var(--m);animation:blink 1s infinite}
+.badge.stuck::before{border-color:var(--warn)}
+@keyframes blink{50%{opacity:.25}}
+.ep .track{grid-column:1 / -1;height:3px;margin-top:8px;background:rgba(28,183,242,.35);border-radius:2px;position:relative;overflow:hidden}
+.ep .track b{position:absolute;inset:0 auto 0 0;background:var(--m);mix-blend-mode:screen}
+.empty{color:var(--muted);padding:18px 0}
+footer.small{margin-top:40px;color:var(--dim);font-size:13px}
+footer.small a{color:inherit}
+
+/* ---------- dock (mini player) ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(22,29,44,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--rail);padding:0 0 env(safe-area-inset-bottom)}
+.dock .line{height:4px;background:rgba(28,183,242,.45);position:relative}
+.dock .line b{position:absolute;inset:0 auto 0 0;background:var(--m);mix-blend-mode:screen}
+.dock .line i{position:absolute;top:0;width:2px;height:4px;background:var(--night)}
+.dock .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px var(--gut)}
+.dock .what{all:unset;flex:1;min-width:0;cursor:pointer;padding:4px 0}
+.dock .what b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .what span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.round{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:transparent;flex:none}
+.round svg{width:22px;height:22px}
+.round.play{background:var(--y);color:#1a1606}
+.round.play svg{width:24px;height:24px}
+
+/* ---------- sheets ---------- */
+dialog{border:0;padding:0;background:var(--night);color:var(--paper);max-width:760px;width:100%;max-height:100%;height:100%;margin:0 auto}
+dialog::backdrop{background:rgba(5,8,14,.7)}
+@media (min-width:800px){dialog{height:auto;max-height:calc(100% - 48px);margin:24px auto;border:1px solid var(--rail);border-radius:var(--r-m)}}
+.sheet{padding:calc(14px + env(safe-area-inset-top)) var(--gut) calc(40px + env(safe-area-inset-bottom))}
+.sheet-top{display:flex;justify-content:flex-end;gap:8px;position:sticky;top:0;padding:6px 0;background:linear-gradient(var(--night) 70%,transparent);z-index:2}
+.sheet h2{font:800 clamp(26px,6.5vw,36px)/1.08 var(--ui);letter-spacing:-.02em;margin:4px 0 10px}
+.sheet .lede{font:400 18px/1.5 var(--read);color:var(--paper);opacity:.85;margin:0 0 6px;max-width:60ch}
+.sheet .facts{font-size:14px;color:var(--muted);margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.sheet h3{font-size:18px;margin:34px 0 10px}
+
+/* player block inside the sheet */
+.player{margin:18px 0 6px;padding:16px;background:var(--car);border:1px solid var(--rail);border-radius:var(--r-m)}
+.route{display:block;width:100%;height:52px;cursor:pointer;touch-action:none}
+.route .rail{stroke:var(--c);stroke-width:5;stroke-linecap:round;opacity:.7}
+.route .run{stroke:var(--m);stroke-width:5;stroke-linecap:round;mix-blend-mode:screen}
+.route .stop{fill:var(--night);stroke:var(--c);stroke-width:3}
+.route .stop.past{stroke:var(--m)}
+.route .here{fill:var(--y)}
+.p-now{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-top:2px}
+.p-now b{color:var(--paper);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.controls{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
+.controls .round{border:1px solid var(--rail)}
+.controls .round.play{width:58px;height:58px;border:0}
+.speed{min-width:56px;height:40px;border-radius:999px;border:1px solid var(--rail);background:transparent;cursor:pointer;font-size:14px;font-weight:600}
+
+/* chapters as stations */
+.stops{list-style:none;margin:0;padding:0 0 0 2px}
+.stops li{position:relative;padding:0 0 14px 30px}
+.stops li::before{content:"";position:absolute;left:6px;top:12px;bottom:-12px;width:4px;background:var(--c);opacity:.6}
+.stops li:last-child::before{display:none}
+.stops li.past::before{background:var(--m);opacity:1;mix-blend-mode:screen}
+.stops li::after{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--night);border:3px solid var(--c);box-sizing:border-box}
+.stops li.past::after{border-color:var(--m)}
+.stops li.now::after{background:var(--y);border-color:var(--y)}
+.stops button{all:unset;cursor:pointer;display:block}
+.stops button:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.stops .ct{display:block;font-weight:600;line-height:1.35}
+.stops .cd{display:block;font-size:13px;color:var(--muted)}
+
+.takeaways,.questions{margin:0;padding-left:1.2em;max-width:64ch}
+.takeaways li,.questions li{margin:6px 0}
+.questions li{font-family:var(--read);font-style:italic}
+.next{list-style:none;margin:0;padding:0}
+.next li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rail)}
+.next li:last-child{border-bottom:1px solid var(--rail)}
+.next b{display:block}
+.next span{font-size:14px;color:var(--muted)}
+dl.gloss{margin:0;display:grid;gap:8px;max-width:64ch}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0 0 4px;color:var(--muted);font-size:15px}
+.sources{margin:0;padding-left:1.6em;font-size:14px;color:var(--muted);max-width:70ch}
+.sources li{margin:5px 0;overflow-wrap:anywhere}
+.sources a{color:var(--paper)}
+.transcript{font:18px/1.7 var(--read);max-width:64ch}
+.transcript h4{font:600 15px/1.3 var(--ui);color:var(--muted);margin:30px 0 8px}
+.transcript p{margin:0 0 1em;transition:color .3s}
+.transcript p.reading{color:var(--y)}
+.small-print{font-size:13px;color:var(--dim);margin-top:30px}
+.sheet .foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* settings */
+.set h2{font-size:28px}
+.set>.note{margin-bottom:18px}
+.set .field small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
+.status{padding:12px 14px;border-radius:var(--r-s);background:var(--car);border:1px solid var(--rail);font-size:14px;margin:10px 0}
+.status.ok{border-color:rgba(255,226,74,.45)}
+.status.bad{border-color:rgba(255,138,115,.6);color:var(--warn)}
+.inline{display:flex;gap:8px;align-items:center}
+.inline select{flex:1}
+input[type=range]{width:100%;accent-color:var(--y)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--y)}
+
+/* toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dock-h) + 18px + env(safe-area-inset-bottom));z-index:40;
+  background:var(--paper);color:var(--night);padding:10px 16px;border-radius:999px;font-size:15px;font-weight:600;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="/logos/train-of-thought.svg" alt="">
+    <h1>Train of Thought</h1>
+    <button class="icon-btn" id="openSettings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1 5.3 5.3"/></svg>
+    </button>
+  </header>
+
+  <section id="make" aria-label="Make a lesson">
+    <form id="makeForm" autocomplete="off">
+      <label class="ask" for="topic">What do you want to understand?</label>
+      <textarea id="topic" rows="2" maxlength="400" placeholder="Type a topic or a question"></textarea>
+      <div class="ideas" id="ideas" aria-label="Ideas"></div>
+      <details class="more" id="more">
+        <summary>Angle, level and length</summary>
+        <label class="field"><span>Anything it should cover or answer? (optional)</span>
+          <textarea id="notes" rows="2" maxlength="2000" placeholder="e.g. focus on what changed since 2020, and who disagrees"></textarea></label>
+        <fieldset><legend class="legend">Level</legend>
+          <div class="seg" id="level">
+            <label><input type="radio" name="level" value="newcomer"><span>Newcomer</span></label>
+            <label><input type="radio" name="level" value="informed"><span>Informed</span></label>
+            <label><input type="radio" name="level" value="expert"><span>Expert</span></label>
+          </div></fieldset>
+        <fieldset><legend class="legend">Length</legend>
+          <div class="seg" id="minutes">
+            <label><input type="radio" name="minutes" value="20"><span>20 min</span></label>
+            <label><input type="radio" name="minutes" value="25"><span>25 min</span></label>
+            <label><input type="radio" name="minutes" value="30"><span>30 min</span></label>
+          </div></fieldset>
+        <fieldset><legend class="legend">Language</legend>
+          <div class="seg" id="language">
+            <label><input type="radio" name="language" value="en"><span>English</span></label>
+            <label><input type="radio" name="language" value="nl"><span>Nederlands</span></label>
+          </div></fieldset>
+        <fieldset><legend class="legend">Research</legend>
+          <div class="seg" id="depth">
+            <label><input type="radio" name="depth" value="standard"><span>Standard<small>Sonnet, 6 searches</small></span></label>
+            <label><input type="radio" name="depth" value="deep"><span>Deep<small>Opus, 10 searches</small></span></label>
+          </div></fieldset>
+      </details>
+      <div class="go">
+        <button class="primary" type="submit" id="makeBtn">Make the lesson</button>
+        <p class="note" id="estimate"></p>
+      </div>
+    </form>
+    <div class="making" id="making" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="lib" aria-labelledby="libTitle">
+    <div class="lib-head">
+      <h2 id="libTitle">Your lessons</h2>
+      <div class="chips" id="filters" role="group" aria-label="Show">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="mine" aria-pressed="false">Mine</button>
+        <button class="chip" data-f="seed" aria-pressed="false">Starter</button>
+        <button class="chip" data-f="new" aria-pressed="false">Unheard</button>
+      </div>
+    </div>
+    <ol class="list" id="list"></ol>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+
+  <footer class="small">Lessons are researched and written by Claude and read by an ElevenLabs voice. They can contain mistakes: the sources are in each lesson's notes.</footer>
+</div>
+
+<div class="dock" id="dock" hidden>
+  <div class="line" id="dockLine"><b></b></div>
+  <div class="in">
+    <button class="what" id="dockWhat"><b id="dockTitle"></b><span id="dockSub"></span></button>
+    <button class="round" id="dockBack" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5v4h4"/><text x="12" y="15.2" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui" font-weight="700">15</text></svg></button>
+    <button class="round play" id="dockPlay" aria-label="Play"></button>
+  </div>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet" id="sheetBody"></div></dialog>
+<dialog id="settings" aria-labelledby="setTitle"><div class="sheet set" id="setBody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+<script src="/shared/zone-log.js" defer></script>
+<script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
