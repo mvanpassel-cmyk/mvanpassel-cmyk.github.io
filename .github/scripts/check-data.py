@@ -272,6 +272,8 @@ if pk:
     meets = {m["id"] for m in pk["meetings"]}
     groups = [g["id"] for g in pk["groups"]]
     pledges = {a["id"] for a in zoi["ambitions"]} if zoi else set()
+    survey = load("tracss-good-practices/data/tracss-2026.json")
+    questions = {q["id"] for q in survey["questions"]} if survey else set()
     cited = set()
     for t in pk["trails"]:
         if t["group"] not in groups:
@@ -283,6 +285,20 @@ if pk:
             cited.add(x)
             if x not in pk["sources"]:
                 err(f"{where}: {t['id']} cites unknown source {x}")
+        # every sentence needs a source marker: {id}, {tracss:2.3.a} for a survey question, or {own} for our own conclusion
+        texts = [t["happened"]] + [m["note"] for m in t["meters"]] + ([t["line"]["note"]] if t.get("line") else [])
+        for part in re.split(r"(?<=[.”}])\s+(?=[A-Z])", t["happened"]):
+            if not re.search(r"\{\w+(:[\w.]+)?\}", part):
+                err(f"{where}: {t['id']} has a sentence without a source: {part[:70]}")
+        marks = re.findall(r"\{(\w+)(?::([\w.]+))?\}", " ".join(texts))
+        for k, q in marks:
+            if k != "own" and k not in t["src"]:
+                err(f"{where}: {t['id']} marks source {k}, which is not in its list")
+            if q and questions and q not in questions:
+                err(f"{where}: {t['id']} points to survey question {q}, which does not exist")
+        for k in t["src"]:
+            if k not in [m[0] for m in marks]:
+                err(f"{where}: {t['id']} lists source {k} without using it")
         for x in t["archive"]:
             if zoi and x not in pledges:
                 err(f"{where}: {t['id']} links to pledge {x}, which is not in path-to-least-resistance")

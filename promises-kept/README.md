@@ -37,6 +37,13 @@ still far away). Where a promise has more than one figure, the first one shown d
 | `next` | the next moments to check |
 | `sources` | every source, with its link |
 
+## Sources behind every statement
+
+Each sentence in `happened`, and each `note` under a figure, ends with a marker that the page turns into a numbered link:
+`{whoIpc2024}` for a source, `{tracss:2.3.a}` for one question of the survey (opens the totals in the TrACSS portal), and
+`{own}` for our own calculation or a "not found" (shown without a number, so say so in the sentence). `check-data.py`
+fails on a sentence without a marker. Say "was not found" instead of "does not exist".
+
 ## Updating
 
 - Change the figure here and in `path-to-least-resistance/data.json`: `python3 .github/scripts/check-data.py`

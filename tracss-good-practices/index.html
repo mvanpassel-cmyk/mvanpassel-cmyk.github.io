@@ -124,7 +124,7 @@ const INC={HIC:"high income",UMC:"upper-middle income",LMC:"lower-middle income"
 let D,L,P=null,PI={},ci=0,grp="all",sec="",qq="";
 const pct=(n,d)=>d?Math.round(100*n/d):0;
 Promise.all([fetch("data/tracss-2026.json").then(r=>r.json()),fetch("data/literature.json").then(r=>r.json()),window.Programmes?Programmes.load("../shared/"):null,fetch("data/tracss-2025.json").then(r=>r.json()).catch(()=>null)])
-.then(([d,l,_,p])=>{D=d;L=l;if(p){P={};p.questions.forEach(q=>P[q.id]=q);p.countries.forEach((c,i)=>PI[c.iso]=i)}init();render()}).catch(e=>{$("#view").innerHTML='<p class="note">Could not load data: '+esc(e.message)+'</p>'});
+.then(([d,l,_,p])=>{D=d;L=l;if(p){P={};p.questions.forEach(q=>P[q.id]=q);p.countries.forEach((c,i)=>PI[c.iso]=i)}init();render();const h=location.hash.slice(1)&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(h)h.scrollIntoView()}).catch(e=>{$("#view").innerHTML='<p class="note">Could not load data: '+esc(e.message)+'</p>'});
 function init(){
   $("#nC").textContent=D.countries.length;
   $("#scale").innerHTML="ABCDE".split("").map((l,i)=>`<div style="background:${LV[i]};color:${TX[i]}">${l}</div>`).join("");

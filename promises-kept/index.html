@@ -113,7 +113,10 @@ h1.full i{font-weight:900;font-stretch:112%}
 .facts h5{margin:0 0 7px;font-size:17px;font-weight:720;color:var(--ink)}
 .facts .hap{max-width:38em}
 .srcs{font-size:14.5px;line-height:1.5;color:var(--quiet);max-width:46em}
-.srcs ul{list-style:none;margin:3px 0 0;padding:0}
+.srcs ol{margin:3px 0 0;padding:0 0 0 1.35em}
+.hap sup,.nt sup{line-height:0;font-size:.72em}
+.hap sup a,.nt sup a{padding:3px 2px;font-weight:640;color:var(--kept);text-decoration:none}
+.hap sup a:hover,.nt sup a:hover{text-decoration:underline}
 .srcs li{padding:1.5px 0}
 .acts{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px;font-size:14.5px;color:var(--quiet);align-items:baseline}
 .acts .link{font-size:14.5px;padding:3px 0}
@@ -129,6 +132,7 @@ h1.full i{font-weight:900;font-stretch:112%}
 .trk .tg{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:1px}
 .tl{position:relative;height:20px;font-size:14px;line-height:20px;color:var(--ink)}
 .tl span{position:absolute;white-space:nowrap}
+.tl a{color:inherit}
 .nt{font-size:14px;line-height:1.4;color:var(--quiet);margin-top:1px}
 .lnc{width:100%;height:auto;display:block;overflow:visible}
 .lnc text{font:500 13px "Archivo",sans-serif;fill:var(--quiet);paint-order:stroke;stroke:var(--tint);stroke-width:4px;stroke-linejoin:round}
@@ -145,7 +149,8 @@ h1.full i{font-weight:900;font-stretch:112%}
 .eight li{display:grid;grid-template-columns:154px 1fr;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
 .eight li b{font-size:25px;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-weight:850;font-stretch:104%}
 .eight .left li b{font-weight:330;font-stretch:88%}
-.eight li small{color:var(--quiet);font-size:13.5px;white-space:nowrap}
+.eight li small,.added li small{color:var(--quiet);font-size:13.5px}
+.eight li small a,.added li small a,.nb{white-space:nowrap}
 .added{margin-top:38px;max-width:46em}
 .added h3{font-size:20px}
 .added ul{margin:10px 0 0;padding:0 0 0 1.1em}
@@ -209,7 +214,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 44px;font-size:14.5px;col
 <section class="eg" aria-labelledby="egh">
   <div class="wrap">
     <h2 id="egh">The firmer the promise, the thicker the line</h2>
-    <p class="how">Take antimicrobial use on farms. In Muscat, ministers set a number and a date. Two years later the UN kept the date and dropped the number, and Abuja followed. Meanwhile, reported use went up.</p>
+    <p class="how">Take antimicrobial use on farms. In Muscat, ministers set a number and a date. Two years later the UN kept the date and dropped the number, and Abuja followed. Meanwhile, <a href="https://doi.org/10.20506/woah.3786">reported use went up</a>.</p>
     <div id="egw"></div>
     <ul class="key" id="key"></ul>
   </div>
@@ -224,7 +229,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 44px;font-size:14.5px;col
 <section class="abuja" id="abuja" aria-labelledby="ah">
   <div class="wrap">
     <h2 id="ah">What Abuja repeated, and what it left out</h2>
-    <p class="intro">The Abuja Compact was adopted on 8 December 2026. It is not legally binding, and no list of the countries that endorsed it has been published. In 2024 the UN set eight numerical targets for 2030. The Compact restates four of them. It also reaffirms the UN declaration and the earlier ministerial conferences in general terms, so all eight still stand.</p>
+    <p class="intro">The <a href="https://5thghlamr.health.gov.ng/resource?id=1">Abuja Compact</a> was adopted on 8 December 2026 and is not legally binding. No list of the countries that endorsed it has been published, <a href="https://healthpolicy-watch.news/under-half-of-the-worlds-countries-attend-global-antimicrobial-resistance-summit/">Health Policy Watch</a> reports. In 2024 the <a href="https://docs.un.org/en/A/RES/79/2">UN</a> set eight numerical targets for 2030. The Compact restates four of them. It also reaffirms the UN declaration and the earlier ministerial conferences in general terms, so all eight still stand.</p>
     <div class="eight" id="eight"></div>
     <div class="added"><h3>What the Compact adds</h3><ul id="added"></ul></div>
   </div>
@@ -237,12 +242,13 @@ footer{border-top:1px solid var(--rule);padding:22px 0 44px;font-size:14.5px;col
       <div>
         <h3>How firm is the promise?</h3>
         <p>Two questions for every text: could you measure the result, and is there a date? The line gets thicker with each yes. A concern without a promise is drawn thin. A dotted line means no promise was found. A general line that reaffirms earlier texts does not count.</p>
-        <p>Noordwijk ended without a joint text, so only its announcements count. For Muscat only a draft and the official summaries are public, not the signed text.</p>
+        <p>For Noordwijk no joint text was found, so only its announcements count. For Muscat a draft and the official summaries were found, not the signed text.</p>
       </div>
       <div>
         <h3>What came of it?</h3>
         <p>Kept means done, even if late. Moving means the figures improve, but the goal has not been reached. Off course means they are flat, getting worse or still far from it. Where there is more than one figure, the first one shown decides.</p>
         <p>Many figures are countries’ own reports. TrACSS is a self-assessment, and WOAH and WHO only have data from countries that send it. All figures were checked on <span id="chk"></span>.</p>
+        <p>Every statement about a text or a figure has a source. The labels, the thickness of the lines and the calculations marked as such are this page’s own judgement. “Not found” means it did not turn up in our search; it may still exist.</p>
       </div>
       <div>
         <h3>The seven texts</h3>
@@ -288,7 +294,7 @@ function draw(svg,t,k){                          // horizontal ribbon at the ele
   svg.innerHTML=dots(c[0]-p+2,c[N-1]+p-2,y)+`<path d="${ribbon(lv(t),c,c.map(()=>p),y,k)}" fill="var(--c)"/>`+t.kept.map(q=>seal(at(c,q.x),y,k>1?12:9.5,q.t)).join("");
 }
 const stepOf=(t,m)=>t.steps.find(s=>s.m===m.id);
-const wordHTML=(t,m,cls="")=>{const s=stepOf(t,m);return s?`<div class="w lv${s.lv} ${cls}">${esc(s.t)}<small><a href="${esc(s.u||m.u)}">${esc(s.ref)}</a></small><span class="sr"> (${esc(D.levels[s.lv])})</span></div>`:`<div class="w lv0 ${cls}">${m.notext?"No joint text":"No promise found"}</div>`};
+const wordHTML=(t,m,cls="")=>{const s=stepOf(t,m);return s?`<div class="w lv${s.lv} ${cls}">${esc(s.t)}<small><a href="${esc(s.u||m.u)}">${esc(s.ref)}</a></small><span class="sr"> (${esc(D.levels[s.lv])})</span></div>`:`<div class="w lv0 ${cls}">${m.notext?"No joint text found":"No promise found"}</div>`};
 function words(el,t){                            // the big ribbon with its words
   if(wide.matches){el.className="words";
     el.innerHTML=M.map(m=>`<div class="mt"><b>${esc(m.n)}</b>${m.y}</div>`).join("")+`<svg aria-hidden="true"></svg>`+M.map(m=>wordHTML(t,m)).join("");
@@ -301,18 +307,21 @@ function words(el,t){                            // the big ribbon with its word
   }
 }
 
+/* a numbered source behind each statement: {id} in the text, {tracss:2.3.a} for one question of the survey, {own} for our own conclusion */
+const cite=(x,t)=>esc(x).replace(/COVID-19/g,'<span class="nb">COVID-19</span>').replace(/\{([A-Za-z0-9]+)(?::([0-9.a-z]+))?\}/g,(m,k,q)=>{if(k==="own")return"";const n=t.src.indexOf(k)+1,u=q?`../tracss-good-practices/#q-${q}`:S[k].u,l=S[k].t+(q?`, question ${q}`:"");return `<sup><a href="${esc(u)}" title="${esc(l)}" aria-label="Source ${n}: ${esc(l)}">${n}</a></sup>`});
+
 /* figures: now against promised */
 const val=(m,v)=>m.unit==="US$m"?`US$${v} million`:`${v}%`;
-function meter(m){const two=m.targets.length>1;
+function meter(m,t){const two=m.targets.length>1, goalUrl=g=>{const q=M.find(x=>x.id===(/^Muscat/.test(g.t)?"muscat2022":"un2024")),s=stepOf(t,q);return s&&s.u||q.u};
   return `<div class="mtr"><div class="lb"><b>${val(m,m.v)}</b><span>${esc(m.label)}</span></div><div class="trk" role="img" aria-label="${esc(m.label)}: ${val(m,m.v)}${m.targets.map(g=>`, target ${val(m,g.v)} (${g.t})`).join("")}">${m.v2?`<div class="f2" style="width:${m.v2}%"></div>`:""}<div class="f" style="width:${m.v}%"></div>${m.targets.map(g=>`<div class="tg" style="left:${g.v}%"></div>`).join("")}</div>`+
-    (m.targets.length?`<div class="tl" aria-hidden="true">${m.targets.map((g,i)=>{const end=two?i===0:g.v>55;const tx=/zero/i.test(g.t)?esc(g.t):`${esc(g.t)}: ${m.unit==="US$m"?"US$"+g.v+" million":g.v+"%"}`;return `<span style="${end?`right:${100-g.v}%`:`left:${g.v}%`};padding:0 ${two?6:0}px">${tx}</span>`}).join("")}</div>`:"")+
-    `<p class="nt">${esc(m.note)}${m.v2?`. Lighter: US$${m.v2} million ${esc(m.v2t)}`:""}</p></div>`}
-function line(l){const W=440,H=176,L=34,R=14,T=22,B=26,x=v=>L+(v-l.x[0])/(l.x[1]-l.x[0])*(W-L-R-(l.band||l.target?26:0)),y=v=>T+(l.y[1]-v)/(l.y[1]-l.y[0])*(H-T-B);
+    (m.targets.length?`<div class="tl">${m.targets.map((g,i)=>{const end=two?i===0:g.v>55;const tx=/zero/i.test(g.t)?esc(g.t):`${esc(g.t)}: ${m.unit==="US$m"?"US$"+g.v+" million":g.v+"%"}`;return `<span style="${end?`right:${100-g.v}%`:`left:${g.v}%`};padding:0 ${two?6:0}px"><a href="${esc(goalUrl(g))}">${tx}</a></span>`}).join("")}</div>`:"")+
+    `<p class="nt">${cite(m.note,t)}${m.v2?`. Lighter: US$${m.v2} million ${esc(m.v2t)}`:""}</p></div>`}
+function line(l,t){const W=440,H=176,L=34,R=14,T=22,B=26,x=v=>L+(v-l.x[0])/(l.x[1]-l.x[0])*(W-L-R-(l.band||l.target?26:0)),y=v=>T+(l.y[1]-v)/(l.y[1]-l.y[0])*(H-T-B);
   const ys=l.y[1]>10?[0,50,100]:[4,4.5,5], xs=l.pts.length>3?[2019,2022,2024,2030]:[2019,2021,2030], last=l.pts[l.pts.length-1];
   const g=ys.map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join("");
   const goal=l.band?`<rect x="${x(l.band.x)-7}" y="${y(l.band.hi)}" width="14" height="${y(l.band.lo)-y(l.band.hi)}" fill="none" stroke="var(--ink)" stroke-width="2" rx="2"/><text x="${x(l.band.x)-14}" y="${(y(l.band.lo)+y(l.band.hi))/2+5}" text-anchor="end" style="fill:var(--ink)">${esc(l.band.t)}</text>`
     :`<circle cx="${x(l.target.x)}" cy="${y(l.target.v)}" r="6" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><text x="${x(l.target.x)-12}" y="${y(l.target.v)+5}" text-anchor="end" style="fill:var(--ink)">${esc(l.target.t)}</text>`;
-  return `<h5>${esc(l.unit)}</h5><svg class="lnc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(l.unit)}: ${l.pts.map(p=>p[0]+": "+p[1]).join(", ")}. ${esc(l.band?l.band.t+", by 2030":l.target.t+", by 2030")}">${g}${goal}<polyline points="${l.pts.map(p=>x(p[0])+","+y(p[1])).join(" ")}" fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${l.pts.map(p=>`<g><title>${p[0]}: ${p[1]}</title><circle cx="${x(p[0])}" cy="${y(p[1])}" r="12" fill="transparent"/><circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="var(--c)" stroke="var(--tint)" stroke-width="2"/></g>`).join("")}${Object.entries(l.labels).map(([k,v])=>{const p=l.pts.find(q=>q[0]==k);return `<text class="v" x="${x(p[0])}" y="${y(p[1])-11}" text-anchor="middle">${v}</text>`}).join("")}${l.last?`<text x="${x(last[0])+12}" y="${y(last[1])+5}">${esc(l.last)}</text>`:""}${xs.map(v=>`<text x="${x(v)}" y="${H-7}" text-anchor="middle">${v}</text>`).join("")}</svg>${l.note?`<p class="nt">${esc(l.note)}</p>`:""}`}
+  return `<h5>${esc(l.unit)}</h5><svg class="lnc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(l.unit)}: ${l.pts.map(p=>p[0]+": "+p[1]).join(", ")}. ${esc(l.band?l.band.t+", by 2030":l.target.t+", by 2030")}">${g}${goal}<polyline points="${l.pts.map(p=>x(p[0])+","+y(p[1])).join(" ")}" fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${l.pts.map(p=>`<g><title>${p[0]}: ${p[1]}</title><circle cx="${x(p[0])}" cy="${y(p[1])}" r="12" fill="transparent"/><circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="var(--c)" stroke="var(--tint)" stroke-width="2"/></g>`).join("")}${Object.entries(l.labels).map(([k,v])=>{const p=l.pts.find(q=>q[0]==k);return `<text class="v" x="${x(p[0])}" y="${y(p[1])-11}" text-anchor="middle">${v}</text>`}).join("")}${l.last?`<text x="${x(last[0])+12}" y="${y(last[1])+5}">${esc(l.last)}</text>`:""}${xs.map(v=>`<text x="${x(v)}" y="${H-7}" text-anchor="middle">${v}</text>`).join("")}</svg>${l.note?`<p class="nt">${cite(l.note,t)}</p>`:""}`}
 
 /* answer in three lines, example, key */
 const SHORT={"global-plan":"a global plan","summits":"regular summits","evidence-panel":"an evidence panel","national-plans":"national plans","money":"money","first-choice-antibiotics":"first-choice antibiotics","data-and-testing":"data and testing","deaths":"deaths","infection-prevention":"infection prevention","farms":"farms","growth-promoters":"growth promoters","new-antibiotics":"new antibiotics","environment":"the environment"};
@@ -326,8 +335,8 @@ $("#ms").innerHTML=M.map(m=>`<span><b>${m.y}</b>${esc(m.n)}</span>`).join("");
 $("#rows").innerHTML=D.groups.map(g=>`<div class="grp g-${g.id}" id="${g.id}"><i></i><h3>${esc(g.label)}</h3></div>`+by(g).map(t=>`<article class="row g-${g.id}" id="${t.id}"><div class="row-h"><h4><button type="button" aria-expanded="false" aria-controls="${t.id}-d">${esc(t.title)}</button></h4><svg class="rib" aria-hidden="true"></svg><p class="res">${esc(t.result)}</p><span class="plus" aria-hidden="true"></span></div><div class="detail" id="${t.id}-d" hidden></div></article>`).join("")).join("");
 const T=Object.fromEntries(D.trails.map(t=>[t.id,t]));
 function fill(row){const t=T[row.id],d=$(".detail",row); if(!d.dataset.done){d.dataset.done=1;
-    const fig=(t.line?line(t.line):"")+t.meters.map(meter).join("");
-    d.innerHTML=`<div class="wd"></div><div class="facts${fig?"":" nofig"}"><div><h5>What happened</h5><p class="hap">${esc(t.happened)}</p></div>${fig?`<div class="fig">${fig}</div>`:""}<div class="more"><div class="srcs">Sources<ul>${t.src.map(s=>`<li><a href="${esc(S[s].u)}">${esc(S[s].t)}</a>, ${esc(S[s].p)}</li>`).join("")}</ul></div><div class="acts"><button class="link cp" type="button">Copy link to this promise</button><span>In the full record: ${t.archive.map(a=>`<a href="../path-to-least-resistance/#${a}">${a}</a>`).join(", ")}</span></div></div></div>`;
+    const fig=(t.line?line(t.line,t):"")+t.meters.map(m=>meter(m,t)).join(""), qs=[...new Set([t.happened,...t.meters.map(m=>m.note)].join(" ").match(/tracss:[0-9.a-z]+/g)||[])].map(q=>q.slice(7));
+    d.innerHTML=`<div class="wd"></div><div class="facts${fig?"":" nofig"}"><div><h5>What happened</h5><p class="hap">${cite(t.happened,t)}</p></div>${fig?`<div class="fig">${fig}</div>`:""}<div class="more"><div class="srcs">Sources<ol>${t.src.map(s=>`<li><a href="${esc(S[s].u)}">${esc(S[s].t)}</a>, ${esc(S[s].p)}${s==="tracss"&&qs.length?`. Own count; totals per question: ${qs.map(q=>`<a href="../tracss-good-practices/#q-${q}">${q}</a>`).join(", ")}`:""}</li>`).join("")}</ol></div><div class="acts"><button class="link cp" type="button">Copy link to this promise</button><span>In the full record: ${t.archive.map(a=>`<a href="../path-to-least-resistance/#${a}">${a}</a>`).join(", ")}</span></div></div></div>`;
     $(".cp",d).onclick=e=>{const u=location.origin+location.pathname+"#"+t.id,b=e.currentTarget,ok=()=>{b.textContent="Link copied";setTimeout(()=>b.textContent="Copy link to this promise",1800)};navigator.clipboard?navigator.clipboard.writeText(u).then(ok,()=>prompt("Copy this link",u)):prompt("Copy this link",u)}}
   words($(".wd",d)||$(".words",d),t)}
 function set(row,on){const d=$(".detail",row);row.classList.toggle("on",on);row.style.setProperty("--seal-ring",on?"var(--tint)":"var(--page)");$("button",row).setAttribute("aria-expanded",on);d.hidden=!on;if(on)fill(row);label()}
@@ -339,11 +348,11 @@ function paint(){rows.forEach(r=>{draw($("svg.rib",r),T[r.id],1);if(r.classList.
 egw.style.setProperty("--seal-ring","var(--tint)");
 
 /* Abuja, next, texts */
-const li=o=>`<li><b>${esc(o.v)}</b><span>${esc(o.t)} <small>${esc(o.ref)}</small></span></li>`;
+const li=o=>`<li><b>${esc(o.v)}</b><span>${esc(o.t)} <small>${o.refs.map(r=>`<a href="${esc(r[1])}">${esc(r[0])}</a>`).join("; ")}</small></span></li>`;
 $("#eight").innerHTML=`<div><h3>Repeated in Abuja</h3><ul>${D.abuja.repeated.map(li).join("")}</ul></div><div class="left"><h3>Not repeated</h3><ul>${D.abuja.left.map(li).join("")}</ul></div>`;
-$("#added").innerHTML=D.abuja.added.map(t=>`<li>${esc(t)}</li>`).join("");
+$("#added").innerHTML=D.abuja.added.map(t=>`<li>${esc(t[0])} <small><a href="${esc(D.abuja.compact)}">${esc(t[1])}</a></small></li>`).join("");
 $("#next").innerHTML=D.next.map(n=>`<li><b>${esc(n.when)}</b><span>${esc(n.what)}<small><a href="${esc(n.u)}">${esc(n.ref)}</a>${n.ref2?`; <a href="${esc(n.u2)}">${esc(n.ref2)}</a>`:""}</small></span></li>`).join("");
-$("#texts").innerHTML=M.map(m=>`<li>${esc(m.n)}, ${esc(m.date)}: <a href="${esc(m.u)}">${esc(m.doc)}</a></li>`).join("");
+$("#texts").innerHTML=M.map(m=>`<li>${esc(m.n)}, ${esc(m.date)}: <a href="${esc(m.u)}">${esc(m.doc)}</a>${m.u2?`; <a href="${esc(m.u2)}">${esc(m.doc2)}</a>`:""}</li>`).join("");
 $("#chk").textContent=new Date(D.meta.checked+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
 
 paint(); let rz,lw=innerWidth; addEventListener("resize",()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(paint,120)});

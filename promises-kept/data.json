@@ -51,7 +51,7 @@
    "y": "2019",
    "n": "Noordwijk",
    "kind": "ministers",
-   "doc": "No joint text; announcements only",
+   "doc": "No joint text found; announcements only",
    "date": "19–20 June 2019",
    "u": "https://www.woah.org/en/new-multi-partner-trust-fund-launched-to-combat-antimicrobial-resistance-globally/",
    "notext": true
@@ -63,7 +63,9 @@
    "kind": "ministers",
    "doc": "Muscat Ministerial Manifesto (official summary)",
    "date": "24–25 November 2022",
-   "u": "https://www.moh.gov.om/en/media-center/news/amr-conference-came-out-with-muscat-manifesto/"
+   "u": "https://www.moh.gov.om/en/media-center/news/amr-conference-came-out-with-muscat-manifesto/",
+   "doc2": "draft of September 2022",
+   "u2": "https://amrconference.omansf.com/assets/images/THIR.pdf"
   },
   {
    "id": "un2024",
@@ -141,7 +143,7 @@
      "t": "Update adopted, May 2026"
     }
    ],
-   "happened": "The World Health Assembly adopted the first Global Action Plan in May 2015. The update that the UN asked for by 2026 was adopted on 23 May 2026 and runs to 2036. The World Organisation for Animal Health (WOAH) adopted it in the same month.",
+   "happened": "The World Health Assembly adopted the first Global Action Plan in May 2015.{wha68} The update that the UN asked for by 2026 was adopted on 23 May 2026 and runs to 2036.{whoGap2026} The World Organisation for Animal Health (WOAH) adopted it in the same month.{woahGap2026}",
    "meters": [],
    "line": null,
    "src": [
@@ -213,15 +215,14 @@
      "t": "Conference held, December 2026"
     }
    ],
-   "happened": "The UN met on AMR in 2016 and 2024. Ministers met in 2019, 2022, 2024 and 2026, and the UN’s advisory group reported in 2019. One promise could not be traced: Jeddah asked the hosts to bring donors and development banks together “bi-annually”, and there is no public record of such meetings.",
+   "happened": "The UN met on AMR in 2016{un2016} and 2024.{un2024} Ministers met in 2019, 2022, 2024 and 2026.{compact} The UN’s advisory group reported in April 2019.{un2024} One promise could not be traced.{own} Jeddah asked the hosts to bring donors and development banks together “bi-annually”;{jeddah} no public record of such meetings was found.{own}",
    "meters": [],
    "line": null,
    "src": [
     "un2016",
-    "sgIacg",
     "un2024",
-    "jeddah",
-    "compact"
+    "compact",
+    "jeddah"
    ],
    "archive": [
     "H2",
@@ -266,14 +267,12 @@
      "t": "Launched, December 2026"
     }
    ],
-   "happened": "FAO, UNEP, WHO and WOAH launched the Independent Panel on Evidence for Action on 7 December 2026. UNEP hosts its secretariat. Its 30 experts still have to be chosen through an open call. By mid-December neither a date for that call nor a budget had been announced.",
+   "happened": "FAO, UNEP, WHO and WOAH launched the Independent Panel on Evidence for Action on 7 December 2026, and UNEP hosts its secretariat.{unepIpea} Its 30 experts still have to be chosen through an open call.{hpwAbujaOutcome} By 11 December neither a date for that call nor a budget had been announced.{hpwAbujaOutcome}",
    "meters": [],
    "line": null,
    "src": [
     "unepIpea",
-    "hpwAbujaOutcome",
-    "un2024",
-    "jeddah"
+    "hpwAbujaOutcome"
    ],
    "archive": [
     "P6",
@@ -325,7 +324,7 @@
     }
    ],
    "kept": [],
-   "happened": "In 2017, 79 countries had a plan. In the 2026 survey 173 of the 183 countries that answered had one, and 138 said they were carrying it out at least in part. A working coordination body is rarer: 100 of 183. Countries rate themselves in this survey.",
+   "happened": "In 2017, 79 countries had a plan.{quadBiennial} In the 2026 survey 173 of the 183 countries that answered had one,{tracss:2.3} and 138 said they were carrying it out at least in part.{tracss:2.3.a} A working coordination body is rarer: 100 of 183.{tracss:2.1} Countries rate themselves in this survey.{tracss}",
    "meters": [
     {
      "label": "Carrying out their plan, at least in part",
@@ -337,14 +336,13 @@
        "t": "UN, 2030"
       }
      ],
-     "note": "138 of 183 countries, 2026"
+     "note": "138 of 183 countries, 2026{tracss:2.3.a}"
     }
    ],
    "line": null,
    "src": [
-    "tracss",
     "quadBiennial",
-    "un2024"
+    "tracss"
    ],
    "archive": [
     "H3",
@@ -400,7 +398,7 @@
     }
    ],
    "kept": [],
-   "happened": "WHO’s “Access” antibiotics are the first choice for common infections and carry a lower risk of resistance. They made up 52.7% of reported use in 2022 (60 countries) and 57% in WHO’s latest data (117 countries). One in four countries reaches 70%. The two figures cover different countries, so read the rise with care. To get to 70% by 2030, the share has to grow by about two points a year.",
+   "happened": "In WHO’s grouping of antibiotics, the “Access” ones should come first, as they carry a lower risk of resistance.{whoGlass2026} They made up 52.7% of reported use in 2022 (60 countries){glassAmu2022} and 57% in WHO’s latest data (117 countries).{whoGlass2026} One in four countries reaches 70%.{whoGlass2026} The two figures cover different countries, so read the rise with care.{own} Own calculation: to get to 70% by 2030, the share has to grow by about two points a year.{own}",
    "meters": [
     {
      "label": "Share of Access antibiotics in human use",
@@ -416,14 +414,13 @@
        "t": "UN, 2030"
       }
      ],
-     "note": "117 countries, latest data 2024"
+     "note": "117 countries, latest data 2024{whoGlass2026}"
     }
    ],
    "line": null,
    "src": [
     "whoGlass2026",
-    "glassAmu2022",
-    "un2024"
+    "glassAmu2022"
    ],
    "archive": [
     "M3",
@@ -476,7 +473,7 @@
     }
    ],
    "kept": [],
-   "happened": "By WHO’s latest count, 117 countries have reported at least once. Testing lags behind: 66 of the 183 countries in the 2026 survey say their reference laboratory can test all the bacteria and fungi that WHO tracks. The target is 80% of countries.",
+   "happened": "In 2016, 25 countries sent WHO resistance data; for 2023, 104 did.{whoGlassNews2025} By WHO’s latest count, 117 countries have done so at least once.{whoGlass2026} Testing lags behind: 66 of the 183 countries in the 2026 survey say their reference laboratory can test all the bacteria{tracss:3.7} and fungi{tracss:3.8} that WHO tracks. The target is 80% of countries.{un2024}",
    "meters": [
     {
      "label": "Countries sending resistance data to WHO",
@@ -488,7 +485,7 @@
        "t": "UN, 2030"
       }
      ],
-     "note": "104 of 194 countries, 2023"
+     "note": "104 of 194 countries, 2023{whoGlassNews2025}"
     },
     {
      "label": "Countries able to test all tracked bacteria and fungi",
@@ -500,12 +497,12 @@
        "t": "UN, 2030"
       }
      ],
-     "note": "66 of 183 countries, 2026"
+     "note": "66 of 183 countries, 2026; own count over two questions{tracss:3.7}"
     }
    ],
    "line": null,
    "src": [
-    "glass2025",
+    "whoGlassNews2025",
     "whoGlass2026",
     "tracss",
     "un2024"
@@ -552,7 +549,7 @@
     }
    ],
    "kept": [],
-   "happened": "Bacterial AMR was linked to 4.95 million deaths in 2019, the UN’s starting point, and to 4.71 million in 2021, a dip that coincided with the COVID-19 pandemic. That is still the latest estimate, and the one the Abuja text uses. The researchers expect deaths caused directly by AMR to rise 13% between 2022 and 2030 if nothing changes.",
+   "happened": "Bacterial AMR was linked to 4.95 million deaths in 2019, the UN’s starting point.{un2024} It was linked to 4.71 million in 2021, a dip that coincided with the COVID-19 pandemic.{gram2024} The Abuja text still uses the 2021 estimate.{compact} The researchers expect deaths caused directly by AMR to rise 13% between 2022 and 2030 if nothing changes.{gram2024}",
    "meters": [],
    "line": {
     "unit": "Deaths linked to bacterial AMR, in millions",
@@ -583,11 +580,12 @@
      "2019": "4.95",
      "2021": "4.71"
     },
-    "last": "latest estimate"
+    "last": "used in Abuja",
+    "note": "2019 and target: UN declaration.{un2024} 2021: GRAM.{gram2024}"
    },
    "src": [
-    "gram2024",
     "un2024",
+    "gram2024",
     "compact"
    ],
    "archive": [
@@ -640,7 +638,7 @@
     }
    ],
    "kept": [],
-   "happened": "In the 2026 survey, 42 of 183 countries said their national plan is financed and carried out. That share is hardly growing: it was 22% in 2025. The trust fund launched in Noordwijk has received US$42.4 million since 2019, or US$58.9 million counting what donors have signed for up to 2029. Its first appeal was for US$70 million in two years. Health Policy Watch reports that no country announced a contribution in Abuja.",
+   "happened": "In the 2026 survey, 42 of 183 countries said their national plan is financed and carried out.{tracss:2.3.a} That share is hardly growing: it was 22% in 2025.{tracssTrend} The trust fund launched in Noordwijk{woahMptf2019} has received US$42.4 million since 2019, or US$58.9 million counting what donors have signed for up to 2029.{mptfLive} Its first appeal was for US$70 million in two years.{woahMptf2019} Health Policy Watch reports that no country announced a contribution in Abuja.{hpwAbujaOutcome}",
    "meters": [
     {
      "label": "Countries with a financed plan in action",
@@ -652,7 +650,7 @@
        "t": "UN, 2030"
       }
      ],
-     "note": "42 of 183 countries, 2026"
+     "note": "42 of 183 countries, 2026{tracss:2.3.a}"
     },
     {
      "label": "Received by the trust fund since 2019",
@@ -666,16 +664,16 @@
        "t": "UN, 2030"
       }
      ],
-     "note": "December 2026"
+     "note": "December 2026{mptfLive}"
     }
    ],
    "line": null,
    "src": [
     "tracss",
-    "mptfLive",
+    "tracssTrend",
     "woahMptf2019",
-    "hpwAbujaOutcome",
-    "un2024"
+    "mptfLive",
+    "hpwAbujaOutcome"
    ],
    "archive": [
     "U2",
@@ -735,7 +733,7 @@
     }
    ],
    "kept": [],
-   "happened": "In 2023–24, 6% of countries met all of WHO’s minimum requirements for infection prevention. In 2025, 85% of health facilities had basic water, but only 40% had basic sanitation. The Abuja text aims for “national coverage” and does not repeat either number.",
+   "happened": "In a survey in 2023–24, 9 of 150 countries (6%) met all of WHO’s minimum requirements for infection prevention.{whoIpc2024} In 2025, 85% of health facilities had basic water, but only 40% had basic sanitation.{jmp2026} The Abuja text aims for “national coverage” and does not repeat the UN’s 90% and 100%.{compact}",
    "meters": [
     {
      "label": "Countries meeting all WHO minimum requirements",
@@ -747,7 +745,7 @@
        "t": "UN, 2030"
       }
      ],
-     "note": "2023–24"
+     "note": "9 of 150 countries, 2023–24{whoIpc2024}"
     },
     {
      "label": "Health facilities with basic sanitation",
@@ -759,14 +757,13 @@
        "t": "UN, 2030"
       }
      ],
-     "note": "2025"
+     "note": "2025{jmp2026}"
     }
    ],
    "line": null,
    "src": [
     "whoIpc2024",
     "jmp2026",
-    "un2024",
     "compact"
    ],
    "archive": [
@@ -820,7 +817,7 @@
     }
    ],
    "kept": [],
-   "happened": "In the 80 countries and territories that report every year, use fell from 108 mg per kg of animal in 2019 to 97 in 2022, then rose to 105 in 2024. Part of the rise may be method: WOAH updated its animal numbers for 2023 and 2024. A second group of 74 shows a 9% increase since 2018, and WOAH says a global decline “cannot yet be assumed”.",
+   "happened": "In the 80 countries and territories that report every year, use fell from 108 mg per kg of animal in 2019 to 97 in 2022, then rose to 105 in 2024.{woahReport2026} Part of the rise may be method: WOAH updated its animal numbers for 2023 and 2024.{woahReport2026} A second group of 74 shows a 9% increase since 2018, and WOAH says a global decline “cannot yet be assumed”.{woahReport2026}",
    "meters": [],
    "line": {
     "unit": "Antimicrobials used, in mg per kg of animal",
@@ -864,7 +861,7 @@
      "hi": 67.9,
      "t": "Muscat: 30–50% less"
     },
-    "note": "80 countries and territories. Muscat’s target was for the total amount; the box applies it to use per kg in 2022.",
+    "note": "80 countries and territories.{woahReport2026} Muscat’s target was for the total amount;{omanMoh} the box applies it to use per kg in 2022 (own calculation).",
     "labels": {
      "2019": "108",
      "2022": "97",
@@ -873,9 +870,7 @@
    },
    "src": [
     "woahReport2026",
-    "omanMoh",
-    "un2024",
-    "compact"
+    "omanMoh"
    ],
    "archive": [
     "H6",
@@ -917,7 +912,7 @@
     }
    ],
    "kept": [],
-   "happened": "Growth promoters are antimicrobials given to healthy animals to make them grow faster. In WOAH’s latest round 29 of 148 countries still reported them, a share that has barely changed since 2017. Laws are spreading faster than practice: 123 of 183 countries report a law against them, against 98 of 163 in 2021.",
+   "happened": "Growth promoters are antimicrobials given to animals only to make them grow faster.{woahReport2026} In WOAH’s latest round 29 of 148 countries still reported them.{woahReport2026} That share has been “relatively stable” since 2017, WOAH says.{woahReport2026} Laws are spreading faster than practice: 123 of 183 countries report a law against them,{tracss:2.17} against 98 of 163 in 2021.{tracssTrend}",
    "meters": [
     {
      "label": "Reporting countries that still use growth promoters",
@@ -930,15 +925,14 @@
        "t": "Muscat: zero"
       }
      ],
-     "note": "29 of 148 WOAH Members, 2025"
+     "note": "29 of 148 WOAH Members, 2025{woahReport2026}"
     }
    ],
    "line": null,
    "src": [
     "woahReport2026",
     "tracss",
-    "un2024",
-    "compact"
+    "tracssTrend"
    ],
    "archive": [
     "H5",
@@ -991,13 +985,13 @@
     }
    ],
    "kept": [],
-   "happened": "Of the 90 in development in 2025, 15 count as innovative, and 5 work against at least one of the bacteria that WHO ranks as critical. The global framework that the UN asked for in 2016 was drafted but never finished.",
+   "happened": "In 2025, 90 antibacterials were in clinical development, against 97 in 2023.{whoPipeline2025} Of those 90, 15 count as innovative, and 5 work against at least one of the bacteria that WHO ranks as critical.{whoPipeline2025} The UN asked for a global framework for new medicines in 2016.{un2016} A draft was published;{gdsf} no final version was found.{own}",
    "meters": [],
    "line": null,
    "src": [
     "whoPipeline2025",
-    "gdsf",
-    "un2016"
+    "un2016",
+    "gdsf"
    ],
    "archive": [
     "H7",
@@ -1051,22 +1045,21 @@
     }
    ],
    "kept": [],
-   "happened": "Rivers, soil and wastewater can carry resistant bacteria and drug residues. The global system that Jeddah asked UNEP for has not been announced. In the 2026 survey 11 of 183 countries reported a national system, as many as in 2025.",
+   "happened": "Resistant bacteria and drug residues also spread through the environment.{compact} Jeddah asked UNEP to set up a monitoring system;{jeddah} no announcement of one was found.{own} In the 2026 survey 11 of 183 countries reported a national system,{tracss:6.2} as many as in 2025 (own count).{tracss}",
    "meters": [
     {
      "label": "Countries with a national monitoring system",
      "v": 6,
      "unit": "%",
      "targets": [],
-     "note": "11 of 183 countries, 2026"
+     "note": "11 of 183 countries, 2026{tracss:6.2}"
     }
    ],
    "line": null,
    "src": [
-    "tracss",
+    "compact",
     "jeddah",
-    "un2024",
-    "compact"
+    "tracss"
    ],
    "archive": [
     "P16",
@@ -1080,53 +1073,125 @@
    {
     "v": "10%",
     "t": "fewer AMR deaths by 2030",
-    "ref": "UN para 16"
+    "refs": [
+     [
+      "UN para 16",
+      "https://docs.un.org/en/A/RES/79/2"
+     ],
+     [
+      "Compact, preamble",
+      "https://5thghlamr.health.gov.ng/resource?id=1"
+     ]
+    ]
    },
    {
     "v": "70%",
     "t": "of human antibiotic use from the first-choice group",
-    "ref": "UN para 64"
+    "refs": [
+     [
+      "UN para 64",
+      "https://docs.un.org/en/A/RES/79/2"
+     ],
+     [
+      "Compact, commitment 10",
+      "https://5thghlamr.health.gov.ng/resource?id=1"
+     ]
+    ]
    },
    {
     "v": "US$100 million",
     "t": "to get national plans funded",
-    "ref": "UN para 36"
+    "refs": [
+     [
+      "UN para 36",
+      "https://docs.un.org/en/A/RES/79/2"
+     ],
+     [
+      "Compact, commitment 7",
+      "https://5thghlamr.health.gov.ng/resource?id=1"
+     ]
+    ]
    },
    {
     "v": "60%",
     "t": "of countries with a funded plan",
-    "ref": "UN para 36"
+    "refs": [
+     [
+      "UN para 36",
+      "https://docs.un.org/en/A/RES/79/2"
+     ],
+     [
+      "Compact, commitment 7",
+      "https://5thghlamr.health.gov.ng/resource?id=1"
+     ]
+    ]
    }
   ],
   "left": [
    {
     "v": "90%",
     "t": "of countries meeting WHO’s infection prevention minimum",
-    "ref": "UN para 62"
+    "refs": [
+     [
+      "UN para 62",
+      "https://docs.un.org/en/A/RES/79/2"
+     ]
+    ]
    },
    {
     "v": "100%",
     "t": "of countries with basic water, sanitation, hygiene and waste services in all health facilities",
-    "ref": "UN para 62"
+    "refs": [
+     [
+      "UN para 62",
+      "https://docs.un.org/en/A/RES/79/2"
+     ]
+    ]
    },
    {
     "v": "80%",
     "t": "of countries able to test all tracked bacteria and fungi",
-    "ref": "UN para 100"
+    "refs": [
+     [
+      "UN para 100",
+      "https://docs.un.org/en/A/RES/79/2"
+     ]
+    ]
    },
    {
     "v": "95%",
     "t": "of countries answering the yearly AMR survey",
-    "ref": "UN para 102"
+    "refs": [
+     [
+      "UN para 102",
+      "https://docs.un.org/en/A/RES/79/2"
+     ]
+    ]
    }
   ],
   "added": [
-   "Progress is to be reported at the 2028 conference.",
-   "The host countries and the four agencies draw up a framework for how these conferences work.",
-   "National coordination is anchored at the highest level of government, where that fits.",
-   "Countries or regions set up “Access Frameworks” for affordable antibiotics, tests and vaccines.",
-   "Development banks are encouraged to build AMR risk into their standards and policies."
-  ]
+   [
+    "Progress is to be reported at the 2028 conference.",
+    "closing section"
+   ],
+   [
+    "The host countries and the four agencies draw up a framework for how these conferences work.",
+    "commitment 1"
+   ],
+   [
+    "National coordination is anchored at the highest level of government, where that fits.",
+    "commitment 1"
+   ],
+   [
+    "Countries or regions set up “Access Frameworks” for affordable antibiotics, tests and vaccines.",
+    "commitment 10"
+   ],
+   [
+    "Development banks are encouraged to build AMR risk into their standards and policies.",
+    "commitment 8"
+   ]
+  ],
+  "compact": "https://5thghlamr.health.gov.ng/resource?id=1"
  },
  "next": [
   {
@@ -1162,13 +1227,8 @@
    "p": "United Nations",
    "u": "https://docs.un.org/en/A/RES/71/3"
   },
-  "omanMoh": {
-   "t": "Muscat Ministerial Manifesto, official summary, 2022",
-   "p": "Ministry of Health, Oman",
-   "u": "https://www.moh.gov.om/en/media-center/news/amr-conference-came-out-with-muscat-manifesto/"
-  },
   "un2024": {
-   "t": "UN political declaration on AMR, 2024 (A/RES/79/2)",
+   "t": "UN political declaration on AMR, 2024 (A/RES/79/2), paras 10, 16 and 100",
    "p": "United Nations",
    "u": "https://docs.un.org/en/A/RES/79/2"
   },
@@ -1197,23 +1257,23 @@
    "p": "WOAH",
    "u": "https://www.woah.org/en/woah-members-adopt-the-updated-global-action-plan-on-antimicrobial-resistance/"
   },
-  "sgIacg": {
-   "t": "Interagency Coordination Group on AMR",
-   "p": "UN Secretary-General",
-   "u": "https://www.un.org/sg/en/node/220922"
-  },
   "unepIpea": {
    "t": "Evidence panel launched, 7 December 2026",
    "p": "UNEP",
    "u": "https://www.unep.org/en/news-and-stories/press-release/new-independent-scientific-panel-inform-global-response"
   },
   "tracss": {
-   "t": "TrACSS country survey, 2026 data (own count)",
+   "t": "TrACSS country survey, 2026 data",
    "p": "FAO, UNEP, WHO and WOAH",
    "u": "https://amrcountryprogress.org/"
   },
+  "tracssTrend": {
+   "t": "TrACSS answers per year since 2017, own count",
+   "p": "The Path to Least Resistance",
+   "u": "https://mvanpassel-cmyk.github.io/path-to-least-resistance/#trends"
+  },
   "quadBiennial": {
-   "t": "Second biennial report on the global plan, July 2026",
+   "t": "Second biennial report on the global plan, July 2026, p. 10",
    "p": "FAO, UNEP, WHO and WOAH",
    "u": "https://www.woah.org/app/uploads/2026/07/implementing-the-global-action-plan-on-antimicrobial-resistance-second-quadripartite-biennial-report.pdf"
   },
@@ -1238,14 +1298,14 @@
    "u": "https://www.who.int/news/item/30-11-2026-who-updates-the-global-dashboard-on-antimicrobial-resistance-and-use"
   },
   "glassAmu2022": {
-   "t": "GLASS report: antibiotic use data for 2022",
+   "t": "GLASS report: antibiotic use data for 2022, p. 10",
    "p": "WHO",
    "u": "https://www.who.int/publications/i/item/9789240108127"
   },
-  "glass2025": {
-   "t": "Global antibiotic resistance surveillance report 2025",
+  "whoGlassNews2025": {
+   "t": "Countries reporting resistance data, 2016 and 2023 (news release, 13 October 2025)",
    "p": "WHO",
-   "u": "https://www.who.int/publications/i/item/B09585"
+   "u": "https://www.who.int/news/item/13-10-2025-who-warns-of-widespread-resistance-to-common-antibiotics-worldwide"
   },
   "gram2024": {
    "t": "Global burden of bacterial AMR 1990–2021, with forecasts to 2050",
@@ -1253,9 +1313,14 @@
    "u": "https://doi.org/10.1016/S0140-6736(24)01867-1"
   },
   "whoIpc2024": {
-   "t": "Global report on infection prevention and control, November 2024",
+   "t": "Global report on infection prevention and control 2024, p. 27",
    "p": "WHO",
-   "u": "https://www.who.int/news/item/29-11-2024-new-report-highlights-need-for-sustained-investment-in-infection-prevention-and-control-programmes"
+   "u": "https://www.who.int/publications/i/item/9789240103986"
+  },
+  "omanMoh": {
+   "t": "Muscat Ministerial Manifesto, official summary, November 2022",
+   "p": "Ministry of Health, Oman",
+   "u": "https://www.moh.gov.om/en/media-center/news/amr-conference-came-out-with-muscat-manifesto/"
   },
   "jmp2026": {
    "t": "Water, sanitation and hygiene in health facilities 2015–2025",
@@ -1263,7 +1328,7 @@
    "u": "https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/"
   },
   "woahReport2026": {
-   "t": "ANIMUSE Global Report: analysis of 2024 data (pp. 14–18, 43–47)",
+   "t": "ANIMUSE Global Report: analysis of 2024 data, pp. 14–18 and 43–47",
    "p": "WOAH, November 2026",
    "u": "https://doi.org/10.20506/woah.3786"
   },
