@@ -323,6 +323,42 @@ if pk:
             if v != old.get(target):
                 err(f"{where}: {trail} shows {v}, path-to-least-resistance shows {old.get(target)} ({target})")
 
+# ---------- progress views: JEE rounds, SPAR (own yearly score) and ten TrACSS rounds
+jp, ja = load("jee-good-practices/data/progress.json"), load("jee-good-practices/data/assessments.json")
+if jp and ja:
+    where = "jee-good-practices/data/progress.json"
+    known = {e: {i["id"] for i in ja["editions"][e]["indicators"]} for e in ja["editions"]}
+    for new, (v1, v2) in jp["xwalk"].items():
+        if new not in known["3"] or (v1 and v1 not in known["1"]) or v2 not in known["2"]:
+            err(f"{where}: the pair {new} / {v1} / {v2} names an indicator that does not exist")
+    for c in sorted({e["country"] for e in ja["evaluations"]}):
+        if c not in jp["iso"]:
+            err(f"{where}: no country code for {c}; its evaluations would be missing from the progress view")
+    size = len(jp["spar"]["codes"]) * len(jp["spar"]["years"])
+    for k, c in jp["spar"]["c"].items():
+        if len(c["v"]) != size or not re.fullmatch(r"[0-5-]+", c["v"]):
+            err(f"{where}: SPAR scores of {k} have the wrong length or a value outside 0-5")
+    seen = set()
+    for e in ja["evaluations"]:
+        if (e["country"], e["year"], e["edition"]) in seen:
+            err(f"jee-good-practices/data/assessments.json: {e['country']} {e['year']} is listed twice")
+        seen.add((e["country"], e["year"], e["edition"]))
+        for i, v in e["scores"].items():
+            if i not in known[str(e["edition"])] or not 1 <= v[0] <= 5:
+                err(f"jee-good-practices/data/assessments.json: {e['country']} {e['year']} has an unknown indicator or score: {i} {v}")
+tp = load("tracss-good-practices/data/progress.json")
+if tp:
+    where = "tracss-good-practices/data/progress.json"
+    for rel, y in (("tracss-good-practices/data/tracss-2026.json", 2026), ("tracss-good-practices/data/tracss-2025.json", 2025)):
+        cur = load(rel); k = tp["years"].index(y); qs = {q["id"]: q for q in cur["questions"]}
+        for i, q in enumerate(tp["q"]):
+            for j, c in enumerate(cur["countries"]):
+                a = qs[q["ids"][k]]["a"][j]
+                want = qs[q["ids"][k]]["opts"][a][0] if a >= 0 and "|" in qs[q["ids"][k]]["opts"][a] else "-"
+                got = tp["c"].get(c["iso"], {"s": ["-" * len(tp["years"])] * len(tp["q"])})["s"][i][k]
+                if want != got:
+                    err(f"{where}: {c['n']} {y}, {q['t']}: {got}, but {rel} says {want}")
+
 for w in warnings:
     print("warning:", w)
 for e in errors:

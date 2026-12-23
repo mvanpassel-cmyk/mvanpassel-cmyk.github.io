@@ -1,0 +1,103 @@
+/* Progress view of JEE Good Practices. Up is blue, down is red, unchanged is grey; the levels keep the site's own five colours. */
+:root{--up:#1f5fd0;--down:#cb2f3b;--same:#b9b5a9;--own:#1c1f26;--grid:#e4e0d6}
+@media (prefers-color-scheme:dark){:root{--up:#7ea6ff;--down:#ff7a82;--same:#565c69;--own:#eceae4;--grid:#2b303a}}
+.pg h2:first-child{margin-top:6px}
+.pg .say{font:600 clamp(23px,3.5vw,35px)/1.22 ui-serif,Georgia,serif;max-width:25em;margin:8px 0 10px;text-wrap:balance}
+.pg .say .u{color:var(--up)}.pg .say .d{color:var(--down)}
+.pg .sub{max-width:68ch;margin:0 0 12px}
+.pg .pick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 6px}
+.pg .pick label{font-weight:600}
+.pg .pick select{min-width:min(280px,100%)}
+.pg svg{display:block;overflow:visible}
+.pg svg text{font-family:inherit;fill:var(--ink);font-size:13px}
+.pg svg .q{fill:var(--muted)}
+.pg section{margin-top:46px}
+.pg section>h2{font-size:clamp(22px,2.7vw,28px);margin:0 0 8px;text-wrap:balance}
+
+/* story: the chart stays, the steps scroll */
+.story{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:0 44px;margin-top:22px}
+.story .stage{grid-column:2;grid-row:1;position:sticky;top:14px;height:min(660px,calc(100vh - 28px));align-self:start}
+.story ol{grid-column:1;grid-row:1;list-style:none;margin:0;padding:14vh 0 30vh}
+.story li{min-height:62vh;opacity:.32;transition:opacity .35s}
+.story li:last-child{min-height:44vh}
+.story li.on{opacity:1}
+.story li b{display:block;font:600 24px/1.2 ui-serif,Georgia,serif;margin:0 0 8px}
+.story li p{margin:0 0 8px}
+@media (max-width:860px){
+  .story{display:block}
+  .story .stage{top:0;height:58vh;min-height:360px;background:var(--bg);z-index:3;padding-top:8px;border-bottom:1px solid var(--line)}
+  .story ol{padding:22px 0 12vh}
+  .story li{min-height:46vh;opacity:.4}
+  .story li b{font-size:21px}
+}
+.stage .hintx{position:absolute;right:0;top:0;max-width:250px;font-size:13px;line-height:1.4;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;pointer-events:none;opacity:0;transition:opacity .15s}
+.stage .hintx.on{opacity:1}
+.ev{transition:opacity .5s,transform .5s}
+.ln{fill:none;stroke-width:2;stroke-linecap:round;transition:stroke-dashoffset 1.1s ease,opacity .4s,stroke-width .15s}
+.hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer;pointer-events:stroke}
+.stage[data-s="0"] .r2,.stage[data-s="0"] .gap,.stage[data-s="0"] .v3,.stage[data-s="0"] .ln,
+.stage[data-s="1"] .r2,.stage[data-s="1"] .v3,.stage[data-s="1"] .ln,.stage[data-s="2"] .r2,.stage[data-s="2"] .ln{opacity:0}
+.stage[data-s="0"] .ln,.stage[data-s="1"] .ln,.stage[data-s="2"] .ln{stroke-dashoffset:var(--len)}
+.gap,.v3,.nm{transition:opacity .45s}
+.stage[data-s="3"] .nm,.stage[data-s="2"] .nm,.stage[data-s="1"] .nm,.stage[data-s="0"] .nm{opacity:0}
+.stage[data-s="3"] .ln{stroke:var(--same)}.stage[data-s="3"] .ev.end{fill:var(--ink)}
+.stage[data-s="3"] .ev,.stage[data-s="4"] .ev{opacity:1}
+.stage[data-s="3"] .solo,.stage[data-s="4"] .solo{opacity:.28}
+.stage.pickd .ln{opacity:.13}.stage.pickd .ev{opacity:.13}.stage.pickd .nm{opacity:0}
+.stage.pickd .ln.me{opacity:1;stroke-width:4}.stage.pickd .ev.me{opacity:1}
+@media (prefers-reduced-motion:reduce){.ev,.ln,.gap,.v3,.nm,.story li{transition:none}}
+
+/* what happened to every score */
+.flowx{position:relative;margin-top:14px}
+.flowx path{transition:opacity .2s}
+.flowx .dim path{opacity:.12!important}.flowx .dim path.me{opacity:.85!important}
+.flowx .node{cursor:pointer}
+.key3{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0 0;padding:0;list-style:none}
+.key3 i{display:inline-block;width:22px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.readout{min-height:3em;margin:10px 0 0;max-width:68ch}
+
+/* capacities: down to the left, up to the right */
+.bars{display:grid;grid-template-columns:minmax(150px,235px) minmax(0,1fr);gap:0 16px;margin-top:12px}
+.bars a.nmx{grid-column:1;padding:7px 0;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.25;align-self:center}
+.bars a.nmx:hover{text-decoration:underline}
+.bars .bx{grid-column:2;position:relative;height:32px;align-self:center}
+.bars .bx i{position:absolute;top:7px;height:18px;border-radius:3px}
+.bars .bx span{position:absolute;top:5px;font-size:13.5px;line-height:22px;font-variant-numeric:tabular-nums}
+.bars .hd{font-size:13px;color:var(--muted);padding-bottom:4px}
+@media (max-width:560px){.bars{grid-template-columns:118px minmax(0,1fr);gap:0 10px}.bars a.nmx{font-size:14px}.bars .bx span{font-size:12.5px}}
+
+/* the three yardsticks */
+.yard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin:16px 0 0}
+.yard>div{padding:14px 20px 6px 0;border-right:1px solid var(--line);margin-right:20px}
+.yard>div:last-child{border-right:0;margin-right:0;padding-right:0}
+.yard h3{font:600 20px/1.2 ui-serif,Georgia,serif;margin:0 0 6px}
+.yard p{margin:0 0 8px}
+@media (max-width:800px){.yard{grid-template-columns:1fr}.yard>div{border-right:0;border-bottom:1px solid var(--line);margin-right:0;padding-right:0}.yard>div:last-child{border-bottom:0}}
+ul.care{padding-left:20px;max-width:72ch}ul.care li{margin:7px 0}
+
+/* one country */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:14px 18px;margin:8px 0 4px}
+.pc{appearance:none;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:10px 0 6px;font:inherit;color:inherit;display:flex;flex-direction:column;justify-content:flex-start;width:100%;cursor:pointer}
+.pc>*{width:100%}
+.pc:hover .ttl{text-decoration:underline}
+.pc[aria-pressed="true"]{background:var(--card);color:var(--ink);border-color:var(--ink);box-shadow:0 0 0 10px var(--card);border-radius:2px}
+.pc .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;min-height:2.5em}
+.pc .ttl{font-weight:600;line-height:1.25}
+.pc .chg{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chg.u{color:var(--up)}.chg.d{color:var(--down)}.chg.s{color:var(--muted);font-weight:500}
+.pc .lbl{font-size:12.5px;color:var(--muted);line-height:1.35;min-height:2.7em}
+.legend3{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin:10px 0 4px;align-items:center}
+.legend3 span{display:inline-flex;align-items:center;gap:8px}
+table.mv{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+table.mv th{font-size:13px;color:var(--muted);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--ink);vertical-align:bottom}
+table.mv td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.mv td.c,table.mv th.c{text-align:center;white-space:nowrap}
+table.mv td .lvb{margin:0}
+table.mv a.pgx{text-decoration:none}
+table.mv a.pgx:hover .lvb{outline:2px solid var(--accent)}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.nxt{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.nxt li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6px 26px;padding:14px 0;border-bottom:1px solid var(--line)}
+.nxt b{display:block;line-height:1.3}
+@media (max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}.pc .row{min-height:2.7em}.pc .ttl{font-size:14.5px}.pc .chg{font-size:14px}.pc .lbl{min-height:1.4em}.pc[aria-pressed="true"]{box-shadow:0 0 0 7px var(--card)}}
+@media (max-width:700px){.nxt li{grid-template-columns:1fr}table.mv{font-size:14px}table.mv td,table.mv th{padding:7px 5px}table.mv .idx{display:none}}

@@ -145,6 +145,7 @@ svg.pc .mut{fill:var(--muted)}
 /* iPhone: fields under 16px make Safari zoom in when tapped */
 @media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
+<link rel="stylesheet" href="progress.css">
 </head>
 <body>
 <div class="wrap">
@@ -155,13 +156,14 @@ svg.pc .mut{fill:var(--muted)}
 </div>
 
 <script src="../shared/programmes.js"></script>
+<script src="progress.js" defer></script>
 <script>
 "use strict";
 const LABELS={1:"No capacity",2:"Limited capacity",3:"Developed capacity",4:"Demonstrated capacity",5:"Sustainable capacity"};
 const FUNCS=["Prevent","Detect","Respond","Other hazards"];
 const FUNC_TXT={"Prevent":"Stop events from happening or spreading","Detect":"Find events early","Respond":"Act fast and well","Other hazards":"Borders, chemicals and radiation"};
 const SHORT={P1:"Legal instruments",P2:"Financing",P3:"IHR coordination",P4:"Antimicrobial resistance",P5:"Zoonotic disease",P6:"Food safety",P7:"Biosafety & biosecurity",P8:"Immunization",D1:"Laboratory system",D2:"Surveillance",D3:"Human resources",R1:"Emergency management",R2:"Public health & security",R3:"Health services",R4:"Infection prevention & control",R5:"Risk communication",PoE:"Points of entry",CE:"Chemical events",RE:"Radiation emergencies"};
-const TABS=[["start","Start"],["areas","Technical areas"],["countries","Countries"],["about","About"]];
+const TABS=[["start","Start"],["areas","Technical areas"],["countries","Countries"],["progress","Progress"],["about","About"]];
 const D={}; const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const view=$("#view");
@@ -193,7 +195,7 @@ function route(){
   if(a==="gaps") return go("#/countries");
   const tab=a==="indicator"?"areas":(a||"start");
   $("#tabs").innerHTML=TABS.map(([k,l])=>`<a href="#/${k==="start"?"":k}" ${k===tab?'aria-current="page"':""}>${l}</a>`).join("");
-  ({start:vStart,areas:b?()=>vArea(b):vAreas,indicator:()=>vIndicator(b),countries:()=>b==="scores"?vScores():vCountry(b),about:vAbout}[a||"start"]||vStart)();
+  ({start:vStart,areas:b?()=>vArea(b):vAreas,indicator:()=>vIndicator(b),countries:()=>b==="scores"?vScores():vCountry(b),progress:()=>vProgress(b),about:vAbout}[a||"start"]||vStart)();
   if(!(a==="indicator"&&parts[2])) scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);

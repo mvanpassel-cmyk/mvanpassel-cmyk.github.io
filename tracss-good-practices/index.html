@@ -42,7 +42,7 @@ a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,b
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}
 .kpi{background:var(--bg);border-radius:8px;padding:8px 10px}
 .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;scroll-margin-top:70px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;scroll-margin-top:112px}
 .q .hd{display:flex;gap:10px;align-items:baseline}
 .q .id{font-weight:700;min-width:44px;font-variant-numeric:tabular-nums;color:var(--muted)}
 .q .tt{font-weight:600;flex:1}
@@ -84,12 +84,51 @@ details.intro:not([open]){padding-top:10px;padding-bottom:10px}
 /* iPhone: fields under 16px make Safari zoom in when tapped */
 @media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea{font-size:16px!important}}
 a{overflow-wrap:anywhere}
+/* progress since 2017 */
+:root{--pu:#1f5fd0;--pd:#c22f3a}
+@media (prefers-color-scheme:dark){:root{--pu:#7ea6ff;--pd:#ff7a82}}
+#progress{margin:34px 0 8px;scroll-margin-top:112px}
+#progress h2{margin-top:0}
+.psay{font:600 clamp(20px,2.8vw,28px)/1.26 ui-serif,Georgia,serif;max-width:29em;margin:8px 0 10px;text-wrap:balance}
+.pu{color:var(--pu)}.pd{color:var(--pd)}
+.srx{position:absolute;left:-9999px}
+table.pg{border-collapse:separate;border-spacing:0 3px;width:100%;table-layout:fixed}
+table.pg th[scope=row],table.pg thead th:first-child{width:250px;text-align:left;padding:0}
+table.pg thead th{font-size:13px;font-weight:500;color:var(--muted);padding:0 0 2px;font-variant-numeric:tabular-nums}
+table.pg th button{font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:none;border:0;padding:5px 8px 5px 10px;margin:0;width:100%;text-align:left;cursor:pointer;line-height:1.25;border-left:4px solid transparent}
+table.pg th button:hover{text-decoration:underline}
+table.pg tr.on th button{font-weight:700;border-left-color:var(--mark)}
+table.pg td{padding:0 1.5px;text-align:center;position:relative}
+table.pg td i{display:block;font-style:normal;font-weight:700;font-size:13.5px;line-height:29px;height:29px;border-radius:4px}
+table.pg td i.na{background:transparent;border:1px dashed var(--line)}
+table.pg td.rw::before{content:"";position:absolute;left:-1.5px;top:-3px;bottom:-3px;border-left:3px solid var(--ink)}
+table.pg .pch{width:104px;font-size:14px;text-align:left;padding-left:14px;white-space:nowrap}
+.phead{margin:26px 0 8px;scroll-margin-top:112px}.phead h4{font:600 21px/1.2 ui-serif,Georgia,serif;margin:0 0 2px}.phead p{margin:0}
+#priver svg{display:block;overflow:visible}#priver text{font-family:inherit}
+#priver .course{stroke-dasharray:1;animation:course 1.5s ease both}
+@keyframes course{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){#priver .course{animation:none}}
+.pmove{display:grid;grid-template-columns:1fr 1fr;gap:4px 34px;margin-top:18px}.pmove ol{margin:4px 0 0;padding-left:24px}.pmove li{margin:3px 0}
+.lk{font:inherit;color:var(--accent);background:none;border:0;padding:2px 0;text-decoration:underline;cursor:pointer;text-align:left}
+.hist{display:flex;gap:3px;margin:8px 0 0 54px;font-size:11.5px;color:var(--muted);text-align:center;max-width:420px}
+.hist span{flex:1;position:relative}.hist i{display:block;font-style:normal;font-weight:700;font-size:12px;line-height:20px;height:20px;border-radius:4px}.hist i.na{border:1px dashed var(--line)}
+.hist .rw::before{content:"";position:absolute;left:-3px;top:0;height:20px;border-left:3px solid var(--ink)}
+nav.jmp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 16px;font-weight:600}
+@media (max-width:640px){
+  table.pg th[scope=row],table.pg thead th:first-child{width:112px}table.pg th button{font-size:13px;padding:4px 4px 4px 6px;border-left-width:3px}
+  .q .hd{flex-wrap:wrap}.q{scroll-margin-top:12px}#progress,.phead{scroll-margin-top:12px}table.pg thead th{font-size:11px}
+  table.pg td{padding:0 .75px}table.pg td i{font-size:11.5px;line-height:26px;height:26px;border-radius:3px}
+  table.pg .pch{width:38px;font-size:12px;padding-left:5px;overflow:hidden;text-overflow:clip}table.pg thead .pch{font-size:0}table.pg .pch .muted{font-size:0}
+  .pmove{grid-template-columns:1fr}.hist{margin-left:0}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>TrACSS 2026</h1>
 <p class="lead">Every question of the 2026 Tracking AMR Country Self-assessment Survey, with what each country answered and how that compares with other countries. Each topic has good practices from the literature (peer-reviewed studies and country cases first), the peers at the top levels, and the matching JEE, SPAR and PHEPA items.</p>
+
+<nav class="jmp" aria-label="On this page"><a href="#progress">Progress since 2017</a><a href="#view">All questions of 2026</a></nav>
 
 <details class="box intro"><summary><strong>The survey and its documents</strong> <span class="small muted">(sources and how to read this)</span></summary>
   <p class="small muted" style="margin:6px 0">TrACSS is the yearly self-assessment on national action plans on antimicrobial resistance, run since 2017 by the Tripartite (FAO, OIE, WHO) and since 2022 by the Quadripartite (FAO, UNEP, WHO and WOAH); WHO administers it. Each country submits one consolidated answer agreed by all sectors. This page uses the tenth round: questionnaire version 10.0 (launched March 2026, responses due 15 June 2026, with the same questions as 2025) and the data export of 25 September 2026, covering <span id="nC">183</span> countries. Where a country also answered in 2025, a rated question shows its 2025 level when that has changed. The 2024 UN political declaration on AMR sets a target of 95% of countries answering every year by 2030.</p>
@@ -110,12 +149,14 @@ a{overflow-wrap:anywhere}
 </div>
 
 <div class="box" id="profile"></div>
-<div id="view"><p class="muted">Loading…</p></div>
+<section id="progress" aria-label="Progress since 2017"></section>
+<div id="view" style="scroll-margin-top:112px"><p class="muted">Loading…</p></div>
 
 <div class="note"><strong>How to read this.</strong> Answers are self-reported by national focal points and are not checked externally; two countries choosing the same level can be in different situations. Percentages are of countries in the comparison group that answered the question. The crosswalk to JEE, SPAR and PHEPA per topic is our own and not official. Literature takeaways are our own words; items marked as not read were listed from titles only.</div>
 <footer>Questions and answer options are taken from the TrACSS 2026 questionnaire (version 10.0, unchanged from 2025) and the data export of 25 September 2026 published by the Quadripartite; some long answer texts are shortened in the bars but shown in full under each question. Free-text answers and uploaded files are left out; links countries gave to their national documents are shown. Built with Claude for Mark van Passel. Check details before citing.</footer>
 </div>
 <script src="../shared/programmes.js"></script>
+<script src="progress.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -123,7 +164,7 @@ const LV=["var(--l0)","var(--l1)","var(--l2)","var(--l3)","var(--l4)"],TX=["var(
 const INC={HIC:"high income",UMC:"upper-middle income",LMC:"lower-middle income",LIC:"low income"};
 let D,L,P=null,PI={},ci=0,grp="all",sec="",qq="";
 const pct=(n,d)=>d?Math.round(100*n/d):0;
-Promise.all([fetch("data/tracss-2026.json").then(r=>r.json()),fetch("data/literature.json").then(r=>r.json()),window.Programmes?Programmes.load("../shared/"):null,fetch("data/tracss-2025.json").then(r=>r.json()).catch(()=>null)])
+Promise.all([fetch("data/tracss-2026.json").then(r=>r.json()),fetch("data/literature.json").then(r=>r.json()),window.Programmes?Programmes.load("../shared/"):null,fetch("data/tracss-2025.json").then(r=>r.json()).catch(()=>null),TracssProgress.load().catch(()=>null)])
 .then(([d,l,_,p])=>{D=d;L=l;if(p){P={};p.questions.forEach(q=>P[q.id]=q);p.countries.forEach((c,i)=>PI[c.iso]=i)}init();render();const h=location.hash.slice(1)&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(h)h.scrollIntoView()}).catch(e=>{$("#view").innerHTML='<p class="note">Could not load data: '+esc(e.message)+'</p>'});
 function init(){
   $("#nC").textContent=D.countries.length;
@@ -208,7 +249,7 @@ function block(b){
   ${lh?`<h4>Good practices and literature</h4>${lh}`:`<p class="small muted">No good practice found yet for this topic. That does not mean none exists.</p>`}<h4>Matching items in other frameworks (our crosswalk)</h4><div>${j||'<span class="small muted">No close match in JEE, SPAR or PHEPA.</span>'}</div>${pr}</details>`;
 }
 function render(){
-  const M=members();profile(M);
+  const M=members();profile(M);TracssProgress.show(D.countries[ci],M.map(i=>D.countries[i].iso),grp==="all"?"Across all countries":grp==="who"?"In the WHO region "+D.countries[ci].who:grp==="inc"?"In the "+(INC[D.countries[ci].inc]||"same income")+" group":"In the EU");
   let h="",lastS=0,shown=0;
   D.blocks.forEach(b=>{
     if(sec&&String(b.sec)!==sec) return;
@@ -225,7 +266,7 @@ function render(){
       if(q.kind==="rating") body+=distRating(q,M); else if(q.kind==="choice") body+=distChoice(q,M);
       if(q.subs.length) body+=subs(q,M);
       if(q.nums) body+=nums(q);
-      h+=`<div class="q" id="q-${esc(q.id)}"><div class="hd"><span class="id">${esc(q.id)}</span><span class="tt">${esc(q.title)}</span>${badge}</div>${q.detail?`<div class="det">${esc(q.detail)}</div>`:""}${ct}${body}</div>`;
+      h+=`<div class="q" id="q-${esc(q.id)}"><div class="hd"><span class="id">${esc(q.id)}</span><span class="tt">${esc(q.title)}</span>${badge}</div>${TracssProgress.strip(D.countries[ci].iso,q.id)}${q.detail?`<div class="det">${esc(q.detail)}</div>`:""}${ct}${body}</div>`;
     });
   });
   $("#view").innerHTML=h||'<p class="muted">Nothing matches.</p>';
