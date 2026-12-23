@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The full record: 100 promises on AMR, 2014 to 2026</title>
+<meta name="description" content="Every promise on antimicrobial resistance traced in 17 ministerial conferences, UN meetings and G7 and G20 summits since 2014, with what came of it and the sources.">
+<link rel="canonical" href="https://mvanpassel-cmyk.github.io/promises-kept/record/">
+<link rel="icon" type="image/png" sizes="32x32" href="/logos/promises-kept-32.png">
+<link rel="icon" type="image/svg+xml" href="/logos/promises-kept.svg">
+<link rel="apple-touch-icon" href="/logos/promises-kept-180.png">
+<meta property="og:title" content="The full record: 100 promises on AMR">
+<meta property="og:description" content="What ministers, the UN, the G7 and the G20 promised on antimicrobial resistance since 2014, and what came of it.">
+<meta property="og:image" content="https://mvanpassel-cmyk.github.io/promises-kept/share.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Second page of Promises Made, Promises Kept. Reads the same data file as The Path to Least Resistance, so there is one record to keep up. */
+@font-face{font-family:"Archivo";src:url("../fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--page:#fff;--tint:#f1f4fb;--ink:#16224d;--text:#262d42;--quiet:#5a6379;--rule:#d5dbe8;--kept:#1f4fd8;--moving:#c78500;--off:#cf2e3c;--grey:#8b93a7;--wait:#c3cee6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0f1528;--tint:#172038;--ink:#e6ebfa;--text:#d3daea;--quiet:#98a3bd;--rule:#2b3653;--kept:#6f93ff;--moving:#cb9125;--off:#f2606c;--grey:#7d879f;--wait:#3f4e78}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--page);color:var(--text);font:400 17px/1.5 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(38px,6.6vw,84px);line-height:1;font-weight:820;letter-spacing:-.022em}
+h2{font-size:clamp(25px,3vw,36px);line-height:1.12;font-weight:740}
+p{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--kept);outline-offset:3px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header{padding:clamp(24px,4vw,48px) 0 0}
+.back{display:inline-block;font-weight:680;color:var(--ink);margin-bottom:clamp(18px,3vw,34px)}
+.lead{font-size:clamp(18px,1.7vw,21px);max-width:36em;margin-top:18px}
+/* outcomes: a bar that is also the filter */
+.bar{display:flex;gap:3px;margin:30px 0 14px;height:26px}
+.bar i{display:block;border-radius:3px;min-width:4px}
+.outs{display:flex;flex-wrap:wrap;gap:8px 10px}
+.outs button{font:inherit;font-size:16px;display:inline-flex;align-items:center;gap:9px;background:none;border:1px solid var(--rule);border-radius:7px;color:var(--text);padding:7px 13px 7px 10px;cursor:pointer}
+.outs button b{font-weight:760;color:var(--ink);font-variant-numeric:tabular-nums}
+.outs button i{width:15px;height:15px;border-radius:3px;flex:none}
+.outs button:hover{border-color:var(--ink)}
+.outs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}.outs button[aria-pressed=true] b{color:var(--page)}
+.find{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin:20px 0 0}
+.find label{font-size:15px;font-weight:640;color:var(--ink);display:block}
+.find input,.find select{font:inherit;font-weight:400;font-size:16px;width:100%;margin-top:5px;padding:9px 12px;border:1px solid var(--rule);border-radius:7px;background:var(--page);color:var(--text)}
+.cnt{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin:16px 0 0;color:var(--quiet)}
+.cnt button{font:inherit;background:none;border:0;padding:4px 0;color:var(--ink);font-weight:640;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:700px){.find{grid-template-columns:1fr 1fr}.find label:first-child{grid-column:1/-1}}
+/* the promises */
+.mt{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:0 44px;padding:34px 0 0;margin-top:34px;border-top:2px solid var(--ink)}
+.mt .hd{position:sticky;top:20px;align-self:start;padding-bottom:16px}
+.mt h2{font-size:27px}.yy{font-weight:420;color:var(--quiet)}
+.mt .hd p{font-size:15.5px;color:var(--quiet);margin-top:5px}
+.pr{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 20px;padding:15px 0 17px;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.pr:first-child{padding-top:3px}
+.pr .o{font-size:15px;font-weight:680;line-height:1.3;padding-top:3px;display:flex;gap:9px;align-items:flex-start}
+.pr .o i{width:15px;height:15px;border-radius:3px;flex:none;margin-top:2px}
+.pr .t{font-weight:660;color:var(--ink);line-height:1.38}
+.pr .e{margin-top:5px}
+.pr .s{margin-top:6px;font-size:14.5px;color:var(--quiet);line-height:1.45}
+.pr .s button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
+.pr.hit{background:var(--tint);box-shadow:0 0 0 14px var(--tint);border-radius:2px}
+.k-kept,.k-late{background:var(--kept)}.k-ontrack{background:repeating-linear-gradient(90deg,var(--kept) 0 4px,transparent 4px 6px)}.k-partial{background:var(--moving)}.k-offtrack{background:var(--off)}.k-failed{background:repeating-linear-gradient(135deg,var(--off) 0 4px,transparent 4px 6px)}.k-nodata{background:var(--grey)}.k-early{background:var(--wait)}.k-late{background:repeating-linear-gradient(0deg,var(--kept) 0 5px,transparent 5px 7px)}
+@media (max-width:860px){.mt{grid-template-columns:1fr}.mt .hd{position:static}}
+@media (max-width:560px){.pr{grid-template-columns:1fr}}
+/* below the record */
+section.more{padding-top:clamp(52px,6.5vw,88px)}
+section.more .intro{max-width:43em;margin-top:12px}
+.scr{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:16px}
+th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-size:14.5px;font-weight:640;color:var(--quiet);vertical-align:bottom;border-bottom:1px solid var(--ink)}
+tbody th{font-weight:640;color:var(--ink)}
+td.no{color:var(--off);font-weight:680}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px 44px;margin-top:20px}
+.sites h3{font-size:18px;margin-bottom:6px}
+.sites ul{list-style:none;margin:0;padding:0}.sites li{padding:6px 0;line-height:1.42}.sites li span{display:block;font-size:15px;color:var(--quiet)}
+dl.how{margin:18px 0 0;display:grid;grid-template-columns:190px minmax(0,1fr);gap:9px 22px;max-width:56em}
+dl.how dt{font-weight:680;color:var(--ink);display:flex;gap:10px;align-items:center}dl.how dt i{width:15px;height:15px;border-radius:3px}
+dl.how dd{margin:0}
+@media (max-width:560px){dl.how{grid-template-columns:1fr;gap:2px}dl.how dd{margin-bottom:9px}}
+footer{border-top:1px solid var(--rule);margin-top:60px;padding:22px 0 44px;font-size:14.5px;color:var(--quiet)}
+@media print{.find,.outs,.cnt button{display:none}.mt .hd{position:static}.pr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="../">Promises Made, Promises Kept</a>
+  <h1>The full record</h1>
+  <p class="lead" id="lead">Loading the record…</p>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="outs" id="outs" role="group" aria-label="Show one outcome"></div>
+  <div class="find">
+    <label>Search<input id="q" type="search" placeholder="farms, trust fund, vaccination…"></label>
+    <label>Meeting<select id="fm"></select></label>
+    <label>Theme<select id="ft"></select></label>
+  </div>
+  <p class="cnt"><span id="n" aria-live="polite"></span><button type="button" id="all" hidden>Show everything</button></p>
+</header>
+<main id="list"></main>
+<section class="more" id="g20"><h2>The G7 and G20 at home</h2><p class="intro" id="g20i"></p><div class="scr"><table id="g20t"></table></div></section>
+<section class="more" id="eu"><h2>The EU</h2><p class="intro">The EU has targets of its own for 2030, per country. They have <a href="../../path-to-least-resistance/eu/">a separate page</a>.</p></section>
+<section class="more" id="sites"><h2>Key websites</h2><div class="sites" id="st"></div></section>
+<section class="more" id="how"><h2>How each promise was judged</h2><p class="intro" id="chk"></p><dl class="how" id="hw"></dl></section>
+<footer>An unofficial reading of public documents. It does not speak for any government or organisation. Please check the source before you quote it. <a href="../../path-to-least-resistance/data.json">Data file</a></footer>
+</div>
+<script>
+(async function(){
+const $=s=>document.querySelector(s), E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D; try{D=await (await fetch("../../path-to-least-resistance/data.json",{cache:"no-cache"})).json()}catch(e){$("#lead").textContent="The record could not be loaded. Reload the page to try again.";return}
+const A=D.ambitions, SRC=Object.fromEntries(D.sources.map(s=>[s.id,s])), TH=Object.fromEntries(D.threads.map(t=>[t.id,t.label]));
+const O=[["delivered","Kept","kept"],["late","Kept late","late"],["ontrack","On course","ontrack"],["partial","Moving","partial"],["offtrack","Off course","offtrack"],["failed","Not kept","failed"],["nodata","Not traced","nodata"],["early","Too early to say","early"]];
+const WHY={delivered:"Done, on time or close to it.",late:"Done, but well after the date that was promised.",ontrack:"Measured, and moving fast enough to reach the target.",partial:"Real progress, but short of the promise or too slow.",offtrack:"Far from the target, flat or going the wrong way.",failed:"The date passed and it did not happen.",nodata:"No public evidence turned up in our search, for or against. It may still exist.",early:"Not due yet, or adopted too recently to judge."};
+const LB=Object.fromEntries(O.map(o=>[o[0],o[1]])), CL=Object.fromEntries(O.map(o=>[o[0],"k-"+o[2]])), cnt=k=>A.filter(a=>a.status===k).length;
+const KIND={ministerial:"Ministerial conference",unga:"UN high-level meeting",g7:"G7",g20:"G20"}, M=D.meetings.filter(m=>A.some(a=>a.m===m.id)).sort((a,b)=>a.start<b.start?-1:1);
+const nameOf=m=>m.forum==="g7"||m.forum==="g20"?`${m.forum.toUpperCase()}, ${m.where}`:m.forum==="unga"?`UN, ${m.where}`:m.where;
+$("#lead").textContent=`${A.length} promises on antimicrobial resistance from ${M.length} meetings since 2014, the G7 and G20 included. Each one shows what came of it and where that comes from.`;
+$("#bar").innerHTML=O.map(o=>`<i class="k-${o[2]}" style="flex:${cnt(o[0])}"></i>`).join("");
+$("#fm").innerHTML=`<option value="">All meetings</option>`+M.map(m=>`<option value="${m.id}">${m.year} ${E(nameOf(m))}</option>`).join("");
+$("#ft").innerHTML=`<option value="">All themes</option>`+D.threads.map(t=>`<option value="${t.id}">${E(t.label)}</option>`).join("");
+const st={o:"",m:"",t:"",q:""};
+const src=a=>a.src.map(i=>SRC[i]).filter(Boolean).map(s=>`<a href="${E(s.url)}" rel="noopener" title="${E(s.title)}">${E(s.pub)}, ${E(String(s.date).slice(0,4))}</a>`).join("; ");
+function draw(){
+  const q=st.q.trim().toLowerCase(), L=A.filter(a=>(!st.o||a.status===st.o)&&(!st.m||a.m===st.m)&&(!st.t||a.thread===st.t)&&(!q||a.id.toLowerCase()===q||[a.text,a.evidence,TH[a.thread]].join(" ").toLowerCase().includes(q)));
+  $("#outs").innerHTML=O.map(o=>`<button type="button" data-o="${o[0]}" aria-pressed="${st.o===o[0]}"><i class="k-${o[2]}"></i><b>${cnt(o[0])}</b>${o[1].toLowerCase()}</button>`).join("");
+  $("#outs").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.o=st.o===b.dataset.o?"":b.dataset.o;draw()});
+  $("#n").textContent=L.length===A.length?`All ${A.length} promises`:`${L.length} of ${A.length} promises`; $("#all").hidden=L.length===A.length;
+  $("#list").innerHTML=M.map(m=>{const l=L.filter(a=>a.m===m.id); if(!l.length) return "";
+    return `<section class="mt" id="m-${m.id}"><div class="hd"><h2>${E(nameOf(m))} <span class="yy">${m.year}</span></h2><p>${KIND[m.forum]}, ${E(m.date.replace(/ · /g,", ").replace(/\b(\d{4})\b(?!.*\b\d{4}\b)/,"$1"))}${/\d{4}/.test(m.date)?"":" "+m.year}</p><p><a href="${E(m.docUrl)}" rel="noopener">${E(m.doc)}</a></p></div><div>${l.map(a=>`<article class="pr" id="${a.id}"><p class="o"><i class="${CL[a.status]}"></i>${LB[a.status]}</p><div><p class="t">${E(a.text)}</p><p class="e">${E(a.evidence)}</p><p class="s">Sources: ${src(a)}.<br>${E(TH[a.thread])}${a.deadline?`, due ${E(a.deadline)}`:", no date set"}${a.para?`, ${/^\d/.test(a.para)?"paragraph ":""}${E(a.para)}`:""}. <button type="button" data-c="${a.id}">Copy link to ${a.id}</button></p></div></article>`).join("")}</div></section>`}).join("")||`<p style="padding:40px 0">Nothing matches. Try another word, or show everything.</p>`;
+}
+$("#q").oninput=e=>{st.q=e.target.value;draw()}; $("#fm").onchange=e=>{st.m=e.target.value;draw()}; $("#ft").onchange=e=>{st.t=e.target.value;draw()};
+const reset=()=>{st.o=st.m=st.t=st.q="";$("#q").value="";$("#fm").value="";$("#ft").value="";draw()}; $("#all").onclick=reset;
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-c]"); if(!b) return; const u=location.origin+location.pathname+"#"+b.dataset.c, ok=()=>{const t=b.textContent;b.textContent="Link copied";setTimeout(()=>b.textContent=t,1600)}; navigator.clipboard?navigator.clipboard.writeText(u).then(ok,()=>prompt("Copy this link",u)):prompt("Copy this link",u)});
+function jump(){const h=decodeURIComponent(location.hash.slice(1)), a=A.find(x=>x.id.toLowerCase()===h.toLowerCase()); document.querySelectorAll(".pr.hit").forEach(x=>x.classList.remove("hit")); if(!a) return; if(!document.getElementById(a.id)) reset(); const el=document.getElementById(a.id); el.classList.add("hit"); el.scrollIntoView({block:"start",behavior:"instant"})}
+draw(); jump(); addEventListener("hashchange",jump); if(document.fonts) document.fonts.ready.then(jump);
+/* G7 and G20 at home */
+const R=D.clubs.rows, y=v=>v==="Yes"?"yes":v==="No"?"no":"–", td=v=>`<td class="${v==="No"?"no":""}">${y(v)}</td>`, now=R.filter(r=>r.year===2026);
+$("#g20i").innerHTML=`How the ${R.length} countries of the G20, with the G7 among them, rate themselves in the yearly TrACSS survey. ${D.clubs.note.replace(/^TrACSS self-assessment\.\s*/,"")} See also <a href="../../tracss-good-practices/#progress">each country’s own course since 2017</a>, also of the hosts of the ministerial conferences: ${[["NLD","the Netherlands"],["OMN","Oman"],["SAU","Saudi Arabia"],["NGA","Nigeria"],["BRA","Brazil"]].map(h=>`<a href="../../tracss-good-practices/?c=${h[0]}#progress">${h[1]}</a>`).join(", ").replace(/, ([^,]*)$/," and $1")}.`;
+$("#g20t").innerHTML=`<thead><tr><th>Country</th><th>National plan, 2018–19</th><th>National plan, 2026</th><th>Prescription law, people</th><th>Prescription law, animals</th><th>Law on growth promoters</th></tr></thead><tbody>${R.map(r=>`<tr><th scope="row"><a href="../../tracss-good-practices/?c=${r.iso}#progress">${E(r.country)}</a>${r.g7?` <span style="font-weight:400;color:var(--quiet)">G7</span>`:""}</th><td>${E(r.nap2019||"–")}</td><td>${E(r.nap||"–")}</td>${td(r.rxh)}${td(r.rxa)}${td(r.agp)}</tr>`).join("")}</tbody>`;
+$("#st").innerHTML=D.websites.map(g=>`<div><h3>${E(g.group)}</h3><ul>${g.items.map(i=>`<li><a href="${E(i.url)}" rel="noopener">${E(i.name)}</a><span>${E(i.what)}</span></li>`).join("")}</ul></div>`).join("");
+const d=new Date(D.meta.checked+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+$("#chk").textContent=`The outcomes are our own judgement, based on the sources shown with each promise. Last checked on ${d}. This page and The Path to Least Resistance read the same file, so they always say the same.`;
+$("#hw").innerHTML=O.map(o=>`<dt><i class="k-${o[2]}"></i>${o[1]}</dt><dd>${WHY[o[0]]}</dd>`).join("");
+})();
+</script>
+<script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -323,6 +323,38 @@ if pk:
             if v != old.get(target):
                 err(f"{where}: {trail} shows {v}, path-to-least-resistance shows {old.get(target)} ({target})")
 
+    # the timeline "Year by year": every promise in the full record that carries a date appears once, in its own year, with the same outcome
+    if zoi and pk.get("timeline"):
+        tl, rec = pk["timeline"], {a["id"]: a for a in zoi["ambitions"]}
+        same = {"kept": ("delivered", "late"), "partly": ("partial",), "missed": ("failed",), "untraced": ("nodata",), "late": ("late",),
+                "open": ("early",), "off": ("offtrack", "early"), "moving": ("partial", "early"), "on": ("ontrack", "early")}
+        shown = []
+        for d in tl["due"]:
+            for i in d["ids"]:
+                a = rec.get(i)
+                if not a:
+                    err(f"{where}: timeline {d['y']} names promise {i}, which is not in the full record")
+                    continue
+                if a["status"] not in same.get(d["s"], ()):
+                    err(f"{where}: timeline calls {i} '{d['s']}', the full record says '{a['status']}'")
+                if str(a["deadline"]) != str(d["y"]) and not (a["status"] == "late" and d["s"] == "kept"):
+                    err(f"{where}: timeline puts {i} in {d['y']}, the full record says {a['deadline']}")
+                if d["s"] != "late":
+                    shown.append(i)
+            if d.get("tr") and d["tr"] not in {t["id"] for t in pk["trails"]}:
+                err(f"{where}: timeline {d['y']} points to promise '{d['tr']}', which is not on the page")
+        dated = [a["id"] for a in zoi["ambitions"] if a.get("deadline")]
+        if sorted(shown) != sorted(dated):
+            err(f"{where}: timeline and full record differ on promises with a date: {sorted(set(shown) ^ set(dated)) or 'one is listed twice'}")
+        for m in tl["meetings"]:
+            mine = [a for a in zoi["ambitions"] if a["m"] == m["id"]]
+            if m["n"] != len(mine) or m["d"] != sum(1 for a in mine if a.get("deadline")):
+                err(f"{where}: timeline counts for {m['id']} do not match the full record")
+        if {m["id"] for m in tl["meetings"]} != {a["m"] for a in zoi["ambitions"]}:
+            err(f"{where}: timeline misses a meeting that has promises in the full record")
+    if not (ROOT / "promises-kept/record/index.html").exists():
+        err(f"{where}: record/index.html (the full record) is missing; the page links to it")
+
 # ---------- progress views: JEE rounds, SPAR (own yearly score) and ten TrACSS rounds
 jp, ja = load("jee-good-practices/data/progress.json"), load("jee-good-practices/data/assessments.json")
 if jp and ja:
