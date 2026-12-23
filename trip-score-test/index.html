@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Trip Score test: Dreamy</title>
+<meta name="theme-color" content="#0b0b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trip Score test">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--fg:#ece8e1;--mute:#a19c95;--accent:#7f9cff;--serif:"Iowan Old Style",Palatino,"Book Antiqua",Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;color:var(--fg);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+ background:radial-gradient(120% 70% at 50% -10%,rgba(127,156,255,.34),transparent 60%),radial-gradient(90% 50% at 50% 115%,rgba(59,63,143,.5),transparent 65%),#0b0b10}
+main{max-width:520px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 24px)}
+header{font-size:.9rem;color:var(--mute)}
+section{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0}
+h1{font:italic 400 clamp(3.2rem,15vw,5.2rem)/1 var(--serif);margin:0}
+section p{font-family:var(--serif);color:var(--mute);margin:14px 0 32px;max-width:22em}
+#play{width:92px;height:92px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+#play.on{border-color:var(--accent);box-shadow:0 0 40px -8px var(--accent)}
+#play svg{width:30px;height:30px}
+#status{min-height:1.4em;margin-top:14px;font-size:.88rem;color:var(--mute)}
+.time{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--mute);font-variant-numeric:tabular-nums}
+input{flex:1;min-width:0;accent-color:var(--accent);height:32px}
+label{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-size:1rem}
+label input{flex:none;width:20px;height:20px}
+.credit{font-size:.82rem;line-height:1.5;color:var(--mute);margin:12px 0 0}
+a{color:var(--fg)} :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<header>Trip Score test</header>
+<section>
+<h1>Dreamy</h1>
+<p>Half-awake, floating, slow light through a window.</p>
+<button id="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path id="ic" d="M8 5.5v13l11-6.5z"/></svg></button>
+<div id="status" role="status"></div>
+</section>
+<div class="time"><span id="now">0:00</span><input id="seek" type="range" min="0" max="125" step="1" value="0" aria-label="Position"><span id="total">2:05</span></div>
+<label><input id="loop" type="checkbox" checked> Repeat</label>
+<p class="credit">Piano: Salamander Grand Piano by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), edited. Strings: VSCO 2 Community Edition by Versilian Studios (CC0).</p>
+</main>
+<audio id="a" src="dreamy.mp3" preload="auto" loop playsinline></audio>
+<script>
+const $ = (i) => document.getElementById(i), a = $("a"), ms = navigator.mediaSession;
+const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+function play() { a.play().then(() => ($("status").textContent = ""), (e) => { if (e.name !== "AbortError") $("status").textContent = "Couldn’t play. Check your connection and tap play again."; }); }
+function paint() {
+  const on = !a.paused;
+  $("play").classList.toggle("on", on); $("play").setAttribute("aria-label", on ? "Pause" : "Play");
+  $("ic").setAttribute("d", on ? "M6.5 5h4v14h-4zM13.5 5h4v14h-4z" : "M8 5.5v13l11-6.5z");
+  if (ms) ms.playbackState = on ? "playing" : "paused";
+}
+let drag = false;
+$("play").onclick = () => (a.paused ? play() : a.pause());
+a.onplay = a.onpause = a.onended = paint;
+a.onloadedmetadata = () => { $("seek").max = Math.floor(a.duration); $("total").textContent = fmt(a.duration); };
+a.ontimeupdate = () => { if (!drag) { $("seek").value = a.currentTime; $("now").textContent = fmt(a.currentTime); } };
+$("seek").oninput = () => { drag = true; $("now").textContent = fmt(+$("seek").value); };
+$("seek").onchange = () => { a.currentTime = +$("seek").value; drag = false; };
+$("loop").onchange = () => (a.loop = $("loop").checked);
+if (ms) {
+  ms.metadata = new MediaMetadata({ title: "Dreamy", artist: "Trip Score", artwork: [{ src: "icon-512.png", sizes: "512x512", type: "image/png" }] });
+  ms.setActionHandler("play", play); ms.setActionHandler("pause", () => a.pause());
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+<script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
