@@ -3036,6 +3036,8 @@
   "years": [
    2017,
    2018,
+   2019,
+   2020,
    2021,
    2022,
    2023,
@@ -3043,7 +3045,7 @@
    2025,
    2026
   ],
-  "note": "Shares of the countries that answered each round (2017, 2018, 2021–2026; the 2019 and 2020 exports are not published in comparable form). Self-reported. Our own tabulation of the published exports.",
+  "note": "Shares of the countries that answered each round (2017 to 2026; 2020 had fewer answers, in the first year of the pandemic). Self-reported. Our own tabulation of the published exports.",
   "series": [
    {
     "id": "plans",
@@ -3061,6 +3063,18 @@
       "v": 38.3,
       "k": 59,
       "n": 154
+     },
+     {
+      "y": 2019,
+      "v": 49.1,
+      "k": 78,
+      "n": 159
+     },
+     {
+      "y": 2020,
+      "v": 60.3,
+      "k": 82,
+      "n": 136
      },
      {
       "y": 2021,
@@ -3167,6 +3181,18 @@
       "n": 154
      },
      {
+      "y": 2019,
+      "v": 47.2,
+      "k": 75,
+      "n": 159
+     },
+     {
+      "y": 2020,
+      "v": 55.9,
+      "k": 76,
+      "n": 136
+     },
+     {
       "y": 2021,
       "v": 50.3,
       "k": 82,
@@ -3222,6 +3248,18 @@
       "n": 154
      },
      {
+      "y": 2019,
+      "v": 36.5,
+      "k": 58,
+      "n": 159
+     },
+     {
+      "y": 2020,
+      "v": 49.3,
+      "k": 67,
+      "n": 136
+     },
+     {
       "y": 2021,
       "v": 53.4,
       "k": 87,
@@ -3262,8 +3300,14 @@
    {
     "id": "eml",
     "label": "AWaRe adopted in the essential medicines list",
-    "def": "Level C–E; asked from 2021.",
+    "def": "Level C–E; asked from 2020.",
     "pts": [
+     {
+      "y": 2020,
+      "v": 25.0,
+      "k": 34,
+      "n": 136
+     },
      {
       "y": 2021,
       "v": 36.2,
@@ -3363,6 +3407,18 @@
       "n": 154
      },
      {
+      "y": 2019,
+      "v": 27.7,
+      "k": 44,
+      "n": 159
+     },
+     {
+      "y": 2020,
+      "v": 36.8,
+      "k": 50,
+      "n": 136
+     },
+     {
       "y": 2021,
       "v": 34.4,
       "k": 56,
@@ -3408,13 +3464,31 @@
    {
     "id": "aware",
     "label": "Awareness work at the top two levels",
-    "def": "Level D–E (not asked in 2018).",
+    "def": "Level D–E. In 2017 and 2018 the question was about human health only.",
     "pts": [
      {
       "y": 2017,
       "v": 27.8,
       "k": 42,
       "n": 151
+     },
+     {
+      "y": 2018,
+      "v": 36.4,
+      "k": 56,
+      "n": 154
+     },
+     {
+      "y": 2019,
+      "v": 38.4,
+      "k": 61,
+      "n": 159
+     },
+     {
+      "y": 2020,
+      "v": 44.9,
+      "k": 61,
+      "n": 136
      },
      {
       "y": 2021,
@@ -3452,6 +3526,9 @@
       "k": 66,
       "n": 183
      }
+    ],
+    "breaks": [
+     2019
     ]
    },
    {
@@ -3469,6 +3546,18 @@
       "y": 2018,
       "v": 79.4,
       "k": 154,
+      "n": 194
+     },
+     {
+      "y": 2019,
+      "v": 82.0,
+      "k": 159,
+      "n": 194
+     },
+     {
+      "y": 2020,
+      "v": 70.1,
+      "k": 136,
       "n": 194
      },
      {

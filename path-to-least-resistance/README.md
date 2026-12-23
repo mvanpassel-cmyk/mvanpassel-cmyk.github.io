@@ -8,6 +8,7 @@ Live: https://mvanpassel-cmyk.github.io/path-to-least-resistance/
 (The old address, `/zone-of-inhibition/`, redirects here and keeps any `#` link.)
 
 Single page (`index.html`) that renders everything from `data.json`. No build step, no libraries.
+The same `data.json` also feeds [The full record](../promises-kept/record/), the second page of Promises Made, Promises Kept.
 
 ## The plate
 

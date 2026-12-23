@@ -7,11 +7,19 @@ const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;","
 const V=c=>"ABCDE".indexOf(c), pc=(a,b)=>Math.round(100*a/b)+"%", col=i=>`var(--l${i})`, tx=i=>i>2?"var(--t3)":"var(--t0)";
 const first=s=>s[1]!=="-"?1:s[2]!=="-"?2:-1, lastI=s=>s[9]!=="-"?9:s[8]!=="-"?8:-1;       // 2018 or 2019 against 2026 or 2025
 const chg=(s)=>{const a=first(s),b=lastI(s);return a<0||b<0?null:V(s[b])-V(s[a])};
+const NUM=["no","one","two","three","four","five","six","seven","eight","nine","ten"], cap=s=>String(s).replace(/^./,x=>x.toUpperCase());
 const fair=()=>H.q.map((q,i)=>q.fair?i:-1).filter(i=>i>=0);
 const art=n=>(/^(Netherlands|Philippines|Gambia|Bahamas|Maldives|Seychelles|Comoros|Congo|Central African Republic|Democratic|Dominican Republic|Republic of|United|Russian|Syrian|Marshall|Solomon|Cook|Lao People)/.test(n)?"The ":"")+E(n);
 async function load(){ if(!H) H=await fetch("data/progress.json").then(r=>{if(!r.ok)throw 0;return r.json()}); }
 
-function sums(isos){let u=0,d=0,n=0; isos.forEach(c=>{const h=H.c[c]; if(h) fair().forEach(i=>{const g=chg(h.s[i]); if(g!=null){n++;if(g>0)u++;if(g<0)d++}})}); return {u,d,n}}
+function sums(isos,Q=fair()){let u=0,d=0,n=0; isos.forEach(c=>{const h=H.c[c]; if(h) Q.forEach(i=>{const g=chg(h.s[i]); if(g!=null){n++;if(g>0)u++;if(g<0)d++}})}); return {u,d,n}}
+
+/* questions that kept their levels but came to cover more or less: name them, and show the result without them */
+function scopeNote(){
+  const sc=fair().filter(i=>H.q[i].scope); if(!sc.length) return "";
+  const x=sums(Object.keys(H.c),fair().filter(i=>!H.q[i].scope)), a=sums(Object.keys(H.c)), t=sc.map(i=>H.q[i].scope);
+  return `<li>The levels stayed the same, but ${NUM[sc.length]||sc.length} of the ${NUM[fair().length]||fair().length} questions came to cover more or less: ${E(t.slice(0,-1).join("; ").replace(/^R/,"r"))}; and ${E(t[t.length-1])}. Without them the picture is much the same: over all countries ${pc(x.u,x.n)} higher and ${pc(x.d,x.n)} lower, against ${pc(a.u,a.n)} and ${pc(a.d,a.n)} with them.</li>`;
+}
 
 async function show(c,group,label){
   last=[c,group,label];
@@ -27,11 +35,12 @@ async function show(c,group,label){
   <div class="phead"><h4 id="pqt"></h4><p class="small muted" id="pqn"></p></div>
   <div id="priver"></div>
   <p class="small muted" id="prd" aria-live="polite"></p>
-  ${mv.length>9?`<div class="pmove"><div><h4>Climbed most</h4><ol>${mv.slice(0,8).map(li).join("")}</ol></div><div><h4>Fell most</h4><ol>${mv.slice(-8).reverse().map(li).join("")}</ol></div></div><p class="small muted">Sum of the steps on the ${F} questions that kept their meaning, from 2018 (or 2019) to 2026 (or 2025). Only countries with at least 7 of them. Choose a name to see that country.</p>`:""}
+  ${mv.length>9?`<div class="pmove"><div><h4>Climbed most</h4><ol>${mv.slice(0,8).map(li).join("")}</ol></div><div><h4>Fell most</h4><ol>${mv.slice(-8).reverse().map(li).join("")}</ol></div></div><p class="small muted">Sum of the steps on the ${NUM[F]||F} questions that kept the same levels, from 2018 (or 2019) to 2026 (or 2025). Only countries with at least 7 of them. Choose a name to see that country.</p>`:""}
   <details class="opts" style="margin-left:0"><summary>How this is measured</summary><ul class="small">
     <li>Source: the <a href="https://amrcountryprogress.org/resources" rel="noopener">data exports of all ten rounds</a>. A round carries the year in which it closed; 2017 is the first one (2016–17). Fewer countries answered in 2020.</li>
-    <li>Question numbers changed in 2022 and 2025; questions are matched on their content. For the 2017 to 2026 questionnaires we compared the wording of the levels. ${F} questions kept their meaning from 2018 on. In the grid, a line between two years marks a change in meaning, so do not compare across it.</li>
-    <li>A higher level is what a country reports, not what an outsider has checked. For an outside view, see the <a href="../jee-good-practices/#/progress/${E(c.iso)}">JEE progress of ${E(c.n)}</a>.</li></ul></details>`;
+    <li>Question numbers changed in 2022 and 2025; questions are matched on their content. For the 2017 to 2026 questionnaires we compared the wording of the levels. ${cap(NUM[F]||F)} questions kept the same levels from 2018 on. In the grid, a line between two years marks a change in meaning, so do not compare across it.</li>
+    ${scopeNote()}
+    <li>A higher level is what a country reports, not what an outsider has checked. For an outside view, see the <a href="../jee-good-practices/#/progress/${E(c.iso)}">JEE progress of ${art(c.n).replace(/^The /,"the ")}</a>.</li></ul></details>`;
   el.querySelectorAll(".lk").forEach(b=>b.onclick=()=>pick(b.dataset.iso));
   grid(me); river(me,group,c);
 }
