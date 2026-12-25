@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tree of Lute</title>
+<meta name="description" content="An illustrated family tree of the guitar and its relatives: 38 instruments in an oak, from a Babylonian clay tablet to the electric guitar. Pick one to see its line of descent, photo, route and source.">
+<link rel="icon" type="image/png" sizes="32x32" href="/logos/tree-of-lute-32.png">
+<link rel="icon" type="image/svg+xml" href="/logos/tree-of-lute.svg">
+<link rel="apple-touch-icon" href="/logos/tree-of-lute-180.png">
+<meta name="apple-mobile-web-app-title" content="Tree of Lute">
+<meta name="theme-color" content="#1f2f29">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tree of Lute">
+<meta property="og:description" content="The descent of the guitar and its kin, from a Babylonian tablet to the amplifier.">
+<meta property="og:url" content="https://mvanpassel-cmyk.github.io/tree-of-lute/">
+<meta property="og:image" content="https://mvanpassel-cmyk.github.io/tree-of-lute/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* A print on a green cabinet table. Paper, black-brown ink and one red ink for lines of descent. The plate keeps its paper in dark mode too. */
+:root{color-scheme:light;--paper:#eee3cb;--card:#f7f0de;--ink:#2a1f16;--soft:#5d4b39;--red:#a8321f;--desk:#1f2f29;--desk2:#17231f;--rule:#2a1f1659;
+--fell:'IM Fell DW Pica','Old Standard TT',Georgia,serif;--std:'Old Standard TT','IM Fell DW Pica',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk) radial-gradient(120% 60rem at 50% 0,#2c4139,var(--desk) 60%,var(--desk2)) no-repeat;color:var(--ink);font:18px/1.5 var(--fell);overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:.18em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+img{display:block;max-width:100%}
+.paper{position:relative;background:var(--paper) url(img/paper.jpg);box-shadow:0 1px 0 #fff6 inset,0 18px 50px #0009,0 2px 6px #0006}
+.paper:not(.card)::after{content:"";position:absolute;inset:clamp(6px,1vw,14px);border:1px solid #7a5c3a40;box-shadow:0 0 0 1px #fff5,inset 0 0 0 1px #fff4;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.desk{max-width:1580px;margin:auto;padding:clamp(8px,2vw,30px);display:grid;gap:clamp(14px,2vw,30px)}
+.plate{padding:clamp(16px,2.6vw,38px) clamp(12px,2.2vw,34px) clamp(16px,2.4vw,34px)}
+.plate header{text-align:center;padding-bottom:clamp(12px,1.8vw,24px)}
+.top{display:flex;justify-content:space-between;font:italic 17px/1.2 var(--fell);padding:0 .3em clamp(8px,1.4vw,18px)}
+h1 img{width:min(100%,860px);height:auto;margin:auto}
+.sub{font:italic clamp(19px,2.1vw,26px)/1.25 var(--fell);margin-top:.35em;text-wrap:balance}
+.how{max-width:44em;margin:.7em auto 0;color:var(--soft);text-wrap:pretty}
+.try{margin-top:.55em}
+.try button{border-bottom:1px solid var(--red);line-height:1.2;padding:10px 0 1px;margin:0 .45em}
+.try button:hover{color:var(--red)}
+</style>
+<main class="desk">
+<article class="paper plate" id="plate">
+  <header>
+    <div class="top"><span>Tree of Things</span><span>Plate I</span></div>
+    <h1><img src="img/title.webp" width="1960" height="247" alt="Tree of Lute"></h1>
+    <p class="sub">The descent of the guitar and its kin, from a Babylonian tablet to the amplifier</p>
+    <p class="how">Height is time, with today at the top. Left to right is west to east, so every sideways branch is a journey. Pick an instrument and its line runs down to the root.</p>
+    <p class="try">Start with<button data-go="electric">Electric guitar</button><button data-go="ukulele">ʻUkulele</button><button data-go="shamisen">Shamisen</button><button data-go="cumbus">Cümbüş</button></p>
+  </header>
+<style>
+.scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#7a5c3a88 transparent}
+.tree{position:relative;width:100%;min-width:660px;aspect-ratio:1256/2644;container-type:inline-size;overflow:hidden}
+.oak,.frame,.over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.oak{transition:opacity .6s}
+.frame text{font-family:var(--std);fill:var(--ink)}
+.yr,.rg{position:absolute;font:13px/1 var(--std);font-size:clamp(10.5px,1.12cqw,14px);color:var(--ink);transform:translate(-50%,-50%);white-space:nowrap;text-align:center}
+.rg{font:italic 15px/1 var(--fell);font-size:clamp(12px,1.36cqw,17px)}
+.s{position:absolute;pointer-events:none;transition:opacity .5s}
+.s>img{width:100%;height:auto;pointer-events:auto;transition:transform .28s cubic-bezier(.2,.8,.3,1.2);transform-origin:50% 100%}
+.s:hover>img,.s:focus-visible>img{transform:scale(1.05)}
+.s:focus-visible{outline-offset:5px}
+.n{position:absolute;left:50%;top:100%;transform:translateX(-50%);pointer-events:auto;text-align:center;white-space:nowrap;line-height:1.05;padding:.1em .3em .2em;
+text-shadow:0 0 2px var(--paper),0 0 2px var(--paper),1px 1px 1px var(--paper),-1px 1px 1px var(--paper),1px -1px 1px var(--paper),-1px -1px 1px var(--paper),0 2px 3px var(--paper),0 -2px 3px var(--paper),2px 0 3px var(--paper),-2px 0 3px var(--paper),0 0 6px var(--paper),0 0 6px var(--paper)}
+.n b{display:block;font-weight:400;font-size:clamp(12.5px,1.56cqw,19px)}
+.n i{display:none;font:italic 13px/1.1 var(--fell);font-size:clamp(12px,1.13cqw,14px);color:var(--soft)}
+@container (min-width:940px){.n i{display:block}}
+.s:hover .n b,.s.on.me .n b{color:var(--red)}
+.vine{fill:none;stroke:var(--red);stroke-width:2.7;stroke-linecap:round;stroke-dasharray:.1 7.2;transition:opacity .5s}
+.vdot{fill:var(--paper);stroke:var(--red);stroke-width:2;transition:opacity .5s}
+.has .oak{opacity:.30}.has .s{opacity:.13}.has .s.on{opacity:1}.has .s.kid{opacity:.72}
+.has .v{opacity:.10}.has .v.on{opacity:1}
+.ln{fill:none;stroke-linejoin:round}
+.ln.c{stroke:var(--paper);stroke-width:11;opacity:.8}
+.ln.r{stroke:var(--red);stroke-width:4.6}
+.ln.a{stroke-dasharray:1;stroke-dashoffset:1;animation:grow var(--t) linear var(--d) forwards}
+.ln.q{stroke-dasharray:.1 11;stroke-linecap:round;stroke-width:5;opacity:0;animation:show .35s linear var(--d) forwards}
+.ln.c.q{stroke-dasharray:none;stroke-width:11;animation-name:showc}
+@keyframes grow{to{stroke-dashoffset:0}}@keyframes show{to{opacity:1}}@keyframes showc{to{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.ln.a{stroke-dashoffset:0}.ln.q{opacity:1}}
+</style>
+  <div class="scroll" id="scroll"><div class="tree" id="tree">
+    <img class="oak" alt="" src="img/tree-2x.webp" srcset="img/tree-1x.webp 1256w,img/tree-2x.webp 2512w" sizes="(min-width:1180px) 1100px,(min-width:700px) 95vw,660px">
+    <svg class="frame" id="frame" viewBox="0 0 1256 2644" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <svg class="over" id="over" viewBox="0 0 1256 2644" preserveAspectRatio="none" aria-hidden="true"><g id="vines"></g><g id="line"></g></svg>
+  </div></div>
+</article>
+<style>
+.card{padding:28px 28px 30px;background:linear-gradient(#f8f1df,#f2e7cf);align-self:start}
+.card h2{font:400 31px/1.05 var(--fell)}
+.lat{font:italic 19px/1.2 var(--fell);color:var(--soft)}
+.card .ph{margin:0 0 14px}
+.card .ph img{width:100%;height:clamp(320px,38vh,340px);object-fit:cover}
+.card .ph.ls img{height:auto}.card .ph.gh{background:none}.card .ph.gh img{padding:10px 0;object-fit:contain}
+.meta{font:15px/1.35 var(--std);margin:.35em 0 .7em}
+.card p.tx{font-size:18px;line-height:1.45}
+.rel{margin:.8em 0 0;border-top:1px solid var(--rule);padding-top:.7em;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2em .8em;font-size:16.5px;line-height:1.35}
+.rel dt{font-style:italic;color:var(--soft)}
+.rel button{border-bottom:1px solid var(--red);line-height:1.15;padding:2px 0 0}
+.rel button:hover{color:var(--red)}
+.map{width:100%;height:auto;margin-top:14px;border:1px solid var(--rule);background:#e6dcc3}
+.map path,.map circle{vector-effect:non-scaling-stroke}.map .land{fill:#f4ecd7;stroke:var(--ink);stroke-width:.6;stroke-linejoin:round}
+.map .rt{fill:none;stroke:var(--red);stroke-width:1.7}.map .rt.d{stroke-dasharray:.1 3.8;stroke-linecap:round;stroke-width:2.1}
+.map .bw{fill:none;stroke:var(--red);stroke-width:1.3;stroke-dasharray:.1 3.4;stroke-linecap:round;opacity:.75}
+.map circle{fill:var(--card);stroke:var(--red);stroke-width:1.3}.map circle.e{fill:var(--red)}
+.src{font:14.5px/1.4 var(--std);color:var(--soft);margin-top:12px}
+.two{margin-top:14px}.two img{width:100%;max-height:330px;object-fit:cover}.two figcaption{font:italic 15.5px/1.3 var(--fell);margin-top:5px;color:var(--soft)}
+.x{position:absolute;z-index:2;right:12px;top:10px;width:44px;height:44px;text-align:center;font:26px/42px var(--std);background:var(--card);border-radius:50%}
+.x:hover{color:var(--red)}
+.key h2{font:400 26px/1.1 var(--fell);margin-bottom:.35em}
+.key ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1em 1em}
+.key li{display:flex;align-items:center;gap:.45em;line-height:1.2;padding:3px 0;font-size:17px}
+.key svg{flex:none;width:34px;height:34px}
+.key .w{grid-template-columns:minmax(0,1fr);margin-top:.5em;border-top:1px solid var(--rule);padding-top:.6em}
+@media (min-width:1180px){.desk{grid-template-columns:minmax(0,1fr) 348px}.card{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:thin}.card.spec .key{display:none}.card:not(.spec) .x{display:none}}
+@media (max-width:1179px){
+ .card .key ul{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}.card .key .w{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+ .desk>.card{order:-1;display:none}
+ .sheetup{position:fixed;z-index:9;left:0;right:0;bottom:0;max-height:min(64vh,640px);overflow-y:auto;padding:18px clamp(16px,4vw,34px) calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px #000a;animation:up .32s cubic-bezier(.2,.8,.3,1)}
+ .sheetup .in{display:grid;grid-template-columns:minmax(120px,30%) minmax(0,1fr);gap:0 22px;max-width:900px;margin:auto}
+ .sheetup .ph{grid-row:1/9;align-self:start;margin:0}.sheetup .ph img{height:auto;max-height:52vh}.sheetup h2{padding-right:40px}
+ .sheetup .map,.sheetup .two,.sheetup .src{grid-column:1/-1}
+}
+@media (max-width:520px){.sheetup .in{grid-template-columns:104px minmax(0,1fr);gap:0 14px}.sheetup .ph{grid-row:1/4;align-self:start}.sheetup .tx,.sheetup .rel,.sheetup .src{grid-column:1/-1}.sheetup .tx{margin-top:10px}}
+@keyframes up{from{transform:translateY(100%)}}
+.inkey{display:none}
+@media (max-width:1179px){.inkey{display:block;padding:clamp(14px,2.4vw,26px)}.inkey .key ul{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.inkey .key .w{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+</style>
+<aside class="paper card" id="card" aria-live="polite"></aside>
+<section class="paper inkey" id="inkey" aria-label="Key"></section>
+</main>
+<style>
+.lower{max-width:1580px;margin:0 auto;padding:0 clamp(8px,2vw,30px) clamp(16px,3vw,40px)}
+.page{padding:clamp(22px,3.6vw,56px) clamp(18px,4vw,64px)}
+.page h2{font:400 clamp(28px,3.4vw,42px)/1.08 var(--fell);text-wrap:balance}
+.lead{max-width:38em;margin-top:.5em}
+.grp{border-top:3px double var(--ink);margin-top:clamp(26px,3.4vw,46px);padding-top:14px;display:grid;gap:4px 34px}
+.grp h3{font:400 27px/1.1 var(--fell)}.grp h3 i{display:block;font-size:19px;color:var(--soft)}
+.grp>div>p{font-size:17px;line-height:1.4;color:var(--soft);margin-top:.5em;max-width:34em}
+.ents{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:28px 32px;margin-top:14px}
+.ent{--w:112px;display:grid;grid-template-columns:var(--w) minmax(0,1fr);gap:0 18px;align-items:start}
+.ent>button{display:block;width:var(--w)}
+.ent>button img{width:100%;height:auto}
+@media (max-width:520px){.ent{--w:96px;gap:0 14px}}
+.ent h4{font:400 21px/1.1 var(--fell);margin:0}.ent h4 button:hover{color:var(--red)}
+.ent h4+p{font:italic 16.5px/1.25 var(--fell);color:var(--soft)}
+.ent .d{font:15px/1.35 var(--std);margin:.15em 0 .3em}
+.ent .t{font-size:16.5px;line-height:1.42}
+.ent .c{font:14px/1.35 var(--std);color:var(--soft);margin-top:.45em}
+@media (min-width:1100px){.grp{grid-template-columns:230px minmax(0,1fr)}.ents{margin-top:4px}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:34px 56px;margin-top:clamp(34px,4vw,60px);border-top:3px double var(--ink);padding-top:clamp(20px,2.4vw,32px)}
+.cols h2{font-size:clamp(25px,2.6vw,32px);margin-bottom:.5em}
+.cols dt{font-size:20px;margin-top:.75em;line-height:1.2}.cols dd{font-size:17px;line-height:1.45}
+.cols ul{list-style:none;font-size:17px;line-height:1.35}.cols li{padding:.24em 0}.cols li span{color:var(--soft);font-style:italic}
+.cols p{font-size:17px;line-height:1.45}.cols p+p{margin-top:.7em}
+</style>
+<div class="lower"><section class="paper page">
+  <h2>Explanation of the plate</h2>
+  <p class="lead">Every engraving above was made from one of these photographs. The Latin names are a joke, apart from one: scholars of the Renaissance really did call the lute testudo.</p>
+  <div id="ents"></div>
+  <div class="cols">
+    <div><h2>Where the tree is guessing</h2><p>Things are not species. They have no DNA, and they borrow from each other all the time. The pale limbs mark the places where nobody knows for certain.</p><dl id="doubts"></dl></div>
+    <div><h2>Sources</h2><ul id="sources"></ul></div>
+    <div><h2>Pictures</h2><p>Most photographs come from the open collections of the Metropolitan Museum of Art and the Cleveland Museum of Art (CC0). Six come from Wikimedia Commons; their makers and licences are named with each entry. The licences: <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">3.0</a> and <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">4.0</a>.</p><p>For the plate the instruments were cut out, turned upright, hatched and tinted. Engravings made from CC BY-SA photographs carry the same licence. Hoddu, biwa, vihuela and rajão were black-and-white photographs, so their colours are ours. Nothing is to scale.</p>
+    <h2 style="margin-top:1.1em">Plates to follow</h2><ul id="next"></ul></div>
+  </div>
+</section></div>
+<script src="geo.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), W=GEO.W, H=GEO.H, tree=$('tree');
+const REG={am:['Americas','#d6764f'],eu:['Europe','#7fa38b'],af:['Africa','#e2b452'],me:['West and Central Asia','#b0b060'],sa:['South Asia','#eca04c'],se:['Southeast Asia','#5fa595'],ea:['East Asia','#d2606a'],pa:['Pacific','#77b0b8']};
+const ids=Object.keys(GEO.pos).sort((a,b)=>GEO.pos[b][6]-GEO.pos[a][6]);
+for(const k in ITEMS){ITEMS[k].kids=[];ITEMS[k].lent=[];}
+for(const k in ITEMS){for(const [p] of ITEMS[k].from)ITEMS[p].kids.push(k);for(const [p,w] of ITEMS[k].borrow||[])ITEMS[p].lent.push([k,w]);}
+
+// frame: the border is the ruler, one bar per century (per five centuries before the year 1000)
+{
+  const Y=GEO.bars.filter(b=>b[0]!==1950), x0=8,x1=52; let s='',f='';
+  const top=24,bot=H-24; 
+  s+=`<rect x="${x0}" y="8" width="${W-2*x0}" height="${H-16}" fill="none" stroke="#2a1f16" stroke-width="2.4"/><rect x="${x1}" y="46" width="${W-2*x1}" height="${H-92}" fill="none" stroke="#2a1f16" stroke-width="1.5"/><rect x="${x1-7}" y="39" width="${W-2*x1+14}" height="${H-78}" fill="none" stroke="#2a1f16" stroke-width="1"/>`;
+  const e=[46,...Y.map(b=>b[1]),H-46];
+  for(let i=0;i<e.length-1;i++) if(i%2){for(const x of [x1-7,W-x1])s+=`<rect x="${x}" y="${e[i]}" width="7" height="${e[i+1]-e[i]}" fill="#2a1f16"/>`;}
+  $('frame').innerHTML=s;
+  const lab={2000:'2000',1950:'1950',1900:'1900',1800:'1800',1700:'1700',1600:'1600',1500:'1500',1400:'1400',1300:'1300',1000:'1000',500:'500','1':'1 CE','-1000':'1000<br>BCE','-2000':'2000<br>BCE'};
+  for(const [y,p] of GEO.bars) if(lab[y]) for(const x of [27,W-27]) f+=`<span class="yr" style="left:${x/W*100}%;top:${p/H*100}%">${lab[y]}</span>`;
+  for(const [n,x] of [['Hawaiʻi',116],['The Americas',300],['Europe',566],['Middle East',760],['India',934],['China',1052],['Japan',1144]]) f+=`<span class="rg" style="left:${x/W*100}%;top:${24/H*100}%">${n}</span>`;
+  for(const [n,x] of [['West Africa',290],['Egypt',520],['Mesopotamia',756],['Gandhara',940],['China',1052],['Japan',1144]]) f+=`<span class="rg" style="left:${x/W*100}%;top:${(H-23)/H*100}%">${n}</span>`;
+  tree.insertAdjacentHTML('beforeend',f);
+}
+// borrowed traits: red dots that jump from branch to branch
+const VINES=[['biwa','shamisen','M1156 1750C1192 1684 1196 1514 1174 1420'],['banjo','cumbus','M352 436C400 212 540 142 684 188'],['mandolin','bouzouki','M660 752C676 672 664 584 628 518'],['vihuela','baroque','M414 1212C418 1174 432 1156 458 1162'],['ukulele','lapsteel','M116 392C110 352 122 328 150 322'],['lapsteel','electric','M212 262C222 240 230 240 240 258']];
+$('vines').innerHTML=VINES.map(([a,b,d])=>{const e=d.match(/([\d.]+) ([\d.]+)$/);return `<g class="v" data-a="${a}" data-b="${b}"><path class="vine" d="${d}"/><circle class="vdot" cx="${e[1]}" cy="${e[2]}" r="4.6"/></g>`}).join('');
+
+// the specimens
+tree.insertAdjacentHTML('beforeend',ids.map(k=>{const [l,t,w,iw,ih]=GEO.pos[k],o=ITEMS[k],lazy=GEO.pos[k][6]>900;return `<button class="s" id="s-${k}" data-go="${k}" style="left:${l}%;top:${t}%;width:${w}%"${k==='testudo'?' aria-label="Testudo, a tortoise"':''}><img src="img/s/${k}.webp" width="${iw}" height="${ih}" alt=""${lazy?' loading="lazy"':''} style="clip-path:polygon(${GEO.hit[k]})"><span class="n"><b>${esc(o.name)}</b>${k==='testudo'?'':`<i>${esc(o.tag||o.where+', '+o.when)}</i>`}</span></button>`}).join(''));
+
+// key
+const leaf=c=>`<svg viewBox="-20 -42 40 46" aria-hidden="true"><path d="M0 2C0-2 0-4 0-6C-4-6-7-8-6-11C-10-10-14-13-11-17C-15-17-17-22-12-24C-15-27-13-31-8-30C-9-35-4-39 0-40C4-39 9-35 8-30C13-31 15-27 12-24C17-22 15-17 11-17C14-13 10-10 6-11C7-8 4-6 0-6" fill="${c}" stroke="#2a1f16" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 2V-37M0-11L-7-15M0-11L7-15M0-19L-9-22M0-19L9-22M0-27L-6-30M0-27L6-30" fill="none" stroke="#2a1f16" stroke-width=".9"/></svg>`;
+const KEY=`<div class="key"><h2>Key to the plate</h2><ul>${Object.values(REG).map(([n,c])=>`<li>${leaf(c)}${n}</li>`).join('')}</ul><ul class="w">
+<li><svg viewBox="0 0 34 34"><path d="M17 33V9M17 24L25 17M17 18L10 11" stroke="#2a1f16" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Bare twig: the tradition broke off</li>
+<li><svg viewBox="0 0 34 34"><path d="M10 33C11 22 10 12 14 2M24 33C25 22 24 12 27 2" stroke="#2a1f16" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/></svg>Pale limb: descent disputed</li>
+<li><svg viewBox="0 0 34 34"><path d="M3 30C8 6 20 4 28 10" class="vine" style="stroke-dasharray:.1 5.4"/><circle cx="28" cy="10" r="3.6" class="vdot"/></svg>Red dots: borrowed, not inherited</li></ul></div>`;
+$('card').innerHTML=KEY; $('inkey').innerHTML=KEY;
+
+// little route map
+const mx=([lo,la])=>[(lo+170)/350*640,(72-la)/114*640*114/350];
+function arc(a,b){const [x1,y1]=mx(a),[x2,y2]=mx(b),d=Math.hypot(x2-x1,y2-y1);return `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${((x1+x2)/2).toFixed(1)} ${((y1+y2)/2-d*.2-3).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`}
+function lineage(k){const o=[k];let c=k;while(ITEMS[c].from.length){c=ITEMS[c].from[0][0];o.unshift(c)}return o}
+function map(k){const L=lineage(k),pts=[...L,...(ITEMS[k].borrow||[]).map(b=>b[0])].map(j=>mx(ITEMS[j].at)),X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),A=208/640;
+ let w=Math.min(640,Math.max(236,(Math.max(...X)-Math.min(...X))*1.32,(Math.max(...Y)-Math.min(...Y)+34)*1.3/A)),cx=(Math.max(...X)+Math.min(...X))/2,cy=(Math.max(...Y)+Math.min(...Y))/2-6;
+ const z=w/640,vx=Math.min(640-w,Math.max(0,cx-w/2)),vy=Math.min(208-w*A,Math.max(0,cy-w*A/2));
+ let s='';for(let i=1;i<L.length;i++){const sure=ITEMS[L[i]].from[0][1];s+=`<path class="rt${sure?'':' d'}" d="${arc(ITEMS[L[i-1]].at,ITEMS[L[i]].at)}"/>`}
+ for(const [b] of ITEMS[k].borrow||[])s+=`<path class="bw" d="${arc(ITEMS[b].at,ITEMS[k].at)}"/>`;
+ for(const j of L){const [x,y]=mx(ITEMS[j].at);s+=`<circle class="${j===k?'e':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((j===k?5.5:3.6)*z).toFixed(2)}"/>`}
+ return `<svg class="map" viewBox="${[vx,vy,w,w*A].map(n=>n.toFixed(1)).join(' ')}" role="img" aria-label="Route: ${esc(L.map(j=>ITEMS[j].where).join(', '))}"><path class="land" d="${GEO.land}"/>${s}</svg>`}
+
+const link=k=>`<button data-go="${k}">${esc(ITEMS[k].name)}</button>`;
+function sheet(k){const o=ITEMS[k],p=GEO.ph[k];let r='';
+ if(o.from.length)r+=`<dt>Descends from</dt><dd>${o.from.map(([p,s,n])=>esc(n||'')+link(p)+(s?'':' (disputed)')).join(', ')}</dd>`;
+ if(o.borrow)r+=`<dt>Borrowed</dt><dd>${o.borrow.map(([p,w])=>`${esc(w)}, from the ${link(p)}`).join('; ')}</dd>`;
+ if(o.kids.length)r+=`<dt>Gave rise to</dt><dd>${o.kids.map(link).join(', ')}</dd>`;
+ if(o.lent.length)r+=`<dt>Lent to</dt><dd>${o.lent.map(([p])=>link(p)).join(', ')}</dd>`;
+ return `<button class="x" data-close aria-label="Close">×</button><div class="in"><figure class="ph${p?p[0]>p[1]?' ls':'':' gh'}">${p?`<img src="img/p/${k}.jpg" width="${p[0]}" height="${p[1]}" alt="${esc(o.name)}: ${esc(o.shows)}">`:`<img src="img/s/${k}.webp" alt="Dashed outline of a lute with a question mark">`}</figure><h2 tabindex="-1">${esc(o.name)}</h2><p class="lat">${esc(o.latin)}</p><p class="meta">${esc(o.where)}${o.when?', '+esc(o.when):''}</p><p class="tx">${esc(o.text)}</p>${r?`<dl class="rel">${r}</dl>`:''}${o.at?map(k):''}<p class="src">${esc(o.shows)}<br><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.credit)}</a></p>${o.two?`<figure class="two"><img src="img/p/${o.two[0]}.jpg" alt="" loading="lazy"><figcaption>${esc(o.two[1])}</figcaption></figure>`:''}</div>`}
+
+let cur=null,up=null; const wide=matchMedia('(min-width:1180px)');
+function draw(k){let t=0,c='',r='';const v=1500;for(const i of GEO.path[k]||[]){const [d,q,len]=GEO.seg[i],T=Math.max(.12,len/v),st=`--d:${t.toFixed(2)}s;--t:${T.toFixed(2)}s`;
+  if(q){c+=`<path class="ln c q" d="${d}" style="${st}"/>`;r+=`<path class="ln r q" d="${d}" style="${st}"/>`}else{c+=`<path class="ln c a" pathLength="1" d="${d}" style="${st}"/>`;r+=`<path class="ln r a" pathLength="1" d="${d}" style="${st}"/>`}t+=T}
+ $('line').innerHTML=c+r}
+function pick(k,jump){
+ if(!ITEMS[k])return clear();
+ cur=k;const L=new Set(lineage(k)),o=ITEMS[k];for(const [p] of o.from)L.add(p);for(const [p] of o.borrow||[])L.add(p);
+ tree.classList.toggle('has',k!=='testudo');
+ for(const e of tree.querySelectorAll('.s')){const j=e.dataset.go;e.classList.toggle('on',L.has(j));e.classList.toggle('me',j===k);e.classList.toggle('kid',o.kids.includes(j)||o.lent.some(x=>x[0]===j));e.setAttribute('aria-pressed',j===k)}
+ for(const g of tree.querySelectorAll('.v'))g.classList.toggle('on',g.dataset.a===k||g.dataset.b===k);
+ draw(k);
+ if(wide.matches){up?.remove();up=null;const c=$('card');c.classList.add('spec');c.innerHTML=sheet(k);c.scrollTop=0}
+ else{if(!up){up=document.createElement('aside');up.className='paper card sheetup';document.body.append(up)}up.innerHTML=sheet(k);up.scrollTop=0}
+ try{history.replaceState(null,'','#'+k)}catch(e){}
+ if(jump)show(k)}
+function show(k){const e=$('s-'+k),r=e.getBoundingClientRect(),vh=innerHeight,free=wide.matches?vh:vh*.42,m=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+ scrollTo({top:scrollY+r.top+r.height/2-free/2,behavior:m});const s=$('scroll'),q=s.getBoundingClientRect();if(s.scrollWidth>s.clientWidth+4)s.scrollTo({left:s.scrollLeft+r.left+r.width/2-q.left-q.width/2,behavior:m})}
+function clear(){cur=null;tree.classList.remove('has');for(const e of tree.querySelectorAll('.s,.v')){e.classList.remove('on','me','kid');e.removeAttribute('aria-pressed')}$('line').innerHTML='';up?.remove();up=null;const c=$('card');c.classList.remove('spec');c.innerHTML=KEY;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const k=b.dataset.go,inTree=b.classList.contains('s');if(inTree&&cur===k)return clear();pick(k,!inTree||!wide.matches);return}
+ if(e.target.closest('[data-close]'))return clear();if(cur&&e.target.closest('#tree'))clear()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const k=cur;clear();$('s-'+k)?.focus({preventScroll:true})}});
+wide.addEventListener('change',()=>{const k=cur;clear();if(k)pick(k)});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(ITEMS[k]&&k!==cur)pick(k,true)});
+
+// lists below the plate
+$('ents').innerHTML=GROUPS.map(([g,n,t],i)=>`<section class="grp"><div><h3>${g}<i>${n}</i></h3>${t?`<p>${esc(t)}</p>`:''}</div><div class="ents">${Object.entries(ITEMS).filter(([,o])=>o.g===i).map(([k,o])=>`<article class="ent"><button data-go="${k}" aria-label="Show ${esc(o.name)} on the plate"><img src="${GEO.ph[k]?`img/t/${k}.jpg`:`img/s/${k}.webp`}" alt="" loading="lazy"></button><div><h4>${link(k)}</h4><p>${esc(o.latin)}</p><p class="d">${esc(o.where)}, ${esc(o.when)}</p><p class="t">${esc(o.text)}</p><p class="c">${esc(o.shows)} <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.credit)}</a></p></div></article>`).join('')}</div></section>`).join('');
+$('doubts').innerHTML=DOUBTS.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+$('sources').innerHTML=SOURCES.map(([a,b,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a><br><span>${esc(b)}</span></li>`).join('');
+$('next').innerHTML=NEXT.map(([a,b])=>`<li>${esc(a)}, <span>${esc(b)}</span></li>`).join('');
+const s0=$('scroll');if(s0.scrollWidth>s0.clientWidth+4)s0.scrollLeft=(s0.scrollWidth-s0.clientWidth)*.12;
+const h0=location.hash.slice(1);if(ITEMS[h0])pick(h0,true);
+}
+</script>
+<script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
