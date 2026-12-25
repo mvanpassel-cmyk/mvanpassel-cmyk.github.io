@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chronotype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A history quiz: put eight events in the order they happened. Dutch history, world history, science, or all three.">
+<link rel="icon" type="image/png" sizes="32x32" href="/logos/chronotype-32.png">
+<link rel="icon" type="image/svg+xml" href="/logos/chronotype.svg">
+<link rel="apple-touch-icon" href="/logos/chronotype-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<style>
+/* Print shop logic: every edition is one ink (Netherlands magenta, world cyan, science yellow), text is the
+   black plate on top. A card in the right place prints in register; a miss prints out of register. */
+:root{
+  color-scheme:light;
+  --paper:#f5f7f7; --ink:#1d1d1b; --quiet:#596064; --line:#c9cfd1; --panel:#fff;
+  --m:#e6007e; --c:#00a3e0; --y:#ffe600; --blend:multiply;
+  --wide:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --tall:"Sofia Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;
+  --axis:52px;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#16181b;--ink:#f0f1ed;--quiet:#a3abb0;--line:#3b4146;--panel:#1f2226;--blend:screen}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.45 var(--wide);min-height:100dvh}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nl{--i:var(--m);--i2:var(--c);--i3:var(--y)} .w{--i:var(--c);--i2:var(--y);--i3:var(--m)} .s{--i:var(--y);--i2:var(--m);--i3:var(--c)}
+.page{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+
+/* ---------- start ---------- */
+#home{padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:40px}
+#home h1{font:800 clamp(82px,25.5vw,206px)/.74 var(--tall);letter-spacing:-.022em;margin:0 0 0 -.03em;padding-top:.09em}
+.plate{position:relative;height:clamp(104px,26vw,168px);margin:22px 0 0;isolation:isolate}
+.plate i{position:absolute;top:0;height:62%;width:clamp(3px,.8vw,6px);margin-left:-1.5px;background:var(--i);mix-blend-mode:var(--blend);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.plate i.w{top:19%} .plate i.s{top:38%}
+.plate i.off{transform:scaleY(.06)}
+.ticks{position:relative;height:22px;border-top:2px solid var(--ink);font-size:13px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.lead{font-size:clamp(21px,5.4vw,27px);line-height:1.24;margin:22px 0 20px;max-width:23em;text-wrap:balance}
+.editions{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin:0;padding:0}
+.editions label{position:relative;cursor:pointer;display:flex;flex-direction:column;gap:7px;padding:10px 8px 9px;font-weight:600;font-size:15px;line-height:1.1}
+.editions label+label{border-left:2px solid var(--ink)}
+.editions input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.editions .sw{display:flex;height:20px}
+.editions .sw b{flex:1;background:var(--i);transition:height .2s;height:6px;align-self:flex-end}
+.editions input:checked~.sw b{height:20px}
+.editions label:has(input:checked){background:var(--ink);color:var(--paper)}
+.editions label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px;z-index:1}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.btn{display:block;text-align:left;padding:13px 15px 14px;border:2px solid var(--ink);min-height:52px}
+.btn b{display:block;font:800 31px/1 var(--tall);letter-spacing:-.005em}
+.btn span{display:block;font-size:14.5px;line-height:1.25;margin-top:4px}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn:active{transform:translateY(1px)}
+.foot{margin:26px 0 0;font-size:14.5px;color:var(--quiet);max-width:36em}
+
+/* ---------- game ---------- */
+#game{display:flex;flex-direction:column;min-height:100dvh}
+.bar{display:flex;align-items:baseline;gap:16px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:8px;font-size:15px;font-variant-numeric:tabular-nums}
+.bar button{font:800 25px/1 var(--tall);letter-spacing:-.01em;margin-right:auto;padding:6px 0}
+.bar b{font-weight:700}
+.track{position:relative;flex:1;padding:4px 0 26px}
+.track::before{content:"";position:absolute;left:calc(var(--axis)/2 - 1px);top:0;bottom:12px;width:2px;background:var(--ink)}
+.slot{position:relative;display:flex;align-items:center;width:100%;min-height:38px;text-align:left;font-size:15px;font-weight:600;color:var(--quiet)}
+.slot svg{flex:none;width:var(--axis);height:24px;position:relative}
+.slot svg circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.slot svg path{stroke:var(--ink);stroke-width:1.6}
+.slot .say{opacity:.0;padding-left:2px}
+.slot.end .say{opacity:1}
+.slot::after{content:"";position:absolute;left:var(--axis);right:0;top:50%;height:0;background:var(--i);z-index:-1;transition:height .12s,top .12s}
+.slot.hot,.slot:focus-visible{color:#1d1d1b}
+.slot.hot .say,.slot:focus-visible .say{opacity:1}
+.slot.hot::after,.slot:focus-visible::after{height:32px;top:calc(50% - 16px)}
+.slot.hot .say,.slot:focus-visible .say{padding-left:10px}
+@media (hover:hover){.slot:hover{color:#1d1d1b}.slot:hover .say{opacity:1;padding-left:10px}.slot:hover::after{height:32px;top:calc(50% - 16px)}}
+.track.shut .slot{min-height:10px;height:10px;pointer-events:none;visibility:hidden}
+.row{position:relative;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:3px 0 3px 8px}
+.yr{position:relative;isolation:isolate;display:inline-block;min-width:80px;text-align:center;padding:5px 9px 4px;font:800 32px/1 var(--tall);color:#1d1d1b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yr::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--i);transition:box-shadow .25s}
+.missed .yr::before{box-shadow:5px 4px 0 var(--i2),-4px -4px 0 var(--i3)}
+.yr.long{font-size:23px;padding:9px 8px 8px}
+.row .ti{font-size:16px;line-height:1.24;text-wrap:pretty;font-weight:400}
+.row.new .ti{font-weight:700}
+.row .miss{display:inline-block;color:var(--quiet);font-weight:400;font-size:14px}
+.dock{position:sticky;bottom:0;z-index:5;background:var(--paper);padding-bottom:calc(14px + env(safe-area-inset-bottom));padding-top:2px}
+.dock::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px;background:linear-gradient(to top,var(--paper),transparent);pointer-events:none}
+.card{position:relative;background:var(--i);color:#1d1d1b;padding:15px 16px 14px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.card p{margin:0}
+.card .ti{font-weight:700;font-size:clamp(20px,5.3vw,25px);line-height:1.15;text-wrap:balance}
+.card .hint{font-size:14.5px;display:flex;justify-content:space-between;gap:12px}
+.card .hint span+span{white-space:nowrap}
+.card.drag{cursor:grabbing;z-index:9;opacity:.94}
+.told{border-top:3px solid var(--ink);padding-top:12px;display:grid;gap:9px}
+.told p{margin:0}
+.told .verdict{font:800 34px/1 var(--tall)}
+.told .story{font-size:17px;max-width:42em;text-wrap:pretty}
+.told .btn{padding:12px 15px 11px;justify-self:stretch;text-align:center}
+.told .btn b{font-size:27px}
+
+/* ---------- earlier or later ---------- */
+.duel .slot{min-height:92px}
+.duel .slot .say{opacity:1;font:800 34px/1 var(--tall);color:var(--ink)}
+.duel .slot::after{height:0}
+.duel .slot.hot::after,.duel .slot:focus-visible::after{height:64px;top:calc(50% - 32px)}
+.duel .slot.hot .say,.duel .slot:focus-visible .say{color:#1d1d1b}
+@media (hover:hover){.duel .slot:hover::after{height:64px;top:calc(50% - 32px)}.duel .slot:hover .say{color:#1d1d1b}}
+.duel .row{align-items:start}
+.duel .row .ti{padding-top:4px}
+.duel .row .story{display:block;font-weight:400;font-size:15.5px;line-height:1.35;color:var(--quiet);margin-top:4px}
+
+/* ---------- result ---------- */
+#end{padding-top:0;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+#end h2{font:800 clamp(66px,19vw,128px)/.82 var(--tall);letter-spacing:-.02em;margin:14px 0 8px}
+#end h2 small{font-size:.44em;letter-spacing:0}
+#end .sum{font-size:19px;line-height:1.35;margin:0 0 26px;max-width:32em}
+#end h3{font:800 34px/1 var(--tall);margin:36px 0 6px}
+#end .note{margin:0 0 14px;color:var(--quiet);font-size:15.5px;max-width:36em}
+.scale{position:relative;padding-left:118px}
+.scale svg{position:absolute;left:0;top:0;width:118px;height:100%;overflow:visible}
+.scale svg text{font:400 13px var(--wide);fill:var(--quiet);font-variant-numeric:tabular-nums}
+.scale svg .ink{mix-blend-mode:var(--blend)}
+.scale details{border-bottom:1px solid var(--line)}
+.scale details:last-of-type{border-bottom:0}
+.scale summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:8px 0;min-height:58px}
+.scale summary::-webkit-details-marker{display:none}
+.scale .yr{font-size:26px;min-width:62px;padding:4px 7px 3px}
+.scale .yr.long{font-size:19px;padding:7px 6px 6px}
+.scale .ti{font-size:16px;line-height:1.22;text-wrap:pretty}
+.scale .story{margin:0 0 14px;font-size:16px}
+.miss{color:var(--quiet);font-size:14px}
+.warps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.warps li{font-size:clamp(20px,5vw,25px);line-height:1.22;font-weight:600;text-wrap:balance;max-width:26em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+@media (min-width:700px){
+  :root{--axis:64px}
+  .row{padding-left:14px;gap:18px} .row .ti{font-size:18px}
+  .scale{padding-left:180px} .scale svg{width:180px} .scale .ti{font-size:18px} .scale summary{gap:18px}
+  .editions label{padding:12px 12px 11px;font-size:17px}
+}
+@media (max-width:520px){.ticks .wide{display:none}}
+@media (max-width:359px){.editions label{font-size:13px;padding-inline:6px}.go,.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<main id="home" class="page">
+  <h1>Chronotype</h1>
+  <div class="plate" id="plate" aria-hidden="true"></div>
+  <div class="ticks" id="ticks" aria-hidden="true"></div>
+  <p class="lead">Eight events from history. Put them in the order they happened.</p>
+  <fieldset class="editions" id="editions"><legend class="sr">Choose an edition</legend>
+    <label><input type="radio" name="ed" value="nl"><span class="sw"><b class="nl"></b></span>Netherlands</label>
+    <label><input type="radio" name="ed" value="w"><span class="sw"><b class="w"></b></span>World</label>
+    <label><input type="radio" name="ed" value="s"><span class="sw"><b class="s"></b></span>Science</label>
+    <label><input type="radio" name="ed" value="all"><span class="sw"><b class="nl"></b><b class="w"></b><b class="s"></b></span>All three</label>
+  </fieldset>
+  <div class="go">
+    <button class="btn main" id="play"><b>New quiz</b><span>Eight cards. Each one is worth more than the last.</span></button>
+    <button class="btn" id="run"><b>Earlier or later</b><span id="best">One card after another, until you get one wrong.</span></button>
+  </div>
+  <p class="foot" id="foot"></p>
+</main>
+
+<main id="game" class="page" hidden>
+  <div class="bar"><button id="quit" aria-label="Chronotype, back to the start">Chronotype</button><span id="count"></span><b id="pts"></b></div>
+  <div class="track" id="track"></div>
+  <div class="dock" id="dock"></div>
+</main>
+
+<main id="end" class="page" hidden></main>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script src="events.js?v=1"></script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const E = window.EVENTS, BY = Object.fromEntries(E.map(e => [e.id, e]));
+const NOW = new Date().getFullYear();
+const INK = {nl:"--m", w:"--c", s:"--y"};
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("chronotype-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem("chronotype-" + k, JSON.stringify(v)); } catch {} }
+};
+const p = e => e.p || 0;
+const plainYear = y => y < 0 ? `${-y} BCE` : y < 1000 ? `${y} CE` : String(y);
+const year = e => e.d ? (e.y > 0 && e.y < 1000 ? e.d + " CE" : e.d) : plainYear(e.y);
+const yr = e => { const t = year(e); return `<span class="yr${t.length > 7 ? " long" : ""}">${t}</span>`; };
+const wiki = e => { const nl = e.u.startsWith("nl:"), t = nl ? e.u.slice(3) : e.u;
+  return `<a href="https://${nl ? "nl" : "en"}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, "_"))}" target="_blank" rel="noopener">${nl ? "Wikipedia (Dutch)" : "Wikipedia"}</a>`; };
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let ed = store.get("edition", "all"); if (!["nl","w","s","all"].includes(ed)) ed = "all";
+let seen = store.get("seen", {}), best = store.get("best", {});
+const pool = () => ed === "all" ? E : E.filter(e => e.e === ed);
+
+/* ---------- which events may meet ---------- */
+const apart = new Set(window.APART.flatMap(([a, b]) => [a + "|" + b, b + "|" + a]));
+// Far enough apart to be fair: at least three years, and never within each other's margin of doubt.
+const fair = (a, b, min = 3) => Math.abs(a.y - b.y) >= min + p(a) + p(b) && !apart.has(a.id + "|" + b.id);
+const era = e => e.y < 1600 ? 0 : e.y < 1850 ? 1 : e.y < 1945 ? 2 : 3;
+// Cards you have not had yet come first; after that the ones you had longest ago.
+const fresh = list => shuffle(list).sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0));
+
+function deal(){
+  const all = fresh(pool());
+  for (let cap = 3; cap <= 8; cap++) {
+    const hand = [], eras = [0,0,0,0], eds = {nl:0, w:0, s:0};
+    for (const e of all) {
+      if (eras[era(e)] >= cap || (ed === "all" && eds[e.e] >= 3)) continue;
+      if (!hand.every(h => fair(h, e))) continue;
+      hand.push(e); eras[era(e)]++; eds[e.e]++;
+      if (hand.length === 8) {
+        const sorted = hand.slice().sort((a, b) => a.y - b.y);
+        const anchor = sorted[2 + rnd(4)];               // start somewhere in the middle
+        return [anchor, ...shuffle(hand.filter(h => h !== anchor))];
+      }
+    }
+  }
+}
+function markSeen(list){ const t = Date.now(); list.forEach(e => seen[e.id] = t); store.set("seen", seen); }
+
+/* ---------- start page ---------- */
+// Log scale: the crowded recent centuries get room, antiquity still fits.
+const X = y => 100 * (1 - Math.log(1 + (NOW + 2 - y) / 45) / Math.log(1 + (NOW + 3300) / 45));
+$("plate").innerHTML = shuffle(E).map(e => `<i class="${e.e}" data-e="${e.e}" style="left:${X(e.y).toFixed(2)}%"></i>`).join("");
+$("ticks").innerHTML = [[-3000,"3000 BCE"],[1,"1 CE"],[1000,"1000"],[1500,"1500"],[1800,"1800"],[1900,"1900"],[2000,"2000"]]
+  .map(([y, t]) => `<span${y === 1 || y === 1800 ? ' class="wide"' : ""} style="left:${X(y).toFixed(1)}%">${t}</span>`).join("");
+function home(){
+  show("home");
+  document.querySelector(`[name=ed][value=${ed}]`).checked = true;
+  $("plate").querySelectorAll("i").forEach(i => i.classList.toggle("off", ed !== "all" && i.dataset.e !== ed));
+  $("best").textContent = best[ed] ? `Keep going until you get one wrong. Your best run: ${best[ed]}.` : "One card after another, until you get one wrong.";
+  const n = pool().length, s = pool().filter(e => seen[e.id]).length;
+  $("foot").textContent = `Each bar is one of the ${E.length} events. ` +
+    (s === n ? "You have had them all in this edition, so the oldest come back first. " : s ? `You have had ${s} of the ${n} in this edition; new ones come first. ` : "") +
+    `Dates were checked against Wikipedia, and every card links to its article.`;
+}
+$("editions").addEventListener("change", ev => { ed = ev.target.value; store.set("edition", ed); home(); });
+function show(id){ for (const s of ["home","game","end"]) $(s).hidden = s !== id; scrollTo(0, 0); }
+
+/* ---------- playing ---------- */
+let G;
+const REG = `<svg viewBox="-26 -12 52 24" aria-hidden="true"><circle r="6.500"/><path d="M-11 0H11M0-11V11"/></svg>`;
+function start(mode){
+  if (mode === "quiz") {
+    const hand = deal(); markSeen(hand);
+    G = {mode, hand, at:1, line:[hand[0]], points:0, miss:new Set()};
+  } else {
+    const first = fresh(pool()).slice(0, 20)[rnd(20)]; markSeen([first]);
+    G = {mode, line:[first], run:0, now:null, told:false};
+    G.now = follow(first);
+  }
+  show("game"); ask();
+}
+// Earlier or later: the longer the run, the closer the dates.
+function follow(ref){
+  const c = fresh(pool().filter(e => e !== ref && !G.line.includes(e) && fair(ref, e))).slice(0, 14);
+  const aim = Math.max(12, 260 * Math.pow(.84, G.run));
+  c.sort((a, b) => Math.abs(Math.log(Math.abs(a.y - ref.y) / aim)) - Math.abs(Math.log(Math.abs(b.y - ref.y) / aim)));
+  return c[rnd(Math.min(3, c.length))];
+}
+const card = () => G.mode === "quiz" ? G.hand[G.at] : G.now;
+const slotText = i => {
+  const a = G.line[i-1], b = G.line[i];
+  if (G.mode === "run") return i ? "Later" : "Earlier";
+  return !a ? `Before ${year(b)}` : !b ? `After ${year(a)}` : `Between ${year(a)} and ${year(b)}`;
+};
+function row(e, o = {}){
+  return `<div class="row ${e.e}${o.miss ? " missed" : ""}${o.fresh ? " new" : ""}" data-id="${e.id}">${yr(e)}<span class="ti">${esc(e.t)}${o.story ? `<span class="story">${esc(e.s)} ${wiki(e)}</span>` : ""}</span></div>`;
+}
+function draw(open, newId){
+  const n = G.line.length, c = card();
+  let h = "";
+  for (let i = 0; i <= n; i++) {
+    h += `<button class="slot ${c ? c.e : ""}${i === 0 || i === n ? " end" : ""}" data-i="${i}">${REG}<span class="say">${slotText(i)}</span></button>`;
+    if (i < n) { const e = G.line[i]; h += row(e, {miss:G.miss?.has(e.id), fresh:e.id === newId, story:G.mode === "run" && G.told}); }
+  }
+  const t = $("track"); t.innerHTML = h; t.className = "track" + (open ? "" : " shut") + (G.mode === "run" ? " duel" : "");
+}
+function bar(){
+  if (G.mode === "quiz") { $("count").textContent = `Card ${Math.min(G.at, 7)} of 7`; $("pts").textContent = `${G.points} ${G.points === 1 ? "point" : "points"}`; }
+  else { $("count").textContent = best[ed] ? `Best ${best[ed]}` : ""; $("pts").textContent = `Run ${G.run}`; }
+}
+let keys = false;
+addEventListener("keydown", () => keys = true, true); addEventListener("pointerdown", () => keys = false, true);
+function ask(){
+  const c = card(); draw(true); bar();
+  const worth = G.mode === "quiz" ? `<span>Worth ${G.at}</span>` : "";
+  $("dock").innerHTML = `<div class="card ${c.e}" id="card"><p class="ti">${esc(c.t)}</p><p class="hint"><span>${G.mode === "quiz" ? "Tap a gap, or drag this card onto the line" : `Earlier or later than ${year(G.line[0])}?`}</span>${worth}</p></div>`;
+  $("live").textContent = `Place: ${c.t}`;
+  grab($("card"));
+  if (G.mode === "quiz" && G.at === 1) scrollTo(0, 0);
+  if (keys) $("track").querySelector(".slot").focus();
+}
+$("track").addEventListener("click", ev => { const s = ev.target.closest(".slot"); if (s && !G.busy) place(+s.dataset.i); });
+$("track").addEventListener("keydown", ev => {
+  if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
+  const all = [...$("track").querySelectorAll(".slot")], i = all.indexOf(document.activeElement);
+  if (i < 0) return; ev.preventDefault(); all[Math.max(0, Math.min(all.length - 1, i + (ev.key === "ArrowDown" ? 1 : -1)))].focus();
+});
+
+/* drag the card onto the line */
+function grab(el){
+  let sx, sy, on = false, hot = null, raf = 0, py = 0;
+  const pick = () => {
+    const top = $("dock").getBoundingClientRect().top;
+    let b = null, d = 1e9;
+    if (py < top + 10) for (const s of $("track").querySelectorAll(".slot")) {
+      const r = s.getBoundingClientRect(), m = Math.abs((r.top + r.bottom) / 2 - py);
+      if (m < d) { d = m; b = s; }
+    }
+    if (b !== hot) { hot?.classList.remove("hot"); b?.classList.add("hot"); hot = b; }
+  };
+  const roll = () => { if (!on) return; const top = $("dock").getBoundingClientRect().top;
+    if (py < 90) scrollBy(0, -7); else if (py > top - 50 && py < top + 30) scrollBy(0, 7);
+    pick(); raf = requestAnimationFrame(roll); };
+  el.addEventListener("pointerdown", ev => { if (ev.button) return; sx = ev.clientX; sy = ev.clientY; el.setPointerCapture(ev.pointerId); });
+  el.addEventListener("pointermove", ev => {
+    if (sy === undefined) return; py = ev.clientY;
+    if (!on && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) { on = true; el.classList.add("drag"); raf = requestAnimationFrame(roll); }
+    // the card shrinks and hangs under the pointer, so the line stays visible
+    if (on) { const r = $("dock").getBoundingClientRect(); el.style.transformOrigin = `${sx - r.left}px 0`;
+      el.style.transform = `translate(${ev.clientX - sx}px,${ev.clientY - r.top + 16}px) scale(.55)`; }
+  });
+  const stop = ev => { if (sy === undefined) return; sy = undefined; cancelAnimationFrame(raf);
+    el.classList.remove("drag"); el.style.transform = "";
+    if (on) { on = false; const h = hot; hot?.classList.remove("hot"); hot = null; if (h && ev.type === "pointerup") place(+h.dataset.i); } };
+  el.addEventListener("pointerup", stop); el.addEventListener("pointercancel", stop);
+}
+const tops = () => new Map([...$("track").querySelectorAll(".row")].map(r => [r.dataset.id, r.getBoundingClientRect().top + scrollY]));
+function glide(before){
+  if (calm.matches) return;
+  $("track").querySelectorAll(".row").forEach(r => { const a = before.get(r.dataset.id); if (a === undefined) return;
+    const d = a - (r.getBoundingClientRect().top + scrollY); if (Math.abs(d) > 1) r.animate([{transform:`translateY(${d}px)`},{transform:"none"}], {duration:420, easing:"cubic-bezier(.2,.8,.2,1)"}); });
+}
+const wait = ms => new Promise(r => setTimeout(r, calm.matches ? 0 : ms));
+
+async function place(i){
+  if (G.busy) return; G.busy = true;
+  const g = G, c = card(), right = g.line.filter(e => e.y < c.y).length, ok = i === right;
+  if (g.mode === "run") return ruled(c, ok);
+  const before = tops();
+  if (!ok) { g.miss.add(c.id); g.line.splice(i, 0, c); } else { g.points += g.at; g.line.splice(right, 0, c); }
+  draw(false, c.id); glide(before);
+  if (!ok) { reveal(c.id); await wait(750); if (G !== g) return;
+    const b = tops(); g.line.splice(i, 1); g.line.splice(right, 0, c); draw(false, c.id); glide(b); }
+  const verdict = ok ? `Right. ${g.at} ${g.at === 1 ? "point" : "points"}.` : `${i < right ? "Too early" : "Too late"}. It was ${year(c)}.`;
+  g.at++; bar();
+  tell(c, verdict, g.at < 8 ? "Next card" : "See the result", () => { g.busy = false; g.at < 8 ? ask() : finish(); });
+  reveal(c.id);
+}
+function reveal(id){
+  const r = $("track").querySelector(`[data-id="${id}"]`); if (!r) return;
+  const b = r.getBoundingClientRect(), low = $("dock").getBoundingClientRect().top - 24;
+  if (b.bottom > low) scrollBy({top:b.bottom - low, behavior:calm.matches ? "auto" : "smooth"});
+  else if (b.top < 12) scrollBy({top:b.top - 60, behavior:calm.matches ? "auto" : "smooth"});
+}
+function tell(c, verdict, label, next){
+  $("dock").innerHTML = `<div class="told"><p class="verdict">${verdict}</p><p class="story">${esc(c.s)} ${wiki(c)}</p><button class="btn main" id="next"><b>${label}</b></button></div>`;
+  $("live").textContent = `${verdict} ${c.s}`;
+  $("next").onclick = next; $("next").focus({preventScroll:true});
+}
+function ruled(c, ok){
+  const ref = G.line[0];
+  markSeen([c]);
+  if (ok) {
+    G.run++; G.line = [c]; G.told = true; if (G.run > (best[ed] || 0)) { best[ed] = G.run; store.set("best", best); }
+    G.now = follow(c); G.busy = false; ask();
+    const r = $("track").querySelector(".yr");
+    if (!calm.matches) r.animate([{transform:"translateY(26px)", opacity:.2},{transform:"none", opacity:1}], {duration:260, easing:"ease-out"});
+    $("live").textContent = `Right, ${year(c)}. Next: ${G.now.t}`;
+    return;
+  }
+  G.miss = new Set([c.id]); G.told = false; G.line = [ref, c].sort((a, b) => a.y - b.y); G.now = null;
+  draw(false, c.id); $("track").classList.remove("duel"); bar();
+  const said = `${c.y > ref.y ? "Later" : "Earlier"}: it was ${year(c)}`;
+  $("dock").innerHTML = `<div class="told"><p class="verdict">${said}. ${G.run ? `A run of ${G.run}.` : "No run this time."}</p><p class="story">${esc(c.s)} ${wiki(c)}</p><div class="go" style="margin-top:4px"><button class="btn main" id="next"><b>New run</b></button><button class="btn" id="back"><b>Change edition</b></button></div></div>`;
+  $("live").textContent = `${said}. ${c.s}`;
+  $("next").onclick = () => start("run"); $("back").onclick = home; $("next").focus({preventScroll:true});
+}
+
+/* ---------- result: the same eight, to scale ---------- */
+const Cap = s => s[0].toUpperCase() + s.slice(1);
+// "B is closer in time to C than to A": pick the triples from this game where that is most surprising.
+function warps(line){
+  const now = {y:NOW, n:"today", id:"now"}, all = [...line, now], out = [];
+  for (let a = 0; a < line.length - 1; a++) for (let b = a + 1; b < line.length; b++) for (let c = b + 1; c < all.length; c++) {
+    const A = all[a], B = all[b], C = all[c], l = B.y - A.y, r = C.y - B.y, doubt = 2 * (p(A) + p(B) * 2 + p(C));
+    if (Math.abs(l - r) < Math.max(4, .06 * (l + r)) + doubt) continue;
+    const k = Math.min(l, r) / Math.max(l, r); if (k < .3) continue;
+    out.push({w:k * Math.log(l + r) * (C === now ? .93 : 1), ids:[A.id, B.id, C.id], mid:B.id, near:l < r ? A : C, far:l < r ? C : A, B});
+  }
+  out.sort((x, y) => y.w - x.w);
+  const pick = []; for (const o of out) { if (pick.every(q => q.mid !== o.mid && q.ids.filter(i => o.ids.includes(i)).length < 2)) pick.push(o); if (pick.length === 2) break; }
+  return pick.map(o => `${Cap(o.B.n)} ${o.B.pl ? "are" : "is"} closer in time to ${o.near.n} than to ${o.far.n}.`);
+}
+function finish(){
+  const L = G.line, miss = G.miss.size, right = 7 - miss, w = warps(L), span = L[7].y - L[0].y;
+  const half = L.filter(e => e.y > L[7].y - span * .1).length;
+  const sum = miss === 0 ? "All seven in register. Nothing to correct." : right >= 5 ? `${right} of 7 cards in register, ${miss === 1 ? "one" : miss} out.` : right >= 3 ? `${right} of 7 cards in register. The others are printed crooked below.` : `${right ? right : "None"} of 7 cards in register. This was a hard set.`;
+  $("end").innerHTML = `
+    <div class="bar"><button id="quit2" aria-label="Chronotype, back to the start">Chronotype</button></div>
+    <h2 tabindex="-1">${G.points} <small>of 28 points</small></h2><p class="sum">${sum}</p>
+    <h3>The same eight, to scale</h3>
+    <p class="note">${half >= 4 ? `${half} of the eight fall in the last tenth of the line. ` : ""}Tap an event to read its story again.</p>
+    <div class="scale" id="scale"><svg aria-hidden="true"></svg>${L.map((e, i) => `<details class="${e.e}${G.miss.has(e.id) ? " missed" : ""}"><summary>${yr(e)}<span class="ti">${esc(e.t)}${G.miss.has(e.id) ? ` <span class="miss">Missed</span>` : ""}</span></summary><p class="story">${esc(e.s)} ${wiki(e)}</p></details>`).join("")}</div>
+    ${w.length ? `<h3>Closer than you think</h3><ul class="warps">${w.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+    <div class="two"><button class="btn main" id="again"><b>New quiz</b></button><button class="btn" id="other"><b>Change edition</b></button></div>`;
+  show("end");
+  $("again").onclick = () => start("quiz"); $("other").onclick = $("quit2").onclick = home;
+  $("scale").querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => paint(1)));
+  $("end").querySelector("h2").focus({preventScroll:true});
+  if (calm.matches) return paint(1);
+  paint(0); const t0 = performance.now() + 700;
+  (function step(t){ if ($("end").hidden) return; const k = Math.min(1, Math.max(0, (t - t0) / 1300)); paint(1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(step); })(performance.now());
+}
+let stretched = 1;
+function paint(k){
+  stretched = k; const box = $("scale"); if (!box) return;
+  const svg = box.querySelector("svg"), W = svg.clientWidth, H = box.clientHeight, L = G.line, top = box.getBoundingClientRect().top;
+  const mids = [...box.querySelectorAll("summary")].map(s => { const r = s.getBoundingClientRect(); return (r.top + r.bottom) / 2 - top; });
+  const y0 = L[0].y, y1 = L[7].y, a = mids[0], b = Math.max(mids[7], a + 200), Y = y => a + (y - y0) / (y1 - y0) * (b - a), ax = W < 150 ? 48 : 76;
+  const step = [5,10,20,25,50,100,200,250,500,1000].find(s => (y1 - y0) / s <= 7) || 1000;
+  let g = `<path d="M${ax} ${a - 12}V${b + 12}" stroke="var(--ink)" stroke-width="2"/>`;
+  if (k > .02) for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) { const t = y === 0 ? 1 : y; // there is no year zero
+    g += `<g opacity="${k.toFixed(2)}"><path d="M${ax - 6} ${Y(t)}H${ax}" stroke="var(--ink)" stroke-width="1.500"/><text x="${ax - 9}" y="${Y(t) + 4.5}" text-anchor="end">${t < 0 ? -t + " BC" : t}</text></g>`; }
+  L.forEach((e, i) => { const y = mids[i] + (Y(e.y) - mids[i]) * k, x = ax + 16;
+    g += `<path d="M${x} ${y}C${x + (W - x) * .55} ${y} ${x + (W - x) * .45} ${mids[i]} ${W - 6} ${mids[i]}" fill="none" stroke="var(--ink)" stroke-width="1"/><rect class="ink" x="${ax}" y="${y - 3}" width="16" height="6" fill="var(${INK[e.e]})"/>`; });
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+addEventListener("resize", () => { if (!$("end").hidden) paint(stretched); });
+document.fonts?.ready.then(() => { if (!$("end").hidden) paint(stretched); });
+
+$("play").onclick = () => start("quiz"); $("run").onclick = () => start("run"); $("quit").onclick = home;
+home();
+window.__chrono = {deal, warps, setEd(v){ ed = v; }, get G(){ return G; }, fair, follow};
+})();
+</script>
+<!-- visitor counter: GoatCounter, no cookies -->
+<script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
