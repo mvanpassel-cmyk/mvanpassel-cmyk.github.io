@@ -38,9 +38,8 @@ a{color:inherit;text-underline-offset:.18em}
 #home{padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:40px}
 #home h1{font:800 clamp(82px,25.5vw,206px)/.74 var(--tall);letter-spacing:-.022em;margin:0 0 0 -.03em;padding-top:.09em}
 .plate{position:relative;height:clamp(104px,26vw,168px);margin:22px 0 0;isolation:isolate}
-.plate i{position:absolute;top:0;height:62%;width:clamp(3px,.8vw,6px);margin-left:-1.5px;background:var(--i);mix-blend-mode:var(--blend);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.plate i.w{top:19%} .plate i.s{top:38%}
-.plate i.off{transform:scaleY(.06)}
+.plate i{position:absolute;bottom:0;width:calc(100%/60);background:var(--i);mix-blend-mode:var(--blend);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.plate i.off{transform:scaleY(0)}
 .ticks{position:relative;height:22px;border-top:2px solid var(--ink);font-size:13px;color:var(--quiet);font-variant-numeric:tabular-nums}
 .ticks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
 .ticks span:first-child{transform:none}
@@ -83,9 +82,10 @@ a{color:inherit;text-underline-offset:.18em}
 @media (hover:hover){.slot:hover{color:#1d1d1b}.slot:hover .say{opacity:1;padding-left:10px}.slot:hover::after{height:32px;top:calc(50% - 16px)}}
 .track.shut .slot{min-height:10px;height:10px;pointer-events:none;visibility:hidden}
 .row{position:relative;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:3px 0 3px 8px}
-.yr{position:relative;isolation:isolate;display:inline-block;min-width:80px;text-align:center;padding:5px 9px 4px;font:800 32px/1 var(--tall);color:#1d1d1b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yr{position:relative;isolation:isolate;display:inline-block;min-width:84px;text-align:center;padding:5px 9px 4px;font:800 32px/1 var(--tall);color:#1d1d1b;font-variant-numeric:tabular-nums;white-space:nowrap}
 .yr::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--i);transition:box-shadow .25s}
 .missed .yr::before{box-shadow:5px 4px 0 var(--i2),-4px -4px 0 var(--i3)}
+.yr small{display:block;font:600 13px/1 var(--wide);letter-spacing:0;margin-bottom:1px}
 .yr.long{font-size:23px;padding:9px 8px 8px}
 .row .ti{font-size:16px;line-height:1.24;text-wrap:pretty;font-weight:400}
 .row.new .ti{font-weight:700}
@@ -131,7 +131,8 @@ a{color:inherit;text-underline-offset:.18em}
 .scale details:last-of-type{border-bottom:0}
 .scale summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:8px 0;min-height:58px}
 .scale summary::-webkit-details-marker{display:none}
-.scale .yr{font-size:26px;min-width:62px;padding:4px 7px 3px}
+.scale .yr{font-size:26px;min-width:72px;padding:4px 6px 3px}
+.scale .yr small{font-size:12px}
 .scale .yr.long{font-size:19px;padding:7px 6px 6px}
 .scale .ti{font-size:16px;line-height:1.22;text-wrap:pretty}
 .scale .story{margin:0 0 14px;font-size:16px}
@@ -179,7 +180,7 @@ a{color:inherit;text-underline-offset:.18em}
 <main id="end" class="page" hidden></main>
 <div class="sr" aria-live="polite" id="live"></div>
 
-<script src="events.js?v=1"></script>
+<script src="events.js?v=2"></script>
 <script>
 (() => {
 "use strict";
@@ -194,9 +195,14 @@ const store = {
   set(k, v){ try { localStorage.setItem("chronotype-" + k, JSON.stringify(v)); } catch {} }
 };
 const p = e => e.p || 0;
+const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const at = e => e.y * 13 + (e.m || 0);            // sorting (13, so December stays before a next year without month); two cards in one year only meet if both have a month
+const when = e => e.y + (e.m ? (e.m - .5) / 12 : 0);
 const plainYear = y => y < 0 ? `${-y} BCE` : y < 1000 ? `${y} CE` : String(y);
 const year = e => e.d ? (e.y > 0 && e.y < 1000 ? e.d + " CE" : e.d) : plainYear(e.y);
-const yr = e => { const t = year(e); return `<span class="yr${t.length > 7 ? " long" : ""}">${t}</span>`; };
+const date = (e, short) => e.m ? `${short ? MON[e.m - 1].slice(0, 3) : MON[e.m - 1]} ${year(e)}` : year(e);
+// The month is on every card that has one, not only on twins: otherwise it would give the twin away.
+const yr = e => { const t = year(e); return `<span class="yr${t.length > 7 ? " long" : ""}">${e.m ? `<small>${MON[e.m - 1]}</small> ` : ""}${t}</span>`; };
 const wiki = e => { const nl = e.u.startsWith("nl:"), t = nl ? e.u.slice(3) : e.u;
   return `<a href="https://${nl ? "nl" : "en"}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, "_"))}" target="_blank" rel="noopener">${nl ? "Wikipedia (Dutch)" : "Wikipedia"}</a>`; };
 const rnd = n => Math.floor(Math.random() * n);
@@ -208,22 +214,30 @@ const pool = () => ed === "all" ? E : E.filter(e => e.e === ed);
 
 /* ---------- which events may meet ---------- */
 const apart = new Set(window.APART.flatMap(([a, b]) => [a + "|" + b, b + "|" + a]));
-// Far enough apart to be fair: at least three years, and never within each other's margin of doubt.
-const fair = (a, b, min = 3) => Math.abs(a.y - b.y) >= min + p(a) + p(b) && !apart.has(a.id + "|" + b.id);
+// Fair pairs: in the same year only with two different months, and never within each other's margin of doubt.
+const fair = (a, b) => !apart.has(a.id + "|" + b.id) && (a.y === b.y ? !!(a.m && b.m && a.m !== b.m && !p(a) && !p(b))
+  : Math.abs(a.y - b.y) >= (p(a) + p(b) ? 3 + p(a) + p(b) : 1));
+const close = (a, b) => Math.abs(a.y - b.y) < 4;   // a photo finish: at most one of these per quiz
 const era = e => e.y < 1600 ? 0 : e.y < 1850 ? 1 : e.y < 1945 ? 2 : 3;
 // Cards you have not had yet come first; after that the ones you had longest ago.
 const fresh = list => shuffle(list).sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0));
 
 function deal(){
-  const all = fresh(pool());
+  let all = fresh(pool());
+  if (Math.random() < .2) {                           // now and then, two cards from the same year
+    const half = all.slice(0, Math.max(60, all.length >> 1));
+    const one = half.find(e => e.m && half.some(f => f !== e && f.y === e.y && fair(e, f)));
+    if (one) { const two = half.find(f => f !== one && f.y === one.y && fair(one, f)); all = [one, two, ...all.filter(e => e !== one && e !== two)]; }
+  }
   for (let cap = 3; cap <= 8; cap++) {
-    const hand = [], eras = [0,0,0,0], eds = {nl:0, w:0, s:0};
+    const hand = [], eras = [0,0,0,0], eds = {nl:0, w:0, s:0}; let tight = 0;
     for (const e of all) {
       if (eras[era(e)] >= cap || (ed === "all" && eds[e.e] >= 3)) continue;
       if (!hand.every(h => fair(h, e))) continue;
-      hand.push(e); eras[era(e)]++; eds[e.e]++;
+      const near = hand.filter(h => close(h, e)).length; if (tight + near > 1) continue;
+      tight += near; hand.push(e); eras[era(e)]++; eds[e.e]++;
       if (hand.length === 8) {
-        const sorted = hand.slice().sort((a, b) => a.y - b.y);
+        const sorted = hand.slice().sort((a, b) => at(a) - at(b));
         const anchor = sorted[2 + rnd(4)];               // start somewhere in the middle
         return [anchor, ...shuffle(hand.filter(h => h !== anchor))];
       }
@@ -234,17 +248,21 @@ function markSeen(list){ const t = Date.now(); list.forEach(e => seen[e.id] = t)
 
 /* ---------- start page ---------- */
 // Log scale: the crowded recent centuries get room, antiquity still fits.
-const X = y => 100 * (1 - Math.log(1 + (NOW + 2 - y) / 45) / Math.log(1 + (NOW + 3300) / 45));
-$("plate").innerHTML = shuffle(E).map(e => `<i class="${e.e}" data-e="${e.e}" style="left:${X(e.y).toFixed(2)}%"></i>`).join("");
-$("ticks").innerHTML = [[-3000,"3000 BCE"],[1,"1 CE"],[1000,"1000"],[1500,"1500"],[1800,"1800"],[1900,"1900"],[2000,"2000"]]
-  .map(([y, t]) => `<span${y === 1 || y === 1800 ? ' class="wide"' : ""} style="left:${X(y).toFixed(1)}%">${t}</span>`).join("");
+const X = y => 100 * (1 - Math.log(1 + (NOW + 2 - y) / 45) / Math.log(1 + (NOW + 9900) / 45));
+// How the events are spread over time: one overlapping bar chart per edition, printed on top of each other.
+const BINS = 60, tally = {nl:Array(BINS).fill(0), w:Array(BINS).fill(0), s:Array(BINS).fill(0)};
+for (const e of E) tally[e.e][Math.min(BINS - 1, Math.floor(X(e.y) / 100 * BINS))]++;
+const top = Math.max(...Object.values(tally).flat());
+$("plate").innerHTML = Object.entries(tally).flatMap(([ed, t]) => t.map((n, k) => n ? `<i class="${ed}" data-e="${ed}" style="left:${(k / BINS * 100).toFixed(2)}%;height:${(100 * Math.sqrt(n / top)).toFixed(1)}%"></i>` : "")).join("");
+$("ticks").innerHTML = [[-8000,"8000 BCE"],[-2000,"2000 BCE"],[1,"1 CE"],[1000,"1000"],[1500,"1500"],[1800,"1800"],[1900,"1900"],[2000,"2000"]]
+  .map(([y, t]) => `<span${y === -2000 || y === 1800 ? ' class="wide"' : ""} style="left:${X(y).toFixed(1)}%">${t}</span>`).join("");
 function home(){
   show("home");
   document.querySelector(`[name=ed][value=${ed}]`).checked = true;
   $("plate").querySelectorAll("i").forEach(i => i.classList.toggle("off", ed !== "all" && i.dataset.e !== ed));
   $("best").textContent = best[ed] ? `Keep going until you get one wrong. Your best run: ${best[ed]}.` : "One card after another, until you get one wrong.";
   const n = pool().length, s = pool().filter(e => seen[e.id]).length;
-  $("foot").textContent = `Each bar is one of the ${E.length} events. ` +
+  $("foot").textContent = `The bars show how the ${E.length} events are spread over time. ` +
     (s === n ? "You have had them all in this edition, so the oldest come back first. " : s ? `You have had ${s} of the ${n} in this edition; new ones come first. ` : "") +
     `Dates were checked against Wikipedia, and every card links to its article.`;
 }
@@ -268,15 +286,15 @@ function start(mode){
 // Earlier or later: the longer the run, the closer the dates.
 function follow(ref){
   const c = fresh(pool().filter(e => e !== ref && !G.line.includes(e) && fair(ref, e))).slice(0, 14);
-  const aim = Math.max(12, 260 * Math.pow(.84, G.run));
-  c.sort((a, b) => Math.abs(Math.log(Math.abs(a.y - ref.y) / aim)) - Math.abs(Math.log(Math.abs(b.y - ref.y) / aim)));
+  const aim = Math.max(3, 260 * Math.pow(.84, G.run)), off = e => Math.abs(Math.log(Math.max(.08, Math.abs(when(e) - when(ref))) / aim));
+  c.sort((a, b) => off(a) - off(b));
   return c[rnd(Math.min(3, c.length))];
 }
 const card = () => G.mode === "quiz" ? G.hand[G.at] : G.now;
 const slotText = i => {
   const a = G.line[i-1], b = G.line[i];
   if (G.mode === "run") return i ? "Later" : "Earlier";
-  return !a ? `Before ${year(b)}` : !b ? `After ${year(a)}` : `Between ${year(a)} and ${year(b)}`;
+  return !a ? `Before ${date(b, 1)}` : !b ? `After ${date(a, 1)}` : `Between ${date(a, 1)} and ${date(b, 1)}`;
 };
 function row(e, o = {}){
   return `<div class="row ${e.e}${o.miss ? " missed" : ""}${o.fresh ? " new" : ""}" data-id="${e.id}">${yr(e)}<span class="ti">${esc(e.t)}${o.story ? `<span class="story">${esc(e.s)} ${wiki(e)}</span>` : ""}</span></div>`;
@@ -299,7 +317,7 @@ addEventListener("keydown", () => keys = true, true); addEventListener("pointerd
 function ask(){
   const c = card(); draw(true); bar();
   const worth = G.mode === "quiz" ? `<span>Worth ${G.at}</span>` : "";
-  $("dock").innerHTML = `<div class="card ${c.e}" id="card"><p class="ti">${esc(c.t)}</p><p class="hint"><span>${G.mode === "quiz" ? "Tap a gap, or drag this card onto the line" : `Earlier or later than ${year(G.line[0])}?`}</span>${worth}</p></div>`;
+  $("dock").innerHTML = `<div class="card ${c.e}" id="card"><p class="ti">${esc(c.t)}</p><p class="hint"><span>${G.mode === "quiz" ? "Tap a gap, or drag this card onto the line" : `Earlier or later than ${date(G.line[0])}?`}</span>${worth}</p></div>`;
   $("live").textContent = `Place: ${c.t}`;
   grab($("card"));
   if (G.mode === "quiz" && G.at === 1) scrollTo(0, 0);
@@ -350,14 +368,14 @@ const wait = ms => new Promise(r => setTimeout(r, calm.matches ? 0 : ms));
 
 async function place(i){
   if (G.busy) return; G.busy = true;
-  const g = G, c = card(), right = g.line.filter(e => e.y < c.y).length, ok = i === right;
+  const g = G, c = card(), right = g.line.filter(e => at(e) < at(c)).length, ok = i === right;
   if (g.mode === "run") return ruled(c, ok);
   const before = tops();
   if (!ok) { g.miss.add(c.id); g.line.splice(i, 0, c); } else { g.points += g.at; g.line.splice(right, 0, c); }
   draw(false, c.id); glide(before);
   if (!ok) { reveal(c.id); await wait(750); if (G !== g) return;
     const b = tops(); g.line.splice(i, 1); g.line.splice(right, 0, c); draw(false, c.id); glide(b); }
-  const verdict = ok ? `Right. ${g.at} ${g.at === 1 ? "point" : "points"}.` : `${i < right ? "Too early" : "Too late"}. It was ${year(c)}.`;
+  const verdict = ok ? `Right. ${g.at} ${g.at === 1 ? "point" : "points"}.` : `${i < right ? "Too early" : "Too late"}. It was ${date(c)}.`;
   g.at++; bar();
   tell(c, verdict, g.at < 8 ? "Next card" : "See the result", () => { g.busy = false; g.at < 8 ? ask() : finish(); });
   reveal(c.id);
@@ -381,12 +399,12 @@ function ruled(c, ok){
     G.now = follow(c); G.busy = false; ask();
     const r = $("track").querySelector(".yr");
     if (!calm.matches) r.animate([{transform:"translateY(26px)", opacity:.2},{transform:"none", opacity:1}], {duration:260, easing:"ease-out"});
-    $("live").textContent = `Right, ${year(c)}. Next: ${G.now.t}`;
+    $("live").textContent = `Right, ${date(c)}. Next: ${G.now.t}`;
     return;
   }
-  G.miss = new Set([c.id]); G.told = false; G.line = [ref, c].sort((a, b) => a.y - b.y); G.now = null;
+  G.miss = new Set([c.id]); G.told = false; G.line = [ref, c].sort((a, b) => at(a) - at(b)); G.now = null;
   draw(false, c.id); $("track").classList.remove("duel"); bar();
-  const said = `${c.y > ref.y ? "Later" : "Earlier"}: it was ${year(c)}`;
+  const said = `${at(c) > at(ref) ? "Later" : "Earlier"}: it was ${date(c)}`;
   $("dock").innerHTML = `<div class="told"><p class="verdict">${said}. ${G.run ? `A run of ${G.run}.` : "No run this time."}</p><p class="story">${esc(c.s)} ${wiki(c)}</p><div class="go" style="margin-top:4px"><button class="btn main" id="next"><b>New run</b></button><button class="btn" id="back"><b>Change edition</b></button></div></div>`;
   $("live").textContent = `${said}. ${c.s}`;
   $("next").onclick = () => start("run"); $("back").onclick = home; $("next").focus({preventScroll:true});
@@ -399,7 +417,7 @@ function warps(line){
   const now = {y:NOW, n:"today", id:"now"}, all = [...line, now], out = [];
   for (let a = 0; a < line.length - 1; a++) for (let b = a + 1; b < line.length; b++) for (let c = b + 1; c < all.length; c++) {
     const A = all[a], B = all[b], C = all[c], l = B.y - A.y, r = C.y - B.y, doubt = 2 * (p(A) + p(B) * 2 + p(C));
-    if (Math.abs(l - r) < Math.max(4, .06 * (l + r)) + doubt) continue;
+    if (!l || !r || Math.abs(l - r) < Math.max(4, .06 * (l + r)) + doubt) continue;
     const k = Math.min(l, r) / Math.max(l, r); if (k < .3) continue;
     out.push({w:k * Math.log(l + r) * (C === now ? .93 : 1), ids:[A.id, B.id, C.id], mid:B.id, near:l < r ? A : C, far:l < r ? C : A, B});
   }
@@ -432,12 +450,12 @@ function paint(k){
   stretched = k; const box = $("scale"); if (!box) return;
   const svg = box.querySelector("svg"), W = svg.clientWidth, H = box.clientHeight, L = G.line, top = box.getBoundingClientRect().top;
   const mids = [...box.querySelectorAll("summary")].map(s => { const r = s.getBoundingClientRect(); return (r.top + r.bottom) / 2 - top; });
-  const y0 = L[0].y, y1 = L[7].y, a = mids[0], b = Math.max(mids[7], a + 200), Y = y => a + (y - y0) / (y1 - y0) * (b - a), ax = W < 150 ? 48 : 76;
-  const step = [5,10,20,25,50,100,200,250,500,1000].find(s => (y1 - y0) / s <= 7) || 1000;
+  const y0 = when(L[0]), y1 = when(L[7]), a = mids[0], b = Math.max(mids[7], a + 200), Y = y => a + (y - y0) / (y1 - y0) * (b - a), ax = W < 150 ? 48 : 76;
+  const step = [1,2,5,10,20,25,50,100,200,250,500,1000,2000].find(s => (y1 - y0) / s <= 7) || 2000;
   let g = `<path d="M${ax} ${a - 12}V${b + 12}" stroke="var(--ink)" stroke-width="2"/>`;
   if (k > .02) for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) { const t = y === 0 ? 1 : y; // there is no year zero
     g += `<g opacity="${k.toFixed(2)}"><path d="M${ax - 6} ${Y(t)}H${ax}" stroke="var(--ink)" stroke-width="1.500"/><text x="${ax - 9}" y="${Y(t) + 4.5}" text-anchor="end">${t < 0 ? -t + " BC" : t}</text></g>`; }
-  L.forEach((e, i) => { const y = mids[i] + (Y(e.y) - mids[i]) * k, x = ax + 16;
+  L.forEach((e, i) => { const y = mids[i] + (Y(when(e)) - mids[i]) * k, x = ax + 16;
     g += `<path d="M${x} ${y}C${x + (W - x) * .55} ${y} ${x + (W - x) * .45} ${mids[i]} ${W - 6} ${mids[i]}" fill="none" stroke="var(--ink)" stroke-width="1"/><rect class="ink" x="${ax}" y="${y - 3}" width="16" height="6" fill="var(${INK[e.e]})"/>`; });
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
 }
