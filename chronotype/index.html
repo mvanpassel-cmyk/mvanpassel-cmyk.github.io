@@ -17,7 +17,7 @@
 :root{
   color-scheme:light;
   --paper:#f5f7f7; --ink:#1d1d1b; --quiet:#596064; --line:#c9cfd1; --panel:#fff;
-  --m:#e6007e; --c:#00a3e0; --y:#ffe600; --o:#ff7f32; --blend:multiply;
+  --m:#e6007e; --c:#00a3e0; --y:#ffe600; --o:#ff7f32; --g:#00a651; --blend:multiply;
   --wide:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --tall:"Sofia Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;
   --axis:52px;
@@ -33,6 +33,7 @@ a{color:inherit;text-underline-offset:.18em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nl{--i:var(--m);--i2:var(--c);--i3:var(--y)} .w{--i:var(--c);--i2:var(--y);--i3:var(--m)} .s{--i:var(--y);--i2:var(--m);--i3:var(--c)}
 .sp{--i:var(--o);--i2:var(--c);--i3:var(--y)}   /* sport, only in 2026: magenta over yellow */
+.gh{--i:var(--g);--i2:var(--c);--i3:var(--y)}   /* cyan over yellow */
 .page{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
 
 /* ---------- start ---------- */
@@ -69,6 +70,16 @@ a{color:inherit;text-underline-offset:.18em}
 /* ---------- 2026 (Dutch) ---------- */
 #home26{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:40px}
 #home26 .bar{padding-top:0;position:relative;z-index:1}   /* the big digits reach up over the button */
+#pump{all:unset;display:inline-block;transform-origin:22% 12%;transition:transform .16s;-webkit-tap-highlight-color:transparent}
+#pump:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+@media (hover:hover){#pump:hover{transform:rotate(-4deg)}}
+#pump.off{transition:transform .5s cubic-bezier(.5,0,.8,.5),opacity .2s .34s;transform:translateY(60vh) rotate(105deg);opacity:0}
+/* ---------- the Broad Street edition ---------- */
+#homegh{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:40px}
+#homegh .bar{padding-top:0;position:relative;z-index:1}
+#homegh h1{font:800 clamp(92px,28.5vw,226px)/.8 var(--tall);letter-spacing:-.025em;margin:0 0 0 -.03em;padding-top:.08em}
+#decades{grid-template-columns:repeat(19,1fr);gap:0 3px}
+#decades div span{white-space:nowrap;width:0}
 #home26 h1{font:800 clamp(150px,47vw,370px)/.74 var(--tall);letter-spacing:-.03em;margin:0 0 0 -.03em;padding-top:.1em}
 .year{display:grid;grid-template-columns:repeat(12,1fr);gap:0 5px;align-items:end;margin-top:26px}
 .year div{display:flex;flex-direction:column;gap:2px}
@@ -178,7 +189,7 @@ a{color:inherit;text-underline-offset:.18em}
 <body>
 
 <main id="home" class="page">
-  <h1>Chronotype</h1>
+  <h1 aria-label="Chronotype">Chronoty<button id="pump" aria-label="p">p</button>e</h1>
   <div class="plate" id="plate" aria-hidden="true"></div>
   <div class="ticks" id="ticks" aria-hidden="true"></div>
   <p class="lead">Eight events from history. Put them in the order they happened.</p>
@@ -194,6 +205,18 @@ a{color:inherit;text-underline-offset:.18em}
   </div>
   <button class="btn jaar" id="to26" lang="nl"><b>2026</b><span>Het nieuws van 2026 op de goede volgorde. Los van de rest, in het Nederlands.</span><i aria-hidden="true"><u class="w"></u><u class="s"></u><u class="sp"></u><u class="nl"></u></i></button>
   <p class="foot" id="foot"></p>
+</main>
+
+<main id="homegh" class="page" hidden>
+  <div class="bar"><button id="fromgh" aria-label="Chronotype, back to all editions">Chronotype</button></div>
+  <h1>Global<br>health</h1>
+  <div class="year" id="decades" aria-hidden="true"></div>
+  <p class="lead">You took the handle off the pump. Welcome to the Broad Street edition.</p>
+  <div class="go">
+    <button class="btn main" id="playgh"><b>New quiz</b><span>Eight cards. Each one is worth more than the last.</span></button>
+    <button class="btn" id="rungh"><b>Earlier or later</b><span id="bestgh"></span></button>
+  </div>
+  <p class="foot" id="footgh"></p>
 </main>
 
 <main id="home26" class="page" lang="nl" hidden>
@@ -224,13 +247,14 @@ a{color:inherit;text-underline-offset:.18em}
 
 <script src="events.js?v=4"></script>
 <script src="events-2026.js?v=3"></script>
+<script src="events-gh.js?v=1"></script>
 <script>
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
-const E = window.EVENTS, E26 = window.EVENTS26;   // 2026 is a pool of its own and never mixes with the rest
+const E = window.EVENTS, E26 = window.EVENTS26, EGH = window.EVENTSGH;   // 2026 is a pool of its own and never mixes with the rest
 const NOW = new Date().getFullYear();
-const INK = {nl:"--m", w:"--c", s:"--y", sp:"--o"};
+const INK = {nl:"--m", w:"--c", s:"--y", sp:"--o", gh:"--g"};
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const store = {
@@ -259,7 +283,8 @@ let ed = store.get("edition", "all"); if (!["nl","w","s","all"].includes(ed)) ed
 let seen = store.get("seen", {}), best = store.get("best", {});
 const is26 = () => ed === "26";
 let lvl = store.get("level26", "kop") === "all" ? "all" : "kop";         // 2026 has two levels: the headlines, or everything
-const pool = () => is26() ? (lvl === "kop" ? E26.filter(e => e.k) : E26) : ed === "all" ? E : E.filter(e => e.e === ed);
+const isGH = () => ed === "gh";
+const pool = () => isGH() ? EGH : is26() ? (lvl === "kop" ? E26.filter(e => e.k) : E26) : ed === "all" ? E : E.filter(e => e.e === ed);
 
 /* ---------- words: English for the history editions, Dutch for 2026 ---------- */
 const pt = n => `${n} ${n === 1 ? "point" : "points"}`, pn = n => `${n} ${n === 1 ? "punt" : "punten"}`;
@@ -287,17 +312,18 @@ const NL = {
   warp:(B, near, far) => `${Cap(B.n)} ${B.pl ? "liggen" : "ligt"} dichter bij ${near} dan bij ${far}.`,
   sum:(r, m) => m === 0 ? "Alle zeven goed. Jij hebt het nieuws gevolgd." : r >= 5 ? `${r} van de 7 goed, ${m === 1 ? "één" : m} mis.` : r >= 3 ? `${r} van de 7 goed. De missers staan hieronder scheef gedrukt.` : `${r ? r : "Geen"} van de 7 goed. Dit was een lastig setje.`
 };
-const T = () => is26() ? NL : EN;
+const GH = {...EN, title:"Chronotype: global health", other:"Back to the start"};
+const T = () => is26() ? NL : isGH() ? GH : EN;
 const bk = () => is26() && lvl === "kop" ? "26k" : ed;   // every level keeps its own best run
 
 /* ---------- which events may meet ---------- */
-const apart = new Set([...window.APART, ...window.APART26].flatMap(([a, b]) => [a + "|" + b, b + "|" + a]));
+const apart = new Set([...window.APART, ...window.APART26, ...window.APARTGH].flatMap(([a, b]) => [a + "|" + b, b + "|" + a]));
 // Fair pairs: in the same year only with two different months, and never within each other's margin of doubt.
 // In 2026: at least two days apart, so a time zone never decides.
 const fair = (a, b) => !apart.has(a.id + "|" + b.id) && (a.day ? Math.abs(at(a) - at(b)) >= 2 : a.y === b.y ? !!(a.m && b.m && a.m !== b.m && !p(a) && !p(b))
   : Math.abs(a.y - b.y) >= (p(a) + p(b) ? 3 + p(a) + p(b) : 1));
 const close = (a, b) => a.day ? Math.abs(at(a) - at(b)) < 7 : Math.abs(a.y - b.y) < 4;   // a photo finish: at most one of these per quiz
-const era = e => e.day ? Math.floor((e.m - 1) / 3) : e.y < 1600 ? 0 : e.y < 1850 ? 1 : e.y < 1945 ? 2 : 3;
+const era = e => e.e === "gh" ? (e.y < 1900 ? 0 : e.y < 1950 ? 1 : e.y < 1990 ? 2 : 3) : e.day ? Math.floor((e.m - 1) / 3) : e.y < 1600 ? 0 : e.y < 1850 ? 1 : e.y < 1945 ? 2 : 3;
 // Cards you have not had yet come first; after that the ones you had longest ago.
 const fresh = list => shuffle(list).sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0));
 
@@ -338,6 +364,8 @@ $("ticks").innerHTML = [[-8000,"8000 BCE"],[-2000,"2000 BCE"],[1,"1 CE"],[1000,"
 function home(){
   document.documentElement.lang = is26() ? "nl" : "en"; document.title = T().title;
   if (is26()) return home26();
+  if (isGH()) return homegh();
+  $("pump").classList.remove("off");
   show("home");
   document.querySelector(`[name=ed][value=${ed}]`).checked = true;
   $("plate").querySelectorAll("i").forEach(i => i.classList.toggle("off", ed !== "all" && i.dataset.e !== ed));
@@ -357,12 +385,28 @@ function home26(){
   const all = pool(), s = all.filter(e => seen[e.id]).length;
   $("foot26").textContent = `Elk blokje is een kaart. ${lvl === "kop" ? `Op dit niveau speel je met de ${all.length} gekleurde van de ${E26.length}` : `Op dit niveau doen ze alle ${E26.length} mee`}, tot en met ${date(LAST)}. ` + (s === all.length ? "Je hebt ze allemaal gehad, dus de oudste komen eerst terug. " : s ? `Je hebt er ${s} gehad; nieuwe komen eerst. ` : "") + "Bij elke kaart staat een link naar de bron.";
 }
-function go26(on){ ed = on ? "26" : store.get("edition", "all"); history.replaceState(null, "", on ? "#2026" : location.pathname); home(); }
+const DOORS = {"#2026":"26", "#broadstreet":"gh"};
+function door(hash){ ed = DOORS[hash] || store.get("edition", "all"); history.replaceState(null, "", DOORS[hash] ? hash : location.pathname); home(); }
+const go26 = on => door(on ? "#2026" : "");
+/* John Snow had the handle taken off the pump in Broad Street */
+$("decades").innerHTML = Array.from({length:19}, (_, k) => {
+  const from = k ? 1840 + k * 10 : -9999, n = EGH.filter(e => e.y >= from && e.y < 1850 + k * 10).length;
+  return `<div>${`<i class="gh"></i>`.repeat(n)}<span>${{0:"Older", 6:"1900", 11:"1950", 16:"2000"}[k] || "&nbsp;"}</span></div>`; }).join("");
+function homegh(){
+  show("homegh");
+  $("bestgh").textContent = best.gh ? `Keep going until you get one wrong. Your best run: ${best.gh}.` : "One card after another, until you get one wrong.";
+  const s = EGH.filter(e => seen[e.id]).length;
+  $("footgh").textContent = `In 1854 John Snow had the handle taken off a water pump in Broad Street, London, to stop a cholera outbreak. Each block is one of the ${EGH.length} events in this edition, stacked by decade. ` +
+    (s === EGH.length ? "You have had them all, so the oldest come back first. " : s ? `You have had ${s}; new ones come first. ` : "") + "Every card links to a source.";
+}
+$("pump").onclick = () => { $("pump").classList.add("off"); setTimeout(() => door("#broadstreet"), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 560); };
+$("fromgh").onclick = () => door("");
+$("playgh").onclick = () => start("quiz"); $("rungh").onclick = () => start("run");
 $("levels").addEventListener("change", ev => { lvl = ev.target.value; store.set("level26", lvl); home26(); });
 $("to26").onclick = () => go26(true); $("from26").onclick = () => go26(false);
 $("play26").onclick = () => start("quiz"); $("run26").onclick = () => start("run");
 $("editions").addEventListener("change", ev => { ed = ev.target.value; store.set("edition", ed); home(); });
-function show(id){ for (const s of ["home","home26","game","end"]) $(s).hidden = s !== id; scrollTo(0, 0); }
+function show(id){ for (const s of ["home","home26","homegh","game","end"]) $(s).hidden = s !== id; scrollTo(0, 0); }
 
 /* ---------- playing ---------- */
 let G;
@@ -562,8 +606,8 @@ addEventListener("resize", () => { if (!$("end").hidden) paint(stretched); });
 document.fonts?.ready.then(() => { if (!$("end").hidden) paint(stretched); });
 
 $("play").onclick = () => start("quiz"); $("run").onclick = () => start("run"); $("quit").onclick = home;
-addEventListener("hashchange", () => { if (location.hash === "#2026" && !is26()) go26(true); });
-if (location.hash === "#2026") go26(true); else home();
+addEventListener("hashchange", () => { if (DOORS[location.hash] && ed !== DOORS[location.hash]) door(location.hash); });
+if (DOORS[location.hash]) door(location.hash); else home();
 window.__chrono = {deal, warps, setEd(v){ ed = v; }, setLvl(v){ lvl = v; }, get G(){ return G; }, fair, follow, at};
 })();
 </script>
