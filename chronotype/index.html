@@ -17,7 +17,7 @@
 :root{
   color-scheme:light;
   --paper:#f5f7f7; --ink:#1d1d1b; --quiet:#596064; --line:#c9cfd1; --panel:#fff;
-  --m:#e6007e; --c:#00a3e0; --y:#ffe600; --blend:multiply;
+  --m:#e6007e; --c:#00a3e0; --y:#ffe600; --o:#ff7f32; --blend:multiply;
   --wide:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --tall:"Sofia Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;
   --axis:52px;
@@ -32,6 +32,7 @@ a{color:inherit;text-underline-offset:.18em}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nl{--i:var(--m);--i2:var(--c);--i3:var(--y)} .w{--i:var(--c);--i2:var(--y);--i3:var(--m)} .s{--i:var(--y);--i2:var(--m);--i3:var(--c)}
+.sp{--i:var(--o);--i2:var(--c);--i3:var(--y)}   /* sport, only in 2026: magenta over yellow */
 .page{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
 
 /* ---------- start ---------- */
@@ -57,8 +58,24 @@ a{color:inherit;text-underline-offset:.18em}
 .btn{display:block;text-align:left;padding:13px 15px 14px;border:2px solid var(--ink);min-height:52px}
 .btn b{display:block;font:800 31px/1 var(--tall);letter-spacing:-.005em}
 .btn span{display:block;font-size:14.5px;line-height:1.25;margin-top:4px}
+.go .btn:not(.jaar){display:flex;flex-direction:column}
 .btn.main{background:var(--ink);color:var(--paper)}
 .btn:active{transform:translateY(1px)}
+.btn.jaar{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;width:100%;margin-top:12px;position:relative;padding-bottom:20px}
+.btn.jaar b{font-size:52px;line-height:.86}
+.btn.jaar span{margin:0;font-size:15.5px}
+.btn.jaar i{position:absolute;left:0;right:0;bottom:0;height:7px;display:flex}
+.btn.jaar i u{flex:1;background:var(--i)}
+/* ---------- 2026 (Dutch) ---------- */
+#home26{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:40px}
+#home26 .bar{padding-top:0;position:relative;z-index:1}   /* the big digits reach up over the button */
+#home26 h1{font:800 clamp(150px,47vw,370px)/.74 var(--tall);letter-spacing:-.03em;margin:0 0 0 -.03em;padding-top:.1em}
+.year{display:grid;grid-template-columns:repeat(12,1fr);gap:0 5px;align-items:end;margin-top:26px}
+.year div{display:flex;flex-direction:column;gap:2px}
+.year div i{height:9px;background:var(--i)}
+.year div span{border-top:2px solid var(--ink);margin-top:3px;padding-top:4px;font-size:13px;color:var(--quiet)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+.key i{display:inline-block;width:13px;height:13px;background:var(--i);margin-right:7px;vertical-align:-1px}
 .foot{margin:26px 0 0;font-size:14.5px;color:var(--quiet);max-width:36em}
 
 /* ---------- game ---------- */
@@ -86,6 +103,7 @@ a{color:inherit;text-underline-offset:.18em}
 .yr::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--i);transition:box-shadow .25s}
 .missed .yr::before{box-shadow:5px 4px 0 var(--i2),-4px -4px 0 var(--i3)}
 .yr small{display:block;font:600 13px/1 var(--wide);letter-spacing:0;margin-bottom:1px}
+.yr.day small{margin:1px 0 0}
 .yr.long{font-size:23px;padding:9px 8px 8px}
 .row .ti{font-size:16px;line-height:1.24;text-wrap:pretty;font-weight:400}
 .row.new .ti{font-weight:700}
@@ -168,7 +186,21 @@ a{color:inherit;text-underline-offset:.18em}
     <button class="btn main" id="play"><b>New quiz</b><span>Eight cards. Each one is worth more than the last.</span></button>
     <button class="btn" id="run"><b>Earlier or later</b><span id="best">One card after another, until you get one wrong.</span></button>
   </div>
+  <button class="btn jaar" id="to26" lang="nl"><b>2026</b><span>Het nieuws van 2026 op de goede volgorde. Los van de rest, in het Nederlands.</span><i aria-hidden="true"><u class="w"></u><u class="s"></u><u class="sp"></u><u class="nl"></u></i></button>
   <p class="foot" id="foot"></p>
+</main>
+
+<main id="home26" class="page" lang="nl" hidden>
+  <div class="bar"><button id="from26" aria-label="Chronotype, terug naar alle edities">Chronotype</button></div>
+  <h1>2026</h1>
+  <div class="year" id="year" aria-hidden="true"></div>
+  <ul class="key"><li><i class="w"></i>Nieuws en politiek</li><li><i class="s"></i>Wetenschap en techniek</li><li><i class="sp"></i>Sport</li><li><i class="nl"></i>Showbizz en cultuur</li></ul>
+  <p class="lead">Wat was er eerder? Leg het nieuws van 2026 op volgorde.</p>
+  <div class="go">
+    <button class="btn main" id="play26"><b>Nieuwe quiz</b><span>Acht kaarten. Elke kaart is meer waard dan de vorige.</span></button>
+    <button class="btn" id="run26"><b>Eerder of later</b><span id="best26"></span></button>
+  </div>
+  <p class="foot" id="foot26"></p>
 </main>
 
 <main id="game" class="page" hidden>
@@ -181,13 +213,14 @@ a{color:inherit;text-underline-offset:.18em}
 <div class="sr" aria-live="polite" id="live"></div>
 
 <script src="events.js?v=3"></script>
+<script src="events-2026.js?v=1"></script>
 <script>
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
-const E = window.EVENTS, BY = Object.fromEntries(E.map(e => [e.id, e]));
+const E = window.EVENTS, E26 = window.EVENTS26;   // 2026 is a pool of its own and never mixes with the rest
 const NOW = new Date().getFullYear();
-const INK = {nl:"--m", w:"--c", s:"--y"};
+const INK = {nl:"--m", w:"--c", s:"--y", sp:"--o"};
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const store = {
@@ -196,43 +229,77 @@ const store = {
 };
 const p = e => e.p || 0;
 const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const at = e => e.y * 13 + (e.m || 0);            // sorting (13, so December stays before a next year without month); two cards in one year only meet if both have a month
-const when = e => e.y + (e.m ? (e.m - .5) / 12 : 0);
+const MND = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const kort = m => m === 3 ? "mrt" : MND[m - 1].slice(0, 3);
+const dag = (m, d) => Math.round((Date.UTC(2026, m - 1, d) - Date.UTC(2026, 0, 1)) / 864e5);   // days since 1 January 2026
+const at = e => e.day ? dag(e.m, e.day) : e.y * 13 + (e.m || 0);            // sorting (13, so December stays before a next year without month); two cards in one year only meet if both have a month
+const when = e => e.day ? at(e) : e.y + (e.m ? (e.m - .5) / 12 : 0);   // place on a scale: days in 2026, years in the other editions
 const plainYear = y => y < 0 ? `${-y} BCE` : y < 1000 ? `${y} CE` : String(y);
 const year = e => e.d ? (e.y > 0 && e.y < 1000 ? e.d + " CE" : e.d) : plainYear(e.y);
-const date = (e, short) => e.m ? `${short ? MON[e.m - 1].slice(0, 3) : MON[e.m - 1]} ${year(e)}` : year(e);
+const date = (e, short) => e.day ? `${e.day} ${short ? kort(e.m) : MND[e.m - 1]}` : e.m ? `${short ? MON[e.m - 1].slice(0, 3) : MON[e.m - 1]} ${year(e)}` : year(e);
 // The month is on every card that has one, not only on twins: otherwise it would give the twin away.
-const yr = e => { const t = year(e); return `<span class="yr${t.length > 7 ? " long" : ""}">${e.m ? `<small>${MON[e.m - 1]}</small> ` : ""}${t}</span>`; };
-const wiki = e => { const nl = e.u.startsWith("nl:"), t = nl ? e.u.slice(3) : e.u;
-  return `<a href="https://${nl ? "nl" : "en"}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, "_"))}" target="_blank" rel="noopener">${nl ? "Wikipedia (Dutch)" : "Wikipedia"}</a>`; };
+const yr = e => { if (e.day) return `<span class="yr day">${e.day}<small>${MND[e.m - 1]}</small></span>`; const t = year(e); return `<span class="yr${t.length > 7 ? " long" : ""}">${e.m ? `<small>${MON[e.m - 1]}</small> ` : ""}${t}</span>`; };
+const wiki = e => { if (e.u.startsWith("http")) return `<a href="${esc(e.u)}" target="_blank" rel="noopener">${new URL(e.u).hostname.replace(/^www\./, "")}</a>`;
+  const nl = e.u.startsWith("nl:"), t = nl ? e.u.slice(3) : e.u;
+  return `<a href="https://${nl ? "nl" : "en"}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, "_"))}" target="_blank" rel="noopener">${T().wiki(nl)}</a>`; };
 const rnd = n => Math.floor(Math.random() * n);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 let ed = store.get("edition", "all"); if (!["nl","w","s","all"].includes(ed)) ed = "all";
 let seen = store.get("seen", {}), best = store.get("best", {});
-const pool = () => ed === "all" ? E : E.filter(e => e.e === ed);
+const is26 = () => ed === "26";
+const pool = () => is26() ? E26 : ed === "all" ? E : E.filter(e => e.e === ed);
+
+/* ---------- words: English for the history editions, Dutch for 2026 ---------- */
+const pt = n => `${n} ${n === 1 ? "point" : "points"}`, pn = n => `${n} ${n === 1 ? "punt" : "punten"}`;
+const EN = {
+  title:"Chronotype", wiki:nl => nl ? "Wikipedia (Dutch)" : "Wikipedia", home:"Chronotype, back to the start",
+  later:"Later", earlier:"Earlier", before:d => `Before ${d}`, after:d => `After ${d}`, between:(a, b) => `Between ${a} and ${b}`,
+  card:n => `Card ${n} of 7`, points:pt, best:n => `Best ${n}`, run:n => `Run ${n}`, worth:n => `Worth ${n}`,
+  tap:"Tap a gap, or drag this card onto the line", ask:d => `Earlier or later than ${d}?`, place:t => `Place: ${t}`,
+  right:n => `Right. ${pt(n)}.`, wrong:(early, d) => `${early ? "Too early" : "Too late"}. It was ${d}.`, next:"Next card", result:"See the result",
+  live:(d, t) => `Right, ${d}. Next: ${t}`, ruled:(l, d) => `${l ? "Later" : "Earlier"}: it was ${d}`, ran:n => n ? `A run of ${n}.` : "No run this time.",
+  newRun:"New run", other:"Change edition", newQuiz:"New quiz", of28:"of 28 points", missed:"Missed",
+  scale:"The same eight, to scale", again:"Tap an event to read its story again.", closer:"Closer than you think", today:"today",
+  warp:(B, near, far) => `${Cap(B.n)} ${B.pl ? "are" : "is"} closer in time to ${near} than to ${far}.`,
+  sum:(r, m) => m === 0 ? "All seven in register. Nothing to correct." : r >= 5 ? `${r} of 7 cards in register, ${m === 1 ? "one" : m} out.` : r >= 3 ? `${r} of 7 cards in register. The others are printed crooked below.` : `${r ? r : "None"} of 7 cards in register. This was a hard set.`
+};
+const NL = {
+  title:"Chronotype 2026", wiki:nl => nl ? "Wikipedia" : "Wikipedia (Engels)", home:"Chronotype, terug naar het begin",
+  later:"Later", earlier:"Eerder", before:d => `Vóór ${d}`, after:d => `Na ${d}`, between:(a, b) => `Tussen ${a} en ${b}`,
+  card:n => `Kaart ${n} van 7`, points:pn, best:n => `Record ${n}`, run:n => `Reeks ${n}`, worth:n => pn(n),
+  tap:"Tik op een plek of sleep de kaart naar de lijn", ask:d => `Eerder of later dan ${d}?`, place:t => `Leg op zijn plek: ${t}`,
+  right:n => `Goed. ${pn(n)}.`, wrong:(early, d) => `${early ? "Te vroeg" : "Te laat"}. Het was ${d}.`, next:"Volgende kaart", result:"Naar de uitslag",
+  live:(d, t) => `Goed, ${d}. Volgende: ${t}`, ruled:(l, d) => `${l ? "Later" : "Eerder"}: het was ${d}`, ran:n => n ? `Een reeks van ${n}.` : "Geen reeks deze keer.",
+  newRun:"Nieuwe reeks", other:"Naar het begin", newQuiz:"Nieuwe quiz", of28:"van de 28 punten", missed:"Mis",
+  scale:"Dezelfde acht, op schaal", again:"Tik op een gebeurtenis om het verhaal terug te lezen.", closer:"Dichterbij dan je denkt", today:"vandaag",
+  warp:(B, near, far) => `${Cap(B.n)} ${B.pl ? "liggen" : "ligt"} dichter bij ${near} dan bij ${far}.`,
+  sum:(r, m) => m === 0 ? "Alle zeven goed. Jij hebt het nieuws gevolgd." : r >= 5 ? `${r} van de 7 goed, ${m === 1 ? "één" : m} mis.` : r >= 3 ? `${r} van de 7 goed. De missers staan hieronder scheef gedrukt.` : `${r ? r : "Geen"} van de 7 goed. Dit was een lastig setje.`
+};
+const T = () => is26() ? NL : EN;
 
 /* ---------- which events may meet ---------- */
-const apart = new Set(window.APART.flatMap(([a, b]) => [a + "|" + b, b + "|" + a]));
+const apart = new Set([...window.APART, ...window.APART26].flatMap(([a, b]) => [a + "|" + b, b + "|" + a]));
 // Fair pairs: in the same year only with two different months, and never within each other's margin of doubt.
-const fair = (a, b) => !apart.has(a.id + "|" + b.id) && (a.y === b.y ? !!(a.m && b.m && a.m !== b.m && !p(a) && !p(b))
+// In 2026: at least two days apart, so a time zone never decides.
+const fair = (a, b) => !apart.has(a.id + "|" + b.id) && (a.day ? Math.abs(at(a) - at(b)) >= 2 : a.y === b.y ? !!(a.m && b.m && a.m !== b.m && !p(a) && !p(b))
   : Math.abs(a.y - b.y) >= (p(a) + p(b) ? 3 + p(a) + p(b) : 1));
-const close = (a, b) => Math.abs(a.y - b.y) < 4;   // a photo finish: at most one of these per quiz
-const era = e => e.y < 1600 ? 0 : e.y < 1850 ? 1 : e.y < 1945 ? 2 : 3;
+const close = (a, b) => a.day ? Math.abs(at(a) - at(b)) < 7 : Math.abs(a.y - b.y) < 4;   // a photo finish: at most one of these per quiz
+const era = e => e.day ? Math.floor((e.m - 1) / 3) : e.y < 1600 ? 0 : e.y < 1850 ? 1 : e.y < 1945 ? 2 : 3;
 // Cards you have not had yet come first; after that the ones you had longest ago.
 const fresh = list => shuffle(list).sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0));
 
 function deal(){
   let all = fresh(pool());
-  if (Math.random() < .2) {                           // now and then, two cards from the same year
+  if (!is26() && Math.random() < .2) {                           // now and then, two cards from the same year
     const half = all.slice(0, Math.max(60, all.length >> 1));
     const one = half.find(e => e.m && half.some(f => f !== e && f.y === e.y && fair(e, f)));
     if (one) { const two = half.find(f => f !== one && f.y === one.y && fair(one, f)); all = [one, two, ...all.filter(e => e !== one && e !== two)]; }
   }
   for (let cap = 3; cap <= 8; cap++) {
-    const hand = [], eras = [0,0,0,0], eds = {nl:0, w:0, s:0}; let tight = 0;
+    const hand = [], eras = [0,0,0,0], eds = {nl:0, w:0, s:0, sp:0}; let tight = 0;
     for (const e of all) {
-      if (eras[era(e)] >= cap || (ed === "all" && eds[e.e] >= 3)) continue;
+      if (eras[era(e)] >= cap || ((ed === "all" || is26()) && eds[e.e] >= 3)) continue;
       if (!hand.every(h => fair(h, e))) continue;
       const near = hand.filter(h => close(h, e)).length; if (tight + near > 1) continue;
       tight += near; hand.push(e); eras[era(e)]++; eds[e.e]++;
@@ -257,6 +324,8 @@ $("plate").innerHTML = Object.entries(tally).flatMap(([ed, t]) => t.map((n, k) =
 $("ticks").innerHTML = [[-8000,"8000 BCE"],[-2000,"2000 BCE"],[1,"1 CE"],[1000,"1000"],[1500,"1500"],[1800,"1800"],[1900,"1900"],[2000,"2000"]]
   .map(([y, t]) => `<span${y === -2000 || y === 1800 ? ' class="wide"' : ""} style="left:${X(y).toFixed(1)}%">${t}</span>`).join("");
 function home(){
+  document.documentElement.lang = is26() ? "nl" : "en"; document.title = T().title;
+  if (is26()) return home26();
   show("home");
   document.querySelector(`[name=ed][value=${ed}]`).checked = true;
   $("plate").querySelectorAll("i").forEach(i => i.classList.toggle("off", ed !== "all" && i.dataset.e !== ed));
@@ -266,8 +335,19 @@ function home(){
     (s === n ? "You have had them all in this edition, so the oldest come back first. " : s ? `You have had ${s} of the ${n} in this edition; new ones come first. ` : "") +
     `Dates were checked against Wikipedia, and every card links to its article.`;
 }
+const MAX = Math.max(...E26.map(at)), LAST = E26.find(e => at(e) === MAX);
+$("year").innerHTML = MND.map((_, k) => `<div>${["nl","sp","s","w"].map(c => E26.filter(e => e.m === k + 1 && e.e === c).map(() => `<i class="${c}"></i>`).join("")).join("")}<span>${MND[k][0].toUpperCase()}</span></div>`).join("");
+function home26(){
+  show("home26");
+  $("best26").textContent = best["26"] ? `Ga door tot je er een mis hebt. Je langste reeks: ${best["26"]}.` : "De ene kaart na de andere, tot je er een mis hebt.";
+  const s = E26.filter(e => seen[e.id]).length;
+  $("foot26").textContent = `Elk blokje is een kaart: ${E26.length} gebeurtenissen, tot en met ${date(LAST)}. ` + (s === E26.length ? "Je hebt ze allemaal gehad, dus de oudste komen eerst terug. " : s ? `Je hebt er ${s} gehad; nieuwe komen eerst. ` : "") + "Bij elke kaart staat een link naar de bron.";
+}
+function go26(on){ ed = on ? "26" : store.get("edition", "all"); history.replaceState(null, "", on ? "#2026" : location.pathname); home(); }
+$("to26").onclick = () => go26(true); $("from26").onclick = () => go26(false);
+$("play26").onclick = () => start("quiz"); $("run26").onclick = () => start("run");
 $("editions").addEventListener("change", ev => { ed = ev.target.value; store.set("edition", ed); home(); });
-function show(id){ for (const s of ["home","game","end"]) $(s).hidden = s !== id; scrollTo(0, 0); }
+function show(id){ for (const s of ["home","home26","game","end"]) $(s).hidden = s !== id; scrollTo(0, 0); }
 
 /* ---------- playing ---------- */
 let G;
@@ -281,20 +361,20 @@ function start(mode){
     G = {mode, line:[first], run:0, now:null, told:false};
     G.now = follow(first);
   }
-  show("game"); ask();
+  $("quit").setAttribute("aria-label", T().home); show("game"); ask();
 }
 // Earlier or later: the longer the run, the closer the dates.
 function follow(ref){
   const c = fresh(pool().filter(e => e !== ref && !G.line.includes(e) && fair(ref, e))).slice(0, 14);
-  const aim = Math.max(3, 260 * Math.pow(.84, G.run)), off = e => Math.abs(Math.log(Math.max(.08, Math.abs(when(e) - when(ref))) / aim));
+  const aim = is26() ? Math.max(4, 120 * Math.pow(.87, G.run)) : Math.max(3, 260 * Math.pow(.84, G.run)), off = e => Math.abs(Math.log(Math.max(.08, Math.abs(when(e) - when(ref))) / aim));
   c.sort((a, b) => off(a) - off(b));
   return c[rnd(Math.min(3, c.length))];
 }
 const card = () => G.mode === "quiz" ? G.hand[G.at] : G.now;
 const slotText = i => {
   const a = G.line[i-1], b = G.line[i];
-  if (G.mode === "run") return i ? "Later" : "Earlier";
-  return !a ? `Before ${date(b, 1)}` : !b ? `After ${date(a, 1)}` : `Between ${date(a, 1)} and ${date(b, 1)}`;
+  if (G.mode === "run") return i ? T().later : T().earlier;
+  return !a ? T().before(date(b, 1)) : !b ? T().after(date(a, 1)) : T().between(date(a, 1), date(b, 1));
 };
 function row(e, o = {}){
   return `<div class="row ${e.e}${o.miss ? " missed" : ""}${o.fresh ? " new" : ""}" data-id="${e.id}">${yr(e)}<span class="ti">${esc(e.t)}${o.story ? `<span class="story">${esc(e.s)} ${wiki(e)}</span>` : ""}</span></div>`;
@@ -309,16 +389,16 @@ function draw(open, newId){
   const t = $("track"); t.innerHTML = h; t.className = "track" + (open ? "" : " shut") + (G.mode === "run" ? " duel" : "");
 }
 function bar(){
-  if (G.mode === "quiz") { $("count").textContent = `Card ${Math.min(G.at, 7)} of 7`; $("pts").textContent = `${G.points} ${G.points === 1 ? "point" : "points"}`; }
-  else { $("count").textContent = best[ed] ? `Best ${best[ed]}` : ""; $("pts").textContent = `Run ${G.run}`; }
+  if (G.mode === "quiz") { $("count").textContent = T().card(Math.min(G.at, 7)); $("pts").textContent = T().points(G.points); }
+  else { $("count").textContent = best[ed] ? T().best(best[ed]) : ""; $("pts").textContent = T().run(G.run); }
 }
 let keys = false;
 addEventListener("keydown", () => keys = true, true); addEventListener("pointerdown", () => keys = false, true);
 function ask(){
   const c = card(); draw(true); bar();
-  const worth = G.mode === "quiz" ? `<span>Worth ${G.at}</span>` : "";
-  $("dock").innerHTML = `<div class="card ${c.e}" id="card"><p class="ti">${esc(c.t)}</p><p class="hint"><span>${G.mode === "quiz" ? "Tap a gap, or drag this card onto the line" : `Earlier or later than ${date(G.line[0])}?`}</span>${worth}</p></div>`;
-  $("live").textContent = `Place: ${c.t}`;
+  const worth = G.mode === "quiz" ? `<span>${T().worth(G.at)}</span>` : "";
+  $("dock").innerHTML = `<div class="card ${c.e}" id="card"><p class="ti">${esc(c.t)}</p><p class="hint"><span>${G.mode === "quiz" ? T().tap : T().ask(date(G.line[0]))}</span>${worth}</p></div>`;
+  $("live").textContent = T().place(c.t);
   grab($("card"));
   if (G.mode === "quiz" && G.at === 1) scrollTo(0, 0);
   if (keys) $("track").querySelector(".slot").focus();
@@ -375,9 +455,9 @@ async function place(i){
   draw(false, c.id); glide(before);
   if (!ok) { reveal(c.id); await wait(750); if (G !== g) return;
     const b = tops(); g.line.splice(i, 1); g.line.splice(right, 0, c); draw(false, c.id); glide(b); }
-  const verdict = ok ? `Right. ${g.at} ${g.at === 1 ? "point" : "points"}.` : `${i < right ? "Too early" : "Too late"}. It was ${date(c)}.`;
+  const verdict = ok ? T().right(g.at) : T().wrong(i < right, date(c));
   g.at++; bar();
-  tell(c, verdict, g.at < 8 ? "Next card" : "See the result", () => { g.busy = false; g.at < 8 ? ask() : finish(); });
+  tell(c, verdict, g.at < 8 ? T().next : T().result, () => { g.busy = false; g.at < 8 ? ask() : finish(); });
   reveal(c.id);
 }
 function reveal(id){
@@ -399,13 +479,13 @@ function ruled(c, ok){
     G.now = follow(c); G.busy = false; ask();
     const r = $("track").querySelector(".yr");
     if (!calm.matches) r.animate([{transform:"translateY(26px)", opacity:.2},{transform:"none", opacity:1}], {duration:260, easing:"ease-out"});
-    $("live").textContent = `Right, ${date(c)}. Next: ${G.now.t}`;
+    $("live").textContent = T().live(date(c), G.now.t);
     return;
   }
   G.miss = new Set([c.id]); G.told = false; G.line = [ref, c].sort((a, b) => at(a) - at(b)); G.now = null;
   draw(false, c.id); $("track").classList.remove("duel"); bar();
-  const said = `${at(c) > at(ref) ? "Later" : "Earlier"}: it was ${date(c)}`;
-  $("dock").innerHTML = `<div class="told"><p class="verdict">${said}. ${G.run ? `A run of ${G.run}.` : "No run this time."}</p><p class="story">${esc(c.s)} ${wiki(c)}</p><div class="go" style="margin-top:4px"><button class="btn main" id="next"><b>New run</b></button><button class="btn" id="back"><b>Change edition</b></button></div></div>`;
+  const said = T().ruled(at(c) > at(ref), date(c));
+  $("dock").innerHTML = `<div class="told"><p class="verdict">${said}. ${T().ran(G.run)}</p><p class="story">${esc(c.s)} ${wiki(c)}</p><div class="go" style="margin-top:4px"><button class="btn main" id="next"><b>${T().newRun}</b></button><button class="btn" id="back"><b>${T().other}</b></button></div></div>`;
   $("live").textContent = `${said}. ${c.s}`;
   $("next").onclick = () => start("run"); $("back").onclick = home; $("next").focus({preventScroll:true});
 }
@@ -414,29 +494,31 @@ function ruled(c, ok){
 const Cap = s => s[0].toUpperCase() + s.slice(1);
 // "B is closer in time to C than to A": pick the triples from this game where that is most surprising.
 function warps(line){
-  const now = {y:NOW, n:"today", id:"now"}, all = [...line, now], out = [];
+  const y26 = is26(), val = e => e.v ?? (e.day ? at(e) : e.y), d = new Date(), quiet = o => [o.B, o.near, o.far].every(e => !e.n.startsWith("de dood van")), today = dag(d.getMonth() + 1, d.getDate());
+  const now = {v:y26 ? today : NOW, n:T().today, id:"now"}, out = [];
+  const all = y26 && (d.getFullYear() !== 2026 || today <= MAX) ? line : [...line, now];
   for (let a = 0; a < line.length - 1; a++) for (let b = a + 1; b < line.length; b++) for (let c = b + 1; c < all.length; c++) {
-    const A = all[a], B = all[b], C = all[c], l = B.y - A.y, r = C.y - B.y, doubt = 2 * (p(A) + p(B) * 2 + p(C));
-    if (!l || !r || Math.abs(l - r) < Math.max(4, .06 * (l + r)) + doubt) continue;
+    const A = all[a], B = all[b], C = all[c], l = val(B) - val(A), r = val(C) - val(B), doubt = 2 * (p(A) + p(B) * 2 + p(C));
+    if (!l || !r || Math.abs(l - r) < (y26 ? Math.max(8, .08 * (l + r)) : Math.max(4, .06 * (l + r))) + doubt) continue;
     const k = Math.min(l, r) / Math.max(l, r); if (k < .3) continue;
     out.push({w:k * Math.log(l + r) * (C === now ? .93 : 1), ids:[A.id, B.id, C.id], mid:B.id, near:l < r ? A : C, far:l < r ? C : A, B});
   }
-  out.sort((x, y) => y.w - x.w);
-  const pick = []; for (const o of out) { if (pick.every(q => q.mid !== o.mid && q.ids.filter(i => o.ids.includes(i)).length < 2)) pick.push(o); if (pick.length === 2) break; }
-  return pick.map(o => `${Cap(o.B.n)} ${o.B.pl ? "are" : "is"} closer in time to ${o.near.n} than to ${o.far.n}.`);
+  out.sort((x, y) => y.w - x.w);   // no "closer than" jokes about someone's death (2026)
+  const pick = []; for (const o of out.filter(quiet)) { if (pick.every(q => q.mid !== o.mid && q.ids.filter(i => o.ids.includes(i)).length < 2)) pick.push(o); if (pick.length === 2) break; }
+  return pick.map(o => T().warp(o.B, o.near.n, o.far.n));
 }
 function finish(){
   const L = G.line, miss = G.miss.size, right = 7 - miss, w = warps(L), span = L[7].y - L[0].y;
   const half = L.filter(e => e.y > L[7].y - span * .1).length;
-  const sum = miss === 0 ? "All seven in register. Nothing to correct." : right >= 5 ? `${right} of 7 cards in register, ${miss === 1 ? "one" : miss} out.` : right >= 3 ? `${right} of 7 cards in register. The others are printed crooked below.` : `${right ? right : "None"} of 7 cards in register. This was a hard set.`;
+  const sum = T().sum(right, miss);
   $("end").innerHTML = `
-    <div class="bar"><button id="quit2" aria-label="Chronotype, back to the start">Chronotype</button></div>
-    <h2 tabindex="-1">${G.points} <small>of 28 points</small></h2><p class="sum">${sum}</p>
-    <h3>The same eight, to scale</h3>
-    <p class="note">${half >= 4 ? `${half} of the eight fall in the last tenth of the line. ` : ""}Tap an event to read its story again.</p>
-    <div class="scale" id="scale"><svg aria-hidden="true"></svg>${L.map((e, i) => `<details class="${e.e}${G.miss.has(e.id) ? " missed" : ""}"><summary>${yr(e)}<span class="ti">${esc(e.t)}${G.miss.has(e.id) ? ` <span class="miss">Missed</span>` : ""}</span></summary><p class="story">${esc(e.s)} ${wiki(e)}</p></details>`).join("")}</div>
-    ${w.length ? `<h3>Closer than you think</h3><ul class="warps">${w.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-    <div class="two"><button class="btn main" id="again"><b>New quiz</b></button><button class="btn" id="other"><b>Change edition</b></button></div>`;
+    <div class="bar"><button id="quit2" aria-label="${T().home}">Chronotype</button></div>
+    <h2 tabindex="-1">${G.points} <small>${T().of28}</small></h2><p class="sum">${sum}</p>
+    <h3>${T().scale}</h3>
+    <p class="note">${!is26() && half >= 4 ? `${half} of the eight fall in the last tenth of the line. ` : ""}${T().again}</p>
+    <div class="scale" id="scale"><svg aria-hidden="true"></svg>${L.map((e, i) => `<details class="${e.e}${G.miss.has(e.id) ? " missed" : ""}"><summary>${yr(e)}<span class="ti">${esc(e.t)}${G.miss.has(e.id) ? ` <span class="miss">${T().missed}</span>` : ""}</span></summary><p class="story">${esc(e.s)} ${wiki(e)}</p></details>`).join("")}</div>
+    ${w.length ? `<h3>${T().closer}</h3><ul class="warps">${w.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+    <div class="two"><button class="btn main" id="again"><b>${T().newQuiz}</b></button><button class="btn" id="other"><b>${T().other}</b></button></div>`;
   show("end");
   $("again").onclick = () => start("quiz"); $("other").onclick = $("quit2").onclick = home;
   $("scale").querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => paint(1)));
@@ -453,7 +535,9 @@ function paint(k){
   const y0 = when(L[0]), y1 = when(L[7]), a = mids[0], b = Math.max(mids[7], a + 200), Y = y => a + (y - y0) / (y1 - y0) * (b - a), ax = W < 150 ? 48 : 76;
   const step = [1,2,5,10,20,25,50,100,200,250,500,1000,2000].find(s => (y1 - y0) / s <= 7) || 2000;
   let g = `<path d="M${ax} ${a - 12}V${b + 12}" stroke="var(--ink)" stroke-width="2"/>`;
-  if (k > .02) for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) { const t = y === 0 ? 1 : y; // there is no year zero
+  if (k > .02 && is26()) MND.forEach((_, m) => { const t = dag(m + 1, 1); if (t < y0 || t > y1) return;
+    g += `<g opacity="${k.toFixed(2)}"><path d="M${ax - 6} ${Y(t)}H${ax}" stroke="var(--ink)" stroke-width="1.500"/><text x="${ax - 9}" y="${Y(t) + 4.5}" text-anchor="end">1 ${kort(m + 1)}</text></g>`; });
+  else if (k > .02) for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) { const t = y === 0 ? 1 : y; // there is no year zero
     g += `<g opacity="${k.toFixed(2)}"><path d="M${ax - 6} ${Y(t)}H${ax}" stroke="var(--ink)" stroke-width="1.500"/><text x="${ax - 9}" y="${Y(t) + 4.5}" text-anchor="end">${t < 0 ? -t + " BC" : t}</text></g>`; }
   L.forEach((e, i) => { const y = mids[i] + (Y(when(e)) - mids[i]) * k, x = ax + 16;
     g += `<path d="M${x} ${y}C${x + (W - x) * .55} ${y} ${x + (W - x) * .45} ${mids[i]} ${W - 6} ${mids[i]}" fill="none" stroke="var(--ink)" stroke-width="1"/><rect class="ink" x="${ax}" y="${y - 3}" width="16" height="6" fill="var(${INK[e.e]})"/>`; });
@@ -463,8 +547,9 @@ addEventListener("resize", () => { if (!$("end").hidden) paint(stretched); });
 document.fonts?.ready.then(() => { if (!$("end").hidden) paint(stretched); });
 
 $("play").onclick = () => start("quiz"); $("run").onclick = () => start("run"); $("quit").onclick = home;
-home();
-window.__chrono = {deal, warps, setEd(v){ ed = v; }, get G(){ return G; }, fair, follow};
+addEventListener("hashchange", () => { if (location.hash === "#2026" && !is26()) go26(true); });
+if (location.hash === "#2026") go26(true); else home();
+window.__chrono = {deal, warps, setEd(v){ ed = v; }, get G(){ return G; }, fair, follow, at};
 })();
 </script>
 <!-- visitor counter: GoatCounter, no cookies -->
