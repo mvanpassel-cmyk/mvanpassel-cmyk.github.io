@@ -74,6 +74,12 @@ a{color:inherit;text-underline-offset:.18em}
 .year div{display:flex;flex-direction:column;gap:2px}
 .year div i{height:7px;background:var(--i)}
 .year div span{border-top:2px solid var(--ink);margin-top:3px;padding-top:4px;font-size:13px;color:var(--quiet)}
+.year div i{transition:opacity .25s}
+.year div i.off{opacity:.16}
+.editions.levels{grid-template-columns:1fr 1fr}
+.levels label{gap:3px;padding:11px 13px 13px}
+.levels label b{font:800 27px/1 var(--tall)}
+.levels label span{font-weight:400;font-size:14.5px;line-height:1.25}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:15px}
 .key i{display:inline-block;width:13px;height:13px;background:var(--i);margin-right:7px;vertical-align:-1px}
 .foot{margin:26px 0 0;font-size:14.5px;color:var(--quiet);max-width:36em}
@@ -196,6 +202,10 @@ a{color:inherit;text-underline-offset:.18em}
   <div class="year" id="year" aria-hidden="true"></div>
   <ul class="key"><li><i class="w"></i>Nieuws en politiek</li><li><i class="s"></i>Wetenschap en techniek</li><li><i class="sp"></i>Sport</li><li><i class="nl"></i>Showbizz en cultuur</li></ul>
   <p class="lead">Wat was er eerder? Leg het nieuws van 2026 op volgorde.</p>
+  <fieldset class="editions levels" id="levels"><legend class="sr">Kies een niveau</legend>
+    <label><input type="radio" name="lvl" value="kop"><b>Krantenkoppen</b><span>Het grote nieuws. Dit kun je weten.</span></label>
+    <label><input type="radio" name="lvl" value="all"><b>De hele krant</b><span>Ook de kleine berichten. Leuk in teams.</span></label>
+  </fieldset>
   <div class="go">
     <button class="btn main" id="play26"><b>Nieuwe quiz</b><span>Acht kaarten. Elke kaart is meer waard dan de vorige.</span></button>
     <button class="btn" id="run26"><b>Eerder of later</b><span id="best26"></span></button>
@@ -213,7 +223,7 @@ a{color:inherit;text-underline-offset:.18em}
 <div class="sr" aria-live="polite" id="live"></div>
 
 <script src="events.js?v=3"></script>
-<script src="events-2026.js?v=2"></script>
+<script src="events-2026.js?v=3"></script>
 <script>
 (() => {
 "use strict";
@@ -248,7 +258,8 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 let ed = store.get("edition", "all"); if (!["nl","w","s","all"].includes(ed)) ed = "all";
 let seen = store.get("seen", {}), best = store.get("best", {});
 const is26 = () => ed === "26";
-const pool = () => is26() ? E26 : ed === "all" ? E : E.filter(e => e.e === ed);
+let lvl = store.get("level26", "kop") === "all" ? "all" : "kop";         // 2026 has two levels: the headlines, or everything
+const pool = () => is26() ? (lvl === "kop" ? E26.filter(e => e.k) : E26) : ed === "all" ? E : E.filter(e => e.e === ed);
 
 /* ---------- words: English for the history editions, Dutch for 2026 ---------- */
 const pt = n => `${n} ${n === 1 ? "point" : "points"}`, pn = n => `${n} ${n === 1 ? "punt" : "punten"}`;
@@ -277,6 +288,7 @@ const NL = {
   sum:(r, m) => m === 0 ? "Alle zeven goed. Jij hebt het nieuws gevolgd." : r >= 5 ? `${r} van de 7 goed, ${m === 1 ? "één" : m} mis.` : r >= 3 ? `${r} van de 7 goed. De missers staan hieronder scheef gedrukt.` : `${r ? r : "Geen"} van de 7 goed. Dit was een lastig setje.`
 };
 const T = () => is26() ? NL : EN;
+const bk = () => is26() && lvl === "kop" ? "26k" : ed;   // every level keeps its own best run
 
 /* ---------- which events may meet ---------- */
 const apart = new Set([...window.APART, ...window.APART26].flatMap(([a, b]) => [a + "|" + b, b + "|" + a]));
@@ -329,21 +341,24 @@ function home(){
   show("home");
   document.querySelector(`[name=ed][value=${ed}]`).checked = true;
   $("plate").querySelectorAll("i").forEach(i => i.classList.toggle("off", ed !== "all" && i.dataset.e !== ed));
-  $("best").textContent = best[ed] ? `Keep going until you get one wrong. Your best run: ${best[ed]}.` : "One card after another, until you get one wrong.";
+  $("best").textContent = best[bk()] ? `Keep going until you get one wrong. Your best run: ${best[bk()]}.` : "One card after another, until you get one wrong.";
   const n = pool().length, s = pool().filter(e => seen[e.id]).length;
   $("foot").textContent = `The bars show how the ${E.length} events are spread over time. ` +
     (s === n ? "You have had them all in this edition, so the oldest come back first. " : s ? `You have had ${s} of the ${n} in this edition; new ones come first. ` : "") +
     `Dates were checked against Wikipedia, and every card links to its article.`;
 }
 const MAX = Math.max(...E26.map(at)), LAST = E26.find(e => at(e) === MAX);
-$("year").innerHTML = MND.map((_, k) => `<div>${["nl","sp","s","w"].map(c => E26.filter(e => e.m === k + 1 && e.e === c).map(() => `<i class="${c}"></i>`).join("")).join("")}<span>${MND[k][0].toUpperCase()}</span></div>`).join("");
+$("year").innerHTML = MND.map((_, k) => `<div>${["nl","sp","s","w"].map(c => E26.filter(e => e.m === k + 1 && e.e === c).sort((a, b) => (b.k || 0) - (a.k || 0)).map(e => `<i class="${c}${e.k ? "" : " small"}"></i>`).join("")).join("")}<span>${MND[k][0].toUpperCase()}</span></div>`).join("");
 function home26(){
   show("home26");
-  $("best26").textContent = best["26"] ? `Ga door tot je er een mis hebt. Je langste reeks: ${best["26"]}.` : "De ene kaart na de andere, tot je er een mis hebt.";
-  const s = E26.filter(e => seen[e.id]).length;
-  $("foot26").textContent = `Elk blokje is een kaart: ${E26.length} gebeurtenissen, tot en met ${date(LAST)}. ` + (s === E26.length ? "Je hebt ze allemaal gehad, dus de oudste komen eerst terug. " : s ? `Je hebt er ${s} gehad; nieuwe komen eerst. ` : "") + "Bij elke kaart staat een link naar de bron.";
+  $("best26").textContent = best[bk()] ? `Ga door tot je er een mis hebt. Je langste reeks: ${best[bk()]}.` : "De ene kaart na de andere, tot je er een mis hebt.";
+  document.querySelector(`[name=lvl][value=${lvl}]`).checked = true;
+  $("year").querySelectorAll(".small").forEach(i => i.classList.toggle("off", lvl === "kop"));
+  const all = pool(), s = all.filter(e => seen[e.id]).length;
+  $("foot26").textContent = `Elk blokje is een kaart. ${lvl === "kop" ? `Op dit niveau speel je met de ${all.length} gekleurde van de ${E26.length}` : `Op dit niveau doen ze alle ${E26.length} mee`}, tot en met ${date(LAST)}. ` + (s === all.length ? "Je hebt ze allemaal gehad, dus de oudste komen eerst terug. " : s ? `Je hebt er ${s} gehad; nieuwe komen eerst. ` : "") + "Bij elke kaart staat een link naar de bron.";
 }
 function go26(on){ ed = on ? "26" : store.get("edition", "all"); history.replaceState(null, "", on ? "#2026" : location.pathname); home(); }
+$("levels").addEventListener("change", ev => { lvl = ev.target.value; store.set("level26", lvl); home26(); });
 $("to26").onclick = () => go26(true); $("from26").onclick = () => go26(false);
 $("play26").onclick = () => start("quiz"); $("run26").onclick = () => start("run");
 $("editions").addEventListener("change", ev => { ed = ev.target.value; store.set("edition", ed); home(); });
@@ -390,7 +405,7 @@ function draw(open, newId){
 }
 function bar(){
   if (G.mode === "quiz") { $("count").textContent = T().card(Math.min(G.at, 7)); $("pts").textContent = T().points(G.points); }
-  else { $("count").textContent = best[ed] ? T().best(best[ed]) : ""; $("pts").textContent = T().run(G.run); }
+  else { $("count").textContent = best[bk()] ? T().best(best[bk()]) : ""; $("pts").textContent = T().run(G.run); }
 }
 let keys = false;
 addEventListener("keydown", () => keys = true, true); addEventListener("pointerdown", () => keys = false, true);
@@ -475,7 +490,7 @@ function ruled(c, ok){
   const ref = G.line[0];
   markSeen([c]);
   if (ok) {
-    G.run++; G.line = [c]; G.told = true; if (G.run > (best[ed] || 0)) { best[ed] = G.run; store.set("best", best); }
+    G.run++; G.line = [c]; G.told = true; if (G.run > (best[bk()] || 0)) { best[bk()] = G.run; store.set("best", best); }
     G.now = follow(c); G.busy = false; ask();
     const r = $("track").querySelector(".yr");
     if (!calm.matches) r.animate([{transform:"translateY(26px)", opacity:.2},{transform:"none", opacity:1}], {duration:260, easing:"ease-out"});
@@ -549,7 +564,7 @@ document.fonts?.ready.then(() => { if (!$("end").hidden) paint(stretched); });
 $("play").onclick = () => start("quiz"); $("run").onclick = () => start("run"); $("quit").onclick = home;
 addEventListener("hashchange", () => { if (location.hash === "#2026" && !is26()) go26(true); });
 if (location.hash === "#2026") go26(true); else home();
-window.__chrono = {deal, warps, setEd(v){ ed = v; }, get G(){ return G; }, fair, follow, at};
+window.__chrono = {deal, warps, setEd(v){ ed = v; }, setLvl(v){ lvl = v; }, get G(){ return G; }, fair, follow, at};
 })();
 </script>
 <!-- visitor counter: GoatCounter, no cookies -->
