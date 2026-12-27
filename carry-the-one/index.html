@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carry the One</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A numbers game: six numbers, one target, thirty seconds. Play alone, or with others around one screen.">
+<link rel="icon" type="image/png" sizes="32x32" href="/logos/carry-the-one-32.png">
+<link rel="icon" type="image/svg+xml" href="/logos/carry-the-one.svg">
+<link rel="apple-touch-icon" href="/logos/carry-the-one-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Playwrite+NL:wght@400&display=swap">
+<style>
+/* A squared maths exercise book. Everything is measured in squares (--u), so tiles, clock and sums sit on the
+   printed grid. Blue ballpoint is yours; red pencil is the teacher's and only appears when work is marked. */
+:root{
+  color-scheme:light;
+  --paper:#f9fbfd; --grid:#cfe0ee; --ink:#18327a; --soft:#50638f; --red:#cf2136; --mark:#ffe873; --onink:#fff;
+  --num:"Andika","Trebuchet MS",sans-serif; --hand:"Playwrite NL","Segoe Script","Bradley Hand",cursive;
+  --u:22px; --ox:0px;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#141d33;--grid:#24324f;--ink:#dde7ff;--soft:#a5b4d6;--red:#ff7382;--mark:#5c5412;--onink:#141d33}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;color:var(--ink);font:400 16px/var(--u) var(--num);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:var(--u) var(--u);background-position:var(--ox) 0}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;z-index:2}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sheet{width:calc(var(--u)*15);margin:0 auto;padding:var(--u) 0 calc(var(--u)*3)}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font:400 calc(var(--u)*1.62)/calc(var(--u)*3) var(--hand);white-space:nowrap}
+.lead{font-size:18px}
+h1+.lead{margin-top:var(--u)}
+.plain{background:var(--paper)}
+/* sums */
+.sum{display:grid;grid-template-columns:repeat(5,max-content);column-gap:calc(var(--u)*.6);list-style:none;margin:0;padding:0;font-size:calc(var(--u)*1.05);line-height:calc(var(--u)*2);font-variant-numeric:tabular-nums}
+.sum li{display:contents;text-align:right}
+.sum li span:nth-child(even){text-align:center;color:var(--soft)}
+.sum li b{font-weight:700}
+.krul{display:block;fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.krul path{stroke-dasharray:1;stroke-dashoffset:0}
+.draw .krul path{animation:draw .75s cubic-bezier(.4,0,.3,1) both}
+@keyframes draw{from{stroke-dashoffset:1}}
+.demo{position:relative;margin:var(--u) 0}
+.demo .krul{position:absolute;right:0;top:calc(var(--u)*2);width:calc(var(--u)*5)}
+/* choices */
+fieldset{border:0;margin:0 0 var(--u);padding:0;min-width:0}
+legend{padding:0;font-weight:700;line-height:calc(var(--u)*2)}
+.row{display:flex;border:2px solid var(--ink);background:var(--paper)}
+.row label{flex:1;display:grid;place-items:center;height:calc(var(--u)*2 - 4px);cursor:pointer;text-align:center}
+.row label+label{border-left:2px solid var(--ink)}
+.row input{position:absolute;opacity:0;width:1px;height:1px}
+.row label:has(:checked){background:var(--ink);color:var(--onink)}
+.row label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px;z-index:2}
+.note{color:var(--soft);font-size:15px}
+.btn{display:block;width:100%;height:calc(var(--u)*2);border:2px solid var(--ink);background:var(--paper);font-weight:700;text-align:center}
+.btn.main{background:var(--ink);color:var(--onink);height:calc(var(--u)*3);font-size:20px}
+.link{text-decoration:underline;text-underline-offset:.2em}
+.names{display:grid;grid-template-columns:1fr calc(var(--u)*3) calc(var(--u)*2)}
+.names input{width:100%;height:calc(var(--u)*2);border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;padding:0 4px;font-size:18px}
+.names span,.names button{display:grid;place-items:center;height:calc(var(--u)*2)}
+/* the round */
+.top{display:flex;justify-content:space-between;height:calc(var(--u)*2);align-items:center}
+.target{display:flex;justify-content:space-between;align-items:center;height:calc(var(--u)*4)}
+.target p{font-size:18px}
+.target b{font-size:calc(var(--u)*4);line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.clock{display:grid;grid-template-columns:repeat(15,var(--u));grid-auto-rows:var(--u);margin:var(--u) 0;overflow:hidden;border:2px solid var(--ink);width:calc(var(--u)*15);height:calc(var(--u)*2)}
+.clock i{display:block;margin:-2px 0 0 -2px;height:var(--u)}
+.clock i.on{background:repeating-linear-gradient(135deg,var(--ink) 0 1.6px,transparent 1.6px 5px)}
+.clock.late i.on{background:repeating-linear-gradient(135deg,var(--red) 0 1.6px,transparent 1.6px 5px)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc(var(--u)*3)}
+.tile{position:relative;border:2px solid var(--ink);margin:0 -2px -2px 0;background:var(--paper);font-size:calc(var(--u)*1.5);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.tile.wide{font-size:calc(var(--u)*1.15)}
+.tile.gone{background:none;cursor:default}
+.tile.sel{background:var(--mark)}
+.tile.made::after{content:"";position:absolute;inset:4px;border:1px dashed var(--soft)}
+.tile[disabled]:not(.gone){cursor:default}
+.ops{display:grid;grid-template-columns:repeat(5,1fr);margin-top:var(--u)}
+.ops button{height:calc(var(--u)*2);border:2px solid var(--ink);margin-right:-2px;background:var(--paper);font-size:calc(var(--u)*1.2);line-height:1}
+.ops button.sel{background:var(--ink);color:var(--onink)}
+.ops .undo{font-size:16px;font-weight:700}
+.say{min-height:calc(var(--u)*2);padding-top:calc(var(--u)/2);color:var(--red)}
+.work{min-height:calc(var(--u)*4)}
+.shake{animation:shake .28s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.verdict{position:relative;display:flex;align-items:center;gap:var(--u);min-height:calc(var(--u)*5);color:var(--red)}
+.verdict .krul{flex:none;width:calc(var(--u)*5)}
+.verdict h2{font:400 calc(var(--u)*1.05)/calc(var(--u)*2) var(--hand)}
+.verdict p{font-size:17px}
+h3{font-weight:700;line-height:calc(var(--u)*2);font-size:17px}
+.block{margin-top:var(--u)}
+.score{width:100%;border-collapse:collapse}
+.score td,.score th{height:calc(var(--u)*2);padding:0;text-align:left;border-bottom:1px solid var(--ink);font-weight:400}
+.score td{text-align:right;font-variant-numeric:tabular-nums}
+.score .red{color:var(--red)}
+.declare{display:grid;grid-template-columns:1fr calc(var(--u)*5);align-items:center}
+.declare label,.declare input{height:calc(var(--u)*3);line-height:calc(var(--u)*3)}
+.declare input{border:2px solid var(--ink);margin-bottom:-2px;background:var(--paper);border-radius:0;width:100%;text-align:center;font-size:calc(var(--u)*1.3);font-weight:700}
+.stack{display:grid;gap:var(--u);margin-top:var(--u)}
+@media (min-width:860px){
+  .sheet.two{width:calc(var(--u)*32);display:grid;grid-template-columns:calc(var(--u)*15) calc(var(--u)*15);gap:0 calc(var(--u)*2);align-items:start}
+  .two .top{grid-column:1/-1}
+  .two .right{padding-top:calc(var(--u)*1)}
+  .two .right>.block:first-child{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app" class="sheet"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s), app = $("#app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
+const store = {get(k, d){ try { return JSON.parse(localStorage.getItem("carry-" + k)) ?? d; } catch { return d; } }, set(k, v){ try { localStorage.setItem("carry-" + k, JSON.stringify(v)); } catch {} }};
+const SIGN = {"+":"+", "-":"\u2212", "*":"\u00d7", "/":"\u00f7"}, SAY = {"+":"plus", "-":"minus", "*":"times", "/":"divided by"};
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const KRUL = `<svg class="krul" viewBox="0 0 130 90" aria-hidden="true"><path pathLength="1" d="M14 58C30 30 58 6 72 15C88 27 50 84 31 77C12 69 48 36 122 22"/></svg>`;
+
+const opt = Object.assign({mode:"solo", large:"2", clock:"30"}, store.get("options", {}));
+const stats = Object.assign({rounds:0, exact:0, points:0}, store.get("stats", {}));
+let team = store.get("team", [{name:"", pts:0}, {name:"", pts:0}]);
+let R = null, tick = 0;
+
+/* ---------- squares: whole pixels, so the printed lines stay sharp ---------- */
+function measure(){
+  const w = document.documentElement.clientWidth, two = w >= 860;
+  const u = two ? Math.min(26, Math.floor(w / 34)) : Math.min(26, Math.floor(w / 16.4));
+  document.documentElement.style.setProperty("--u", u + "px");
+  document.documentElement.style.setProperty("--ox", Math.round(app.getBoundingClientRect().left) + "px");
+}
+addEventListener("resize", measure);
+
+/* ---------- numbers ---------- */
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function draw(large){
+  const n = large === "any" ? rnd(5) : +large;
+  return [...shuffle([25, 50, 75, 100]).slice(0, n), ...shuffle([1,2,3,4,5,6,7,8,9,10,1,2,3,4,5,6,7,8,9,10]).slice(0, 6 - n)];
+}
+/* one step on paper: whole numbers above zero only */
+function calc(a, op, b){
+  if (op === "+") return a + b;
+  if (op === "*") return a * b;
+  if (op === "-") return a > b ? a - b : null;
+  return a % b === 0 ? a / b : null;
+}
+const points = d => d === 0 ? 10 : d <= 5 ? 7 : d <= 10 ? 5 : 0;
+
+/* Tries every sum there is. Remembers sets of numbers it has seen; returns the closest answer in the fewest steps. */
+function solve(nums, target){
+  let best = {d:Infinity, steps:[]};
+  const seen = new Set(), path = [];
+  const look = v => { const d = Math.abs(v - target); if (d < best.d || (d === best.d && path.length < best.steps.length)) best = {d, v, steps:path.map(s => ({...s}))}; };
+  nums.forEach(look);
+  (function go(list){
+    if (list.length < 2 || (best.d === 0 && path.length + 1 >= best.steps.length)) return;
+    const key = list.join(); if (seen.has(key)) return; seen.add(key);
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const a = list[i], b = list[j];                       // the list runs from large to small, so a >= b
+      if ((i && list[i - 1] === a && j > i + 1) || (j > i + 1 && list[j - 1] === b)) continue;
+      const rest = list.filter((_, k) => k !== i && k !== j);
+      for (const op of ["+", "*", "-", "/"]) {
+        if (b === 1 && (op === "*" || op === "/")) continue;
+        const r = calc(a, op, b); if (r === null || r === b && op !== "+" && op !== "*") continue;
+        path.push({a, op, b, r}); look(r);
+        const next = rest.slice(); let k = 0; while (k < next.length && next[k] > r) k++; next.splice(k, 0, r);
+        go(next); path.pop();
+      }
+    }
+  })(nums.slice().sort((x, y) => y - x));
+  return best;
+}
+/* off the main thread, so the clock never stutters */
+function think(round){
+  const done = b => { round.best = b; if (R === round && round.phase === "done") render(); };
+  try {
+    const url = URL.createObjectURL(new Blob([`${calc};${solve};onmessage=e=>postMessage(solve(...e.data))`], {type:"text/javascript"}));
+    const w = new Worker(url);
+    w.onmessage = e => { done(e.data); w.terminate(); URL.revokeObjectURL(url); };
+    w.onerror = () => done(solve(round.nums, round.target));
+    w.postMessage([round.nums, round.target]);
+  } catch { setTimeout(() => done(solve(round.nums, round.target)), 50); }
+}
+
+/* ---------- pieces of page ---------- */
+const sum = steps => `<ol class="sum">${steps.map(s => `<li><span>${s.a}</span><span>${SIGN[s.op]}</span><span>${s.b}</span><span>=</span><b>${s.r}</b></li>`).join("")}</ol>`;
+const radios = (name, title, list) => `<fieldset><legend>${title}</legend><div class="row">${list.map(([v, t, say]) => `<label><input type="radio" name="${name}" value="${v}"${opt[name] === v ? " checked" : ""}${say ? ` aria-label="${say}"` : ""}>${t}</label>`).join("")}</div></fieldset>`;
+const people = () => team.map((p, i) => ({...p, i, name:p.name.trim() || `Player ${i + 1}`}));
+const and = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " and " + l.at(-1);
+
+function home(){
+  clearInterval(tick); R = null; app.className = "sheet";
+  app.innerHTML = `<h1>Carry the One</h1>
+  <p class="lead">Six numbers, one target, thirty seconds.</p>
+  <div class="demo draw" aria-hidden="true">${sum([{a:75, op:"*", b:6, r:450}, {a:4, op:"*", b:3, r:12}, {a:450, op:"-", b:12, r:438}])}${KRUL}</div>
+  ${radios("mode", "Who is playing?", [["solo", "Just me"], ["team", "Around one screen"]])}
+  <div id="team"${opt.mode === "team" ? "" : " hidden"}></div>
+  ${radios("large", "How many large numbers?", [["0", "0"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["any", "Any", "Any, let chance decide"]])}
+  ${radios("clock", "Clock", [["30", "30 seconds"], ["0", "No clock"]])}
+  <button class="btn main" data-do="start">Start</button>
+  <div class="block note"><p>Use +, \u2212, \u00d7 and \u00f7 to get to the target. Use each number once at most; you don't need them all. Only whole numbers above zero.</p>
+  <p>Exact is 10 points, up to 5 away is 7, up to 10 away is 5.</p></div>
+  ${stats.rounds ? `<p class="block note">Playing alone you have done ${stats.rounds} ${stats.rounds === 1 ? "round" : "rounds"}: ${stats.exact} exact, ${stats.points} points.</p>` : ""}`;
+  names(); measure(); scrollTo(0, 0);
+}
+function names(){
+  const box = $("#team"); if (!box) return;
+  box.innerHTML = `<div class="names">${team.map((p, i) => `<input data-name="${i}" value="${esc(p.name)}" placeholder="Player ${i + 1}" maxlength="14" aria-label="Name of player ${i + 1}" autocomplete="off"><span class="note">${p.pts || ""}</span>${team.length > 2 ? `<button data-do="drop" data-i="${i}" aria-label="Remove player ${i + 1}">\u00d7</button>` : "<span></span>"}`).join("")}</div>
+  <p class="top">${team.length < 6 ? `<button class="link" data-do="add">Add a player</button>` : "<span></span>"}${team.some(p => p.pts) ? `<button class="link" data-do="zero">Scores back to zero</button>` : ""}</p>
+  <p class="note" style="margin-bottom:var(--u)">Everyone works it out on paper or in their head. After the clock you each say your number, and the closest shows how.</p>`;
+}
+
+/* ---------- a round ---------- */
+function start(){
+  store.set("options", opt); store.set("team", team);
+  R = {nums:draw(opt.large), target:101 + rnd(899), team:opt.mode === "team", limit:+opt.clock, steps:[], a:null, op:null, phase:"roll", msg:"", left:+opt.clock};
+  think(R); render(); scrollTo(0, 0);
+  const round = R, go = () => { if (R !== round) return; round.phase = "play"; round.end = Date.now() + round.limit * 1000; render(); live(`The target is ${round.target}. Your numbers are ${and(round.nums)}.`); if (round.limit) run(round); };
+  if (calm.matches) return go();
+  let n = 0; clearInterval(tick);
+  tick = setInterval(() => { const b = $(".target b"); if (R !== round || !b) return clearInterval(tick); if (++n > 14) { clearInterval(tick); go(); } else b.textContent = 101 + rnd(899); }, 60);
+}
+function run(round){
+  clearInterval(tick);
+  tick = setInterval(() => {
+    if (R !== round || round.phase !== "play") return clearInterval(tick);
+    const left = Math.max(0, Math.ceil((round.end - Date.now()) / 1000));
+    if (left !== round.left) { round.left = left; clock(); if (left === 10) live("Ten seconds left"); }
+    if (Date.now() >= round.end) { clearInterval(tick); round.late = true; stop(); }
+  }, 100);
+}
+function clock(){
+  const c = $(".clock"); if (!c) return;
+  const gone = R.limit - R.left; [...c.children].forEach((i, k) => i.classList.toggle("on", k < gone));
+  c.classList.toggle("late", R.left <= 5);
+}
+const live = t => { $("#live").textContent = t; };
+/* six places; the answer of a sum takes the place of its second number */
+function tiles(){
+  const t = R.nums.map((v, i) => ({v, i}));
+  R.steps.forEach(s => { t[s.i] = null; t[s.j] = {v:s.r, i:s.j, made:true}; });
+  return t;
+}
+function press(i){
+  if (!active()) return;
+  const t = tiles(); if (!t[i]) return; R.msg = "";
+  if (R.a === null || !R.op) R.a = R.a === i ? null : i;
+  else if (R.a === i) R.a = R.op = null;
+  else {
+    const a = t[R.a].v, b = t[i].v, r = calc(a, R.op, b);
+    if (r === null) { R.msg = R.op === "-" ? (a === b ? "That leaves zero." : `${a} \u2212 ${b} goes below zero.`) : `${a} \u00f7 ${b} is not a whole number.`; R.op = null; live(R.msg); render(); $(".say").classList.add("shake"); return; }
+    R.steps.push({a, op:R.op, b, r, i:R.a, j:i}); live(`${a} ${SAY[R.op]} ${b} is ${r}`);
+    R.a = i; R.op = null;
+    if (R.phase === "play" && r === R.target) return stop();
+    if (R.phase === "prove" && r === R.group.n) return proved(true);
+  }
+  render();
+}
+function operate(op){ if (!active()) return; R.msg = ""; if (R.a === null) { R.msg = "First pick a number."; live(R.msg); } else R.op = R.op === op ? null : op; render(); }
+function undo(){
+  if (!active()) return; R.msg = "";
+  if (R.op) R.op = null; else if (R.steps.length) { const s = R.steps.pop(); R.a = s.i; } else R.a = null;
+  render();
+}
+const active = () => R && (R.phase === "prove" || (R.phase === "play" && !R.team));
+
+function stop(){
+  clearInterval(tick);
+  if (R.team) { R.phase = "declare"; render(); live("Time. Everyone says their number."); $(".declare input")?.focus(); return; }
+  R.phase = "done"; R.a = R.op = null; R.msg = "";
+  const all = R.steps.map((s, k) => ({v:s.r, k, d:Math.abs(s.r - R.target)})).sort((x, y) => x.d - y.d || x.k - y.k);
+  R.mine = all[0] || null; R.pts = R.mine ? points(R.mine.d) : 0;
+  stats.rounds++; stats.points += R.pts; if (R.mine && R.mine.d === 0) stats.exact++; store.set("stats", stats);
+  render(true); live(`${R.pts} points.`); scrollTo(0, 0);
+}
+/* around one screen: numbers first, then the closest shows the sum */
+function declared(){
+  R.said = people().map(p => { const v = parseInt($(`#say${p.i}`).value, 10); return {...p, n:v > 0 ? v : null}; });
+  const by = new Map();
+  R.said.forEach(p => { if (p.n === null) return; const d = Math.abs(p.n - R.target); if (points(d)) by.set(p.n, {n:p.n, d, who:[...(by.get(p.n)?.who || []), p]}); });
+  R.queue = [...by.values()].sort((x, y) => x.d - y.d); R.won = []; R.failed = []; R.proofs = [];
+  next();
+}
+function next(){
+  const g = R.queue.shift();
+  if (!g || (R.won.length && g.d > R.won[0].d)) return finish();
+  R.group = g; R.phase = "prove"; R.steps = []; R.a = R.op = null; R.msg = ""; render(); scrollTo(0, 0);
+}
+function proved(ok){
+  if (ok) { R.won.push(R.group); R.proofs.push({who:R.group.who, steps:R.steps}); R.group.who.forEach(p => { team[p.i].pts += points(R.group.d); }); store.set("team", team); }
+  else R.failed.push(...R.group.who.map(p => p.i));
+  next();
+}
+function finish(){ R.phase = "done"; R.a = R.op = null; render(true); scrollTo(0, 0); }
+
+/* ---------- the page of a round ---------- */
+function answer(){
+  if (!R.best) return `<div class="block"><h3>Working out the best answer</h3></div>`;
+  const b = R.best, got = R.team ? (R.won[0] ? R.won[0].d : Infinity) : R.mine ? R.mine.d : Infinity;
+  const mine = R.team ? (R.proofs[0] || {}).steps : R.steps;
+  if (got === b.d && mine && mine.length <= b.steps.length) return b.d ? `<p class="block">${R.target} was impossible. You can't get closer than ${b.d} away.</p>` : "";
+  const title = b.d ? `${R.target} was impossible. The closest is ${b.v}` : got === 0 ? "A shorter way" : "It could be done";
+  return `<div class="block"><h3>${title}</h3>${b.steps.length ? sum(b.steps) : `<p>${b.v} was already on the page.</p>`}</div>`;
+}
+function verdict(){
+  if (R.team) {
+    const w = R.won.flatMap(g => g.who.map(p => p.name)), p = R.won[0] ? points(R.won[0].d) : 0;
+    return `<div class="verdict">${w.length ? KRUL : ""}<div><h2>${w.length ? esc(and(w)) : "No points"}</h2><p>${w.length ? `${p} points${w.length > 1 ? " each" : ""}${R.won[0].d ? `, ${R.won[0].d} away` : ", exact"}` : R.failed.length ? "Nobody could show a sum." : "Nobody was within ten."}</p></div></div>`;
+  }
+  const d = R.mine ? R.mine.d : null;
+  const head = d === 0 ? "Exact!" : d === null ? "Nothing yet" : d <= 5 ? "So close" : d <= 10 ? "Not bad" : "Try again";
+  const text = d === 0 ? "10 points" : d === null ? (R.late ? "Time ran out before your first sum." : "You stopped before your first sum.") : `${R.mine.v} is ${d} away. ${R.pts ? R.pts + " points" : "No points"}`;
+  return `<div class="verdict">${R.pts ? KRUL : ""}<div><h2>${head}</h2><p>${text}</p></div></div>`;
+}
+function render(fresh){
+  const key = document.activeElement?.dataset?.key, ph = R.phase, on = active();
+  app.className = "sheet two" + (fresh ? " draw" : "");
+  const board = `<div class="target"><p>${ph === "prove" ? `${esc(and(R.group.who.map(p => p.name)))}<br>said ${R.group.n}` : "Target"}</p><b>${ph === "roll" ? "\u2013" : R.target}</b></div>
+  ${R.limit && ph !== "prove" && ph !== "done" ? `<div class="clock" aria-hidden="true">${"<i></i>".repeat(30)}</div>` : `<div style="height:var(--u)"></div>`}
+  <div class="tiles">${tiles().map((t, i) => t ? `<button class="tile${t.made ? " made" : ""}${R.a === i ? " sel" : ""}${t.v > 9999 ? " wide" : ""}" data-key="t${i}" data-tile="${i}"${on ? ` aria-pressed="${R.a === i}"` : " disabled"}>${t.v}</button>` : `<span class="tile gone"></span>`).join("")}</div>
+  ${on ? `<div class="ops">${Object.keys(SIGN).map(o => `<button data-key="o${o}" data-op="${o}" class="${R.op === o ? "sel" : ""}" aria-label="${SAY[o]}" aria-pressed="${R.op === o}">${SIGN[o]}</button>`).join("")}<button class="undo" data-key="undo" data-do="undo">Undo</button></div>` : ""}`;
+  let right = "";
+  if (ph === "play" && !R.team) right = `<p class="say">${R.msg}</p><div class="work">${sum(R.steps)}</div><button class="btn block" data-key="done" data-do="stop">${R.steps.length ? "That's my answer" : "Give up"}</button>`;
+  if (ph === "play" && R.team) right = `<p class="block lead">Work it out on paper or in your head.</p><button class="btn block" data-do="stop">Everyone is ready</button>`;
+  if (ph === "declare") right = `<form class="block" id="declare"><h3>What did you get?</h3><div class="declare">${people().map(p => `<label for="say${p.i}">${esc(p.name)}</label><input id="say${p.i}" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="\u2013">`).join("")}</div><button class="btn main" style="margin-top:var(--u)">Show us how</button></form>`;
+  if (ph === "prove") right = `<p class="say">${R.msg}</p><h3>Show how you got ${R.group.n}</h3><div class="work">${sum(R.steps)}</div><button class="btn block" data-do="fail">Can't get there</button>`;
+  if (ph === "done") right = verdict() + (R.team
+      ? R.proofs.map(p => `<div class="block"><h3>${esc(and(p.who.map(w => w.name)))}</h3>${sum(p.steps)}</div>`).join("") + answer() +
+        `<table class="score block"><caption class="sr">Scores</caption>${people().sort((x, y) => y.pts - x.pts).map(p => { const s = R.said.find(q => q.i === p.i); return `<tr><th scope="row">${esc(p.name)}</th><td class="note">${s && s.n !== null ? "said " + s.n : ""}</td><td><b>${p.pts}</b></td></tr>`; }).join("")}</table>`
+      : (R.steps.length ? `<div class="block"><h3>Your work</h3>${sum(R.steps)}</div>` : "") + answer()) +
+      `<div class="stack"><button class="btn main" data-key="again" data-do="start">Next round</button><button class="btn" data-do="home">Change the rules</button></div>`;
+  app.innerHTML = `<div class="top"><button class="link" data-key="home" data-do="home">Carry the One</button>${!R.team && stats.rounds ? `<span class="note">${stats.points} points in ${stats.rounds}</span>` : ""}</div><section aria-label="Numbers">${board}</section><section class="right" aria-label="Work">${right}</section>`;
+  clock(); measure(); if (key) app.querySelector(`[data-key="${key}"]`)?.focus({preventScroll:true});
+}
+
+/* ---------- input ---------- */
+app.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.tile) return press(+d.tile);
+  if (d.op) return operate(d.op);
+  ({start, home, undo, stop, fail:() => proved(false),
+    add(){ team.push({name:"", pts:0}); store.set("team", team); names(); app.querySelector(`[data-name="${team.length - 1}"]`).focus(); },
+    drop(){ team.splice(+d.i, 1); store.set("team", team); names(); }, zero(){ team.forEach(p => { p.pts = 0; }); store.set("team", team); names(); }})[d.do]?.();
+});
+app.addEventListener("submit", e => { e.preventDefault(); declared(); });
+app.addEventListener("input", e => { const i = e.target.dataset.name; if (i !== undefined) { team[i].name = e.target.value; store.set("team", team); } });
+app.addEventListener("change", e => { if (e.target.type !== "radio") return; opt[e.target.name] = e.target.value; store.set("options", opt); if (e.target.name === "mode") $("#team").hidden = opt.mode !== "team"; });
+/* keyboard: type a number, then a sign, then a number; Enter confirms, Backspace undoes */
+let typed = "";
+addEventListener("keydown", e => {
+  if (!active() || e.metaKey || e.ctrlKey || e.altKey) return;
+  const pick = () => { const v = +typed; typed = ""; const i = tiles().findIndex((t, k) => t && t.v === v && !(R.op && k === R.a)); if (i < 0) { R.msg = `There is no ${v} on the page.`; render(); } else if (!(R.a === i && !R.op)) press(i); };
+  const op = {"+":"+", "-":"-", "*":"*", "x":"*", "/":"/"}[e.key];
+  if (/^\d$/.test(e.key)) { typed += e.key; const hit = tiles().filter(t => t && String(t.v).startsWith(typed)); if (hit.length && hit.every(t => String(t.v) === typed)) pick(); else if (!hit.length) { pick(); } }
+  else if (op) { e.preventDefault(); if (typed) pick(); operate(op); }
+  else if (e.key === "Enter" && typed) { e.preventDefault(); pick(); }
+  else if (e.key === "Backspace") { e.preventDefault(); if (typed) typed = ""; else undo(); }
+});
+window.__carry = {solve, draw, calc, get R(){ return R; }};
+home(); document.fonts?.ready.then(measure);
+</script>
+<!-- visitor counter: GoatCounter, no cookies -->
+<script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
