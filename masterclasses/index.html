@@ -47,6 +47,9 @@ const LECTURES=[
  {dir:'how-do-we-know',color:'#a3440c',title:'How do we know what we know?',
   text:'Where knowledge comes from, how it goes wrong, and when you should trust it.',
   meta:'13 minutes. For anyone who has to weigh evidence. December 2026.',art:'<img src="how-do-we-know/cover.svg" alt="Many faint dots, three solid ones who are ill and a larger number of rings that are false alarms">'},
+ {dir:'purpose-in-nature',color:'#1f6b3a',title:'Does nature have a purpose?',
+  text:'What the little word “for” means in biology, from Aristotle to twelve flasks of bacteria.',
+  meta:'13 minutes. Evolution, function and meaning. December 2026.',art:'<img src="purpose-in-nature/cover.svg" alt="A tree of branching paths; most stop, one reaches the top">'},
 ];
 document.getElementById('m').innerHTML=LECTURES.map(l=>`<a class="l" style="--c:${l.color}" href="${l.dir}/"><div class="w"><div><h2>${l.title}</h2><p>${l.text}</p><span class="go">Open the lecture</span><small>${l.meta}</small></div><div>${l.art}</div></div></a>`).join('');
 </script>
