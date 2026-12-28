@@ -19,7 +19,7 @@ header{padding:34px 0 26px}header h1{font-size:clamp(34px,6vw,52px);font-weight:
 .go{display:inline-block;background:#fff;color:var(--c);font-weight:600;border-radius:6px;padding:12px 20px}.l:hover .go{background:#ffe600;color:#0c0f1a}
 .l small{display:block;margin-top:14px;font-size:14px}
 .l:focus-visible{outline:4px solid #ffe600;outline-offset:-8px}
-svg{width:100%;height:auto;display:block}
+svg,.l img{width:100%;height:auto;display:block}
 footer{padding:28px 0 48px;color:#4c546b;font-size:14px}footer p{margin:0;max-width:75ch}
 @media(max-width:640px){.l .w{grid-template-columns:minmax(0,1fr)}.l svg{max-height:32vh}}
 @media(prefers-color-scheme:dark){body{background:#0a0d18;color:#eef1ff}header p,footer{color:#a9b2cf}}
@@ -32,6 +32,9 @@ footer{padding:28px 0 48px;color:#4c546b;font-size:14px}footer p{margin:0;max-wi
    dir = folder name, color = background, art = svg markup for the picture */
 const dots=(()=>{let h='';for(let r=0;r<10;r++)for(let c=0;c<14;c++){const o=(c+r*7)%10===3;h+=`<circle cx="${15+c*30}" cy="${15+r*30}" r="${o?11:7}" fill="${o?'#ff8a4c':'#fff'}"/>`}return `<svg viewBox="0 0 420 300" role="img" aria-label="One orange dot for every nine white dots: people and AI agent teams">${h}</svg>`})();
 const LECTURES=[
+ {dir:'when-the-computer-joined-the-office',color:'#0b5d63',title:'When the computer joined the office',
+  text:'Seventy years of computers at work, from a bakery in 1951 to the kitchen table in 2020. When a machine does the work, who checks it?',
+  meta:'17 minutes. A good one to start with. December 2026.',art:'<img src="when-the-computer-joined-the-office/cover.svg" alt="A punch card whose holes spell: who checks the machine?">'},
  {dir:'when-agents-outnumber-us',color:'#1240e0',title:'When agents outnumber us',
   text:'How organizations stay in control of work that no one can watch, and what changes when most of the workers are AI agents.',
   meta:'18 minutes, plus 5 minutes of afterthoughts. December 2026.',art:dots},
