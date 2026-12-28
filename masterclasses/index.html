@@ -44,6 +44,9 @@ const LECTURES=[
  {dir:'policy-and-governance',color:'#8c2a2a',title:'Policy and governance',
   text:'How an intention becomes something that really happens, and where it gets lost along the way.',
   meta:'13 minutes. For work, on Monday morning. December 2026.',art:'<img src="policy-and-governance/cover.svg" alt="A wide stream of intention that leaks at each step and comes out thin">'},
+ {dir:'how-do-we-know',color:'#a3440c',title:'How do we know what we know?',
+  text:'Where knowledge comes from, how it goes wrong, and when you should trust it.',
+  meta:'13 minutes. For anyone who has to weigh evidence. December 2026.',art:'<img src="how-do-we-know/cover.svg" alt="Many faint dots, three solid ones who are ill and a larger number of rings that are false alarms">'},
 ];
 document.getElementById('m').innerHTML=LECTURES.map(l=>`<a class="l" style="--c:${l.color}" href="${l.dir}/"><div class="w"><div><h2>${l.title}</h2><p>${l.text}</p><span class="go">Open the lecture</span><small>${l.meta}</small></div><div>${l.art}</div></div></a>`).join('');
 </script>
