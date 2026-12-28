@@ -38,6 +38,9 @@ const LECTURES=[
  {dir:'when-agents-outnumber-us',color:'#1240e0',title:'When agents outnumber us',
   text:'How organizations stay in control of work that no one can watch, and what changes when most of the workers are AI agents.',
   meta:'18 minutes, plus 5 minutes of afterthoughts. December 2026.',art:dots},
+ {dir:'does-time-exist',color:'#4a2350',title:'Does time exist?',
+  text:'From a ray of light in the film Arrival to Einstein, and the question whether the future is already there.',
+  meta:'14 minutes. No physics needed. December 2026.',art:'<img src="does-time-exist/cover.svg" alt="Many faint routes for light from a lamp into water and one bright route">'},
 ];
 document.getElementById('m').innerHTML=LECTURES.map(l=>`<a class="l" style="--c:${l.color}" href="${l.dir}/"><div class="w"><div><h2>${l.title}</h2><p>${l.text}</p><span class="go">Open the lecture</span><small>${l.meta}</small></div><div>${l.art}</div></div></a>`).join('');
 </script>
