@@ -68,6 +68,9 @@ const LECTURES=[
  {dir:'what-is-money',color:'#5b3216',title:'What is money?',
   text:'From a stone at the bottom of the sea to the number in your account: the largest agreement in the world.',
   meta:'14 minutes. No economics needed. December 2026.',art:'<img src="what-is-money/cover.svg" alt="Two columns of blocks of equal height, mirrored: owns and owes">'},
+ {dir:'why-we-believe-stories',color:'#9c1457',title:'Why do we believe stories?',
+  text:'Three shapes on a flat color, and you already know who the bully is. On our best trick, and how it fools us.',
+  meta:'11 minutes, with one short exercise. December 2026.',art:'<img src="why-we-believe-stories/cover.svg" alt="A large triangle, a small triangle and a circle">'},
 ];
 document.getElementById('m').innerHTML=LECTURES.map(l=>`<a class="l" style="--c:${l.color}" href="${l.dir}/"><div class="w"><div><h2>${l.title}</h2><p>${l.text}</p><span class="go">Open the lecture</span><small>${l.meta}</small></div><div>${l.art}</div></div></a>`).join('');
 </script>
