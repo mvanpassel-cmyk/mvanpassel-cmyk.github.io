@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How sure are you?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A short game about the masterclasses. Ten statements: true or false, and how sure are you?">
+<link rel="icon" type="image/png" sizes="32x32" href="/logos/masterclasses-32.png">
+<link rel="icon" type="image/svg+xml" href="/logos/masterclasses.svg">
+<link rel="apple-touch-icon" href="/logos/masterclasses-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--c:#0b5d63}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--c);color:#fff;font:17px/1.5 Inter,system-ui,sans-serif;transition:background .5s;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+.top{display:flex;gap:16px;align-items:baseline;padding-block:14px;font-size:15px}.top a{margin-right:auto;font-weight:600;text-decoration:none}.top b{font-variant-numeric:tabular-nums}
+#play .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,5vw,72px);align-items:center;min-height:calc(100dvh - 60px);padding-bottom:32px}
+#st{font-size:clamp(28px,4.3vw,50px);font-weight:700}
+#st:focus{outline:0}
+#hint{margin:18px 0 0;max-width:46ch}
+#dial{display:block;width:100%;max-width:470px;margin:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#dial text{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+#nd{transition:transform .12s}#sun{transform:scale(0);transform-origin:220px 222px;transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}.done #sun{transform:scale(1)}.done #dial{cursor:default}
+form{max-width:470px;margin:auto}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:rgba(255,255,255,.4)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:rgba(255,255,255,.4)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:#ffe600;border:3px solid #0c0f1a}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffe600;border:3px solid #0c0f1a}
+:focus-visible{outline:3px solid #ffe600;outline-offset:3px;border-radius:6px}
+#say{font:700 24px/1.2 "Space Grotesk",Inter,sans-serif;text-align:center;min-height:29px}
+.stake{display:flex;justify-content:center;gap:28px;margin:6px 0 14px;font-size:15px;font-variant-numeric:tabular-nums}.stake b{font-size:18px}
+button{font:600 17px Inter,system-ui,sans-serif;min-height:50px;border:0;border-radius:6px;padding:12px 26px;background:#ffe600;color:#0c0f1a;cursor:pointer}
+#lock{width:100%}#ctl{min-height:236px}
+#rev{max-width:470px;margin:10px auto 0}.vr{display:flex;align-items:baseline;gap:16px;justify-content:space-between}.vr h2{font-size:34px}.vr b{font:700 34px "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+#rev p{margin:8px 0 0}#rev small{display:block;margin:10px 0 14px;font-size:14px}#next{width:100%}
+#end{--c:#0c0f1a}#end .w{padding-block:clamp(20px,4vw,52px) 60px}
+.hd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end}.hd h1{font-size:clamp(34px,5.6vw,60px)}.hd p{max-width:52ch;margin:16px 0 22px}
+.big{font:700 clamp(72px,13vw,150px)/.9 "Space Grotesk",Inter,sans-serif;color:#ffe600;font-variant-numeric:tabular-nums}.big+p{margin:12px 0 22px}
+#end h2{font-size:28px;margin:48px 0 6px}#end h2+p{margin:0 0 18px;max-width:66ch;color:#c3cae2}
+.cal{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:8px 16px;align-items:center;max-width:820px}.cal .t{position:relative;height:30px;background:#262c44;border-radius:4px}.cal .t i{position:absolute;inset:0 auto 0 0;background:#4fc1c6;border-radius:4px}.cal .t s{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;background:#ffe600}
+.ls{display:grid;gap:8px}.ls>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 16px;background:var(--k);border-radius:6px;padding:14px 18px;align-items:baseline}.ls b{font:700 22px "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}.ls p{margin:0}.ls span{grid-column:2;font-size:15px}
+.alt{background:none;color:#fff;border:2px solid #fff;margin-left:10px}.txt{background:none;color:#c3cae2;padding:0;font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+details{margin-top:16px;max-width:52ch;font-size:15px}summary{cursor:pointer;min-height:44px;line-height:44px}details p{margin:0}
+@media(max-width:760px){#play .w{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;min-height:0}#st{min-height:4.4em;display:flex;align-items:center}#hint{margin:10px 0 0;font-size:15px}#play details{display:none}#dial{max-width:350px}.hd{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:92px minmax(0,1fr) 74px;font-size:15px}.alt{margin:10px 0 0}#go2,.alt{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="w top"><a href="../">Masterclasses</a><span id="pr"></span><b id="sc"></b></header>
+<main>
+<section id="play"><div class="w">
+ <div><h1 id="st" tabindex="-1"></h1><p id="hint">Point the needle. Is it true, and how sure are you?</p>
+ <details><summary>How the points work</summary><p>Certain and right gives 100 points. Certain and wrong costs 300. If you say 80 percent, you win 84 or lose 156. The rule is built so that bluffing doesn’t pay: over many statements, you score best by saying exactly how sure you are.</p></details></div>
+ <div><svg id="dial" viewBox="0 0 440 266" aria-hidden="true">
+  <path d="M8 222A212 212 0 0 1 432 222V252A14 14 0 0 1 418 266H22A14 14 0 0 1 8 252Z" fill="#0c0f1a"/><path d="M14 222A206 206 0 0 1 426 222" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>
+  <path d="M28 222A192 192 0 0 1 412 222Z" fill="#fff"/><path id="sun" fill="#ffe600"/><path id="wg" fill="var(--c)" fill-opacity=".22"/><g id="tk"></g>
+  <g id="nd" style="transform-origin:220px 222px"><path d="M217 226L223 54L229 226Z" fill="#0c0f1a" opacity=".16"/><path d="M212 222L220 46L228 222Z" fill="#0c0f1a"/></g>
+  <circle cx="220" cy="222" r="21" fill="#0c0f1a"/><circle cx="220" cy="222" r="11" fill="#ffe600"/><path d="M8 224H432V252A14 14 0 0 1 418 266H22A14 14 0 0 1 8 252Z" fill="#0c0f1a"/>
+  <text x="30" y="252" font-size="23" fill="#fff">False</text><text x="410" y="252" font-size="23" fill="#fff" text-anchor="end">True</text><text x="220" y="252" font-size="18" fill="#c3cae2" text-anchor="middle">No idea</text></svg>
+ <div id="ctl"><form id="f"><input type="range" id="v" min="-10" max="10" step="1" value="0" aria-label="How sure are you? Left is false, right is true.">
+  <div id="say"></div><div class="stake"><span>Right <b id="win"></b></span><span>Wrong <b id="los"></b></span></div><button id="lock"></button></form>
+ <div id="rev" hidden aria-live="polite"><div class="vr"><h2 id="tf"></h2><b id="pt"></b></div><p id="ex"></p><small id="so"></small><button id="next"></button></div></div></div>
+</div></section>
+<section id="end" hidden><div class="w"><div class="hd"><div><h1 id="vd" tabindex="-1"></h1><p id="vt"></p><button id="go2">Play another round</button><button class="alt" id="lec">All lectures</button></div><div><div class="big" id="bs"></div><p id="bp"></p></div></div>
+ <div id="cw"><h2>Did your confidence fit?</h2><p id="ct"></p><div class="cal" id="cal"></div><button class="txt" id="rs">Forget all my answers</button></div>
+ <h2>Your ten statements</h2><p>The biggest surprises first.</p><div class="ls" id="ls"></div></div></section>
+</main>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),mn=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+const win=p=>Math.round(100-400*(1-p)**2),los=p=>Math.round(100-400*p*p);
+const KEY='how-sure-are-you';let M={seen:[],log:[]};try{const m=JSON.parse(localStorage.getItem(KEY));if(m&&Array.isArray(m.seen)&&Array.isArray(m.log))M=m}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const xy=(a,r)=>[220+r*Math.sin(a*Math.PI/180),222-r*Math.cos(a*Math.PI/180)].map(n=>n.toFixed(1));
+let t='';for(let v=-10;v<=10;v++){const a=v*9,b=v%2===0,[x,y]=xy(a,190),[x2,y2]=xy(a,b?172:180);t+=`<path d="M${x} ${y}L${x2} ${y2}" stroke="#0c0f1a" stroke-width="${b?4:2}"/>`;if(b&&v&&Math.abs(v)<10){const[p,q]=xy(a,150);t+=`<text x="${p}" y="${+q+6}" font-size="19" fill="#0c0f1a" text-anchor="middle">${50+Math.abs(v)*5}</text>`}}$('tk').innerHTML=t;
+let R=[],n=0,A=[],open=true;
+const deal=()=>{let P=S.map((s,i)=>i).filter(i=>!M.seen.includes(i));if(P.length<10){M.seen=[];P=S.map((s,i)=>i)}P=mix(P);const d=new Set(),a=[],b=[];P.forEach(i=>d.has(S[i].d)?b.push(i):(d.add(S[i].d),a.push(i)));R=mix([...a,...b].slice(0,10));n=0;A=[];$('play').hidden=false;$('end').hidden=true;ask();scrollTo(0,0)};
+const total=()=>A.reduce((x,a)=>x+a.pt,0);
+const show=()=>{const v=+$('v').value,p=.5+Math.abs(v)*.05,k=v>0?'true':'false';$('nd').style.transform=`rotate(${v*9}deg)`;const[x,y]=xy(v*9,192);$('wg').setAttribute('d',v?`M220 222V30A192 192 0 0 ${v>0?1:0} ${x} ${y}Z`:'');
+ const w=v?`${Math.round(p*100)}% sure it’s ${k}`:'No idea';$('say').textContent=v===10||v===-10?`Certain it’s ${k}`:w;$('v').setAttribute('aria-valuetext',$('say').textContent);$('win').textContent=v?mn(win(p)):'0';$('los').textContent=v?mn(los(p)):'0';$('lock').textContent=v?'Lock it in':'Pass'};
+const ask=()=>{const s=S[R[n]];open=true;$('play').classList.remove('done');document.documentElement.style.setProperty('--c',L[s.d][1]);$('st').textContent=s.t;$('pr').textContent=`${n+1} of ${R.length}`;$('sc').textContent=`${mn(total())||0} points`;$('v').value=0;$('v').disabled=false;$('f').hidden=false;$('rev').hidden=true;$('hint').hidden=n>0;show()};
+const lock=()=>{if(!open)return;open=false;const s=S[R[n]],v=+$('v').value,p=.5+Math.abs(v)*.05,ok=v?(v>0)===s.a:null,pt=v?(ok?win(p):los(p)):0;A.push({i:R[n],v,p,ok,pt});M.seen.push(R[n]);if(v)M.log.push([Math.round(p*100),ok?1:0]);save();
+ $('sun').setAttribute('d',s.a?'M220 222V30A192 192 0 0 1 412 222Z':'M220 222V30A192 192 0 0 0 28 222Z');$('play').classList.add('done');$('f').hidden=true;$('rev').hidden=false;$('tf').textContent=s.a?'True':'False';$('pt').textContent=pt?mn(pt):'0';$('ex').textContent=s.e;
+ const o=$('so');o.textContent='';const a=(x,h)=>{const e=document.createElement('a');e.textContent=x;e.href=h;e.target='_blank';e.rel='noopener';return e};o.append('Source: ',s.u?a(s.s,s.u):s.s,'. Lecture: ',a(L[s.d][0],'../'+s.d+'/'),`, slide ${s.n}.`);
+ $('sc').textContent=`${mn(total())||0} points`;$('next').textContent=n<R.length-1?'Next statement':'See how you did';$('next').focus({preventScroll:true})};
+const finish=()=>{document.documentElement.style.setProperty('--c','#0c0f1a');$('play').hidden=true;$('end').hidden=false;$('pr').textContent='';$('sc').textContent='';
+ const B=A.filter(a=>a.v),r=B.filter(a=>a.ok).length,c=B.length?B.reduce((x,a)=>x+a.p,0)/B.length:0,g=B.length?c-r/B.length:0,sc=total(),bl=r*100-(B.length-r)*300,pc=x=>Math.round(x*100);
+ $('vd').textContent=B.length<5?'You passed on most of them.':g>.1?'You’re surer than you should be.':g<-.1?'You know more than you think.':'You know what you know.';
+ $('vt').textContent=B.length?`On average you were ${pc(c)}% sure, and you were right ${r} out of ${B.length} times (${pc(r/B.length)}%).${B.length<R.length?` You passed ${R.length-B.length===1?'once':R.length-B.length+' times'}.`:''}${bl<sc?` If you’d been certain every time, you’d have scored ${mn(bl)||0}.`:''} One round says little, so play a few.`:'That’s safe, but it’s also zero points. Even a small hunch is worth something.';
+ $('bs').textContent=mn(sc).replace('+','')||0;$('bp').textContent='points out of a possible 1,000';
+ const G=[[55,65],[70,80],[85,95],[100,100]],q=G.map(([a,b])=>{const l=M.log.filter(x=>x[0]>=a&&x[0]<=b);return{a,b,n:l.length,r:l.filter(x=>x[1]).length,c:l.reduce((x,y)=>x+y[0],0)/(l.length||1)}}).filter(x=>x.n),N=M.log.length;
+ $('cw').hidden=!N;$('ct').textContent=`All your answers so far: ${N}. The bar shows how often you were right, and the yellow line how sure you were. If the bar stops short of the line, you were too sure.${N<30?' Below thirty answers or so, chance still plays a large part.':''}`;
+ $('cal').innerHTML=q.map(x=>`<span>${x.a===100?'Certain':x.a+' to '+x.b+'% sure'}</span><div class="t"><i style="width:${100*x.r/x.n}%"></i><s style="left:${x.c}%"></s></div><span>${x.r} of ${x.n} right</span>`).join('');
+ $('ls').innerHTML=[...A].sort((x,y)=>x.pt-y.pt).map(a=>{const s=S[a.i];return `<div style="--k:${L[s.d][1]}"><b>${mn(a.pt)||0}</b><p>${s.t}</p><span>${s.a?'True':'False'}. ${a.v?`You were ${a.p===1?'certain':Math.round(a.p*100)+'% sure'} it’s ${a.v>0?'true':'false'}.`:'You passed.'} <a href="../${s.d}/">${a.ok?'':'Listen to '}${L[s.d][0]}</a></span></div>`}).join('');
+ scrollTo(0,0);$('vd').focus({preventScroll:true})};
+$('v').oninput=show;$('f').onsubmit=e=>{e.preventDefault();lock()};
+$('next').onclick=()=>{if(++n<R.length){ask();scrollTo({top:0});$('st').focus({preventScroll:true})}else finish()};
+const D=$('dial');let dr=false;const mv=e=>{if(!open)return;const b=D.getBoundingClientRect(),k=440/b.width,x=(e.clientX-b.left)*k-220,y=222-(e.clientY-b.top)*k;let a=Math.atan2(x,Math.max(y,0))*180/Math.PI;$('v').value=Math.round(Math.max(-90,Math.min(90,a))/9);show()};
+D.onpointerdown=e=>{dr=true;try{D.setPointerCapture(e.pointerId)}catch(x){}mv(e)};D.onpointermove=e=>{if(dr)mv(e)};D.onpointerup=D.onpointercancel=()=>{dr=false};
+$('go2').onclick=deal;$('lec').onclick=()=>location.href='../';$('rs').onclick=()=>{M={seen:[],log:[]};save();$('cw').hidden=true};
+deal();
+}</script>
+<script src="/shared/zone-log.js" defer></script>
+<script data-goatcounter="https://mvanpassel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
