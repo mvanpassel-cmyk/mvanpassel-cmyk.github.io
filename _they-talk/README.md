@@ -1,3 +1,5 @@
+> **Offline since 29 December 2026.** Kept here as an archive. The leading underscore in the folder name keeps GitHub Pages from publishing it. To bring it back: rename the folder to `they-talk`, restore its tile in the root `index.html`, and turn the weekly task on again.
+
 # They Talk
 
 https://mvanpassel-cmyk.github.io/they-talk/
