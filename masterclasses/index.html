@@ -62,6 +62,9 @@ const LECTURES=[
  {dir:'the-art-of-stopping',color:'#5a5c12',title:'The art of stopping',
   text:'A lecture that takes something away: leaving out, finishing, saying no and letting go.',
   meta:'10 minutes, with two short exercises. December 2026.',art:'<img src="the-art-of-stopping/cover.svg" alt="Thirty-two squares. Three are bright, the others are only faint outlines.">'},
+ {dir:'how-do-people-agree',color:'#4a2f9e',title:'How do people agree?',
+  text:'From a window in a library to the ozone layer: how two people who want different things end up shaking hands.',
+  meta:'12 minutes. Five sentences for your next meeting. December 2026.',art:'<img src="how-do-people-agree/cover.svg" alt="Two large circles that overlap a little; the overlap is bright">'},
 ];
 document.getElementById('m').innerHTML=LECTURES.map(l=>`<a class="l" style="--c:${l.color}" href="${l.dir}/"><div class="w"><div><h2>${l.title}</h2><p>${l.text}</p><span class="go">Open the lecture</span><small>${l.meta}</small></div><div>${l.art}</div></div></a>`).join('');
 </script>
