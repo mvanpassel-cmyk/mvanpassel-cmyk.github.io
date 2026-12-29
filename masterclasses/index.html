@@ -56,6 +56,9 @@ const LECTURES=[
  {dir:'who-runs-global-health',color:'#14557b',title:'Who runs global health?',
   text:'From a quarrel about cholera in 1851 to the rebuilding that is going on right now.',
   meta:'15 minutes. History, money and the reform debate. December 2026.',art:'<img src="who-runs-global-health/cover.svg" alt="Circles of different sizes around a table without a head">'},
+ {dir:'after-american-leadership',color:'#7d1734',title:'After American leadership',
+  text:'What happened when earlier great powers stepped back, and what small countries did about it.',
+  meta:'13 minutes. What small countries did the last time. December 2026.',art:'<img src="after-american-leadership/cover.svg" alt="One large fading circle and small circles that connect with each other">'},
 ];
 document.getElementById('m').innerHTML=LECTURES.map(l=>`<a class="l" style="--c:${l.color}" href="${l.dir}/"><div class="w"><div><h2>${l.title}</h2><p>${l.text}</p><span class="go">Open the lecture</span><small>${l.meta}</small></div><div>${l.art}</div></div></a>`).join('');
 </script>
