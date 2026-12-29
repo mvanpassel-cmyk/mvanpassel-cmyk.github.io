@@ -28,6 +28,7 @@ article{margin-top:46px}
 .when{font:500 16px/1.3 var(--sans);color:var(--muted);margin:0}
 h1{font:700 clamp(29px,7vw,42px)/1.08 var(--sans);letter-spacing:-.02em;margin:6px 0 10px;text-wrap:balance}
 .route{font:500 16px/1.45 var(--sans);color:var(--muted);margin:0 0 26px}
+.near{display:flex;flex-wrap:wrap;gap:8px 22px;font:700 16px/1.4 var(--sans);margin:-10px 0 30px}
 .trail{position:relative;padding-left:30px}
 .trail::before{content:"";position:absolute;left:5px;top:12px;bottom:0;width:4px;background:radial-gradient(circle,var(--trail) 1.7px,transparent 2.1px) 0 0/4px 12px repeat-y}
 .trail>:first-child{margin-top:0}
@@ -83,11 +84,16 @@ function render(md){
 }
 const day=e=>new Date(e.date+"T12:00:00").toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(e.part?`, ${e.part}`:"");
 let all=[];
+// Entries are newest first, so the previous walk is the next one in the list.
+function near(e){
+  const i=all.indexOf(e),old=all[i+1],nw=all[i-1];
+  return old||nw?`<p class="near">${old?`<a href="#${old.id}">Vorige tocht: ${esc(old.title)}</a>`:""}${nw?`<a href="#${nw.id}">Volgende tocht: ${esc(nw.title)}</a>`:""}</p>`:"";
+}
 async function show(scroll){
   const id=location.hash.slice(1),e=all.find(x=>x.id===id)||all[0];
   try{
     const r=await fetch(`entries/${e.id}.md`);if(!r.ok)throw 0;
-    $("#main").innerHTML=`<article><p class="when">${esc(day(e))}</p><h1>${esc(e.title)}</h1><p class="route">Van ${esc(e.from)} naar ${esc(e.to)}</p><div class="trail">${render(await r.text())}</div></article>`;
+    $("#main").innerHTML=`<article><p class="when">${esc(day(e))}</p><h1>${esc(e.title)}</h1><p class="route">Van ${esc(e.from)} naar ${esc(e.to)}</p>${near(e)}<div class="trail">${render(await r.text())}</div></article>`;
     document.title=`${e.title} · Zwerfdagboek`;
   }catch(_){$("#main").innerHTML=`<p class="msg">Dit stuk laadt niet. Ververs de pagina om het opnieuw te proberen.</p>`}
   const rest=all.filter(x=>x!==e);
