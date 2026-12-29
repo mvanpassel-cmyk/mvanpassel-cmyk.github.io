@@ -26,4 +26,6 @@ for e in entries:
             if "](https://" not in m[3]: bad.append(f"{e['id']}: {m[2]} has no credit link")
     if "](http://" in t: bad.append(f"{e['id']}: http link, use https")
     if len(re.findall(r"(?<!!)\]\(https://", t)) < 3: bad.append(f"{e['id']}: fewer than three sources")
+n = len((root / "NIEUWSGIERIG.md").read_text().split())
+if n > 700: bad.append(f"NIEUWSGIERIG.md has {n} words, keep it under 700")
 print("\n".join(bad) if bad else f"OK, {len(entries)} entries"); sys.exit(bool(bad))
