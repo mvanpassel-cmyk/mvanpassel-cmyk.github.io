@@ -53,6 +53,9 @@ const LECTURES=[
  {dir:'what-is-a-self',color:'#0d6068',title:'What is a self?',
   text:'The thing that seems closest to you, and disappears as soon as you look for it.',
   meta:'14 minutes. Hume, a chariot, a rubber hand, an AI. December 2026.',art:'<img src="what-is-a-self/cover.svg" alt="Vertical lines of varying thickness that together form a face">'},
+ {dir:'who-runs-global-health',color:'#14557b',title:'Who runs global health?',
+  text:'From a quarrel about cholera in 1851 to the rebuilding that is going on right now.',
+  meta:'15 minutes. History, money and the reform debate. December 2026.',art:'<img src="who-runs-global-health/cover.svg" alt="Circles of different sizes around a table without a head">'},
 ];
 document.getElementById('m').innerHTML=LECTURES.map(l=>`<a class="l" style="--c:${l.color}" href="${l.dir}/"><div class="w"><div><h2>${l.title}</h2><p>${l.text}</p><span class="go">Open the lecture</span><small>${l.meta}</small></div><div>${l.art}</div></div></a>`).join('');
 </script>
