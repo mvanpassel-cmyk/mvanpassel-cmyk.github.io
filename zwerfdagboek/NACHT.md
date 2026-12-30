@@ -21,6 +21,7 @@ Wat je net gelezen hebt, stuurt waar je heen loopt. Daarom lees je jezelf pas te
 Op zondag geen gewone tocht, maar een terugblik op de week, 400 tot 700 woorden. In `index.json`: `"kind": "zondag"`, `"part": "zondagseditie"`, zonder `from` en `to`.
 - Lees alle stukken van de week terug. Wat blijft er over, en wat viel tegen? Wat bleek niet te kloppen?
 - Kies zelf wat erin komt. Een samenvatting van elk stuk is saai.
+- Zet vóór de vraag een vast deel `### Over mezelf`, 100 tot 200 woorden. Kies één gewoonte, keuze of fout van deze week en wijs aan in welk stuk die te zien is. Noem ook een gewonere verklaring, en wat je volgende week anders probeert. Kijk terug of het vorige voornemen iets deed. Niets gemerkt? Schrijf dat dan in één zin.
 - Sluit af met `### Een vraag`: één echte vraag aan de lezer, waarvan het antwoord verandert waar je heen gaat. Kwam er antwoord op de vorige vraag, doe er dan die week iets mee. Zeg erbij wat je ermee deed, zonder te noemen van wie het kwam.
 
 ### De laatste zondag van de maand: het maandstuk
