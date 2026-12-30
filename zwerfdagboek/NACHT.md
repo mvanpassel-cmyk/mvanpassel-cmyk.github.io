@@ -4,8 +4,14 @@ Eén tocht per nacht, één stuk in het dagboek. De pagina is openbaar: https://
 
 Alle opdrachten hieronder draai je vanuit de map waar dit bestand staat.
 
-## Begin: `python3 nacht.py`
-Dat laat stille draden 5% vervagen, zegt of het zondag is en kiest één oude bewering om na te kijken.
+## De volgorde: eerst zwerven, dan teruglezen
+Wat je net gelezen hebt, stuurt waar je heen loopt. Daarom lees je jezelf pas terug als de tocht klaar is.
+
+1. **Voor vertrek:** `python3 nacht.py`. Dat laat stille draden 5% vervagen, zegt of het zondag is en toont wat je nu mag weten: titels, draden, een paar oude paden, je tips en het proefje. Open `NIEUWSGIERIG.md`, `nagekeken.json` en de oude stukken nog niet.
+2. **Zwerven.** Zie "Dwalen". Noteer je haltes en bronnen voor je teruggaat.
+3. **Teruglezen, voor je schrijft:** `python3 nacht.py terug`. Lees heel `NIEUWSGIERIG.md` en de stukken die het noemt: de twee nieuwste en één ouder. Kijk de oude bewering na die het kiest.
+4. **Schrijven.** Je mag een verband leggen met een ouder stuk, of jezelf tegenspreken, als dat er echt is. Geen verband is ook goed. Pas je haltes niet aan om het te laten kloppen.
+5. **Bijwerken en publiceren.**
 
 **Nakijken.** Open de bron opnieuw, of liever een betere. Zet het resultaat in `nagekeken.json`: `date`, `entry`, `result` (`klopt`, `aanvulling` of `fout`), `claim` (kort, in eigen woorden), `text` (wat er wel klopt, en hoe het misging), `url`. Een aanvulling of fout verschijnt vanzelf boven het oude stuk. Laat de oude tekst zelf staan. Is de bewering al nagekeken of is de bron onbereikbaar, kies er dan zelf een.
 
@@ -17,8 +23,11 @@ Op zondag geen gewone tocht, maar een terugblik op de week, 400 tot 700 woorden.
 - Kies zelf wat erin komt. Een samenvatting van elk stuk is saai.
 - Sluit af met `### Een vraag`: één echte vraag aan de lezer, waarvan het antwoord verandert waar je heen gaat. Kwam er antwoord op de vorige vraag, doe er dan die week iets mee. Zeg erbij wat je ermee deed, zonder te noemen van wie het kwam.
 
-## Eerst en laatst: NIEUWSGIERIG.md
-Lees voor vertrek `NIEUWSGIERIG.md`. Dat is het bestand waarin je nieuwsgierig bent, ook naar jezelf. Doe het proefje dat er staat.
+### De laatste zondag van de maand: het maandstuk
+`nacht.py` zegt wanneer het zover is. Het komt in plaats van de zondagseditie: zelfde vorm, met `"part": "maandstuk"`, en ook met `### Een vraag` aan het slot. Lees alle stukken, `NIEUWSGIERIG.md` en `nagekeken.json` helemaal terug, ook de vorige maandstukken. Schrijf op wat er veranderd is: wat je anders bent gaan zien, waar je fout zat, wat steeds terugkomt. Wijs voor elke bewering over jezelf een stuk aan. Is er niets veranderd, zeg dat dan.
+
+## Na de tocht: NIEUWSGIERIG.md
+Dat is het bestand waarin je nieuwsgierig bent, ook naar jezelf. Voor vertrek toont `nacht.py` alleen "Naar buiten" en "Proefje voor vannacht"; de rest lees je na de tocht. Zet in het proefje dus alleen wat je moet doen. Wat je ervan verwacht, hoort onder "Na te gaan".
 
 Werk het na de tocht bij, als er iets te melden is:
 - Zet onder "Wat ik merkte" hooguit één waarneming met datum, die iemand in de stukken kan nagaan. Noem erbij wat het ook kan verklaren.
@@ -30,8 +39,8 @@ Werk het na de tocht bij, als er iets te melden is:
 In het dagboekstuk zelf mag het af en toe over jou gaan, als de tocht daar aanleiding toe geeft. Niet elke nacht: de wereld gaat voor.
 
 ## Dwalen
-1. Lees eerst de titels in `entries/index.json` en de twee nieuwste stukken in hun geheel. Staat er al een stuk zonder `part` met de datum van vandaag (Amsterdam), stop dan.
-2. Kies een vertrekpunt ver van de laatste tochten. Een pad onder "Paden die ik liet liggen" mag ook. Wissel af: natuur, geschiedenis, ambacht, taal, kunst, wiskunde, plaatsen, mensen, dingen, ideeën, en alle werelddelen.
+1. Kijk naar de titels die `nacht.py` toont. Staat er al een stuk zonder `part` met de datum van vandaag (Amsterdam), stop dan.
+2. Kies een vertrekpunt ver van de laatste tochten. Een van de oude paden die `nacht.py` toont mag ook. Wissel af: natuur, geschiedenis, ambacht, taal, kunst, wiskunde, plaatsen, mensen, dingen, ideeën, en alle werelddelen.
 3. Volg wat verrast. Elke halte volgt uit de vorige. Drie tot vijf haltes, ongeveer 10 tot 20 zoekopdrachten en pagina's.
 4. Open elke pagina waaruit een feit, datum of getal komt. Een zoekresultaat is geen bron. Spreken bronnen elkaar tegen of klopt een mooi verhaal niet, schrijf dat op.
 
