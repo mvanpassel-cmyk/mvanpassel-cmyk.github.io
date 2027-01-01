@@ -10,7 +10,7 @@
    "report": "Report",
    "statement": "Statement or declaration"
   },
-  "note": "Sources collected from the IANPHI tools page, the US CDC SDT page and a literature search. One-line takeaways are in our own words, based on the page or abstract that was read, not full texts. Items marked as not read were listed from titles only. In November 2026, 13 peer-reviewed sources were added for thinly covered topics (surveillance software, infodemic management, workforce training, establishing an institute, mortality surveillance); for these, only the abstract was read. On 2026-12-01, ten sources were added (IANPHI news from 2026, five peer-reviewed papers read as abstracts or full text, and the RIVM 2016 and Santé publique France 2019 peer reviews), and all links were rechecked."
+  "note": "Sources collected from the IANPHI tools page, the US CDC SDT page and a literature search. One-line takeaways are in our own words, based on the page or abstract that was read, not full texts. Items marked as not read were listed from titles only. In November 2026, 13 peer-reviewed sources were added for thinly covered topics (surveillance software, infodemic management, workforce training, establishing an institute, mortality surveillance); for these, only the abstract was read. On 2026-12-01, ten sources were added (IANPHI news from 2026, five peer-reviewed papers read as abstracts or full text, and the RIVM 2016 and Santé publique France 2019 peer reviews), and all links were rechecked. On 2027-01-01 eight peer-reviewed sources were added for the thinnest topics (laboratory safety, staff health, internal and health communication, NCD prevention, outbreak management); most were read as abstracts."
  },
  "sources": [
   {
@@ -53,7 +53,7 @@
     "G16"
    ],
    "note": "Publication year not stated; workshops were held in April and July 2017 with an earlier version of the guides.",
-   "checked": "2026-11-01"
+   "checked": "2027-01-01"
   },
   {
    "id": "legal-guidance",
@@ -192,7 +192,7 @@
     "X2"
    ],
    "note": "Contents not read in full for this page; the line is based on the title and the IANPHI listing.",
-   "checked": "2026-11-01"
+   "checked": "2027-01-01"
   },
   {
    "id": "mentorship-bp",
@@ -210,7 +210,7 @@
     "G15"
    ],
    "note": "Contents not read in full for this page; the line is based on the title and the IANPHI listing.",
-   "checked": "2026-11-01"
+   "checked": "2027-01-01"
   },
   {
    "id": "retention-bp",
@@ -1218,6 +1218,150 @@
    "pr": false,
    "note": "Agency news page read (in French); the linked final report (April 2019) was not read.",
    "checked": "2026-12-01"
+  },
+  {
+   "id": "el-jaouhari-2022-phac-lab-incidents",
+   "t": [
+    "G6",
+    "G5"
+   ],
+   "title": "Multivariate analyses of risk factors associated with laboratory exposure incidents",
+   "authors": "El Jaouhari M, Atchessi N, Edjoc R, Striha M, Bonti-Ankomah S",
+   "journal": "Canada Communicable Disease Report 48(7-8)",
+   "year": 2022,
+   "country": "Canada",
+   "type": "peer-reviewed",
+   "url": "https://doi.org/10.14745/ccdr.v48i78a06",
+   "takeaway": "The Public Health Agency of Canada modelled five years of reports from its mandatory lab incident notification system: exposures rose with root causes tied to human interaction and to standard operating procedures, so training and SOP quality are the main levers.",
+   "pr": true,
+   "note": "Abstract read via PubMed; full text not read.",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "dhawan-2025-lai-review",
+   "t": [
+    "G6",
+    "G5"
+   ],
+   "title": "Risk factors and mitigation strategies of laboratory-acquired infections in research and clinical laboratories worldwide: a systematic review",
+   "authors": "Dhawan S, Muluneh AG, Pan-Gnum W, MacIntyre CR, Summermatter K, Blacksell SD",
+   "journal": "The Lancet Microbe 6(9)",
+   "year": 2025,
+   "country": "Global",
+   "type": "systematic-review",
+   "url": "https://doi.org/10.1016/j.lanmic.2025.101157",
+   "takeaway": "Pooled 250 reports (712 lab-acquired infections, 2000-2024): needlestick injuries and poor use of PPE or containment drove cases in both research and clinical labs, and under-reporting argues for stronger incident reporting and biosafety oversight.",
+   "pr": true,
+   "note": "Abstract read via PubMed; full text not read. Not specific to institutes; useful as evidence base for lab safety programmes.",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "yeager-2022-phwins-covid-voices",
+   "t": [
+    "G7",
+    "G5"
+   ],
+   "title": "Qualitative insights from governmental public health employees about experiences serving during the COVID-19 pandemic, PH WINS 2021",
+   "authors": "Yeager VA, Madsen ER, Schaffer K",
+   "journal": "Journal of Public Health Management and Practice 29(Suppl 1)",
+   "year": 2022,
+   "country": "United States",
+   "type": "peer-reviewed",
+   "url": "https://doi.org/10.1097/PHH.0000000000001644",
+   "takeaway": "Over 4,000 open-ended answers from state and local health agency staff: pride in the mission sat alongside burnout and feeling unappreciated, and most comments on communication were about weak internal updates, so clearer internal channels were a key ask.",
+   "pr": true,
+   "note": "Full text page on PMC read via summary; state and local agencies, not a national institute.",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "fiordelli-2026-swiss-institutional-communication",
+   "t": [
+    "G7",
+    "G17"
+   ],
+   "title": "Effective communication within and across public health institutions: a qualitative study in Switzerland",
+   "authors": "Fiordelli M, Diviani N, Ort A, Rubinelli S",
+   "journal": "International Journal of Public Health 70",
+   "year": 2026,
+   "country": "Switzerland",
+   "type": "peer-reviewed",
+   "url": "https://doi.org/10.3389/ijph.2025.1609055",
+   "takeaway": "Interviews with 25 people from 23 federal and cantonal health bodies: clear processes, coordination and dedicated staff help internal communication, while unclear roles and thin resources hinder it; the authors call for protocols, central structures and training.",
+   "pr": true,
+   "note": "Publisher page read via summary; full text not read in detail. Published online January 2026.",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "caruso-2025-cdc-tb-campaign",
+   "t": [
+    "G10"
+   ],
+   "title": "Process and outcome evaluation of the Centers for Disease Control and Prevention's Think. Test. Treat TB health communications campaign, United States, March-September 2022",
+   "authors": "Caruso E, Parmer J, Allen L, Maiuri A, Mangan J, Bouwkamp B, DeLuca N",
+   "journal": "Public Health Reports 140(1)",
+   "year": 2025,
+   "country": "United States",
+   "type": "peer-reviewed",
+   "url": "https://doi.org/10.1177/00333549241268644",
+   "takeaway": "US CDC paired reach metrics (over 33 million impressions) with post-campaign surveys of exposed and unexposed audiences: a worked example of how an institute can evaluate its own health communication campaign.",
+   "pr": true,
+   "note": "Abstract read via PubMed; full text not read.",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "kerschner-2026-screening-information",
+   "t": [
+    "G10",
+    "G19"
+   ],
+   "title": "Quality assessment of official online cancer screening information materials in Europe: cross-sectional analysis",
+   "authors": "Kerschner B, Harlfinger J, Moick S, et al.",
+   "journal": "JMIR Infodemiology 6",
+   "year": 2026,
+   "country": "Europe (26 countries)",
+   "type": "peer-reviewed",
+   "url": "https://doi.org/10.2196/102386",
+   "takeaway": "Scored 182 official screening leaflets and web pages from 26 countries: average quality was only 26%, with almost no transparency and poor explanation of benefits, harms and test accuracy, a checklist institutes can apply to their own materials.",
+   "pr": true,
+   "note": "Abstract read via PubMed; full text not read. Co-authors include the Croatian Institute of Public Health and the Austrian National Public Health Institute (European Joint Action on Cancer Screening).",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "bucciardini-2025-ja-preventncd",
+   "t": [
+    "G19",
+    "G17"
+   ],
+   "title": "Reducing Europe's cancer and NCD burden through coordinated strategies on health determinants: the Joint Action on Cancer and other NCDs Prevention (JA-PreventNCD)",
+   "authors": "Bucciardini R, Calabrò GE, Cresswell-Smith J, et al.",
+   "journal": "Scandinavian Journal of Public Health 53(3 suppl)",
+   "year": 2025,
+   "country": "Europe",
+   "type": "peer-reviewed",
+   "url": "https://doi.org/10.1177/14034948251365171",
+   "takeaway": "Describes the 2024-2027 EU joint action, with institutes such as ISS, THL, NIPH Norway and the Austrian institute, that gathers evidence on NCD inequalities, reviews policies, trains staff and builds health literacy: a model for cross-institute NCD work.",
+   "pr": true,
+   "note": "Abstract and author affiliations read via PubMed; full text not read. Programme description, not an evaluation.",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "sajid-2026-emr-outbreak-management",
+   "t": [
+    "G13",
+    "G12",
+    "X1"
+   ],
+   "title": "Qualitative analysis of outbreak management by national public health institutes across the WHO Eastern Mediterranean Region",
+   "authors": "Sajid A, Namara G, Tari M, Khan W",
+   "journal": "Eastern Mediterranean Health Journal 32(9)",
+   "year": 2026,
+   "country": "WHO Eastern Mediterranean Region",
+   "type": "peer-reviewed",
+   "url": "https://doi.org/10.26719/2026.32.9.614",
+   "takeaway": "Comparing 2023-2024 outbreak reports, countries with an institute had more integrated, nationally led detection and response than those relying on ministry labs, but in crisis settings all responses became surge-driven and donor-dependent.",
+   "pr": true,
+   "note": "Abstract read via PubMed; full text not read.",
+   "checked": "2027-01-01"
   }
  ]
 }
