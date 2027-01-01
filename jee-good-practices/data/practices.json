@@ -1,6 +1,6 @@
 {
  "meta": {
-  "status": "First 6 summaries drafted 2026-10-16 from the implementation brief; 13 more added 2026-11-08 so that every JEE technical area has one, drawn from sources already curated in solutions.json and link-checked that day. Source landing pages were checked for title, year and scope; the full documents were not re-read. Indicator links are candidate mappings against the exact JEE v3 wording, not claims that a practice raises a score. On 2026-12-01 four sources added in the monthly refresh (WHO PHEOC framework 2026, Global health emergency corps strategy 2026, Ireland's chemical incident guidelines 2024, a 2025 Ghana specimen referral assessment) were appended to the matching summaries, and the Seveso link was replaced after the EEA portal failed. On 2027-01-01 three sources from the monthly refresh (EU PRECA chemical incident guidelines, IAEA SSG-65 on transport emergencies, a review of external quality assessment in resource-limited countries) were appended to the chemical, radiation and laboratory summaries.",
+  "status": "First 6 summaries drafted 2026-10-16 from the implementation brief; 13 more added 2026-11-08 so that every JEE technical area has one, drawn from sources already curated in solutions.json and link-checked that day. Source landing pages were checked for title, year and scope; the full documents were not re-read. Indicator links are candidate mappings against the exact JEE v3 wording, not claims that a practice raises a score. On 2026-12-01 four sources added in the monthly refresh (WHO PHEOC framework 2026, Global health emergency corps strategy 2026, Ireland's chemical incident guidelines 2024, a 2025 Ghana specimen referral assessment) were appended to the matching summaries, and the Seveso link was replaced after the EEA portal failed. On 2027-01-01 three sources from the monthly refresh (EU PRECA chemical incident guidelines, IAEA SSG-65 on transport emergencies, a review of external quality assessment in resource-limited countries) were appended to the chemical, radiation and laboratory summaries. On 2027-01-02 a summary on an advocacy strategy for IHR implementation (P3.3) was added; WHO has no dedicated guide on this, so it is assembled from a UHC advocacy method, the IPU handbook for parliamentarians and a Nigerian budget-advocacy case study.",
   "sourceTypes": {
    "guideline": "Normative WHO/partner guidance. Recommends what to do; it is not itself an effectiveness study.",
    "systematic-review": "Peer-reviewed or WHO-commissioned review of published studies.",
@@ -976,6 +976,57 @@
      "url": "https://www.iaea.org/node/100396",
      "year": 2022,
      "type": "guideline"
+    }
+   ]
+  },
+  {
+   "id": "ihr-advocacy-strategy",
+   "title": "An advocacy strategy for IHR implementation",
+   "summary": "The IHR focal point and the health-security coordination body write a short, costed advocacy strategy that names the decision-makers they need (finance, parliament, other ministries, subnational leaders, civil society), the asks for each, the messengers and channels, and how progress will be tracked.",
+   "mechanism": "IHR capacities depend on budgets, laws and cooperation that the health ministry does not control; a written strategy turns ad hoc lobbying into planned engagement timed to the budget and legislative cycle, and gives a basis to check whether it is working.",
+   "implementation": [
+    "Map the stakeholders and the budget and legislative calendar; use JEE, SPAR and NAPHS gaps to pick a few concrete asks (a budget line, a law, a mandate)",
+    "Draft the strategy with other sectors and civil society: audiences, messages, messengers, channels and materials for each",
+    "Brief parliamentarians with ready-made material such as the IPU handbook on the IHR, and work through budget and health committees",
+    "Set simple indicators (meetings held, commitments made, budget lines and laws adopted) and review the strategy yearly and after each JEE, SPAR or NAPHS review"
+   ],
+   "indicators": [
+    "P3.3"
+   ],
+   "tags": [
+    "advocacy",
+    "governance",
+    "financing",
+    "IHR"
+   ],
+   "evidenceType": "tool",
+   "strength": "Built from a general advocacy method, parliamentary guidance on the IHR and one country case study. No published evaluation of a national IHR advocacy strategy was found.",
+   "context": "Proposed on 2027-01-02 to fill a gap: WHO has no dedicated guide on IHR advocacy strategies, so this combines a UHC advocacy method, IPU guidance for parliaments and Nigeria's 2023–2025 IPC budget campaign.",
+   "limitations": "Evidence is thin and largely descriptive; the Nigeria campaign concerned one capacity (IPC), and attribution of budget gains to advocacy is uncertain. Advocacy strategies need adapting to each political system.",
+   "sources": [
+    {
+     "citation": "UHC2030. Universal health coverage advocacy guide. 2024.",
+     "url": "https://www.uhc2030.org/fileadmin/uploads/uhc2030/06._Resources/Advocacy_toolkit_EN_Dec2024.pdf",
+     "year": 2024,
+     "type": "tool"
+    },
+    {
+     "citation": "Inter-Parliamentary Union. Strengthening health security preparedness: the International Health Regulations (2005). 2022.",
+     "url": "https://www.ipu.org/resources/publications/handbooks/2022-03/strengthening-health-security-preparedness-international-health-regulations-2005",
+     "year": 2022,
+     "type": "guideline"
+    },
+    {
+     "citation": "Faruk AS et al. Catalyzing domestic financing for infection prevention and control through targeted budget advocacy: implementation lessons from Nigeria. JIEPH, 2026.",
+     "url": "https://doi.org/10.37432/jieph-d-26-00061",
+     "year": 2026,
+     "type": "case-study"
+    },
+    {
+     "citation": "WHO Regional Office for Africa and Inter-Parliamentary Union. African parliamentary high-level conference on strengthening health security preparedness. 2023.",
+     "url": "https://www.afro.who.int/fr/node/18355",
+     "year": 2023,
+     "type": "event page"
     }
    ]
   }
