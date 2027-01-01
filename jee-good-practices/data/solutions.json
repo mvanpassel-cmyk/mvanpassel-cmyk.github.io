@@ -2,7 +2,7 @@
  "meta": {
   "status": "Good practices were found by searching WHO, partner and peer-reviewed literature for each technical question (October 2026), starting from the tools that WHO lists in its benchmarks for each technical area. Relevance is judged from each source's title and summary, not from reading every document in full. A good practice can help answer a question or close the gap behind it; it is not a claim that it raises a JEE score. Questions without a good practice are shown as 'no good practice yet'. An independent review (18 October 2026) checked every literature item, about 65 other sources and all 1,039 question links; verified corrections were applied and 10 links that did not fit the question were removed. 43 WHO IRIS links and a few publisher pages could not be checked automatically. Monthly refresh 2026-12-01: 8 good practices added (mainly 2025–2026 sources, several country examples) and 6 question links added to two existing WHO guidelines after checking their text, raising coverage to all 479 technical questions and 217 of 391 sub-questions; broken or failing links were repaired or annotated.",
   "built": "2026-10-17",
-  "nSources": 355,
+  "nSources": 365,
   "nQuestionsCovered": 479,
   "nQuestions": 479,
   "sourceTypes": {
@@ -20,7 +20,7 @@
    "presentation": "Slide presentation."
   },
   "nSubQuestions": 391,
-  "nSubQuestionsCovered": 217
+  "nSubQuestionsCovered": 237
  },
  "solutions": [
   {
@@ -38,7 +38,8 @@
     "P7.1:q4.a",
     "P7.1:q4.b"
    ],
-   "why": "Step-by-step method to set up and keep a national record of which facilities hold dangerous pathogens; the overview also shows where collections can be consolidated."
+   "why": "Step-by-step method to set up and keep a national record of which facilities hold dangerous pathogens; the overview also shows where collections can be consolidated.",
+   "checked": "2027-01-01"
   },
   {
    "id": "brizee-2019-uganda-inventory",
@@ -2018,7 +2019,8 @@
    "type": "guideline",
    "addedBy": "search",
    "questions": [],
-   "why": "Adapts ISO 15189 into a stepwise path towards accreditation."
+   "why": "Adapts ISO 15189 into a stepwise path towards accreditation.",
+   "checked": "2027-01-01"
   },
   {
    "id": "who-eqa-manual",
@@ -3745,7 +3747,8 @@
     "PoE2:q2.c",
     "PoE2:q4"
    ],
-   "why": "How to write and test PoE contingency plans linked to national plans."
+   "why": "How to write and test PoE contingency plans linked to national plans.",
+   "checked": "2027-01-01"
   },
   {
    "id": "who-risk-based-travel",
@@ -5460,6 +5463,178 @@
    "why": "Example of a joint public health and law enforcement exercise on an intentional release, testing early warning, information exchange and joint risk communication among more than 100 European professionals.",
    "note": "News item only; no exercise report or formal corrective actions were published.",
    "checked": "2026-12-01"
+  },
+  {
+   "addedBy": "claude",
+   "id": "eu-preca-2025-chemical-incident-guidelines",
+   "title": "Guidelines on the Public Health Management of Chemical Incident Response",
+   "citation": "EU CBRN Centres of Excellence Project 87 (PRECA), Service for Foreign Policy Instruments and Joint Research Centre. EU Global Threats programme. 2025.",
+   "url": "https://global-threats.europa.eu/publications/guidelines-public-health-management-chemical-incident-response_en",
+   "year": 2025,
+   "type": "guideline",
+   "questions": [
+    "CE2:q5",
+    "CE2:q5.c",
+    "CE2:q5.d",
+    "CE2:q5.j",
+    "CE2:q2.p"
+   ],
+   "why": "Regional guidance for Central Asia and neighbours on chemical releases at mass gatherings: regular tabletop exercises, triage and hospital transport for many casualties, and poison centres that track antidote and PPE stocks and support follow-up studies of exposed people.",
+   "note": "Publication page and the 18-page PDF (file dated 25 March 2026) read in part (purpose and poison-centre sections).",
+   "checked": "2027-01-01"
+  },
+  {
+   "addedBy": "claude",
+   "id": "who-2026-weaponized-chemicals-interim",
+   "title": "Initial clinical management of patients exposed to weaponized chemicals: interim guidance",
+   "citation": "World Health Organization. Interim guidance, 3 June 2026 (B09740).",
+   "url": "https://www.who.int/publications/i/item/B09740",
+   "year": 2026,
+   "type": "guideline",
+   "questions": [
+    "CE2:q5.c",
+    "CE2:q5.f",
+    "CE1:q10"
+   ],
+   "why": "Updates WHO's 2019 clinical guide: how facilities recognise contaminated patients, protect staff, decontaminate, triage by exposure category and treat specific agents when many casualties arrive.",
+   "note": "WHO publication page read; full document not read.",
+   "checked": "2027-01-01"
+  },
+  {
+   "addedBy": "claude",
+   "id": "un-ghs-rev11-2025",
+   "title": "Globally Harmonized System of Classification and Labelling of Chemicals (GHS), eleventh revised edition",
+   "citation": "United Nations Economic Commission for Europe (UN Sub-Committee of Experts on the GHS). ST/SG/AC.10/30/Rev.11. 2025.",
+   "url": "https://unece.org/transport/documents/2025/09/standards/globally-harmonized-system-classification-and-labelling",
+   "year": 2025,
+   "type": "guideline",
+   "questions": [
+    "CE2:q2",
+    "CE2:q2.k"
+   ],
+   "why": "The international basis for hazard classification, labels and safety data sheets that national chemicals legislation can adopt, so hazardous substances carry the same safety information wherever they are sold.",
+   "note": "Known from search results (UNECE page and Rev.11 PDF titles, September 2025); unece.org blocked automated access, so the page was not opened.",
+   "checked": "2027-01-01"
+  },
+  {
+   "addedBy": "claude",
+   "id": "un-tdg-model-regulations-rev24-2025",
+   "title": "UN Recommendations on the Transport of Dangerous Goods: Model Regulations, 24th revised edition",
+   "citation": "United Nations Economic Commission for Europe. ST/SG/AC.10/1/Rev.24. 2025.",
+   "url": "https://unece.org/transport/dangerous-goods/un-model-regulations-rev-24",
+   "year": 2025,
+   "type": "guideline",
+   "questions": [
+    "CE2:q2.i",
+    "CE2:q6.m"
+   ],
+   "why": "Model rules for classifying, packing, marking and documenting dangerous goods in all transport modes, which national road, rail, sea and air rules copy; a reference when checking whether transport of hazardous substances is covered by law and whether the transport sector sits in chemical coordination.",
+   "note": "Known from search results (UNECE page and Rev.24 PDF volumes, 2025); unece.org blocked automated access, so the page was not opened.",
+   "checked": "2027-01-01"
+  },
+  {
+   "addedBy": "claude",
+   "id": "basel-convention-hazardous-wastes",
+   "title": "Basel Convention on the Control of Transboundary Movements of Hazardous Wastes and their Disposal: overview",
+   "citation": "Secretariat of the Basel, Rotterdam and Stockholm Conventions (UNEP). Convention adopted 1989, in force 1992.",
+   "url": "https://www.basel.int/TheConvention/Overview/tabid/1271/Default.aspx",
+   "year": 1989,
+   "type": "strategy",
+   "questions": [
+    "CE2:q2.g",
+    "CE2:q2.i"
+   ],
+   "why": "Global treaty framework for environmentally sound disposal of hazardous waste and prior informed consent for its cross-border shipment; national implementing law is the usual evidence that waste disposal and waste trade are controlled.",
+   "note": "Overview page read.",
+   "checked": "2027-01-01"
+  },
+  {
+   "addedBy": "claude",
+   "id": "iaea-ssg65-transport-emergencies",
+   "title": "Preparedness and Response for a Nuclear or Radiological Emergency Involving the Transport of Radioactive Material (IAEA Safety Standards Series No. SSG-65)",
+   "citation": "International Atomic Energy Agency. Specific Safety Guide SSG-65. 2022.",
+   "url": "https://www.iaea.org/node/100396",
+   "year": 2022,
+   "type": "guideline",
+   "questions": [
+    "RE2:q4.a",
+    "RE2:q5.j",
+    "RE2:q5.k"
+   ],
+   "why": "Sets out emergency arrangements for transport accidents with radioactive material, assigning roles to governments, regulators and responders and to the consignors, carriers and consignees in the private sector.",
+   "note": "IAEA publication page read; full guide not read.",
+   "checked": "2027-01-01"
+  },
+  {
+   "addedBy": "claude",
+   "id": "iaea-irmis",
+   "title": "International Radiation Monitoring Information System (IRMIS)",
+   "citation": "International Atomic Energy Agency. News item on countries joining IRMIS (48 participating countries).",
+   "url": "https://iaea.org/newscenter/news/five-countries-join-iaeas-radiation-monitoring-system",
+   "year": null,
+   "type": "tool",
+   "questions": [
+    "RE2:q5.b"
+   ],
+   "why": "IAEA map that pools real-time readings from national environmental radiation monitoring networks (over 6,000 stations), showing whether a country runs and shares radiological monitoring for use in emergencies.",
+   "note": "IAEA news item read; no date on the page.",
+   "checked": "2027-01-01"
+  },
+  {
+   "addedBy": "claude",
+   "id": "who-hero-cape-2024",
+   "title": "Health emergency readiness for response operations: core capabilities action planning for emergencies (HERO CAPE)",
+   "citation": "World Health Organization. News release, 26 August 2024; tool on the WHO Partners Platform.",
+   "url": "https://www.who.int/news/item/26-08-2024-who-introduces-tool-to-scale-up-country-emergency-capabilities-and-response",
+   "year": 2024,
+   "type": "tool",
+   "questions": [
+    "R1.1:q2",
+    "R1.1:q2.a",
+    "R1.1:q3",
+    "R1.1:q3.d"
+   ],
+   "why": "All-hazards readiness self-assessment for government and partners whose gaps become a prioritised action matrix to be written into contingency and response plans.",
+   "note": "WHO news release read; the tool itself (Partners Platform) was not opened.",
+   "checked": "2027-01-01"
+  },
+  {
+   "addedBy": "claude",
+   "id": "who-ipc-wash-hero-cape-2025",
+   "title": "Infection prevention and control and water, sanitation and hygiene in health emergencies readiness for response operations capabilities: user guide and checklist",
+   "citation": "World Health Organization. 17 December 2025. ISBN 9789240118881.",
+   "url": "https://www.who.int/publications/i/item/9789240118881",
+   "year": 2025,
+   "type": "tool",
+   "questions": [
+    "R1.1:q2",
+    "R1.1:q3.c",
+    "R1.1:q3.d"
+   ],
+   "why": "Rapid self-assessment checklist (with Excel version) for national and subnational teams to find IPC and WASH readiness gaps before an emergency and plan improvements.",
+   "note": "WHO publication page read; full document not read.",
+   "checked": "2027-01-01"
+  },
+  {
+   "addedBy": "claude",
+   "id": "carter-2017-eqa-resource-limited",
+   "title": "External quality assessment in resource-limited countries",
+   "citation": "Carter JY. Biochemia Medica. 2017;27(1):97-109.",
+   "url": "https://doi.org/10.11613/BM.2017.013",
+   "year": 2017,
+   "type": "peer-reviewed",
+   "questions": [
+    "D1.2:q13",
+    "D1.2:q13.b",
+    "D1.2:q13.c",
+    "D1.2:q13.d",
+    "D1.2:q13.e",
+    "D1.2:q13.f",
+    "D1.2:q14.e"
+   ],
+   "why": "Review of EQA in sub-Saharan Africa showing that government schemes are mostly single-disease (malaria, TB, HIV serology) while broad multi-discipline schemes are costly, and arguing for mandatory participation linked to corrective action through supervision and mentoring.",
+   "note": "Full text (PMC) read in part.",
+   "checked": "2027-01-01"
   }
  ]
 }

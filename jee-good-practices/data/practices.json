@@ -1,6 +1,6 @@
 {
  "meta": {
-  "status": "First 6 summaries drafted 2026-10-16 from the implementation brief; 13 more added 2026-11-08 so that every JEE technical area has one, drawn from sources already curated in solutions.json and link-checked that day. Source landing pages were checked for title, year and scope; the full documents were not re-read. Indicator links are candidate mappings against the exact JEE v3 wording, not claims that a practice raises a score. On 2026-12-01 four sources added in the monthly refresh (WHO PHEOC framework 2026, Global health emergency corps strategy 2026, Ireland's chemical incident guidelines 2024, a 2025 Ghana specimen referral assessment) were appended to the matching summaries, and the Seveso link was replaced after the EEA portal failed.",
+  "status": "First 6 summaries drafted 2026-10-16 from the implementation brief; 13 more added 2026-11-08 so that every JEE technical area has one, drawn from sources already curated in solutions.json and link-checked that day. Source landing pages were checked for title, year and scope; the full documents were not re-read. Indicator links are candidate mappings against the exact JEE v3 wording, not claims that a practice raises a score. On 2026-12-01 four sources added in the monthly refresh (WHO PHEOC framework 2026, Global health emergency corps strategy 2026, Ireland's chemical incident guidelines 2024, a 2025 Ghana specimen referral assessment) were appended to the matching summaries, and the Seveso link was replaced after the EEA portal failed. On 2027-01-01 three sources from the monthly refresh (EU PRECA chemical incident guidelines, IAEA SSG-65 on transport emergencies, a review of external quality assessment in resource-limited countries) were appended to the chemical, radiation and laboratory summaries.",
   "sourceTypes": {
    "guideline": "Normative WHO/partner guidance. Recommends what to do; it is not itself an effectiveness study.",
    "systematic-review": "Peer-reviewed or WHO-commissioned review of published studies.",
@@ -150,6 +150,12 @@
      "citation": "Nkrumah C, Forson PK, Nkrumah B, et al. Improving the specimen referral system in Ghana: findings from a landscape assessment. Frontiers in Public Health. 2025.",
      "url": "https://doi.org/10.3389/fpubh.2025.1645873",
      "year": 2025,
+     "type": "peer-reviewed"
+    },
+    {
+     "citation": "Carter JY. External quality assessment in resource-limited countries. Biochemia Medica. 2017;27(1):97-109.",
+     "url": "https://doi.org/10.11613/BM.2017.013",
+     "year": 2017,
      "type": "peer-reviewed"
     }
    ]
@@ -908,6 +914,12 @@
      "url": "https://www.hpsc.ie/a-z/environmentandhealth/guidance/",
      "year": 2024,
      "type": "case-study"
+    },
+    {
+     "citation": "EU CBRN Centres of Excellence Project 87 (PRECA). Guidelines on the public health management of chemical incident response. 2025.",
+     "url": "https://global-threats.europa.eu/publications/guidelines-public-health-management-chemical-incident-response_en",
+     "year": 2025,
+     "type": "guideline"
     }
    ]
   },
@@ -958,6 +970,12 @@
      "citation": "World Health Organization. Radiation Emergency Medical Preparedness and Assistance Network (REMPAN).",
      "url": "https://www.who.int/groups/rempan",
      "type": "tool"
+    },
+    {
+     "citation": "International Atomic Energy Agency. Preparedness and response for a nuclear or radiological emergency involving the transport of radioactive material (SSG-65). 2022.",
+     "url": "https://www.iaea.org/node/100396",
+     "year": 2022,
+     "type": "guideline"
     }
    ]
   }
