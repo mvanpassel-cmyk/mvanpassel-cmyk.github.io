@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-01T17:28:00+00:00",
- "total": 2134,
+ "checked": "2027-01-01T08:29:52+00:00",
+ "total": 2343,
  "counts": {
-  "ok": 1654,
-  "unreachable": 196,
-  "blocked": 237,
-  "broken": 40,
-  "server_error": 7
+  "ok": 1869,
+  "unreachable": 164,
+  "blocked": 278,
+  "server_error": 13,
+  "broken": 19
  },
  "problems": [
   {
@@ -19,6 +19,30 @@
   },
   {
    "url": "https://dialogue.earth/en/climate/how-bangladesh-is-beating-the-odds-on-climate-disaster-deaths/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "climate-health-good-practices"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.1093/heapol/czae044",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "climate-health-good-practices"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.1136/bmjph-2025-004475",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "climate-health-good-practices"
+   ]
+  },
+  {
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/NAPCCHH%20with%20CSDs_2021.pdf",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -66,7 +90,7 @@
    ]
   },
   {
-   "url": "https://www.thelancet.com/journals/lanplh/article/PIIS2542-5196(24)00206-7/fulltext",
+   "url": "https://www.santepubliquefrance.fr/docs/article/frances-heat-health-watch-warning-system",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -98,7 +122,31 @@
    ]
   },
   {
+   "url": "https://doi.org/10.1136/bmjph-2025-004666",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "ianphi-good-practices"
+   ]
+  },
+  {
    "url": "https://doi.org/10.2807/1560-7917.es2015.20.12.21071",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "ianphi-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.santepubliquefrance.fr/index.php/en/tabac/article/attempts-quit-smoking-during-month-without-tobacco-campaign-2016-2019-results-sante-publique-france",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "ianphi-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.santepubliquefrance.fr/les-actualites/2019/ianphi-revue-par-les-pairs-de-sante-publique-france",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -227,9 +275,9 @@
    ]
   },
   {
-   "url": "https://doi.org/10.4269/ajtmh.23-0675",
+   "url": "https://doi.org/10.7189/jogh.13.03043",
    "status": "blocked",
-   "code": 405,
+   "code": 403,
    "tools": [
     "ihr-benchmarks-good-practices"
    ]
@@ -252,6 +300,30 @@
   },
   {
    "url": "https://pubmed.ncbi.nlm.nih.gov/31033346/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "ihr-benchmarks-good-practices"
+   ]
+  },
+  {
+   "url": "https://research.itg.be/en/publications/antibiotic-stewardship-interventions-in-hospitals-in-low-and-midd/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "ihr-benchmarks-good-practices"
+   ]
+  },
+  {
+   "url": "https://research.lstmed.ac.uk/en/publications/evidence-based-guidelines-for-supportive-care-of-patients-with-eb-5/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "ihr-benchmarks-good-practices"
+   ]
+  },
+  {
+   "url": "https://researchinformation.umcutrecht.nl/en/publications/the-european-clinical-research-response-to-optimise-treatment-of-/",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -345,6 +417,15 @@
    ]
   },
   {
+   "url": "https://researchportal.ukhsa.gov.uk/en/publications/the-international-follow-up-of-individuals-potentially-exposed-to/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "ihr-benchmarks-good-practices",
+    "spar-good-practices"
+   ]
+  },
+  {
    "url": "https://stacks.cdc.gov/view/cdc/89525",
    "status": "blocked",
    "code": 403,
@@ -427,6 +508,14 @@
    ]
   },
   {
+   "url": "https://doi.org/10.7189/jogh.15.04331",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "jee-good-practices"
+   ]
+  },
+  {
    "url": "https://globalhealthsecurityagenda.org/wp-content/uploads/2024/08/Final_May2023_Legal-Preparedness-Definition.pdf",
    "status": "blocked",
    "code": 403,
@@ -476,6 +565,14 @@
   },
   {
    "url": "https://thepandemicfund.org/what-we-do/frequently-asked-questions",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "jee-good-practices"
+   ]
+  },
+  {
+   "url": "https://wedocs.unep.org/20.500.11822/8051",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -740,9 +837,17 @@
    ]
   },
   {
-   "url": "https://capacity4dev.europa.eu/groups/capacity-building-in-public-health-for-development/info/haiti-sphaitilab_en",
+   "url": "https://biospectrumindia.com/news/95/5241/global-disease-detection-centre-gdd-operations-in-progress.html",
    "status": "blocked",
-   "code": 403,
+   "code": 429,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://biospectrumindia.com/news/98/11426/nimhans-inks-pact-with-public-health-england.html",
+   "status": "blocked",
+   "code": 429,
    "tools": [
     "nphi-map"
    ]
@@ -836,6 +941,14 @@
    ]
   },
   {
+   "url": "https://clubofmozambique.com/news/sweden-provides-3-9m-to-strengthen-public-health-institutes-in-mozambique-botswana-rwanda-and-zimbabwe/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
    "url": "https://doaj.org/article/19f050c04e954d2980987584412f6c30",
    "status": "blocked",
    "code": 403,
@@ -908,6 +1021,14 @@
    ]
   },
   {
+   "url": "https://nation.africa/kenya/news/africa-cdc-opens-regional-office-in-kenya--3569916",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
    "url": "https://ncdc.gov.ng/news/154/uk-signs-mou-with-nigeria-to-strengthen-health-security",
    "status": "blocked",
    "code": 403,
@@ -917,6 +1038,22 @@
   },
   {
    "url": "https://ncdc.gov.ng/news/365/strengthening-nigeria%27s-capacity-to-respond-to-public-health-emergencies",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://noguchi.ug.edu.gh/?p=19334",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://research.itg.be/en/projects/national-institutes-in-cambodia-have-increased-capacity-to-genera/",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -965,6 +1102,14 @@
   },
   {
    "url": "https://stacks.cdc.gov/view/cdc/81625",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://thepandemicfund.org/projects/CARIBBEAN-reducing-public-health-impact-pandemics-through-strengthened-integrated-early-warning",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1468,7 +1613,23 @@
    ]
   },
   {
+   "url": "https://www.cidrap.umn.edu/ebola/us-african-agreement-formalizes-creation-african-cdc",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
    "url": "https://www.citinewsroom.com/2026/07/jica-noguchi-who-boost-laboratory-capacity-in-six-african-countries/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.csiro.au/en/news/all/news/2020/july/australia-and-indonesia-to-partner-on-covid-19-research",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1485,6 +1646,14 @@
   },
   {
    "url": "https://www.eldiario.ec/ecuador/ecuador-y-brasil-fortalecen-lucha-contra-leptospirosis-y-arbovirus-18062025/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.gulf-times.com/story/648013/moph-signs-mou-with-public-health-england",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1509,22 +1678,6 @@
   },
   {
    "url": "https://www.navy.mil/Press-Office/News-Stories/display-news/Article/2263409/nhrc-hosts-public-health-scientists-from-mexico-for-joint-training",
-   "status": "blocked",
-   "code": 403,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.niaid.nih.gov/sites/default/files/fy20-regional-americas-and-the-caribbean-fact-sheet.pdf",
-   "status": "blocked",
-   "code": 403,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.openaid.se/en/contributions/SE-0-SE-6-13061",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1589,6 +1742,14 @@
   },
   {
    "url": "https://www.flemingfund.org/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "shared"
+   ]
+  },
+  {
+   "url": "https://www.thepandemicfund.org/",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1676,6 +1837,22 @@
    ]
   },
   {
+   "url": "https://antibiotics.gov.mt/wp-content/uploads/2024/04/AMR-Strategy-Final-Jul-2020-2028.pdf",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://asp.salud.gob.sv/regulacion/pdf/planes/planestrategiconacionalcontralaresistenciaalosantimicrobianosconenfoquedeunasalud2025-2030-Acuerdo-Ejecutivo-2052-12082025_v1.pdf",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
    "url": "https://bvsms.saude.gov.br/bvs/publicacoes/plano_prevencao_resistencia_antimicrobianos.pdf",
    "status": "blocked",
    "code": 403,
@@ -1693,6 +1870,30 @@
   },
   {
    "url": "https://doi.org/10.1002/14651858.CD003543.pub4",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.1080/16549716.2025.2543101",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.1093/cid/ciag500",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.1093/jacamr/dlaf245",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1724,7 +1925,7 @@
    ]
   },
   {
-   "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/48503",
+   "url": "https://doi.org/10.20506/woah.3735",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1732,15 +1933,7 @@
    ]
   },
   {
-   "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/54392",
-   "status": "blocked",
-   "code": 403,
-   "tools": [
-    "tracss-good-practices"
-   ]
-  },
-  {
-   "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70354",
+   "url": "https://doi.org/10.59117/20.500.11822/49324",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1796,7 +1989,7 @@
    ]
   },
   {
-   "url": "https://pharmacy.moh.gov.my/en/documents/national-antimicrobial-guideline-nag-2024-4th-edition.html",
+   "url": "https://health.gov.mv/en/publications/national-health-care-waste-management-guideline-1",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1804,7 +1997,47 @@
    ]
   },
   {
-   "url": "https://pharmacy.moh.gov.my/en/documents/national-essential-medicines-list-neml.html",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/p-9.01/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://logmed.org.br/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://ravimiamet.ee/sites/default/files/documents/2025-11/Ravimiamet_AWaRe_taisnimekiri_2025.pdf",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Quyet-dinh-1121-QD-TTg-2023-Chien-luoc-quoc-gia-phong-chong-khang-thuoc-tai-Viet-Nam-580479.aspx",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Thong-tu-19-2018-TT-BYT-danh-muc-thuoc-thiet-yeu-393919.aspx",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1820,9 +2053,9 @@
    ]
   },
   {
-   "url": "https://vladars.rs/sr-SP-Cyrl/Vlada/Ministarstva/mps/Documents/",
+   "url": "https://www.asa.gob.sv/download/ley-del-agua/",
    "status": "blocked",
-   "code": 401,
+   "code": 403,
    "tools": [
     "tracss-good-practices"
    ]
@@ -1844,7 +2077,63 @@
    ]
   },
   {
+   "url": "https://www.efda.gov.et/publication/ethiopian-essential-medicines-list-oct-2024/?lang=amh",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.government.se/information-material/2026/01/information-material-swedens-strategy-to-curb-antimicrobial-resistance-2026-2035/",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.health.govt.nz/strategies-initiatives/programmes-and-initiatives/antimicrobial-resistance/nz-antimicrobial-resistance-action-plan",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.ism.dk/Media/638918721595453894/National-action-plan-on-antimicrobial-resistance-in-humans-UK-TILG.pdf",
+   "status": "blocked",
+   "code": 400,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.ism.dk/Media/B/8/One-Health-strategi%20mod%20antibiotikaresistens%20dansk.pdf",
+   "status": "blocked",
+   "code": 400,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT0000294",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
    "url": "https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000029460791&fastPos=10&fastReqId=519581997&categorieLien=cid&oldAction=rechTexte",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT0000311",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1860,7 +2149,23 @@
    ]
   },
   {
+   "url": "https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT0000322",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
    "url": "https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000032291325&categorieLien=id",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT0000362",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1892,7 +2197,7 @@
    ]
   },
   {
-   "url": "https://www.regjeringen.no/contentassets/7ae8eacec9cc4af085b5c113a98a0eb0/national-one-health-strategy-against-antimicrobial-resistance.pdf",
+   "url": "https://www.oecd.org/en/publications/health-at-a-glance-europe-2026_64707ff8-en/full-report/antimicrobial-resistance-in-the-eu-uneven-progress-towards-key-2030-targets_d491bcc5.html",
    "status": "blocked",
    "code": 403,
    "tools": [
@@ -1908,11 +2213,35 @@
    ]
   },
   {
+   "url": "https://www.thepandemicfund.org/projects/turkiye-one-health-shield-strengthening-pandemic-preparedness-through-integrated-response",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.unep.org/resources/superbugs/environmental-action",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
    "url": "https://www.wastecollection.mt/",
    "status": "blocked",
    "code": 403,
    "tools": [
     "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://bulletin.woah.org/wp-content/uploads/2020/Official2020-2/08-1-4-2020-2_PVSPathwayExtEvaluation_Report.pdf",
+   "status": "blocked",
+   "code": 403,
+   "tools": [
+    "woah-pvs-good-practices"
    ]
   },
   {
@@ -1940,15 +2269,7 @@
    ]
   },
   {
-   "url": "https://www.BFR.bund.de/cm/343/lessons-learned-from-past-crises.pdf",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://chairsearches.utmb.edu/newsroom/article10912.aspx",
+   "url": "https://capacity4dev.europa.eu/groups/capacity-building-in-public-health-for-development/info/haiti-sphaitilab_en",
    "status": "broken",
    "code": 404,
    "tools": [
@@ -1956,243 +2277,11 @@
    ]
   },
   {
-   "url": "https://en.ssi.dk/-/media/arkiv/uk/about-us/mission-vision-and-strategy/ssi-fact-sheets-version-3.pdf",
+   "url": "https://arp.sn/wp-content/uploads/2023/12/LIGNE-DIRECTRICE-SURVEILLANCE-DU-MARCHE-VF-2023.pdf",
    "status": "broken",
    "code": 404,
    "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://fhi.no/en/ic/global-health-security/our-partner-countries/global-partners",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://fhi.no/en/ic/global-health/bis-in-malawi",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://imr.moh.gov.my/en/corporate-info/background",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://my.southsouth-galaxy.org/en/solutions/detail/prepare",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://ncdc.mohfw.gov.in/wp-content/uploads/2024/03/43045836281675942642.pdf",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://old.moh.tj/en/deputy-minister-meets-russian-rospotrebnadzor-representatives/",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://open.enabel.be/en/RWA/2729/updates/support-to-african-public-health-institutes-rwanda.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://phw.nhs.wales/news/public-health-wales-shares-pandemic-best-practice-as-funding-extended-for-further-year/sharp-joint-action/",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://phw.nhs.wales/use-of-site/contact-us/freedom-of-information/disclosure-log/foi-2024-053-memorandum-of-understanding-phw-who",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://portal.fiocruz.br/sites/portal.fiocruz.br/files/documentos/71._30-08-2021_-_relatorio_de_convenios_internacionais_vigentes.xlsx_-_planilha1_0.pdf",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://rensp.ensp.fiocruz.br/sites/default/files/apresentacao_mocambique.2019.pdf",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://rki.de/EN/Content/Institute/International/ZIG/news/2023-12-13_ZIG1_Conference_Public_Health_Africa.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://rki.de/EN/Content/Institute/International/ZIG/news/2024-04-12_ZIG_WHO_Hub_Office_Steering_Committee.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.edctp.org//web/app/uploads/2021/03/CSA2020E-outcome.pdf",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.fhi.no/en/ab/conferences/safeguarding-africas-health-h.e.-dg-kaseyas-visit-and-signing-of-mou-between-norway-and-africa-cdc",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.fondation-merieux.org/?p=24860",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.hse.ie/eng/about/who/board-members/board-meetings/december-2022/annexe-1-hse-global-health-programme-board-report.pdf",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.jica.go.jp/indonesia/english/office/others/press200831.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.jica.go.jp/myanmar/english/office/topics/press200225.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.jica.go.jp/nigeria/english/office/topics/press201221.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.jica.go.jp/project/english/vietnam/017/outline/index.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.jica.go.jp/project/english/vietnam/049/outline/index.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.nacosti.go.ke/2025/04/06/kemri-signs-landmark-gbp-91-million-partnership-with-wellcome-and-university-of-oxford-to-bolster-health-research-in-kenya/",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.rki.de/EN/Institute/International-activities/GHPP/projects/2025_GOARN-Berlin-fellows.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.suedafrika.org/en/news-archive/newsarchive-details/datum/2020/05/19/historical-meeting-between-rki-mrc-and-nicd.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.wahooas.org/web-ooas/en/actualites/launch-regional-project-support-regional-centre-surveillance-and-disease-control-ecowas",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www.worldbank.org/en/news/press-release/2019/12/10/the-africa-centers-for-disease-control-and-prevention-receives-support-to-strengthen-continental-and-regional-infectious-disease-detection-and-response-systems",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://www1.ru/en/news/2026/06/21/laboratoriia-na-baze-kamaza-v-afrike-perebrosena-k-granice-kongo-dlia-borby-s-lixoradkoi-ebola.amp.html",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
-   ]
-  },
-  {
-   "url": "https://yourbotswana.com/?p=18446",
-   "status": "broken",
-   "code": 404,
-   "tools": [
-    "nphi-map"
+    "tracss-good-practices"
    ]
   },
   {
@@ -2204,7 +2293,31 @@
    ]
   },
   {
-   "url": "https://hpa.gov.mv/wp-content/uploads/2025/02/National-Health-Care-Waste-Management-Guideline.pdf",
+   "url": "https://openwho.org/courses/amr-environment",
+   "status": "broken",
+   "code": 404,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://pab.emb.gov.ph/wp-content/uploads/2017/07/DAO-2016-08-WQG-and-GES.pdf",
+   "status": "broken",
+   "code": 404,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://sante.gouv.fr/IMG/pdf/interministerial_roadmap_2024_2034_amr.pdf",
+   "status": "broken",
+   "code": 404,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.bundesgesundheitsministerium.de/en/themen/praevention/anti",
    "status": "broken",
    "code": 404,
    "tools": [
@@ -2220,6 +2333,30 @@
    ]
   },
   {
+   "url": "https://www.flemingfund.org/wp-content/uploads/be55f05f92e582f354dae7eb7d2c31be.pdf",
+   "status": "broken",
+   "code": 404,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.gov.br/agricultura/pt-br/assuntos/insumos-agropecuarios/insumos-pecuarios/alimentacao-animal/copy_of_PORTARIASDA_MAPAN1.617DE24DEABRILDE2026PORTARIASDA_MAPAN1.617DE24DEABRILDE2026DOUImpre",
+   "status": "broken",
+   "code": 404,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.gov.br/saude/pt-br/composicao/sectics/rename/rename-2024",
+   "status": "broken",
+   "code": 404,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
    "url": "https://www.moepp.gov.mk/node/1202",
    "status": "broken",
    "code": 404,
@@ -2228,7 +2365,7 @@
    ]
   },
   {
-   "url": "https://www.moepp.gov.mk/wp-content/uploads/2021/10/%D0%9F%D0%BB%D0%B0%D0%BD-%D0%B7%D0%B0-%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D1%83%D0%B2%D0%B0%D1%9A%D0%B5-%D1%81%D0%BE-%D0%BE%D1%82%D0%BF%D0%B0%D0%B4-%D0%BD%D0%B0-%D0%A0%D0%A1%D0%9C-2021-%D0%B4%D0%BE-2031-%D0%B3%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0.pdf",
+   "url": "https://www.resistenciaantibioticos.es/es/lineas-de-accion/vigilancia/mapas-de-consumo/consumo-antibioticoshumana/",
    "status": "broken",
    "code": 404,
    "tools": [
@@ -2236,59 +2373,132 @@
    ]
   },
   {
-   "url": "https://climate-adapt.eea.europa.eu/en/knowledge/climate-adapt-use-cases/use-case-23.pdf/@@download/file",
+   "url": "https://www.resistenciaantibioticos.es/es/publicaciones/plan-nacionalfrente-la-resistencia-los-antibioticos-pran-2025-2027",
+   "status": "broken",
+   "code": 404,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2005/271/",
+   "status": "broken",
+   "code": 404,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2011/362/",
+   "status": "broken",
+   "code": 404,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://afidep.org/?p=36119",
    "status": "server_error",
-   "code": 503,
+   "code": 500,
    "tools": [
     "climate-health-good-practices"
    ]
   },
   {
-   "url": "https://climate-adapt.eea.europa.eu/en/metadata/publications/action-for-climate-change-examples-from-the-who-regions-for-health-network",
+   "url": "https://www.hiqa.ie/sites/default/files/2023-11/An-overview-of-national-approaches-to-stockpiling-of-medical-countermeasures-for-public-health-emergencies.pdf",
    "status": "server_error",
    "code": 503,
    "tools": [
-    "climate-health-good-practices"
+    "ihr-benchmarks-good-practices",
+    "jee-good-practices"
    ]
   },
   {
-   "url": "https://climate-adapt.eea.europa.eu/en/news-archive/climate-adapt-solutions-package-for-adaptation-practitioners-and-policy-makers-to-prevent-heat-in-different-built-environments",
+   "url": "https://extranet.who.int/sph/joint-external-evaluation-ihr-core-capacities-azerbaijan",
    "status": "server_error",
-   "code": 503,
-   "tools": [
-    "climate-health-good-practices"
-   ]
-  },
-  {
-   "url": "https://climate-adapt.eea.europa.eu/en/observatory",
-   "status": "server_error",
-   "code": 503,
-   "tools": [
-    "climate-health-good-practices"
-   ]
-  },
-  {
-   "url": "https://climate-adapt.eea.europa.eu/en/observatory/news-archive-observatory/observatory-inspires-climate-action-to-protect-health-with-nine-new-case-studies",
-   "status": "server_error",
-   "code": 503,
-   "tools": [
-    "climate-health-good-practices"
-   ]
-  },
-  {
-   "url": "https://industry.eea.europa.eu/seveso",
-   "status": "server_error",
-   "code": 503,
+   "code": 502,
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://repository.costech.or.tz/items/5a9ba6de-615e-4b89-9e03-8420a85dd334/full",
+   "url": "https://extranet.who.int/sph/joint-external-evaluation-ihr-core-capacities-sierra-leone-mission-report-27-february-2023-3-march",
+   "status": "server_error",
+   "code": 502,
+   "tools": [
+    "jee-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.iomctoolbox.org/",
+   "status": "server_error",
+   "code": 504,
+   "tools": [
+    "jee-good-practices"
+   ]
+  },
+  {
+   "url": "https://devtracker.fcdo.gov.uk/programme/GB-GOV-10-IHR-PHE/summary",
+   "status": "server_error",
+   "code": 503,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://devtracker.fcdo.gov.uk/projects/GB-GOV-10-FF_MA_Zimbabwe/summary",
+   "status": "server_error",
+   "code": 503,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://guineenews.org/2026/02/12/vers-une-approche-systemique-maladies-infectieuses-diagnostics-et-vaccination/?amp=1",
+   "status": "server_error",
+   "code": 502,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://internacional.isciii.es/buscador?delta=40",
    "status": "server_error",
    "code": 500,
    "tools": [
     "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.clacso.org/en/fiocruz-y-clacso-sellan-una-alianza-para-fortalecer-la-cooperacion-en-salud-territorio-y-ciencia-abierta-en-america-latina-y-el-caribe/",
+   "status": "server_error",
+   "code": 503,
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://devtracker.fcdo.gov.uk/projects/GB-GOV-10-IHR-PHE",
+   "status": "server_error",
+   "code": 503,
+   "tools": [
+    "shared"
+   ]
+  },
+  {
+   "url": "https://cdr.eionet.europa.eu/mt/eea/wise_soe/wise6/",
+   "status": "server_error",
+   "code": 503,
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.legislation.gov.uk/uksi/2019/556/part/2",
+   "status": "server_error",
+   "code": 503,
+   "tools": [
+    "tracss-good-practices"
    ]
   },
   {
@@ -2316,45 +2526,11 @@
    ]
   },
   {
-   "url": "https://apps.who.int/iris/bitstream/handle/10665/340282/WHO-EURO-2021-1958-41709-57080-eng.pdf",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "ianphi-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/bitstream/handle/10665/354384/9789240050402-eng.pdf",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "ianphi-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/30dd7677-2993-4ad8-8c21-ca1d352d09db/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "ianphi-good-practices",
-    "shared"
-   ]
-  },
-  {
-   "url": "https://doi.org/10.5334/aogh.4755",
+   "url": "https://reactgroup.org/toolbox/prevent-infection/examples-from-the-field/the-dutch-success-model",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
     "ihr-benchmarks-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/75828",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "ihr-benchmarks-good-practices",
-    "jee-good-practices"
    ]
   },
   {
@@ -2367,342 +2543,6 @@
    ]
   },
   {
-   "url": "https://apps.who.int/iris/handle/10665/144805",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/196135",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/204628",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/204660",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/205796",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/249532",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/249570",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/251552",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/254552",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/254741",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/255747",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/258966",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/259280",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/259462",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/272390",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/272430",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/273136",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/311537",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/325620",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/326106",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/329541",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/330078",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/332244",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/334379",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/337333",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/338657",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/341634",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/341857",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/343571",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/345591",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/347871",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/352420",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/354384",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/367927",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/370317",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/43193",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/43644",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/44164",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/44594",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/70810",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/70839",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://apps.who.int/iris/handle/10665/75170",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
    "url": "https://doi.org/10.14745/ccdr.v49i09a06",
    "status": "unreachable",
    "code": "ERR TimeoutError",
@@ -2711,553 +2551,225 @@
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/325620",
+   "url": "https://extranet.who.int/sph/jee-report-rwanda-2018",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/368050",
+   "url": "https://extranet.who.int/sph/jee-report-samoa-2023",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/373171",
+   "url": "https://extranet.who.int/sph/jee-report-sao-tome-and-principe-2019",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/374438",
+   "url": "https://extranet.who.int/sph/jee-report-senegal-2016",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/375902",
+   "url": "https://extranet.who.int/sph/jee-report-serbia-2018",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/376260",
+   "url": "https://extranet.who.int/sph/jee-report-seychelles-2018",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/376723",
+   "url": "https://extranet.who.int/sph/jee-report-singapore-2018",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/376959",
+   "url": "https://extranet.who.int/sph/jee-report-slovenia-2017",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/377570",
+   "url": "https://extranet.who.int/sph/jee-report-somalia-2016",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/379375",
+   "url": "https://extranet.who.int/sph/jee-report-south-sudan-2017",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/379501",
+   "url": "https://extranet.who.int/sph/jee-report-sri-lanka-2017",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/379502",
+   "url": "https://extranet.who.int/sph/jee-report-sudan-2016",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/379644",
+   "url": "https://extranet.who.int/sph/jee-report-switzerland-2017",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/380155",
+   "url": "https://extranet.who.int/sph/jee-report-thailand-2017",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/380216",
+   "url": "https://extranet.who.int/sph/jee-report-togo-2018",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/380217",
+   "url": "https://extranet.who.int/sph/jee-report-tunisia-2016",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/380782",
+   "url": "https://extranet.who.int/sph/jee-report-turkmenistan-2016",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/380882",
+   "url": "https://extranet.who.int/sph/jee-report-uganda-2017",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/380883",
+   "url": "https://extranet.who.int/sph/jee-report-united-arab-emirates-2017",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/381113",
+   "url": "https://extranet.who.int/sph/jee-report-united-republic-tanzania-2016",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/381208",
+   "url": "https://extranet.who.int/sph/jee-report-united-republic-tanzania-zanzibar-2017",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/381244",
+   "url": "https://extranet.who.int/sph/jee-report-united-states-america-2016",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/381696",
+   "url": "https://extranet.who.int/sph/jee-report-viet-nam-2016",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/381731",
+   "url": "https://extranet.who.int/sph/jee-report-zambia-2017",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/381940",
+   "url": "https://extranet.who.int/sph/jee-report-zimbabwe-2018",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/382051",
+   "url": "https://extranet.who.int/sph/jee-sierra-leone-2016",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/382336",
+   "url": "https://extranet.who.int/sph/joint-external-evaluation-ihr-core-capacities-nepal",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/382368",
+   "url": "https://extranet.who.int/sph/joint-external-evaluation-pakistan-mission-report",
    "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/382384",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/382385",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/382575",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/382940",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/383062",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/383130",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/383361",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/383589",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/383650",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/383960",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/383961",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/383962",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/384581",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/384909",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/384910",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/handle/10665/385104",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/07d5fdd1-6a3b-4a67-9711-ccaa94db169a/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/10cc7137-a913-4d2c-9ba6-9e4f167a924a/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/160549ec-cf6c-4ce7-b91e-5208f34f2a6f/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/18eedb57-c6d3-4bcc-8596-35c7b9ff74d0/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/18f22dc2-af53-40f1-9966-357b6ca18cf1/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/1c6a1499-7f49-4b88-930a-a83b18c5d55e/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/1dc1fd98-1d08-4a5a-9e46-e3215c9dd67f/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/20371d6d-a42a-4535-880a-1d57aaac11cd/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/25381563-97af-46ef-bd4e-f68cdf7e27c3/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/296d1203-3d6f-4cba-9544-437c67d3d342/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/2dccae84-2463-447e-a383-edc22b41a928/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/312bbff6-7e3e-4aa1-96fc-c57a62f64c3c/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/3207b180-ff07-4b20-9fbf-1bd607364fad/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/36c79efb-6f08-4e4b-bbfc-55c6019f8746/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/3e8b7344-58bc-445e-8f52-44f015e04aa6/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/3e8e178d-5fe4-4909-98ac-935888224566/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/44d26a3b-b15f-4119-a20f-73db3b410228/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/467ecc98-8872-456f-91ac-e1742d8ea369/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/4b137bf2-fba2-434b-8d29-d383d3b50838/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/562848fd-b465-4b4a-b3a8-5548e1ed0042/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/5be3ebad-1a37-4311-9641-b7910b1df77d/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/620a04a7-e91f-4870-a572-99c0ff766030/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/67d36da8-02fd-4f62-9ea2-762b9c853488/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/6d5b737b-a51e-48ec-a64c-46a41d281060/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
-   "tools": [
-    "jee-good-practices"
-   ]
-  },
-  {
-   "url": "https://iris.who.int/server/api/core/bitstreams/70ef3ccb-034c-424e-8e5f-f7c6b55f05d7/content",
-   "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR TimeoutError",
    "tools": [
     "jee-good-practices"
    ]
@@ -3303,7 +2815,23 @@
    ]
   },
   {
+   "url": "https://iris.who.int/server/api/core/bitstreams/8f960920-4c44-4514-a7a7-1370ef41e898/content",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "jee-good-practices"
+   ]
+  },
+  {
    "url": "https://iris.who.int/server/api/core/bitstreams/91b358d6-7831-404d-b6a4-4036ef547c99/content",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "jee-good-practices"
+   ]
+  },
+  {
+   "url": "https://iris.who.int/server/api/core/bitstreams/9528f42d-264f-4308-958c-d6f42528889e/content",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
@@ -3344,6 +2872,22 @@
   },
   {
    "url": "https://iris.who.int/server/api/core/bitstreams/b66ae08c-ba54-4d3e-9fdf-7da71cfee02f/content",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "jee-good-practices"
+   ]
+  },
+  {
+   "url": "https://iris.who.int/server/api/core/bitstreams/bb2dd1cc-4cea-45c1-aa68-45876977e944/content",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "jee-good-practices"
+   ]
+  },
+  {
+   "url": "https://iris.who.int/server/api/core/bitstreams/c15942ca-17fc-4822-b35e-297b3b6854db/content",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
@@ -3399,7 +2943,23 @@
    ]
   },
   {
+   "url": "https://iris.who.int/server/api/core/bitstreams/e800703c-0407-4b24-bd5a-00b02611abb9/content",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "jee-good-practices"
+   ]
+  },
+  {
    "url": "https://iris.who.int/server/api/core/bitstreams/e90f133a-ed02-4a4b-bcf8-ee0c8c80ddc8/content",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "jee-good-practices"
+   ]
+  },
+  {
+   "url": "https://iris.who.int/server/api/core/bitstreams/ef51d2b6-2a74-4c2d-b37a-90400d07f397/content",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
@@ -3431,20 +2991,27 @@
    ]
   },
   {
-   "url": "https://www.ifrcvca.org/toolbox",
+   "url": "https://www.mri.gov.lk/units/departments-a-m/bacteriology/national-external-quality-assessment-scheme-neqas/",
    "status": "unreachable",
-   "code": "ERR TimeoutError",
+   "code": "ERR URLError",
    "tools": [
     "jee-good-practices"
    ]
   },
   {
-   "url": "https://iris.who.int/handle/10665/365237",
+   "url": "https://www.sadcas.org/sites/default/files/2025-01/SADCAS%20-%20Annual%20Report%202023-24%20FINAL%2020%20Jan%202025.pdf",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
-    "jee-good-practices",
-    "tracss-good-practices"
+    "jee-good-practices"
+   ]
+  },
+  {
+   "url": "https://2019.itg.be/20-years-partnership/",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
    ]
   },
   {
@@ -3464,7 +3031,31 @@
    ]
   },
   {
+   "url": "https://edctp.org//our-work/edctp-and-africa-cdc-epi-biostat-fellows/fetp-cv",
+   "status": "unreachable",
+   "code": "ERR RemoteDisconnected",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
    "url": "https://esr2.cwp.govt.nz/assets/ESR-in-the-Pacific-Sep-2020-issue-5_web.pdf",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://fcrisk.ru/eng/node/324",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://gxpnews.net/en/2021/05/gamalei-center-approves-sputnik-v-vaccine-in-serbia/",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
@@ -3544,6 +3135,22 @@
    ]
   },
   {
+   "url": "https://kdca.go.kr/eng/4342/subview.do",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://kdca.go.kr/eng/4343/subview.do",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
    "url": "https://magazines.rivm.nl/en/node/644",
    "status": "unreachable",
    "code": "ERR URLError",
@@ -3568,7 +3175,31 @@
    ]
   },
   {
-   "url": "https://statehouse.gov.ng/president-tinubu-approves-setting-up-of-regional-coordinating-centre-of-africa-cdc-in-nigeria/",
+   "url": "https://old.moh.tj/en/deputy-minister-meets-russian-rospotrebnadzor-representatives/",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://repository.costech.or.tz/items/5a9ba6de-615e-4b89-9e03-8420a85dd334/full",
+   "status": "unreachable",
+   "code": "ERR TimeoutError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://serbjph.batut.org.rs/resources/Zajednicka-akcija-Inovativno-partnerstvo.pdf",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://thaidj.org/index.php/JHS/article/view/15977",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
@@ -3578,13 +3209,29 @@
   {
    "url": "https://tma.uz/en/?p=29199",
    "status": "unreachable",
-   "code": "ERR URLError",
+   "code": "ERR RemoteDisconnected",
    "tools": [
     "nphi-map"
    ]
   },
   {
    "url": "https://today.caricom.org/?p=48852",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20241201172357/https://www.rki.de/EN/Content/Institute/International/ZIG/news/2023-12-13_ZIG1_Conference_Public_Health_Africa.html",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20250729191024/https://rbc.gov.rw/fileadmin/user_upload/new/PRESS_RELEASE_TRIBE-HUB.pdf",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
@@ -3688,6 +3335,38 @@
    ]
   },
   {
+   "url": "https://www.edctp.org/our-work/edctp-and-africa-cdc-epi-biostat-fellows/entrant/",
+   "status": "unreachable",
+   "code": "ERR RemoteDisconnected",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.edctp.org/our-work/edctp-and-africa-cdc-epi-biostat-fellows/idea/",
+   "status": "unreachable",
+   "code": "ERR RemoteDisconnected",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.edctp.org/our-work/edctp-and-africa-cdc-epi-biostat-fellows/tedoer/",
+   "status": "unreachable",
+   "code": "ERR RemoteDisconnected",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.edctp.org/project/strengthening-epidemiology-training-in-french-speaking-africa-insights-from-the-prep-epid-project/",
+   "status": "unreachable",
+   "code": "ERR RemoteDisconnected",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
    "url": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/strengthening-preparedness-across-our-region",
    "status": "unreachable",
    "code": "ERR TimeoutError",
@@ -3760,6 +3439,62 @@
    ]
   },
   {
+   "url": "https://www.niaid.nih.gov/sites/default/files/fy20-regional-americas-and-the-caribbean-fact-sheet.pdf",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.nniiem.ru/en/news/2022/01/13/15603.html",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.oieau.fr/pub/InternationalNews-2015/files/assets/basic-html/page42.html",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.pasteurorg.ru/article/363/4820/Scientists-from-the-Institute-conducted-a-Russian-Vietnamese-scientific-study-in-Nha-Trang",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.pasteurorg.ru/article/363/5061/Russia-and-Venezuela-expand-scientific-partnership-in-biosecurity",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.pasteurorg.ru/article/369/2740/The-final-conference-on-the-results-of-Russian-Guinea-scientific-and-technical-cooperation-was-held-in-St-Petersburg",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
+   "url": "https://www.pasteurorg.ru/article/369/3702/A-Memorandum-of-Cooperation-was-signed-with-the-Pasteur-Institute-of-Iran",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "nphi-map"
+   ]
+  },
+  {
    "url": "https://www.sabcnews.com/sabcnews/?p=516094",
    "status": "unreachable",
    "code": "ERR URLError",
@@ -3784,7 +3519,7 @@
    ]
   },
   {
-   "url": "http://www.mscbs.es/ciudadanos/saludAmbLaboral/prodQuimicos/sustPreparatorias/docs_biocidas/registros.htm",
+   "url": "http://portali-huquqi.tj/publicria/ibtido.php",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
@@ -3792,7 +3527,47 @@
    ]
   },
   {
-   "url": "https://cdr.eionet.europa.eu/mt/eea/wise_soe/wise6/",
+   "url": "https://agriculture.gouv.fr/le-plan-ecoantibio-3-2023-2028",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://agriculture.gouv.fr/le-planecoantibio-",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://anarme.gov.mz/diplomas/",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://arhiva.moepp.gov.mk/wp-content/uploads/2021/10/%D0%9F%D0%BB%D0%B0%D0%BD-%D0%B7%D0%B0-%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D1%83%D0%B2%D0%B0%D1%9A%D0%B5-%D1%81%D0%BE-%D0%BE%D1%82%D0%BF%D0%B0%D0%B4-%D0%BD%D0%B0-%D0%A0%D0%A1%D0%9C-2021-%D0%B4%D0%BE-2031-%D0%B3%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0.pdf",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://biodiversite.gouv.fr/en/living-harmony-nature",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://csg.gob.mx/COMPENDIO_MEDICAMENTOS_V07042026.xlsm",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
@@ -3808,7 +3583,63 @@
    ]
   },
   {
+   "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/48503",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/54392",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70354",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://fmpvs.gov.ba/veterinarstvo-zakoni/",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
    "url": "https://fwd.gov.np/wp-content/uploads/2023/12/Final-HCWM-SOP_30-Sept.pdf",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://pharmacy.moh.gov.my/en/documents/national-antimicrobial-guideline-nag-2024-4th-edition.html",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://pharmacy.moh.gov.my/en/documents/national-essential-medicines-list-neml.html",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://pharmacy.moh.gov.my/en/documents/poisons-act-1952-and-regulations.html",
    "status": "unreachable",
    "code": "ERR URLError",
    "tools": [
@@ -3824,6 +3655,30 @@
    ]
   },
   {
+   "url": "https://repositorio.msp.gob.do/",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://share.google/WImHCWC7ZDh6mIi1v",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://vladars.rs/sr-SP-Cyrl/Vlada/Ministarstva/mps/Documents/",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
    "url": "https://www.amr.gov.au/australias-response/national-amr-strategy",
    "status": "unreachable",
    "code": "ERR TimeoutError",
@@ -3832,7 +3687,63 @@
    ]
   },
   {
+   "url": "https://www.amr.gov.au/resources/australias-national-antimicrobial-resistance-strategy-2020-and-beyond",
+   "status": "unreachable",
+   "code": "ERR TimeoutError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.amr.gov.au/resources/one-health-master-action-plan-australias-national-antimicrobial-resistance-strategy-2020-and-beyond",
+   "status": "unreachable",
+   "code": "ERR TimeoutError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/pesticides-pest-management/public/protecting-your-health-environment/pest-control-products-acts-and-regulations-en.html",
+   "status": "unreachable",
+   "code": "ERR TimeoutError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/veterinary-drugs/antimicrobial-resistance/actions.html",
+   "status": "unreachable",
+   "code": "ERR TimeoutError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/veterinary-drugs/antimicrobial-resistance/actions/responsible-use-antimicrobials.html",
+   "status": "unreachable",
+   "code": "ERR TimeoutError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/veterinary-drugs/antimicrobial-resistance/veterinary-antimicrobial-sales-reporting/list-a.html",
+   "status": "unreachable",
+   "code": "ERR TimeoutError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
    "url": "https://www.canada.ca/en/public-health/services/antibiotic-antimicrobial-resistance/animals/actions/responsible-use-antimicrobials.html",
+   "status": "unreachable",
+   "code": "ERR TimeoutError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.canada.ca/en/public-health/services/publications/drugs-health-products/pan-canadian-action-plan-antimicrobial-resistance.html",
    "status": "unreachable",
    "code": "ERR TimeoutError",
    "tools": [
@@ -3856,9 +3767,49 @@
    ]
   },
   {
+   "url": "https://www.ins.gov.co/buscador-eventos/BoletinEpidemiologico/2025_Boletin_epidemiologico_semana_6.pdf",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.ispch.gob.cl/resistencia-a-los-antimicrobianos/estrategias-nacionales-para-la-contencion-de-la-resistencia/programa-de-optimizacion-de-uso-de-antimicrobianos-proa/clasificacion-aware/",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
    "url": "https://www.jfda.jo/EchoBusV3.0/SystemAssets/Documents/AR/DRUGD/EML%202nd%202021%20last%20no%20colors.xlsx",
    "status": "unreachable",
    "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.moh.am/images/legal-2129.pdf",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.ncdc.mohfw.gov.in/uploads/pdf/amr10.pdf",
+   "status": "unreachable",
+   "code": "ERR URLError",
+   "tools": [
+    "tracss-good-practices"
+   ]
+  },
+  {
+   "url": "https://www.safetyandquality.gov.au/publications-and-resources/resource-library/priority-antibacterial-list-antimicrobial-resistance-containment",
+   "status": "unreachable",
+   "code": "ERR TimeoutError",
    "tools": [
     "tracss-good-practices"
    ]

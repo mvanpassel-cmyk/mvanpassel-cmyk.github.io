@@ -1,108 +1,82 @@
-# Portal link check, 2026-12-01
+# Portal link check, 2027-01-01
 
-2134 links checked: 1654 ok, 40 broken, 196 unreachable, 7 server_error, 237 blocked.
+2343 links checked: 1869 ok, 19 broken, 164 unreachable, 13 server_error, 278 blocked.
 
 Broken links need a new URL; unreachable and server errors are often temporary; blocked sites refuse bots but usually work in a browser.
 
-## broken (40)
+## broken (19)
 
-- 404 · nphi-map · https://chairsearches.utmb.edu/newsroom/article10912.aspx
+- 404 · tracss-good-practices · https://arp.sn/wp-content/uploads/2023/12/LIGNE-DIRECTRICE-SURVEILLANCE-DU-MARCHE-VF-2023.pdf
+- 404 · nphi-map · https://capacity4dev.europa.eu/groups/capacity-building-in-public-health-for-development/info/haiti-sphaitilab_en
 - 404 · tracss-good-practices · https://drive.google.com/file/d/1O2CtNTBbi8pV77evVY6hfNNHnhY1Hrcl/view?usp=sharing
-- 404 · nphi-map · https://en.ssi.dk/-/media/arkiv/uk/about-us/mission-vision-and-strategy/ssi-fact-sheets-version-3.pdf
-- 404 · nphi-map · https://fhi.no/en/ic/global-health-security/our-partner-countries/global-partners
-- 404 · nphi-map · https://fhi.no/en/ic/global-health/bis-in-malawi
-- 404 · tracss-good-practices · https://hpa.gov.mv/wp-content/uploads/2025/02/National-Health-Care-Waste-Management-Guideline.pdf
-- 404 · nphi-map · https://imr.moh.gov.my/en/corporate-info/background
-- 404 · nphi-map · https://my.southsouth-galaxy.org/en/solutions/detail/prepare
-- 404 · nphi-map · https://ncdc.mohfw.gov.in/wp-content/uploads/2024/03/43045836281675942642.pdf
-- 404 · nphi-map · https://old.moh.tj/en/deputy-minister-meets-russian-rospotrebnadzor-representatives/
-- 404 · nphi-map · https://open.enabel.be/en/RWA/2729/updates/support-to-african-public-health-institutes-rwanda.html
 - 404 · jee-good-practices · https://openwho.org/courses/PHEOC-EN
+- 404 · tracss-good-practices · https://openwho.org/courses/amr-environment
 - 404 · jee-good-practices · https://openwho.org/courses/incident-management-system
 - 404 · jee-good-practices · https://openwho.org/courses/infodemic-management-101
-- 404 · nphi-map · https://phw.nhs.wales/news/public-health-wales-shares-pandemic-best-practice-as-funding-extended-for-further-year/sharp-joint-action/
-- 404 · nphi-map · https://phw.nhs.wales/use-of-site/contact-us/freedom-of-information/disclosure-log/foi-2024-053-memorandum-of-understanding-phw-who
-- 404 · nphi-map · https://portal.fiocruz.br/sites/portal.fiocruz.br/files/documentos/71._30-08-2021_-_relatorio_de_convenios_internacionais_vigentes.xlsx_-_planilha1_0.pdf
-- 404 · nphi-map · https://rensp.ensp.fiocruz.br/sites/default/files/apresentacao_mocambique.2019.pdf
-- 404 · nphi-map · https://rki.de/EN/Content/Institute/International/ZIG/news/2023-12-13_ZIG1_Conference_Public_Health_Africa.html
-- 404 · nphi-map · https://rki.de/EN/Content/Institute/International/ZIG/news/2024-04-12_ZIG_WHO_Hub_Office_Steering_Committee.html
-- 404 · jee-good-practices · https://www.BFR.bund.de/cm/343/lessons-learned-from-past-crises.pdf
-- 404 · nphi-map · https://www.edctp.org//web/app/uploads/2021/03/CSA2020E-outcome.pdf
+- 404 · tracss-good-practices · https://pab.emb.gov.ph/wp-content/uploads/2017/07/DAO-2016-08-WQG-and-GES.pdf
+- 404 · tracss-good-practices · https://sante.gouv.fr/IMG/pdf/interministerial_roadmap_2024_2034_amr.pdf
+- 404 · tracss-good-practices · https://www.bundesgesundheitsministerium.de/en/themen/praevention/anti
 - 404 · tracss-good-practices · https://www.environment.gov.mv/v2/wp-content/files/publications/20230302-pub-maldives-waste-management-policy-and_formulation-of-a-national-waste-management-strategy.pdf
-- 404 · nphi-map · https://www.fhi.no/en/ab/conferences/safeguarding-africas-health-h.e.-dg-kaseyas-visit-and-signing-of-mou-between-norway-and-africa-cdc
-- 404 · nphi-map · https://www.fondation-merieux.org/?p=24860
-- 404 · nphi-map · https://www.hse.ie/eng/about/who/board-members/board-meetings/december-2022/annexe-1-hse-global-health-programme-board-report.pdf
-- 404 · nphi-map · https://www.jica.go.jp/indonesia/english/office/others/press200831.html
-- 404 · nphi-map · https://www.jica.go.jp/myanmar/english/office/topics/press200225.html
-- 404 · nphi-map · https://www.jica.go.jp/nigeria/english/office/topics/press201221.html
-- 404 · nphi-map · https://www.jica.go.jp/project/english/vietnam/017/outline/index.html
-- 404 · nphi-map · https://www.jica.go.jp/project/english/vietnam/049/outline/index.html
+- 404 · tracss-good-practices · https://www.flemingfund.org/wp-content/uploads/be55f05f92e582f354dae7eb7d2c31be.pdf
+- 404 · tracss-good-practices · https://www.gov.br/agricultura/pt-br/assuntos/insumos-agropecuarios/insumos-pecuarios/alimentacao-animal/copy_of_PORTARIASDA_MAPAN1.617DE24DEABRILDE2026PORTARIASDA_MAPAN1.617DE24DEABRILDE2026DOUImpre
+- 404 · tracss-good-practices · https://www.gov.br/saude/pt-br/composicao/sectics/rename/rename-2024
 - 404 · tracss-good-practices · https://www.moepp.gov.mk/node/1202
-- 404 · tracss-good-practices · https://www.moepp.gov.mk/wp-content/uploads/2021/10/%D0%9F%D0%BB%D0%B0%D0%BD-%D0%B7%D0%B0-%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D1%83%D0%B2%D0%B0%D1%9A%D0%B5-%D1%81%D0%BE-%D0%BE%D1%82%D0%BF%D0%B0%D0%B4-%D0%BD%D0%B0-%D0%A0%D0%A1%D0%9C-2021-%D0%B4%D0%BE-2031-%D0%B3%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0.pdf
-- 404 · nphi-map · https://www.nacosti.go.ke/2025/04/06/kemri-signs-landmark-gbp-91-million-partnership-with-wellcome-and-university-of-oxford-to-bolster-health-research-in-kenya/
-- 404 · nphi-map · https://www.rki.de/EN/Institute/International-activities/GHPP/projects/2025_GOARN-Berlin-fellows.html
-- 404 · nphi-map · https://www.suedafrika.org/en/news-archive/newsarchive-details/datum/2020/05/19/historical-meeting-between-rki-mrc-and-nicd.html
-- 404 · nphi-map · https://www.wahooas.org/web-ooas/en/actualites/launch-regional-project-support-regional-centre-surveillance-and-disease-control-ecowas
-- 404 · nphi-map · https://www.worldbank.org/en/news/press-release/2019/12/10/the-africa-centers-for-disease-control-and-prevention-receives-support-to-strengthen-continental-and-regional-infectious-disease-detection-and-response-systems
-- 404 · nphi-map · https://www1.ru/en/news/2026/06/21/laboratoriia-na-baze-kamaza-v-afrike-perebrosena-k-granice-kongo-dlia-borby-s-lixoradkoi-ebola.amp.html
-- 404 · nphi-map · https://yourbotswana.com/?p=18446
+- 404 · tracss-good-practices · https://www.resistenciaantibioticos.es/es/lineas-de-accion/vigilancia/mapas-de-consumo/consumo-antibioticoshumana/
+- 404 · tracss-good-practices · https://www.resistenciaantibioticos.es/es/publicaciones/plan-nacionalfrente-la-resistencia-los-antibioticos-pran-2025-2027
+- 404 · tracss-good-practices · https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2005/271/
+- 404 · tracss-good-practices · https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2011/362/
 
-## unreachable (196)
+## unreachable (164)
 
-- ERR URLError · tracss-good-practices · http://www.mscbs.es/ciudadanos/saludAmbLaboral/prodQuimicos/sustPreparatorias/docs_biocidas/registros.htm
-- ERR URLError · ianphi-good-practices · https://apps.who.int/iris/bitstream/handle/10665/340282/WHO-EURO-2021-1958-41709-57080-eng.pdf
-- ERR URLError · ianphi-good-practices · https://apps.who.int/iris/bitstream/handle/10665/354384/9789240050402-eng.pdf
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/144805
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/196135
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/204628
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/204660
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/205796
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/249532
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/249570
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/251552
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/254552
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/254741
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/255747
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/258966
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/259280
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/259462
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/272390
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/272430
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/273136
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/311537
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/325620
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/326106
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/329541
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/330078
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/332244
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/334379
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/337333
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/338657
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/341634
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/341857
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/343571
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/345591
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/347871
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/352420
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/354384
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/367927
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/370317
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/43193
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/43644
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/44164
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/44594
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/70810
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/70839
-- ERR URLError · jee-good-practices · https://apps.who.int/iris/handle/10665/75170
-- ERR URLError · ihr-benchmarks-good-practices, jee-good-practices · https://apps.who.int/iris/handle/10665/75828
+- ERR URLError · tracss-good-practices · http://portali-huquqi.tj/publicria/ibtido.php
+- ERR URLError · nphi-map · https://2019.itg.be/20-years-partnership/
+- ERR URLError · tracss-good-practices · https://agriculture.gouv.fr/le-plan-ecoantibio-3-2023-2028
+- ERR URLError · tracss-good-practices · https://agriculture.gouv.fr/le-planecoantibio-
+- ERR URLError · tracss-good-practices · https://anarme.gov.mz/diplomas/
+- ERR URLError · tracss-good-practices · https://arhiva.moepp.gov.mk/wp-content/uploads/2021/10/%D0%9F%D0%BB%D0%B0%D0%BD-%D0%B7%D0%B0-%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D1%83%D0%B2%D0%B0%D1%9A%D0%B5-%D1%81%D0%BE-%D0%BE%D1%82%D0%BF%D0%B0%D0%B4-%D0%BD%D0%B0-%D0%A0%D0%A1%D0%9C-2021-%D0%B4%D0%BE-2031-%D0%B3%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0.pdf
+- ERR URLError · tracss-good-practices · https://biodiversite.gouv.fr/en/living-harmony-nature
 - ERR URLError · nphi-map · https://campusvirtual.fiocruz.br/portal/sites/default/files/editais/PROJETO-COOPBRASS-Fiocruz_mar22.pdf
-- ERR URLError · tracss-good-practices · https://cdr.eionet.europa.eu/mt/eea/wise_soe/wise6/
+- ERR URLError · tracss-good-practices · https://csg.gob.mx/COMPENDIO_MEDICAMENTOS_V07042026.xlsm
 - ERR URLError · nphi-map · https://devflow.northeurope.cloudapp.azure.com/files/documents/7C---MoU---WHO-AFRO-&-Public-Health-England-(Final)-20191025071059.pdf
 - ERR TimeoutError · jee-good-practices · https://doi.org/10.14745/ccdr.v49i09a06
-- ERR URLError · ihr-benchmarks-good-practices · https://doi.org/10.5334/aogh.4755
+- ERR RemoteDisconnected · nphi-map · https://edctp.org//our-work/edctp-and-africa-cdc-epi-biostat-fellows/fetp-cv
 - ERR URLError · tracss-good-practices · https://ehcon.gov.ng/wp-content/uploads/2023/07/Envrionmental-Health-Officer-Reg-Amend-Act-2022-publication-3.pdf
+- ERR URLError · tracss-good-practices · https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/48503
+- ERR URLError · tracss-good-practices · https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/54392
+- ERR URLError · tracss-good-practices · https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70354
 - ERR URLError · nphi-map · https://esr2.cwp.govt.nz/assets/ESR-in-the-Pacific-Sep-2020-issue-5_web.pdf
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-rwanda-2018
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-samoa-2023
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-sao-tome-and-principe-2019
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-senegal-2016
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-serbia-2018
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-seychelles-2018
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-singapore-2018
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-slovenia-2017
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-somalia-2016
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-south-sudan-2017
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-sri-lanka-2017
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-sudan-2016
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-switzerland-2017
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-thailand-2017
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-togo-2018
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-tunisia-2016
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-turkmenistan-2016
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-uganda-2017
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-united-arab-emirates-2017
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-united-republic-tanzania-2016
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-united-republic-tanzania-zanzibar-2017
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-united-states-america-2016
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-viet-nam-2016
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-zambia-2017
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-report-zimbabwe-2018
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/jee-sierra-leone-2016
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/joint-external-evaluation-ihr-core-capacities-nepal
+- ERR TimeoutError · jee-good-practices · https://extranet.who.int/sph/joint-external-evaluation-pakistan-mission-report
+- ERR URLError · nphi-map · https://fcrisk.ru/eng/node/324
+- ERR URLError · tracss-good-practices · https://fmpvs.gov.ba/veterinarstvo-zakoni/
 - ERR URLError · tracss-good-practices · https://fwd.gov.np/wp-content/uploads/2023/12/Final-HCWM-SOP_30-Sept.pdf
+- ERR URLError · nphi-map · https://gxpnews.net/en/2021/05/gamalei-center-approves-sputnik-v-vaccine-in-serbia/
 - ERR URLError · nphi-map · https://health.eac.int/media-center/events/meeting-to-revitalize-eaidsnet-30-oct-1-nov-2023-kigali-rwanda
 - ERR URLError · nphi-map · https://iedcr.gov.bd/pages/static-pages/6922dc71933eb65569e1069d
 - ERR TimeoutError · nphi-map · https://indopacifichealthsecurity.dfat.gov.au/australian-regional-immunisation-alliance
@@ -111,109 +85,64 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - ERR TimeoutError · nphi-map · https://indopacifichealthsecurity.dfat.gov.au/sites/default/files/2025-11/PHR%202024%20Performance%20Summary%20Report_October%202025_.pdf
 - ERR TimeoutError · nphi-map · https://indopacifichealthsecurity.dfat.gov.au/taxonomy/term/10
 - ERR TimeoutError · nphi-map · https://indopacifichealthsecurity.dfat.gov.au/taxonomy/term/40
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/325620
-- ERR URLError · jee-good-practices, tracss-good-practices · https://iris.who.int/handle/10665/365237
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/368050
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/373171
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/374438
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/375902
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/376260
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/376723
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/376959
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/377570
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/379375
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/379501
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/379502
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/379644
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/380155
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/380216
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/380217
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/380782
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/380882
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/380883
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/381113
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/381208
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/381244
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/381696
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/381731
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/381940
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/382051
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/382336
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/382368
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/382384
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/382385
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/382575
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/382940
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/383062
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/383130
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/383361
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/383589
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/383650
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/383960
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/383961
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/383962
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/384581
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/384909
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/384910
-- ERR URLError · jee-good-practices · https://iris.who.int/handle/10665/385104
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/07d5fdd1-6a3b-4a67-9711-ccaa94db169a/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/10cc7137-a913-4d2c-9ba6-9e4f167a924a/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/160549ec-cf6c-4ce7-b91e-5208f34f2a6f/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/18eedb57-c6d3-4bcc-8596-35c7b9ff74d0/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/18f22dc2-af53-40f1-9966-357b6ca18cf1/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/1c6a1499-7f49-4b88-930a-a83b18c5d55e/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/1dc1fd98-1d08-4a5a-9e46-e3215c9dd67f/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/20371d6d-a42a-4535-880a-1d57aaac11cd/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/25381563-97af-46ef-bd4e-f68cdf7e27c3/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/296d1203-3d6f-4cba-9544-437c67d3d342/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/2dccae84-2463-447e-a383-edc22b41a928/content
-- ERR URLError · ianphi-good-practices, shared · https://iris.who.int/server/api/core/bitstreams/30dd7677-2993-4ad8-8c21-ca1d352d09db/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/312bbff6-7e3e-4aa1-96fc-c57a62f64c3c/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/3207b180-ff07-4b20-9fbf-1bd607364fad/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/36c79efb-6f08-4e4b-bbfc-55c6019f8746/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/3e8b7344-58bc-445e-8f52-44f015e04aa6/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/3e8e178d-5fe4-4909-98ac-935888224566/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/44d26a3b-b15f-4119-a20f-73db3b410228/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/467ecc98-8872-456f-91ac-e1742d8ea369/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/4b137bf2-fba2-434b-8d29-d383d3b50838/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/562848fd-b465-4b4a-b3a8-5548e1ed0042/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/5be3ebad-1a37-4311-9641-b7910b1df77d/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/620a04a7-e91f-4870-a572-99c0ff766030/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/67d36da8-02fd-4f62-9ea2-762b9c853488/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/6d5b737b-a51e-48ec-a64c-46a41d281060/content
-- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/70ef3ccb-034c-424e-8e5f-f7c6b55f05d7/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/79c4de1a-9c81-4548-9ddb-48501b828deb/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/7d5eacd9-31f8-4f0a-ba60-4a892e912b4a/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/86de3803-6848-408d-9ce6-4bbf8b6b5a78/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/8997f48b-8959-4fcd-bdb0-e0bc711ecedd/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/8c8f7516-3993-4bd8-b0e9-9ce0a04c2594/content
+- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/8f960920-4c44-4514-a7a7-1370ef41e898/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/91b358d6-7831-404d-b6a4-4036ef547c99/content
+- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/9528f42d-264f-4308-958c-d6f42528889e/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/98b2a257-05cf-4b05-a5bf-9352314e68bc/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/9fa19e1a-5efa-4708-92f9-e6122cb6bae4/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/af112214-4516-4dd7-8b49-3d8e1cf7c2d5/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/b1f0da4f-1070-42c8-b864-3b7885a44b97/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/b66ae08c-ba54-4d3e-9fdf-7da71cfee02f/content
+- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/bb2dd1cc-4cea-45c1-aa68-45876977e944/content
+- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/c15942ca-17fc-4822-b35e-297b3b6854db/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/c97e4f00-31e9-4d10-ab1c-85cbcd7bb417/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/cd74b9a7-abda-4cf0-9eed-5895e49ef32a/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/d267645b-404b-4aef-97a7-03cbab081616/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/d2b7014b-5509-4f99-8f39-264ed9a650ea/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/d4f04f91-40a0-49ce-8af2-97b703a32906/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/d588e130-dfb6-4a27-a249-5cdc64d62ebb/content
+- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/e800703c-0407-4b24-bd5a-00b02611abb9/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/e90f133a-ed02-4a4b-bcf8-ee0c8c80ddc8/content
+- ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/ef51d2b6-2a74-4c2d-b37a-90400d07f397/content
 - ERR URLError · jee-good-practices · https://iris.who.int/server/api/core/bitstreams/f9a1d72f-d8e4-4abe-900f-040829de686d/content
 - ERR URLError · nphi-map · https://jgrid-plus.ncgm.go.jp/en/world
+- ERR URLError · nphi-map · https://kdca.go.kr/eng/4342/subview.do
+- ERR URLError · nphi-map · https://kdca.go.kr/eng/4343/subview.do
 - ERR URLError · nphi-map · https://magazines.rivm.nl/en/node/644
 - ERR URLError · nphi-map · https://magazines.rivm.nl/en/node/651
 - ERR URLError · nphi-map · https://med.mahidol.ac.th/international/news/event/03272017-1703
+- ERR URLError · nphi-map · https://old.moh.tj/en/deputy-minister-meets-russian-rospotrebnadzor-representatives/
 - ERR URLError · jee-good-practices · https://partnersplatform.who.int/en/
+- ERR URLError · tracss-good-practices · https://pharmacy.moh.gov.my/en/documents/national-antimicrobial-guideline-nag-2024-4th-edition.html
+- ERR URLError · tracss-good-practices · https://pharmacy.moh.gov.my/en/documents/national-essential-medicines-list-neml.html
+- ERR URLError · tracss-good-practices · https://pharmacy.moh.gov.my/en/documents/poisons-act-1952-and-regulations.html
 - ERR URLError · tracss-good-practices · https://pnf.doh.gov.ph/
+- ERR URLError · ihr-benchmarks-good-practices · https://reactgroup.org/toolbox/prevent-infection/examples-from-the-field/the-dutch-success-model
+- ERR URLError · tracss-good-practices · https://repositorio.msp.gob.do/
+- ERR TimeoutError · nphi-map · https://repository.costech.or.tz/items/5a9ba6de-615e-4b89-9e03-8420a85dd334/full
+- ERR URLError · nphi-map · https://serbjph.batut.org.rs/resources/Zajednicka-akcija-Inovativno-partnerstvo.pdf
+- ERR URLError · tracss-good-practices · https://share.google/WImHCWC7ZDh6mIi1v
 - ERR URLError · climate-health-good-practices · https://sph.mak.ac.ug/news/uganda-becomes-second-country-after-nepal-unveil-climate-health-adaptation-plan
-- ERR URLError · nphi-map · https://statehouse.gov.ng/president-tinubu-approves-setting-up-of-regional-coordinating-centre-of-africa-cdc-in-nigeria/
-- ERR URLError · nphi-map · https://tma.uz/en/?p=29199
+- ERR URLError · nphi-map · https://thaidj.org/index.php/JHS/article/view/15977
+- ERR RemoteDisconnected · nphi-map · https://tma.uz/en/?p=29199
 - ERR URLError · nphi-map · https://today.caricom.org/?p=48852
+- ERR URLError · tracss-good-practices · https://vladars.rs/sr-SP-Cyrl/Vlada/Ministarstva/mps/Documents/
+- ERR URLError · nphi-map · https://web.archive.org/web/20241201172357/https://www.rki.de/EN/Content/Institute/International/ZIG/news/2023-12-13_ZIG1_Conference_Public_Health_Africa.html
+- ERR URLError · nphi-map · https://web.archive.org/web/20250729191024/https://rbc.gov.rw/fileadmin/user_upload/new/PRESS_RELEASE_TRIBE-HUB.pdf
 - ERR TimeoutError · tracss-good-practices · https://www.amr.gov.au/australias-response/national-amr-strategy
+- ERR TimeoutError · tracss-good-practices · https://www.amr.gov.au/resources/australias-national-antimicrobial-resistance-strategy-2020-and-beyond
+- ERR TimeoutError · tracss-good-practices · https://www.amr.gov.au/resources/one-health-master-action-plan-australias-national-antimicrobial-resistance-strategy-2020-and-beyond
 - ERR TimeoutError · nphi-map · https://www.canada.ca/en/health-canada/corporate/about-health-canada/international-activities/international-agreements.html
 - ERR TimeoutError · climate-health-good-practices · https://www.canada.ca/en/health-canada/news/2026/06/healthadapt-and-heatadapt.html
+- ERR TimeoutError · tracss-good-practices · https://www.canada.ca/en/health-canada/services/consumer-product-safety/pesticides-pest-management/public/protecting-your-health-environment/pest-control-products-acts-and-regulations-en.html
+- ERR TimeoutError · tracss-good-practices · https://www.canada.ca/en/health-canada/services/drugs-health-products/veterinary-drugs/antimicrobial-resistance/actions.html
+- ERR TimeoutError · tracss-good-practices · https://www.canada.ca/en/health-canada/services/drugs-health-products/veterinary-drugs/antimicrobial-resistance/actions/responsible-use-antimicrobials.html
+- ERR TimeoutError · tracss-good-practices · https://www.canada.ca/en/health-canada/services/drugs-health-products/veterinary-drugs/antimicrobial-resistance/veterinary-antimicrobial-sales-reporting/list-a.html
 - ERR TimeoutError · climate-health-good-practices · https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/climate-change-health/lessons-healthadapt-program-2018-2022-strengthening-capacity-health-impacts.html
 - ERR TimeoutError · nphi-map · https://www.canada.ca/en/news/archive/2004/11/early-warning-system-tracks-global-public-health-threats-24-7.html
 - ERR TimeoutError · nphi-map · https://www.canada.ca/en/news/archive/2009/04/government-canada-provide-laboratory-testing-support-government-mexico.html
@@ -225,38 +154,62 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - ERR TimeoutError · nphi-map · https://www.canada.ca/en/public-health/news/2024/10/canada-the-united-states-and-mexico-release-the-north-american-preparedness-for-animal-and-human-pandemics-initiative-napahpi.html
 - ERR TimeoutError · tracss-good-practices · https://www.canada.ca/en/public-health/services/antibiotic-antimicrobial-resistance/animals/actions/responsible-use-antimicrobials.html
 - ERR TimeoutError · nphi-map · https://www.canada.ca/en/public-health/services/infectious-diseases/canada-asia-regional-emerging-infectious-disease-careid-project.html
+- ERR TimeoutError · tracss-good-practices · https://www.canada.ca/en/public-health/services/publications/drugs-health-products/pan-canadian-action-plan-antimicrobial-resistance.html
 - ERR TimeoutError · ihr-benchmarks-good-practices, jee-good-practices · https://www.canada.ca/en/public-health/services/reports-publications/canada-communicable-disease-report-ccdr/monthly-issue/2022-48/issue-7-8-july-august-2022/laboratory-acquired-infections-canada-2016-2021.html
 - ERR TimeoutError · nphi-map · https://www.cdc.gov.au/newsroom/news-and-articles/successful-bilateral-meeting-singapores-interim-communicable-diseases-agency-cda
 - ERR URLError · nphi-map · https://www.cphl.go.ug/web/index.php/node/263
 - ERR URLError · tracss-good-practices · https://www.dda.gov.np/content/essential-drug-list
 - ERR TimeoutError · jee-good-practices · https://www.dfat.gov.au/publications/minisite/theaustraliagroupnet/site/en/human_animal_pathogens.html
+- ERR RemoteDisconnected · nphi-map · https://www.edctp.org/our-work/edctp-and-africa-cdc-epi-biostat-fellows/entrant/
+- ERR RemoteDisconnected · nphi-map · https://www.edctp.org/our-work/edctp-and-africa-cdc-epi-biostat-fellows/idea/
+- ERR RemoteDisconnected · nphi-map · https://www.edctp.org/our-work/edctp-and-africa-cdc-epi-biostat-fellows/tedoer/
+- ERR RemoteDisconnected · nphi-map · https://www.edctp.org/project/strengthening-epidemiology-training-in-french-speaking-africa-insights-from-the-prep-epid-project/
 - ERR TimeoutError · nphi-map · https://www.foreignminister.gov.au/minister/penny-wong/media-release/strengthening-preparedness-across-our-region
 - ERR URLError · tracss-good-practices · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9751
-- ERR TimeoutError · jee-good-practices · https://www.ifrcvca.org/toolbox
 - ERR URLError · nphi-map · https://www.ins.gov.co/Noticias/Paginas/Colombia-coordinara-la-ruta-sudamericana-para-contar-con-mas-epidemiologos-de-campo-en-la-region.aspx
 - ERR URLError · nphi-map · https://www.ins.gov.co/Noticias/Paginas/Colombia-y-Ecuador-fortalecen-lazos-de-cooperacion-cientifica-y-tecnologica.aspx
 - ERR URLError · nphi-map · https://www.ins.gov.co/Noticias/Paginas/INS-fortalece-la-cooperacion-internacional-seguridad-sanitaria.aspx
 - ERR URLError · nphi-map · https://www.ins.gov.co/Noticias/Paginas/INS-y-CDC-inician-trabajo-conjunto-sobre-Zika.aspx
 - ERR UnicodeEncodeError · nphi-map · https://www.ins.gov.co/Noticias/Paginas/Se-fortalece-alianza-técnica-de-ONS-Colombia-con-INS-Perú.aspx
 - ERR UnicodeEncodeError · nphi-map · https://www.ins.gov.co/Noticias/Paginas/Visita-CDC-al-INS-Transferencia-de-conocimiento-y-tecnología-para-avanzar-en-la-estrategia-de-vigilancia-comunitaria.aspx
+- ERR URLError · tracss-good-practices · https://www.ins.gov.co/buscador-eventos/BoletinEpidemiologico/2025_Boletin_epidemiologico_semana_6.pdf
 - ERR URLError · nphi-map · https://www.ioc.fiocruz.br/en/noticias/instituto-assina-memorando-de-entendimento-com-universidade-angolana
+- ERR URLError · tracss-good-practices · https://www.ispch.gob.cl/resistencia-a-los-antimicrobianos/estrategias-nacionales-para-la-contencion-de-la-resistencia/programa-de-optimizacion-de-uso-de-antimicrobianos-proa/clasificacion-aware/
 - ERR URLError · tracss-good-practices · https://www.jfda.jo/EchoBusV3.0/SystemAssets/Documents/AR/DRUGD/EML%202nd%202021%20last%20no%20colors.xlsx
+- ERR URLError · tracss-good-practices · https://www.moh.am/images/legal-2129.pdf
+- ERR URLError · jee-good-practices · https://www.mri.gov.lk/units/departments-a-m/bacteriology/national-external-quality-assessment-scheme-neqas/
+- ERR URLError · tracss-good-practices · https://www.ncdc.mohfw.gov.in/uploads/pdf/amr10.pdf
 - ERR TimeoutError · nphi-map · https://www.nhmrc.gov.au/about-us/publications/international-engagement-strategy-2023-2026-strategic-opportunities
+- ERR URLError · nphi-map · https://www.niaid.nih.gov/sites/default/files/fy20-regional-americas-and-the-caribbean-fact-sheet.pdf
+- ERR URLError · nphi-map · https://www.nniiem.ru/en/news/2022/01/13/15603.html
+- ERR URLError · nphi-map · https://www.oieau.fr/pub/InternationalNews-2015/files/assets/basic-html/page42.html
+- ERR URLError · nphi-map · https://www.pasteurorg.ru/article/363/4820/Scientists-from-the-Institute-conducted-a-Russian-Vietnamese-scientific-study-in-Nha-Trang
+- ERR URLError · nphi-map · https://www.pasteurorg.ru/article/363/5061/Russia-and-Venezuela-expand-scientific-partnership-in-biosecurity
+- ERR URLError · nphi-map · https://www.pasteurorg.ru/article/369/2740/The-final-conference-on-the-results-of-Russian-Guinea-scientific-and-technical-cooperation-was-held-in-St-Petersburg
+- ERR URLError · nphi-map · https://www.pasteurorg.ru/article/369/3702/A-Memorandum-of-Cooperation-was-signed-with-the-Pasteur-Institute-of-Iran
 - ERR URLError · nphi-map · https://www.sabcnews.com/sabcnews/?p=516094
+- ERR URLError · jee-good-practices · https://www.sadcas.org/sites/default/files/2025-01/SADCAS%20-%20Annual%20Report%202023-24%20FINAL%2020%20Jan%202025.pdf
+- ERR TimeoutError · tracss-good-practices · https://www.safetyandquality.gov.au/publications-and-resources/resource-library/priority-antibacterial-list-antimicrobial-resistance-containment
 - ERR URLError · nphi-map · https://www.tuseb.gov.tr/en/news/a-memorandum-of-understanding-signed-between-tuseb-and-the-salidat-kairbekova-national-research-center-for-health-development-of-kazakhstan-20250731
 - ERR UnicodeEncodeError · nphi-map · https://www.webmanagercenter.com/2015/02/17/160538/un-programme-tuniso-allemand-en-matiere-de-sûrete-biologique/
 
-## server_error (7)
+## server_error (13)
 
-- 503 · climate-health-good-practices · https://climate-adapt.eea.europa.eu/en/knowledge/climate-adapt-use-cases/use-case-23.pdf/@@download/file
-- 503 · climate-health-good-practices · https://climate-adapt.eea.europa.eu/en/metadata/publications/action-for-climate-change-examples-from-the-who-regions-for-health-network
-- 503 · climate-health-good-practices · https://climate-adapt.eea.europa.eu/en/news-archive/climate-adapt-solutions-package-for-adaptation-practitioners-and-policy-makers-to-prevent-heat-in-different-built-environments
-- 503 · climate-health-good-practices · https://climate-adapt.eea.europa.eu/en/observatory
-- 503 · climate-health-good-practices · https://climate-adapt.eea.europa.eu/en/observatory/news-archive-observatory/observatory-inspires-climate-action-to-protect-health-with-nine-new-case-studies
-- 503 · jee-good-practices · https://industry.eea.europa.eu/seveso
-- 500 · nphi-map · https://repository.costech.or.tz/items/5a9ba6de-615e-4b89-9e03-8420a85dd334/full
+- 500 · climate-health-good-practices · https://afidep.org/?p=36119
+- 503 · tracss-good-practices · https://cdr.eionet.europa.eu/mt/eea/wise_soe/wise6/
+- 503 · nphi-map · https://devtracker.fcdo.gov.uk/programme/GB-GOV-10-IHR-PHE/summary
+- 503 · nphi-map · https://devtracker.fcdo.gov.uk/projects/GB-GOV-10-FF_MA_Zimbabwe/summary
+- 503 · shared · https://devtracker.fcdo.gov.uk/projects/GB-GOV-10-IHR-PHE
+- 502 · jee-good-practices · https://extranet.who.int/sph/joint-external-evaluation-ihr-core-capacities-azerbaijan
+- 502 · jee-good-practices · https://extranet.who.int/sph/joint-external-evaluation-ihr-core-capacities-sierra-leone-mission-report-27-february-2023-3-march
+- 502 · nphi-map · https://guineenews.org/2026/02/12/vers-une-approche-systemique-maladies-infectieuses-diagnostics-et-vaccination/?amp=1
+- 500 · nphi-map · https://internacional.isciii.es/buscador?delta=40
+- 503 · nphi-map · https://www.clacso.org/en/fiocruz-y-clacso-sellan-una-alianza-para-fortalecer-la-cooperacion-en-salud-territorio-y-ciencia-abierta-en-america-latina-y-el-caribe/
+- 503 · ihr-benchmarks-good-practices, jee-good-practices · https://www.hiqa.ie/sites/default/files/2023-11/An-overview-of-national-approaches-to-stockpiling-of-medical-countermeasures-for-public-health-emergencies.pdf
+- 504 · jee-good-practices · https://www.iomctoolbox.org/
+- 503 · tracss-good-practices · https://www.legislation.gov.uk/uksi/2019/556/part/2
 
-## blocked (237)
+## blocked (278)
 
 - 403 · tracss-good-practices · http://www.paclii.org/cgi-bin/sinodisp/vu/legis/consol_sub/somr254/somr254.html?stem=&synonyms=&query=Sale%20of%20medicine
 - 403 · nphi-map · https://11.be/vacatures/post-doctoral-scientist-public-health-capacity-sharing
@@ -264,15 +217,19 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - 403 · nphi-map · https://allafrica.com/stories/202410100128.html
 - 403 · climate-health-good-practices · https://allafrica.com/stories/202410250069.html
 - 403 · nphi-map · https://allafrica.com/stories/202505230037.html
+- 403 · tracss-good-practices · https://antibiotics.gov.mt/wp-content/uploads/2024/04/AMR-Strategy-Final-Jul-2020-2028.pdf
 - 403 · nphi-map · https://anu.edu.au/news/all-news/anu-welcomes-new-agreement-to-train-asean-health-fellows
 - 403 · nphi-map · https://armenpress.am/eng/news/955165
 - 403 · nphi-map · https://asianews.network/?p=267651
 - 403 · nphi-map · https://asianews.network/asean-canada-work-together-for-health-security
+- 403 · tracss-good-practices · https://asp.salud.gob.sv/regulacion/pdf/planes/planestrategiconacionalcontralaresistenciaalosantimicrobianosconenfoquedeunasalud2025-2030-Acuerdo-Ejecutivo-2052-12082025_v1.pdf
+- 429 · nphi-map · https://biospectrumindia.com/news/95/5241/global-disease-detection-centre-gdd-operations-in-progress.html
+- 429 · nphi-map · https://biospectrumindia.com/news/98/11426/nimhans-inks-pact-with-public-health-england.html
 - 403 · ihr-benchmarks-good-practices · https://bmjopen.bmj.com/content/11/3/e045343
 - 403 · ihr-benchmarks-good-practices · https://bmjopen.bmj.com/content/13/3/e066279
+- 403 · woah-pvs-good-practices · https://bulletin.woah.org/wp-content/uploads/2020/Official2020-2/08-1-4-2020-2_PVSPathwayExtEvaluation_Report.pdf
 - 403 · tracss-good-practices · https://bvsms.saude.gov.br/bvs/publicacoes/plano_prevencao_resistencia_antimicrobianos.pdf
 - 403 · tracss-good-practices · https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2018/rdc0222_28_03_2018.pdf
-- 403 · nphi-map · https://capacity4dev.europa.eu/groups/capacity-building-in-public-health-for-development/info/haiti-sphaitilab_en
 - 403 · nphi-map · https://cdc.gov/global-health/countries/bangladesh.html
 - 403 · nphi-map · https://cdc.gov/global-health/countries/central-asia.html
 - 403 · nphi-map · https://cdc.gov/global-health/countries/cote-d-ivoire.html
@@ -284,6 +241,7 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - 403 · nphi-map · https://cdc.gov/global-health/media/pdfs/Guinea_factsheet.pdf
 - 403 · nphi-map · https://cdc.gov/global-health/media/pdfs/Uganda_factsheet.pdf
 - 403 · nphi-map · https://cdcfoundation.org/haiti
+- 403 · nphi-map · https://clubofmozambique.com/news/sweden-provides-3-9m-to-strengthen-public-health-institutes-in-mozambique-botswana-rwanda-and-zimbabwe/
 - 403 · climate-health-good-practices · https://dialogue.earth/en/climate/how-bangladesh-is-beating-the-odds-on-climate-disaster-deaths/
 - 403 · jee-good-practices · https://disasterlaw.ifrc.org/media/1328
 - 403 · nphi-map · https://doaj.org/article/19f050c04e954d2980987584412f6c30
@@ -298,17 +256,21 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - 403 · ihr-benchmarks-good-practices · https://doi.org/10.1002/14651858.CD013717
 - 403 · spar-good-practices · https://doi.org/10.1080/10410236.2017.1405488
 - 403 · ihr-benchmarks-good-practices · https://doi.org/10.1080/13552074.2019.1615288
+- 403 · tracss-good-practices · https://doi.org/10.1080/16549716.2025.2543101
 - 403 · jee-good-practices · https://doi.org/10.1089/hs.2018.0112
 - 403 · ianphi-good-practices · https://doi.org/10.1089/hs.2019.0093
 - 403 · jee-good-practices · https://doi.org/10.1089/hs.2020.0226
 - 403 · jee-good-practices · https://doi.org/10.1089/hs.2022.0030
+- 403 · tracss-good-practices · https://doi.org/10.1093/cid/ciag500
 - 403 · ihr-benchmarks-good-practices, jee-good-practices, tracss-good-practices · https://doi.org/10.1093/cid/cir025
 - 403 · jee-good-practices · https://doi.org/10.1093/eurpub/ckac129.645
 - 403 · jee-good-practices · https://doi.org/10.1093/eurpub/ckae030
 - 403 · spar-good-practices · https://doi.org/10.1093/eurpub/ckag159
 - 403 · ianphi-good-practices · https://doi.org/10.1093/heapol/czac102
+- 403 · climate-health-good-practices · https://doi.org/10.1093/heapol/czae044
 - 403 · ihr-benchmarks-good-practices · https://doi.org/10.1093/intqhc/mzi103
 - 403 · jee-good-practices · https://doi.org/10.1093/jacamr/dlad064
+- 403 · tracss-good-practices · https://doi.org/10.1093/jacamr/dlaf245
 - 403 · tracss-good-practices · https://doi.org/10.1094/PHYTO-10-23-0357-IA
 - 403 · ihr-benchmarks-good-practices · https://doi.org/10.1108/F-12-2018-0149
 - 403 · tracss-good-practices · https://doi.org/10.1111/zph.12167
@@ -316,16 +278,18 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - 403 · spar-good-practices · https://doi.org/10.1136/bmjgh-2020-004537
 - 403 · ihr-benchmarks-good-practices · https://doi.org/10.1136/bmjgh-2023-013392
 - 403 · ianphi-good-practices · https://doi.org/10.1136/bmjph-2025-003392
+- 403 · climate-health-good-practices · https://doi.org/10.1136/bmjph-2025-004475
+- 403 · ianphi-good-practices · https://doi.org/10.1136/bmjph-2025-004666
 - 403 · jee-good-practices · https://doi.org/10.1177/1535676019838077
 - 403 · spar-good-practices · https://doi.org/10.15585/mmwr.su6503a9
 - 403 · spar-good-practices · https://doi.org/10.1787/899eabea-en
+- 403 · tracss-good-practices · https://doi.org/10.20506/woah.3735
 - 403 · spar-good-practices · https://doi.org/10.2105/AJPH.2009.180414
 - 403 · spar-good-practices · https://doi.org/10.2807/1560-7917.ES.2018.23.46.1800516
 - 403 · ianphi-good-practices · https://doi.org/10.2807/1560-7917.es2015.20.12.21071
-- 405 · ihr-benchmarks-good-practices · https://doi.org/10.4269/ajtmh.23-0675
-- 403 · tracss-good-practices · https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/48503
-- 403 · tracss-good-practices · https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/54392
-- 403 · tracss-good-practices · https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70354
+- 403 · tracss-good-practices · https://doi.org/10.59117/20.500.11822/49324
+- 403 · ihr-benchmarks-good-practices · https://doi.org/10.7189/jogh.13.03043
+- 403 · jee-good-practices · https://doi.org/10.7189/jogh.15.04331
 - 403 · tracss-good-practices · https://emb.gov.ph/wp-content/uploads/2015/12/DAO-2001-34.pdf
 - 403 · tracss-good-practices · https://emb.gov.ph/wp-content/uploads/2015/12/RA-9003.pdf
 - 403 · tracss-good-practices · https://emb.gov.ph/wp-content/uploads/2019/04/DAO-2016-08_WATER-QUALITY-GUIDELINES-AND-GENERAL-EFFLUENT-STANDARDS.pdf
@@ -343,20 +307,31 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - 403 · jee-good-practices · https://globalhealthsecurityagenda.org/wp-content/uploads/2024/08/Final_May2023_Legal-Preparedness-Definition.pdf
 - 403 · jee-good-practices · https://gphihr.tghn.org/articles/zambia-agrees-its-first-national-priority-chemicals-list
 - 403 · tracss-good-practices · https://health.gov.mv/en/publications/national-action-plan-on-antimicrobial-resistance-2024-2029
+- 403 · tracss-good-practices · https://health.gov.mv/en/publications/national-health-care-waste-management-guideline-1
 - 403 · shared · https://iaea.org/services/review-missions/emergency-preparedness-review-eprev-service
 - 403 · nphi-map · https://icars-global.org/team-europe-initiative-amr-partnership/
 - 403 · nphi-map · https://indiabioscience.org/grants/bilateral-collaborative-research-call-for-proposals-2024-inserm-icmr
 - 403 · ihr-benchmarks-good-practices, jee-good-practices · https://journals.sagepub.com/doi/10.1089/hs.2016.0009
+- 403 · tracss-good-practices · https://laws-lois.justice.gc.ca/eng/acts/p-9.01/
+- 403 · tracss-good-practices · https://laws-lois.justice.gc.ca/eng/regulations/C.R.C
+- 403 · tracss-good-practices · https://logmed.org.br/
 - 403 · nphi-map · https://ltaid.urm.lt/en/projects/projects-map/182/georgia-69
 - 403 · nphi-map · https://mdhs.unimelb.edu.au/international-partnership/asia/greater-mekong-partnership
+- 403 · nphi-map · https://nation.africa/kenya/news/africa-cdc-opens-regional-office-in-kenya--3569916
 - 403 · nphi-map · https://ncdc.gov.ng/news/154/uk-signs-mou-with-nigeria-to-strengthen-health-security
 - 403 · nphi-map · https://ncdc.gov.ng/news/365/strengthening-nigeria%27s-capacity-to-respond-to-public-health-emergencies
+- 403 · climate-health-good-practices · https://ncdc.mohfw.gov.in/uploads/pdf/NAPCCHH%20with%20CSDs_2021.pdf
 - 403 · climate-health-good-practices · https://ndcpartnership.org/knowledge-portal/good-practice-database/indias-heat-action-plan
-- 403 · tracss-good-practices · https://pharmacy.moh.gov.my/en/documents/national-antimicrobial-guideline-nag-2024-4th-edition.html
-- 403 · tracss-good-practices · https://pharmacy.moh.gov.my/en/documents/national-essential-medicines-list-neml.html
+- 403 · nphi-map · https://noguchi.ug.edu.gh/?p=19334
 - 403 · jee-good-practices · https://policycommons.net/artifacts/12517164/how-honduras-handled-the-unexpected/13415519
 - 403 · ihr-benchmarks-good-practices · https://pubmed.ncbi.nlm.nih.gov/31033346/
+- 403 · tracss-good-practices · https://ravimiamet.ee/sites/default/files/documents/2025-11/Ravimiamet_AWaRe_taisnimekiri_2025.pdf
 - 403 · jee-good-practices · https://repository.li.mahidol.ac.th/handle/123456789/43244
+- 403 · nphi-map · https://research.itg.be/en/projects/national-institutes-in-cambodia-have-increased-capacity-to-genera/
+- 403 · ihr-benchmarks-good-practices · https://research.itg.be/en/publications/antibiotic-stewardship-interventions-in-hospitals-in-low-and-midd/
+- 403 · ihr-benchmarks-good-practices · https://research.lstmed.ac.uk/en/publications/evidence-based-guidelines-for-supportive-care-of-patients-with-eb-5/
+- 403 · ihr-benchmarks-good-practices · https://researchinformation.umcutrecht.nl/en/publications/the-european-clinical-research-response-to-optimise-treatment-of-/
+- 403 · ihr-benchmarks-good-practices, spar-good-practices · https://researchportal.ukhsa.gov.uk/en/publications/the-international-follow-up-of-individuals-potentially-exposed-to/
 - 403 · nphi-map · https://scielosp.org/pdf/rpsp/2015.v38n2/152-156
 - 403 · nphi-map · https://stacks.cdc.gov/view/cdc/106062/cdc_106062_DS1.pdf
 - 403 · nphi-map · https://stacks.cdc.gov/view/cdc/106097
@@ -368,14 +343,18 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - 403 · ihr-benchmarks-good-practices · https://stacks.cdc.gov/view/cdc/85845
 - 403 · ihr-benchmarks-good-practices, spar-good-practices · https://stacks.cdc.gov/view/cdc/89525
 - 403 · jee-good-practices · https://stacks.cdc.gov/view/cdc/95823
+- 403 · nphi-map · https://thepandemicfund.org/projects/CARIBBEAN-reducing-public-health-impact-pandemics-through-strengthened-integrated-early-warning
 - 403 · jee-good-practices · https://thepandemicfund.org/what-we-do/frequently-asked-questions
 - 403 · nphi-map · https://thl.fi/en/about-us/cooperation/international-consulting-for-health-and-social-sector-development/development-and-expert-cooperation/completed-projects
 - 403 · nphi-map · https://thl.fi/en/research-and-development/research-and-projects/support-in-implementation-of-health-impact-assessment-practice-in-georgia
+- 403 · tracss-good-practices · https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Quyet-dinh-1121-QD-TTg-2023-Chien-luoc-quoc-gia-phong-chong-khang-thuoc-tai-Viet-Nam-580479.aspx
+- 403 · tracss-good-practices · https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Thong-tu-19-2018-TT-BYT-danh-muc-thuoc-thiet-yeu-393919.aspx
 - 403 · tracss-good-practices · https://urn.fi/URN:ISBN:978-952-408-322-5
 - 403 · nphi-map · https://vermelho.org.br/?p=196153
-- 401 · tracss-good-practices · https://vladars.rs/sr-SP-Cyrl/Vlada/Ministarstva/mps/Documents/
 - 403 · nphi-map · https://voi.id/en/amp/484720
+- 403 · jee-good-practices · https://wedocs.unep.org/20.500.11822/8051
 - 403 · ihr-benchmarks-good-practices, spar-good-practices · https://www-pub.iaea.org/MTCD/publications/PubDetAR.asp?pubId=3684
+- 403 · tracss-good-practices · https://www.asa.gob.sv/download/ley-del-agua/
 - 403 · ihr-benchmarks-good-practices · https://www.cdc.gov/Mmwr/preview/mmwrhtml/mm6339a5.htm
 - 403 · jee-good-practices · https://www.cdc.gov/cerc/php/cerc-manual/index.html
 - 403 · nphi-map · https://www.cdc.gov/drugresistance/ar-lab-networks/global-projects.html
@@ -443,15 +422,21 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - 403 · nphi-map · https://www.cdc.gov/pulsenet/php/program-participants/latin-america-caribbean.html
 - 403 · nphi-map · https://www.cdc.gov/usmexicohealth/letter-intent.html
 - 403 · ihr-benchmarks-good-practices, jee-good-practices · https://www.chathamhouse.org/2019/06/chatham-house-sustainable-laboratories-initiative-prior-assessment-tool
+- 403 · nphi-map · https://www.cidrap.umn.edu/ebola/us-african-agreement-formalizes-creation-african-cdc
 - 403 · nphi-map · https://www.citinewsroom.com/2026/07/jica-noguchi-who-boost-laboratory-capacity-in-six-african-countries/
+- 403 · nphi-map · https://www.csiro.au/en/news/all/news/2020/july/australia-and-indonesia-to-partner-on-covid-19-research
 - 403 · nphi-map · https://www.dtra.mil/News-Media/Newsroom/Article/3247655/dtra-celebrates-with-south-african-partners-opening-of-new-training-center-for/
 - 403 · tracss-good-practices · https://www.e-tar.lt/portal/lt/legalAct/200be3d0a7b611ed8df094f359a60216
 - 403 · tracss-good-practices · https://www.efda.gov.et/publication/ethiopian-amr-pc_strategic-plan-2021_2025/
+- 403 · tracss-good-practices · https://www.efda.gov.et/publication/ethiopian-essential-medicines-list-oct-2024/?lang=amh
 - 403 · nphi-map · https://www.eldiario.ec/ecuador/ecuador-y-brasil-fortalecen-lucha-contra-leptospirosis-y-arbovirus-18062025/
 - 403 · ihr-benchmarks-good-practices · https://www.eurosurveillance.org/content/10.2807/1560-7917.ES.2017.22.23.30544
 - 403 · jee-good-practices · https://www.fbi.gov/file-repository/joint-criminal-and-epidemiological-investigations-handbook-2016-international-edition/view
 - 403 · shared · https://www.flemingfund.org/
 - 403 · jee-good-practices · https://www.ghsupplychain.org/leveraging-private-sector-transportationlogistics-services-improve-national-integrated-specimen
+- 403 · tracss-good-practices · https://www.government.se/information-material/2026/01/information-material-swedens-strategy-to-curb-antimicrobial-resistance-2026-2035/
+- 403 · nphi-map · https://www.gulf-times.com/story/648013/moph-signs-mou-with-public-health-england
+- 403 · tracss-good-practices · https://www.health.govt.nz/strategies-initiatives/programmes-and-initiatives/antimicrobial-resistance/nz-antimicrobial-resistance-action-plan
 - 403 · nphi-map · https://www.hhs.gov/sites/default/files/hhs-minsap-mou.pdf
 - 403 · jee-good-practices · https://www.iaea.org/about/organizational-structure/department-of-nuclear-safety-and-security/incident-and-emergency-centre
 - 403 · jee-good-practices · https://www.iaea.org/publications/10905/preparedness-and-response-for-a-nuclear-or-radiological-emergency
@@ -461,18 +446,23 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - 403 · jee-good-practices · https://www.iaea.org/publications/8889/communication-with-the-public-in-a-nuclear-or-radiological-emergency
 - 403 · nphi-map · https://www.inspq.qc.ca/node/660766
 - 403 · jee-good-practices · https://www.interpol.int/Crimes/Terrorism/Bioterrorism/Bioterrorism-Capacity-building-and-training
+- 400 · tracss-good-practices · https://www.ism.dk/Media/638918721595453894/National-action-plan-on-antimicrobial-resistance-in-humans-UK-TILG.pdf
+- 400 · tracss-good-practices · https://www.ism.dk/Media/B/8/One-Health-strategi%20mod%20antibiotikaresistens%20dansk.pdf
 - 403 · jee-good-practices · https://www.iso.org/standard/71293.html
+- 403 · tracss-good-practices · https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT0000294
 - 403 · tracss-good-practices · https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000029460791&fastPos=10&fastReqId=519581997&categorieLien=cid&oldAction=rechTexte
+- 403 · tracss-good-practices · https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT0000311
 - 403 · tracss-good-practices · https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031142007&categorieLien=id
+- 403 · tracss-good-practices · https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT0000322
 - 403 · tracss-good-practices · https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000032291325&categorieLien=id
+- 403 · tracss-good-practices · https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT0000362
 - 403 · tracss-good-practices · https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000036245894&fastPos=2&fastReqId=899993653&categorieLien=id&oldAction=rechTexte
 - 403 · tracss-good-practices · https://www.legis.md/cautare/getResults?doc_id=128625&lang=ro
 - 403 · tracss-good-practices · https://www.legis.md/cautare/getResults?doc_id=139513&lang=ro
 - 403 · climate-health-good-practices · https://www.monash.edu/news/articles/wolbachia-dramatically-reduces-dengue-cases
 - 403 · nphi-map · https://www.navy.mil/Press-Office/News-Stories/display-news/Article/2263409/nhrc-hosts-public-health-scientists-from-mexico-for-joint-training
-- 403 · nphi-map · https://www.niaid.nih.gov/sites/default/files/fy20-regional-americas-and-the-caribbean-fact-sheet.pdf
+- 403 · tracss-good-practices · https://www.oecd.org/en/publications/health-at-a-glance-europe-2026_64707ff8-en/full-report/antimicrobial-resistance-in-the-eu-uneven-progress-towards-key-2030-targets_d491bcc5.html
 - 403 · jee-good-practices · https://www.oecd.org/en/publications/oecd-guiding-principles-for-chemical-accident-prevention-preparedness-and-response-third-edition_162756bf-en.html
-- 403 · nphi-map · https://www.openaid.se/en/contributions/SE-0-SE-6-13061
 - 403 · nphi-map · https://www.phgfoundation.org/blog/pathogen-genomics-initiative-to-boost-disease-control-in-Africa
 - 403 · nphi-map · https://www.pphsn.net/?p=4132
 - 403 · nphi-map · https://www.preventionweb.net/news/view/54377
@@ -480,7 +470,9 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - 403 · climate-health-good-practices · https://www.preventionweb.net/quick/101931
 - 403 · spar-good-practices · https://www.rapidmicrobiology.com/news/south-africas-listeria-outbreak-declared-over-what-lessons-did-we-learn
 - 403 · climate-health-good-practices · https://www.recercat.cat/handle/2117/455229
-- 403 · tracss-good-practices · https://www.regjeringen.no/contentassets/7ae8eacec9cc4af085b5c113a98a0eb0/national-one-health-strategy-against-antimicrobial-resistance.pdf
+- 403 · climate-health-good-practices · https://www.santepubliquefrance.fr/docs/article/frances-heat-health-watch-warning-system
+- 403 · ianphi-good-practices · https://www.santepubliquefrance.fr/index.php/en/tabac/article/attempts-quit-smoking-during-month-without-tobacco-campaign-2016-2019-results-sante-publique-france
+- 403 · ianphi-good-practices · https://www.santepubliquefrance.fr/les-actualites/2019/ianphi-revue-par-les-pairs-de-sante-publique-france
 - 403 · jee-good-practices · https://www.sbcguidance.org/
 - 409 · jee-good-practices · https://www.sckcen.be/en/tmthandbook
 - 403 · tracss-good-practices · https://www.sm.ee/sites/default/files/documents/2024-11/Eesti%20AMR%20ohjamise%20strateegia_28.11.pdf
@@ -491,7 +483,9 @@ Broken links need a new URL; unreachable and server errors are often temporary; 
 - 403 · ihr-benchmarks-good-practices · https://www.technet-21.org/en/resources/journal-article/system-redesign-of-the-immunization-supply-chain-experiences-from-benin-and-mozambique
 - 403 · jee-good-practices · https://www.technet-21.org/en/resources/repository/data-quality-review-dqr-toolkit
 - 403 · jee-good-practices · https://www.technet-21.org/en/resources/tool/effective-vaccine-management-evm-assessment-tool
-- 403 · climate-health-good-practices · https://www.thelancet.com/journals/lanplh/article/PIIS2542-5196(24)00206-7/fulltext
+- 403 · shared · https://www.thepandemicfund.org/
+- 403 · tracss-good-practices · https://www.thepandemicfund.org/projects/turkiye-one-health-shield-strengthening-pandemic-preparedness-through-integrated-response
 - 403 · jee-good-practices · https://www.undrr.org/publication/words-action-guidelines-national-disaster-risk-assessment
+- 403 · tracss-good-practices · https://www.unep.org/resources/superbugs/environmental-action
 - 403 · nphi-map · https://www.vidrl.org.au/?p=3942
 - 403 · tracss-good-practices · https://www.wastecollection.mt/
