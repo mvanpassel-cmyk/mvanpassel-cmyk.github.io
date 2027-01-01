@@ -29,6 +29,11 @@ article{margin-top:46px}
 h1{font:700 clamp(29px,7vw,42px)/1.08 var(--sans);letter-spacing:-.02em;margin:6px 0 10px;text-wrap:balance}
 .route{font:500 16px/1.45 var(--sans);color:var(--muted);margin:0 0 26px}
 .near{display:flex;flex-wrap:wrap;gap:8px 22px;font:700 16px/1.4 var(--sans);margin:-10px 0 30px}
+.listen{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin:-8px 0 30px;padding:8px 18px 8px 14px;border:2px solid var(--trail);border-radius:24px;background:var(--card);color:var(--ink);font:700 16px/1.2 var(--sans);cursor:pointer}
+.listen svg{width:24px;height:24px;color:var(--trail);flex:none}
+.listen:focus-visible{outline:3px solid var(--trail);outline-offset:3px}
+.player{margin:-8px 0 30px}
+.player audio{display:block;width:100%}
 .trail{position:relative;padding-left:30px}
 .trail::before{content:"";position:absolute;left:5px;top:12px;bottom:0;width:4px;background:radial-gradient(circle,var(--trail) 1.7px,transparent 2.1px) 0 0/4px 12px repeat-y}
 .trail>:first-child{margin-top:0}
@@ -112,11 +117,23 @@ function near(e){
   const i=all.indexOf(e),old=all[i+1],nw=all[i-1];
   return old||nw?`<p class="near">${old?`<a href="#${old.id}">Vorige tocht: ${esc(old.title)}</a>`:""}${nw?`<a href="#${nw.id}">Volgende tocht: ${esc(nw.title)}</a>`:""}</p>`:"";
 }
+const phones='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="2" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="7" rx="2" fill="currentColor"/></svg>';
+const listen=e=>e.audio?`<div id="listen"><button class="listen" type="button">${phones}<span>Luister (${+e.minutes} min)</span></button></div>`:"";
+function play(e){
+  // The player only appears on a tap, so no sound file loads for readers.
+  const a=new Audio(e.audio),box=$("#listen");a.controls=true;
+  box.className="player";box.replaceChildren(a);
+  a.setAttribute("aria-label",`Voorgelezen: ${e.title}`);
+  if("mediaSession" in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:"Zwerfdagboek",artwork:[{src:"/logos/zwerfdagboek-180.png",sizes:"180x180",type:"image/png"}]});
+  a.focus();a.play().catch(()=>{});
+}
 async function show(scroll){
+  document.querySelectorAll("audio").forEach(a=>a.pause());
   const id=location.hash.slice(1),e=all.find(x=>x.id===id)||all[0];
   try{
     const r=await fetch(`entries/${e.id}.md`);if(!r.ok)throw 0;
-    $("#main").innerHTML=`<article><p class="when">${esc(day(e))}</p><h1>${esc(e.title)}</h1>${e.from?`<p class="route">Van ${esc(e.from)} naar ${esc(e.to)}</p>`:""}${near(e)}${fixed(e)}<div class="trail">${render(await r.text())}</div></article>`;
+    $("#main").innerHTML=`<article><p class="when">${esc(day(e))}</p><h1>${esc(e.title)}</h1>${e.from?`<p class="route">Van ${esc(e.from)} naar ${esc(e.to)}</p>`:""}${near(e)}${listen(e)}${fixed(e)}<div class="trail">${render(await r.text())}</div></article>`;
+    const b=$(".listen");if(b)b.onclick=()=>play(e);
     document.title=`${e.title} · Zwerfdagboek`;
   }catch(_){$("#main").innerHTML=`<p class="msg">Dit stuk laadt niet. Ververs de pagina om het opnieuw te proberen.</p>`}
   const rest=all.filter(x=>x!==e);
