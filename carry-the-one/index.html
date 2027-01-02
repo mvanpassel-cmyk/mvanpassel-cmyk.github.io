@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Carry the One</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A numbers game: six numbers, one target, thirty seconds. Play alone, or with others around one screen.">
+<meta name="description" content="A numbers game: six numbers, one target, a clock you set yourself. Play alone, or with others around one screen.">
 <link rel="icon" type="image/png" sizes="32x32" href="/logos/carry-the-one-32.png">
 <link rel="icon" type="image/svg+xml" href="/logos/carry-the-one.svg">
 <link rel="apple-touch-icon" href="/logos/carry-the-one-180.png">
@@ -123,7 +123,9 @@ const SIGN = {"+":"+", "-":"\u2212", "*":"\u00d7", "/":"\u00f7"}, SAY = {"+":"pl
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const KRUL = `<svg class="krul" viewBox="0 0 130 90" aria-hidden="true"><path pathLength="1" d="M14 58C30 30 58 6 72 15C88 27 50 84 31 77C12 69 48 36 122 22"/></svg>`;
 
-const opt = Object.assign({mode:"solo", large:"2", clock:"30"}, store.get("options", {}));
+const opt = Object.assign({mode:"solo", large:"2", clock:"60"}, store.get("options", {}));
+const CLOCKS = [["30", "30", "30 seconds"], ["45", "45", "45 seconds"], ["60", "60", "60 seconds"], ["90", "90", "90 seconds"], ["0", "Off", "No clock"]];
+if (!CLOCKS.some(([v]) => v === opt.clock)) opt.clock = "60";
 const stats = Object.assign({rounds:0, exact:0, points:0}, store.get("stats", {}));
 let team = store.get("team", [{name:"", pts:0}, {name:"", pts:0}]);
 let R = null, tick = 0;
@@ -198,12 +200,12 @@ const and = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " and "
 function home(){
   clearInterval(tick); R = null; app.className = "sheet";
   app.innerHTML = `<h1>Carry the One</h1>
-  <p class="lead">Six numbers, one target, thirty seconds.</p>
+  <p class="lead">Six numbers, one target, one clock.</p>
   <div class="demo draw" aria-hidden="true">${sum([{a:75, op:"*", b:6, r:450}, {a:4, op:"*", b:3, r:12}, {a:450, op:"-", b:12, r:438}])}${KRUL}</div>
   ${radios("mode", "Who is playing?", [["solo", "Just me"], ["team", "Around one screen"]])}
   <div id="team"${opt.mode === "team" ? "" : " hidden"}></div>
   ${radios("large", "How many large numbers?", [["0", "0"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["any", "Any", "Any, let chance decide"]])}
-  ${radios("clock", "Clock", [["30", "30 seconds"], ["0", "No clock"]])}
+  ${radios("clock", "How many seconds?", CLOCKS)}
   <button class="btn main" data-do="start">Start</button>
   <div class="block note"><p>Use +, \u2212, \u00d7 and \u00f7 to get to the target. Use each number once at most; you don't need them all. Only whole numbers above zero.</p>
   <p>Exact is 10 points, up to 5 away is 7, up to 10 away is 5.</p></div>
@@ -238,7 +240,7 @@ function run(round){
 }
 function clock(){
   const c = $(".clock"); if (!c) return;
-  const gone = R.limit - R.left; [...c.children].forEach((i, k) => i.classList.toggle("on", k < gone));
+  const gone = Math.floor((R.limit - R.left) * 30 / R.limit); /* always 30 squares, so a longer clock fills more slowly */ [...c.children].forEach((i, k) => i.classList.toggle("on", k < gone));
   c.classList.toggle("late", R.left <= 5);
 }
 const live = t => { $("#live").textContent = t; };
